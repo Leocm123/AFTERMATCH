@@ -21,9 +21,76 @@ public static class OverlayModel
     /// <summary>Caption of the right counter between two matches (also used to keep the overlay width stable).</summary>
     public static string LastMatchCaption => L.T("dernière partie", "last match", "última partida", "última partida");
 
+    /// <summary>What the overlays count: "chests", "kills" or "both" (Overlay tab).</summary>
+    public static volatile string Content = "chests";
+
+    public static readonly string[] Contents = { "chests", "kills", "both" };
+
+    private static string Elims(int n) => L.Count(n, "élimination", "elimination", "eliminación", "abate");
+    private static string KillsLabel => L.T("Élims", "Elims", "Elims", "Abates");
+
     /// <param name="live">Figures of the match in progress, when the replay could be read (null otherwise).</param>
     /// <param name="inProgress">A match is being recorded (even if its figures are not readable yet).</param>
     public static OverlayView Build(TrackerData d, MatchRecord? live, bool inProgress, bool showSquad = true)
+    {
+        if (Content == "kills")
+        {
+            return BuildKills(d, live, inProgress);
+        }
+        var view = BuildChests(d, live, inProgress, showSquad);
+        if (Content != "both")
+        {
+            return view;
+        }
+        // Chests, with the session's eliminations among the facts (before the treasures).
+        var sessionKills = Kills.Total(d.Matches.Where(ReportWriter.IsThisSession)) + Kills.Live(live);
+        var facts = new List<OverlayRow> { new(L.T("Dernière", "Last", "Última", "Última"), view.Last ?? "—"), new(L.T("Session", "Session", "Sesión", "Sessão"), view.Session) };
+        if (view.Squad != null)
+        {
+            facts.Add(new(SquadLabel, view.Squad));
+        }
+        facts.Add(new(KillsLabel, L.N(sessionKills)));
+        facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), view.Treasures, Treasure: true));
+        return view with { Facts = facts };
+    }
+
+    /// <summary>
+    /// The eliminations overlay: the total, the match in progress, and as facts the last match, the session and the
+    /// record (most in one match). No goals: those count chests.
+    /// </summary>
+    private static OverlayView BuildKills(TrackerData d, MatchRecord? live, bool inProgress)
+    {
+        var liveKills = Kills.Live(live);
+        var total = Kills.Total(d.Matches) + liveKills;
+        var session = d.Matches.Where(ReportWriter.IsThisSession).ToList();
+        var sessionKills = Kills.Total(session) + liveKills;
+        var last = d.Matches.OrderByDescending(m => m.MatchStartUtc ?? m.AnalyzedAtUtc).FirstOrDefault();
+        var lastKills = last != null ? Kills.Of(last) : null;
+        var record = Math.Max(d.Matches.Select(m => Kills.Of(m) ?? 0).DefaultIfEmpty(0).Max(), liveKills);
+        var facts = new List<OverlayRow>
+        {
+            new(L.T("Dernière", "Last", "Última", "Última"), lastKills is int lk ? L.N(lk) : "—"),
+            new(L.T("Session", "Session", "Sesión", "Sessão"), L.N(sessionKills)),
+            new(L.T("Record", "Best", "Récord", "Recorde"), L.N(record)),
+        };
+        var rows = new List<OverlayRow>
+        {
+            new(L.T("Session", "Session", "Sesión", "Sessão"), Elims(sessionKills)),
+            new(L.T("Dernière", "Last", "Última", "Última"), lastKills is int l2 ? Elims(l2) : "—"),
+            new(L.T("Record", "Best", "Récord", "Recorde"), Elims(record)),
+        };
+        if (live != null)
+        {
+            return new OverlayView(L.N(total), L.N(liveKills), L.T("partie en cours", "current match", "partida actual", "partida atual"), true, L.T("● EN DIRECT", "● LIVE", "● EN DIRECTO", "● AO VIVO"), rows, Session: L.N(sessionKills), Last: lastKills is int a ? L.N(a) : null, Kills: true, Facts: facts);
+        }
+        if (inProgress)
+        {
+            return new OverlayView(L.N(total), "…", L.T("en cours", "in progress", "en curso", "em andamento"), true, L.T("● PARTIE EN COURS", "● MATCH IN PROGRESS", "● PARTIDA EN CURSO", "● PARTIDA EM ANDAMENTO"), rows, Session: L.N(sessionKills), Last: lastKills is int b ? L.N(b) : null, Kills: true, Facts: facts);
+        }
+        return new OverlayView(L.N(total), lastKills is int c ? L.N(c) : null, LastMatchCaption, false, null, rows, Session: L.N(sessionKills), Last: lastKills is int e ? L.N(e) : null, Kills: true, Facts: facts);
+    }
+
+    private static OverlayView BuildChests(TrackerData d, MatchRecord? live, bool inProgress, bool showSquad)
     {
         var liveChests = live?.ChestsOpened ?? 0;
         var liveTreasures = live?.TreasureFinds.Count ?? 0;

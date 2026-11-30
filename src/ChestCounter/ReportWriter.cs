@@ -98,6 +98,7 @@ public static class ReportWriter
             WriteAtomic(store.ReportPath, Report(config, view, Profiles.List(data)));
             // The OBS page keeps what the overlay shows (a match in progress stays "live"), in the chosen style.
             OverlayStyle = config.OverlayStyle;
+            OverlayModel.Content = config.OverlayContent;
             if (!Performance.On) // performance mode: no OBS page
             {
                 WriteAtomic(store.OverlayPath, Overlay(LastOverlay ?? OverlayModel.Build(view, null, false, config.ShowSquadTotal)));
@@ -1350,7 +1351,7 @@ public static class ReportWriter
             .Select(f => f.Treasure ? $"<span class=\"t\">★ {H(f.Value)}</span>" : $"<span><i>{H(f.Label)}</i> {H(f.Value)}</span>"));
         return $$"""
             <!doctype html><html lang="{{L.Code}}"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">
-            <title>{{L.T("Overlay coffres", "Chest overlay", "Overlay de cofres", "Overlay de baús")}}</title>
+            <title>{{OverlayTitle(v)}}</title>
             <style>
             html,body{margin:0;background:transparent}
             body{padding:6px 12px;display:inline-flex;align-items:baseline;gap:16px;white-space:nowrap;color:#fff;font-family:Bahnschrift,"Segoe UI",sans-serif;font-style:italic;font-weight:700;
@@ -1363,7 +1364,7 @@ public static class ReportWriter
             .f i{font-style:inherit;color:{{label}}}.f .t{color:#d6beff}
             body.stack{flex-direction:column;align-items:flex-end;gap:0}body.stack .f{flex-direction:column;align-items:flex-end;gap:0;line-height:1.2}
             </style></head><body{{(stacked ? " class=\"stack\"" : "")}}>
-            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{string.Format(ChestSvg, accent, Hex(Themes.Current.AccentDeep))}}{{H(v.Total)}}</div>
+            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{TotalSvg(v, accent)}}{{H(v.Total)}}</div>
             <div class="f">{{facts}}</div>
             </body></html>
             """;
@@ -1371,11 +1372,26 @@ public static class ReportWriter
 
     private const string ChestSvg = """<svg viewBox="0 0 30 26" aria-hidden="true"><rect x="2" y="10" width="26" height="14" rx="2" fill="{0}" stroke="#0b0f18" stroke-width="2.5"/><path d="M2 12 Q15 -2 28 12" fill="{1}" stroke="#0b0f18" stroke-width="2.5"/><rect x="12.5" y="12" width="5" height="6" rx="1" fill="#0b0f18"/></svg>""";
 
+    /// <summary>A crosshair (eliminations), outlined like the figures.</summary>
+    private const string CrosshairSvg = """<svg viewBox="0 0 30 26" aria-hidden="true"><g fill="none" stroke-linecap="round"><g stroke="#0b0f18" stroke-width="5"><circle cx="15" cy="13" r="8"/><path d="M15 1v6M15 19v6M3 13h6M21 13h6"/></g><g stroke="{0}" stroke-width="2.4"><circle cx="15" cy="13" r="8"/><path d="M15 1v6M15 19v6M3 13h6M21 13h6"/></g></g></svg>""";
+
+    /// <summary>The icon next to the total: the chest, or the crosshair when the overlay counts eliminations.</summary>
+    private static string TotalSvg(OverlayView v, string accent) =>
+        v.Kills ? string.Format(CrosshairSvg, accent) : string.Format(ChestSvg, accent, Hex(Themes.Current.AccentDeep));
+
+    private static string OverlayTitle(OverlayView v) => v.Kills
+        ? L.T("Overlay éliminations", "Eliminations overlay", "Overlay de eliminaciones", "Overlay de abates")
+        : L.T("Overlay coffres", "Chest overlay", "Overlay de cofres", "Overlay de baús");
+
     private static string Hex((byte R, byte G, byte B) c) => $"#{c.R:x2}{c.G:x2}{c.B:x2}";
 
     /// <summary>"Last 6  Session 31  ★ 1": the facts under the total.</summary>
     private static List<(string Label, string Value, bool Treasure)> OverlayFacts(OverlayView v)
     {
+        if (v.Facts != null)
+        {
+            return v.Facts.Select(f => (f.Label, f.Value, f.Treasure)).ToList();
+        }
         var facts = new List<(string, string, bool)> { (L.T("Dernière", "Last", "Última", "Última"), v.Last ?? "—", false), (L.T("Session", "Session", "Sesión", "Sessão"), v.Session, false) };
         if (v.Squad != null)
         {
@@ -1400,7 +1416,7 @@ public static class ReportWriter
             : $"<span class=\"k\">{H(g.Short)}</span><span class=\"tr\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></span><span class=\"n{(g.Done ? " ok" : "")}\">{H(g.Numbers)}</span>"));
         return $$"""
             <!doctype html><html lang="{{L.Code}}"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">
-            <title>{{L.T("Overlay coffres", "Chest overlay", "Overlay de cofres", "Overlay de baús")}}</title>
+            <title>{{OverlayTitle(v)}}</title>
             <style>
             html,body{margin:0;background:transparent}
             body{padding:10px 14px;display:inline-block;color:#fff;font-family:Bahnschrift,"Segoe UI",sans-serif;font-style:italic;font-weight:700;text-align:right}
@@ -1422,7 +1438,7 @@ public static class ReportWriter
             .tr.big{width:170px;height:24px;border-radius:12px}
             .tr em{position:relative;display:block;text-align:center;font-size:15px;line-height:24px;-webkit-text-stroke:3px #0b0f18;paint-order:stroke fill}
             </style></head><body class="o">
-            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{string.Format(ChestSvg, accent, Hex(Themes.Current.AccentDeep))}}{{H(v.Total)}}</div>
+            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{TotalSvg(v, accent)}}{{H(v.Total)}}</div>
             <div class="chips">{{chips}}</div>
             {{((v.Goals?.Count ?? 0) == 0 ? "" : icons ? $"<div class=\"gis\">{goals}</div>" : $"<div class=\"goals\">{goals}</div>")}}
             </body></html>
@@ -1439,7 +1455,7 @@ public static class ReportWriter
             $"<div class=\"g\"><div class=\"gh\"><span>{H(g.Label)}</span><b{(g.Done ? " class=\"ok\"" : "")}>{H(g.Numbers)}</b></div><div class=\"tr\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></div></div>"));
         return $$"""
             <!doctype html><html lang="{{L.Code}}"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">
-            <title>{{L.T("Overlay coffres", "Chest overlay", "Overlay de cofres", "Overlay de baús")}}</title>
+            <title>{{OverlayTitle(v)}}</title>
             <style>
             html,body{margin:0;background:transparent}
             body{padding:8px;display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;color:#fff}
@@ -1456,7 +1472,7 @@ public static class ReportWriter
             .tr{position:relative;height:7px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:4px;overflow:hidden}
             .tr b{position:absolute;inset:0 auto 0 0;background:{{accent}}}.tr b.done{background:#3fdc8a}
             </style></head><body><div class="p">
-            <div class="total{{(live ? " live" : "")}}">{{string.Format(ChestSvg, accent, Hex(Themes.Current.AccentDeep))}}{{H(v.Total)}}{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}<small>{{L.T("coffres<br>au total", "chests<br>in total", "cofres<br>en total", "baús<br>no total")}}</small></div>
+            <div class="total{{(live ? " live" : "")}}">{{TotalSvg(v, accent)}}{{H(v.Total)}}{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}<small>{{(v.Kills ? L.T("éliminations<br>au total", "eliminations<br>in total", "eliminaciones<br>en total", "abates<br>no total") : L.T("coffres<br>au total", "chests<br>in total", "cofres<br>en total", "baús<br>no total"))}}</small></div>
             <div class="facts">{{facts}}</div>
             {{goals}}
             </div></body></html>

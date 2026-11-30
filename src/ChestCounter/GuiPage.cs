@@ -201,6 +201,53 @@ public static class GuiPage
         ["spPerMin"] = L.T("par minute", "per minute", "por minuto", "por minuto"),
         ["spCarried1"] = L.T("Porté dans {0} partie · {1} min", "Carried in {0} match · {1} min", "Llevado en {0} partida · {1} min", "Usado em {0} partida · {1} min"),
         ["spCarried"] = L.T("Porté dans {0} parties · {1} min", "Carried in {0} matches · {1} min", "Llevado en {0} partidas · {1} min", "Usado em {0} partidas · {1} min"),
+        ["kills"] = L.T("Éliminations", "Eliminations", "Eliminaciones", "Abates"),
+        ["ovContent"] = L.T("Ce qu'il compte", "What it counts", "Qué cuenta", "O que ele conta"),
+        ["ovContentHelp"] = L.T("Les éliminations : total, partie en cours, dernière partie, session et record. Les deux : les coffres, avec les éliminations de la session.",
+            "Eliminations: total, current match, last match, session and best. Both: the chests, with the session's eliminations.",
+            "Eliminaciones: total, partida actual, última partida, sesión y récord. Ambos: los cofres, con las eliminaciones de la sesión.",
+            "Abates: total, partida atual, última partida, sessão e recorde. Os dois: os baús, com os abates da sessão."),
+        ["ovChests"] = L.T("Coffres", "Chests", "Cofres", "Baús"),
+        ["ovBoth"] = L.T("Coffres + éliminations", "Chests + eliminations", "Cofres + eliminaciones", "Baús + abates"),
+        ["mapWhereKills"] = L.T("Où tu élimines le plus", "Where you eliminate the most", "Dónde eliminas más", "Onde você mais elimina"),
+        ["mapChests"] = L.T("Coffres", "Chests", "Cofres", "Baús"),
+        ["kiEmptyT"] = L.T("Aucune élimination pour l'instant", "No eliminations yet", "Aún no hay eliminaciones", "Nenhum abate ainda"),
+        ["kiEmpty"] = L.T("Tes éliminations apparaissent ici après ta prochaine partie.", "Your eliminations show up here after your next match.", "Tus eliminaciones aparecen aquí después de tu próxima partida.", "Seus abates aparecem aqui depois da próxima partida."),
+        ["kiIntro"] = L.T("{0} éliminations en {1} parties.", "{0} eliminations in {1} matches.", "{0} eliminaciones en {1} partidas.", "{0} abates em {1} partidas."),
+        ["kiDetailed"] = L.T("Distance, bots, esprits et véhicules : les {0} parties analysées depuis la version 1.17 (les replays encore sur le PC sont analysés de nouveau).",
+            "Distance, bots, sprites and vehicles: the {0} matches analyzed since version 1.17 (replays still on your PC are analyzed again).",
+            "Distancia, bots, espíritus y vehículos: las {0} partidas analizadas desde la versión 1.17 (los replays que siguen en el PC se analizan de nuevo).",
+            "Distância, bots, elementais e veículos: as {0} partidas analisadas a partir da versão 1.17 (os replays que ainda estão no PC são analisados de novo)."),
+        ["kiTotal"] = L.T("Éliminations", "Eliminations", "Eliminaciones", "Abates"),
+        ["kiAvg"] = L.T("Par partie", "Per match", "Por partida", "Por partida"),
+        ["kiKd"] = L.T("K/D", "K/D", "K/D", "K/D"),
+        ["kiKdSub"] = L.T("{0} morts", "{0} deaths", "{0} muertes", "{0} mortes"),
+        ["kiPerMin"] = L.T("Par minute en vie", "Per minute alive", "Por minuto vivo", "Por minuto vivo"),
+        ["kiKnocks"] = L.T("Mis à terre", "Knocks", "Derribos", "Derrubadas"),
+        ["kiNoKill"] = L.T("Parties sans élimination", "Matches with no elimination", "Partidas sin eliminación", "Partidas sem abate"),
+        ["kiBest"] = L.T("Record en une partie", "Best match", "Récord en una partida", "Recorde numa partida"),
+        ["kiLongest"] = L.T("Élimination la plus lointaine", "Longest elimination", "Eliminación más lejana", "Abate mais longo"),
+        ["kiFirst"] = L.T("Première élimination, en moyenne", "First elimination, on average", "Primera eliminación, de media", "Primeiro abate, em média"),
+        ["kiFirstSub"] = L.T("après le début du replay", "into the replay", "desde el inicio del replay", "depois do início do replay"),
+        ["kiDistance"] = L.T("Distance", "Distance", "Distancia", "Distância"),
+        ["kiDistSub"] = L.T("{0} éliminations où les deux joueurs sont dans le replay", "{0} eliminations with both players in the replay", "{0} eliminaciones con los dos jugadores en el replay", "{0} abates com os dois jogadores no replay"),
+        ["kiWho"] = L.T("Bots ou joueurs", "Bots or players", "Bots o jugadores", "Bots ou jogadores"),
+        ["kiBots"] = L.T("Bots", "Bots", "Bots", "Bots"),
+        ["kiPeople"] = L.T("Joueurs", "Players", "Jugadores", "Jogadores"),
+        ["kiModes"] = L.T("Par mode", "By mode", "Por modo", "Por modo"),
+        ["kiPlaces"] = L.T("Par classement", "By placement", "Por puesto", "Por colocação"),
+        ["kiAvgShort"] = L.T("moy. par partie", "avg. per match", "media por partida", "média por partida"),
+        ["kiWeeks"] = L.T("8 dernières semaines", "Last 8 weeks", "Últimas 8 semanas", "Últimas 8 semanas"),
+        ["kiSprites"] = L.T("Par esprit porté", "By sprite carried", "Por espíritu llevado", "Por elemental carregado"),
+        ["kiChests"] = L.T("Coffres et éliminations", "Chests and eliminations", "Cofres y eliminaciones", "Baús e abates"),
+        ["kiChestsSub"] = L.T("éliminations moyennes selon les coffres ouverts dans la partie", "average eliminations by chests opened in the match", "eliminaciones medias según los cofres abiertos en la partida", "média de abates pelos baús abertos na partida"),
+        ["kiBefore"] = L.T("Avant ton premier coffre", "Before your first chest", "Antes de tu primer cofre", "Antes do seu primeiro baú"),
+        ["kiAfter"] = L.T("Après", "After it", "Después", "Depois dele"),
+        ["kiVehicles"] = L.T("Depuis un véhicule", "From a vehicle", "Desde un vehículo", "De dentro de um veículo"),
+        ["kiNoVehicle"] = L.T("Aucune pour l'instant.", "None yet.", "Ninguna por ahora.", "Nenhum ainda."),
+        ["kiFirstChest"] = L.T("Ton premier coffre", "Your first chest", "Tu primer cofre", "Seu primeiro baú"),
+        ["kiOf"] = L.T("{0} sur {1} éliminations", "{0} of {1} eliminations", "{0} de {1} eliminaciones", "{0} de {1} abates"),
+        ["kiChestsN"] = L.T("{0} coffres", "{0} chests", "{0} cofres", "{0} baús"),
         ["vehicles"] = L.T("Véhicules", "Vehicles", "Vehículos", "Veículos"),
         ["veEmptyT"] = L.T("Aucun véhicule pour l'instant", "No vehicles yet", "Aún no hay vehículos", "Nenhum veículo ainda"),
         ["veEmpty"] = L.T("Monte dans un véhicule et fonce dans les coffres : chaque coffre détruit est associé au véhicule où tu étais.",
@@ -431,6 +478,7 @@ public static class GuiPage
         .note{font-size:13px;color:var(--smuted)}
         .path{font:13px Consolas,monospace;word-break:break-all;background:var(--strack);padding:6px 8px;border-radius:6px;display:block;margin:6px 0}
         .spintro{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+        .spgrid.kigrid{align-items:start}.spgrid.kigrid .spc .spkl{margin-top:12px}
         .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:stretch}.spc{display:flex;flex-direction:column}.spc .spkl{margin-top:auto}.spc .spm{margin-bottom:12px}.spkl li.z{opacity:.5}
         .spc .sph{display:flex;gap:10px;align-items:center}.spc .sph b{font-size:15.5px}
         .spi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);flex:none}.spi .ic{width:20px;height:20px}
@@ -637,7 +685,7 @@ public static class GuiPage
         <div id="shell"><aside id="side"></aside><div id="scroll"><main id="main"><div id="app"><p class="note">…</p></div><aside id="activityPane" class="panel hidden"><h3 class="ttl"></h3><div class="log"></div></aside><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><section id="mapPane" class="hidden"></section></main></div></div>
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="ttl" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
         <script>
-        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','report','map','sprites','vehicles','overlay','settings','help'];
+        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','report','map','kills','sprites','vehicles','overlay','settings','help'];
         let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{const t=localStorage.getItem('cc-gui-tab');return TABS.includes(t)?t:'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
@@ -657,7 +705,7 @@ public static class GuiPage
         function row(title,help,control){return `<div class="row"><div><div class="t">${title}</div>${help?`<div class="h">${help}</div>`:''}</div><div>${control}</div></div>`}
         function sel(act,value,opts){return `<select onchange="api('${act}',this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`}
         function setTab(t){const was=tab;tab=t;try{localStorage.setItem('cc-gui-tab',t)}catch(e){}render(true);if(t!==was)scroller().scrollTop=0}
-        const NAV={home:'home',report:'report',map:'map',sprites:'spirit',vehicles:'car',overlay:'overlay',settings:'gear',help:'help'};
+        const NAV={home:'home',report:'report',map:'map',kills:'crosshair',sprites:'spirit',vehicles:'car',overlay:'overlay',settings:'gear',help:'help'};
         // The side bar: the app, its tabs, and what the counter is doing (with the account and, in a browser, quit).
         function side(T){
           const tabs=TABS.filter(t=>t!=='map'||!S.perf);
@@ -681,7 +729,7 @@ public static class GuiPage
           if(!force&&pressedAt&&Date.now()-pressedAt<3000)return;
           $('#main').classList.toggle('home',tab==='home');
           let v='';
-          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
+          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='kills')v=kills(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
           // Rebuilt only when something changed: the buttons stay the same elements between two refreshes.
           const app=notices(T)+v;
           if(force||app!==appHtml){$('#app').innerHTML=app;appHtml=app}
@@ -804,9 +852,49 @@ public static class GuiPage
           if(VD.unrecorded)h+=`<p class="spintro" style="margin-top:14px">${IC.warning} ${esc(fmt(T.veUnrec,n(VD.unrecorded),n(VD.unrecordedMatches)))}</p>`;
           return h+`<p class="spintro" style="margin-top:6px">${esc(T.veSkin)}</p>`;
         }
+        // ---- The Kills tab: the player's eliminations, and how they go with the rest (sprites, vehicles, chests).
+        let KD=null,kdKey=null,kdLoading=false;
+        async function loadKills(key){
+          kdLoading=true;
+          try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'killData'})});KD=(await r.json()).result;kdKey=key}catch(e){}
+          kdLoading=false;if(tab==='kills')render(true);
+        }
+        function kills(T){
+          const key=S.reportStamp+'|'+S.lang;
+          if(kdKey!==key&&!kdLoading)loadKills(key);
+          let h=header(T,'');
+          if(!KD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
+          if(!KD.matches)return h+`<div class="card spempty">${IC.crosshair}<div><b>${esc(T.kiEmptyT)}</b><p>${esc(T.kiEmpty)}</p></div></div>`;
+          const n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':Number(v).toLocaleString(S.locale,{maximumFractionDigits:2});
+          const kpi=(icon,label,value,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${value}</div><div class="s">${sub?esc(sub):'&nbsp;'}</div></div>`;
+          // A card holding a list of bars: [label, value, shown, img?].
+          const bars=(title,sub,rows,icon)=>{const max=Math.max(1,...rows.map(r=>r[1]));return `<div class="kpi spc"><div class="sph"><span class="spi">${IC[icon]}</span><div><b>${esc(title)}</b>${sub?`<div class="spv">${esc(sub)}</div>`:''}</div></div>
+            <ul class="spkl">${rows.map(r=>`<li${r[1]?'':' class="z"'}><span>${r[3]?`<img src="${r[3]}" alt="" style="width:18px;height:18px;vertical-align:-4px;margin-right:5px">`:''}${esc(r[0])}</span><span class="spk"><i style="width:${Math.round(100*r[1]/max)}%"></i></span><b class="num">${r[2]}</b></li>`).join('')}</ul></div>`};
+          h+=`<p class="spintro">${esc(fmt(T.kiIntro,n(KD.total),n(KD.matches)))}${KD.detailed<KD.matches?' '+esc(fmt(T.kiDetailed,n(KD.detailed))):''}</p>`;
+          h+=`<section class="kpis">${kpi('crosshair',T.kiTotal,n(KD.total),'')}${kpi('avg',T.kiAvg,d(KD.avg),'')}${kpi('skull',T.kiKd,d(KD.kd),fmt(T.kiKdSub,n(KD.deaths)))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('minus',T.kiNoKill,n(KD.noKill),'')}</section>`;
+          h+=`<section class="kpis" style="margin-top:12px">${kpi('trophy',T.kiBest,KD.best?n(KD.best.n):'—',KD.best?KD.best.label:'')}${kpi('target',T.kiLongest,KD.longest?n(KD.longest.n)+' m':'—',KD.longest?KD.longest.label:'')}${kpi('clock',T.kiFirst,KD.firstKill||'—',T.kiFirstSub)}</section>`;
+          h+=`<div class="spgrid kigrid" style="margin-top:14px">`;
+          if(KD.detailedKills){
+            h+=bars(T.kiDistance,fmt(T.kiDistSub,n(KD.withDist)),KD.distance.map(x=>[x.name,x.n,n(x.n)]),'target');
+            h+=bars(T.kiWho,KD.botsPct+'% bots',[[T.kiPeople,KD.people,n(KD.people)],[T.kiBots,KD.bots,n(KD.bots)]],'team');
+          }
+          h+=bars(T.kiModes,T.kiAvgShort,KD.modes.map(x=>[x.name+' ('+n(x.matches)+')',x.avg,d(x.avg)]),'controller');
+          if(KD.placements.length)h+=bars(T.kiPlaces,T.kiAvgShort,KD.placements.map(x=>[x.name+' ('+n(x.matches)+')',x.avg,d(x.avg)]),'medal');
+          h+=bars(T.kiWeeks,'',KD.weeks.map(x=>[x.label,x.kills,n(x.kills)]),'calendar');
+          if(KD.detailedKills)h+=bars(T.kiSprites,'',KD.sprites.map(x=>[x.name,x.n,n(x.n),x.img]),'spirit');
+          h+=bars(T.kiChests,T.kiChestsSub,KD.chestBuckets.map(x=>[fmt(T.kiChestsN,x.name)+' ('+n(x.matches)+')',x.avg,d(x.avg)]),'chest');
+          if(KD.detailedKills){
+            h+=bars(T.kiFirstChest,'',[[T.kiBefore,KD.beforeFirstChest,n(KD.beforeFirstChest)],[T.kiAfter,KD.afterFirstChest,n(KD.afterFirstChest)]],'chest');
+            h+=bars(T.kiVehicles,KD.inVehicle?fmt(T.kiOf,n(KD.inVehicle),n(KD.detailedKills)):T.kiNoVehicle,KD.vehicles.map(x=>[x.name,x.n,n(x.n)]),'car');
+          }
+          return h+'</div>';
+        }
         // ---- The Map tab: drawn on a canvas (light even with thousands of chests), its data asked for when the tab opens
         // and again only when the counter rewrote its figures. Wheel: zoom around the pointer; drag: move; points or heat.
         // ?match=last (address of the page): opens the newest match on the map (tests, shortcuts).
+        // mapLayer: what the map shows, the chests or the player's eliminations ("kills").
+        // ?layer=kills (address of the page): opens on the eliminations (tests, shortcuts).
+        let mapLayer=(()=>{if(new URLSearchParams(location.search).get('layer')==='kills')return 'kills';try{return localStorage.getItem('cc-map-layer')==='kills'?'kills':'chests'}catch(e){return 'chests'}})();
         let MD=null,mapStamp=null,mapLang=null,mapImg=null,mapF='all',mapMode='pts',mapView=null,mapLoading=false,mapRaf=0,mapMatch=-1,mapMatchId=null,pendingMatch=new URLSearchParams(location.search).get('match');
         function showMap(T){
           const pane=$('#mapPane'),on=tab==='map';pane.classList.toggle('hidden',!on);
@@ -815,14 +903,15 @@ public static class GuiPage
           if(S.reportStamp!==mapStamp&&!mapLoading)loadMap();else drawMap();
         }
         function buildMap(T){
-          $('#mapPane').innerHTML=`<div class="card mapbox"><div class="mapbar"><div class="seg" id="mapF">${[['all',T.mapAll],['week',T.mapWeek],['last',T.mapLast],['storm',T.mapStorm]].map(([k,t])=>`<button type="button" data-f="${k}" class="${k===mapF?'on':''}">${esc(t)}</button>`).join('')}</div>
+          $('#mapPane').innerHTML=`<div class="card mapbox"><div class="mapbar"><div class="seg" id="mapL">${[['chests',IC.chest,T.mapChests],['kills',IC.crosshair,T.kills]].map(([k,i,t])=>`<button type="button" data-l="${k}" class="${k===mapLayer?'on':''}">${i}${esc(t)}</button>`).join('')}</div><div class="seg" id="mapF">${[['all',T.mapAll],['week',T.mapWeek],['last',T.mapLast],['storm',T.mapStorm]].map(([k,t])=>`<button type="button" data-f="${k}" class="${k===mapF?'on':''}">${esc(t)}</button>`).join('')}</div>
             <div class="seg" id="mapM">${[['pts',IC.dots,T.mapPoints],['heat',IC.flame,T.mapHeat]].map(([k,i,t])=>`<button type="button" data-m="${k}" class="${k===mapMode?'on':''}">${i}${esc(t)}</button>`).join('')}</div></div>
             <div class="mapsel"><select id="mapSel" aria-label="${esc(T.mapRoute)}"></select></div>
             <div class="mapcv" id="mapCv"><canvas aria-label="${esc(T.map)}" role="img"></canvas><div class="mapzoom"><button type="button" data-z="1" title="${esc(T.mapZoomIn)}">${IC.plus}</button><button type="button" data-z="-1" title="${esc(T.mapZoomOut)}">${IC.minus}</button><button type="button" data-z="0" title="${esc(T.mapReset)}">${IC.crosshair}</button></div><div class="fempty" id="mapEmpty" style="position:absolute;inset:0;justify-content:center;color:#fff;padding:24px;text-align:center" hidden>${IC.map}<span>${esc(T.mapEmpty)}</span></div></div>
             <div class="maphint"><span>${esc(T.mapHint)}</span><span id="mapSrc"></span></div><div class="mtl" id="mapTl" hidden></div></div>
-            <div class="mapside"><div class="card" id="mapMatchCard" hidden></div><div class="card"><div class="mstats" id="mapStats"></div></div><div class="card"><h3>${esc(T.mapLegend)}</h3><div class="mleg" id="mapLeg"></div></div><div class="card"><h3>${esc(T.mapWhere)}</h3><ul class="mlist" id="mapPlaces"></ul></div></div>`;
+            <div class="mapside"><div class="card" id="mapMatchCard" hidden></div><div class="card"><div class="mstats" id="mapStats"></div></div><div class="card"><h3 id="mapLegT">${esc(T.mapLegend)}</h3><div class="mleg" id="mapLeg"></div></div><div class="card"><h3 id="mapWhereT">${esc(T.mapWhere)}</h3><ul class="mlist" id="mapPlaces"></ul></div></div>`;
           const seg=(id,attr,set)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset[attr]);$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawMap()}};
           seg('#mapF','f',v=>mapF=v);seg('#mapM','m',v=>mapMode=v);
+          seg('#mapL','l',v=>{mapLayer=v;try{localStorage.setItem('cc-map-layer',v)}catch(e){}if(v==='kills'&&mapF==='storm'){mapF='all';$('#mapF').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'))}fillMapSide()});
           $('#mapSel').onchange=e=>selectMatch(+e.target.value);
           const cv=$('#mapCv');
           cv.querySelector('.mapzoom').onclick=e=>{const b=e.target.closest('button');if(!b||!mapView)return;const z=+b.dataset.z;if(z===0)resetView();else zoomAt(z>0?1.5:1/1.5,.5,.5);drawMap()};
@@ -852,7 +941,7 @@ public static class GuiPage
         // One match on the map (-1: all): its route, and the view framed on it.
         function selectMatch(i){
           mapMatch=i;mapMatchId=i>=0&&MD.matches[i]?MD.matches[i].id:null;const sel=$('#mapSel');if(sel)sel.value=String(i);
-          const pts=i>=0?MD.points.filter(p=>p[4]===i):[];
+          const pts=i>=0?MD.points.filter(p=>p[4]===i).concat((MD.kills||[]).filter(p=>p[3]===i)):[];
           if(pts.length){const us=pts.map(p=>p[0]),vs=pts.map(p=>p[1]),u0=Math.min(...us),u1=Math.max(...us),v0=Math.min(...vs),v1=Math.max(...vs);mapView={cx:(u0+u1)/2,cy:(v0+v1)/2,s:Math.min(1000,Math.max(90,(Math.max(u1-u0,v1-v0))*1.5)),a:mapView&&mapView.a}}
           else resetView();
           ['#mapF','#mapM'].forEach(id=>{const e=$(id);if(e)e.style.opacity=i>=0?'.45':''});
@@ -893,12 +982,17 @@ public static class GuiPage
         function zoomAt(f,px,py){const v=mapView,a=v.a||1,s2=Math.min(1000,Math.max(35,v.s/f)),wx=v.cx-v.s/2+px*v.s,wy=v.cy-v.s*a/2+py*v.s*a;v.cx=wx+s2/2-px*s2;v.cy=wy+s2*a/2-py*s2*a;v.s=s2;clampView()}
         function fillMapSide(){
           const T=S.txt;if(!MD||!$('#mapStats'))return;
-          $('#mapStats').innerHTML=[[MD.total,T.mapAll],[MD.week,T.mapWeek],[MD.lastCount,T.mapLast]].map(([n,t])=>`<div><b class="num">${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
-          $('#mapLeg').innerHTML=MD.kinds.length?MD.kinds.map(k=>`<span><i style="background:${esc(k.color)}"></i>${esc(k.name)} · ${k.count}</span>`).join(''):`<span>—</span>`;
-          const top=Math.max(1,...MD.places.map(p=>p.n));
-          $('#mapPlaces').innerHTML=MD.places.length?MD.places.map(p=>`<li><span>${esc(p.name)}</span><b class="num">${esc(p.count)}</b><span class="mb"><i style="width:${Math.max(3,Math.round(100*p.n/top))}%"></i></span><small>${esc(p.matches)}</small></li>`).join(''):`<li><small>—</small></li>`;
+          const kl=mapLayer==='kills',places=kl?(MD.killPlaces||[]):MD.places,kills=MD.kills||[];
+          const storm=$('#mapF [data-f="storm"]');if(storm)storm.style.display=kl?'none':'';
+          $('#mapLegT').textContent=kl?T.kiWho:T.mapLegend;$('#mapWhereT').textContent=kl?T.mapWhereKills:T.mapWhere;
+          $('#mapStats').innerHTML=(kl?[[MD.killTotal,T.mapAll],[MD.killWeek,T.mapWeek],[MD.killLast,T.mapLast]]:[[MD.total,T.mapAll],[MD.week,T.mapWeek],[MD.lastCount,T.mapLast]]).map(([n,t])=>`<div><b class="num">${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+          $('#mapLeg').innerHTML=kl?(kills.length?`<span><i style="background:#ff4d4d"></i>${esc(T.kiPeople)} · ${kills.length-(MD.killBots||0)}</span><span><i style="background:#a7b0c0"></i>${esc(T.kiBots)} · ${MD.killBots||0}</span>`:`<span>—</span>`)
+            :MD.kinds.length?MD.kinds.map(k=>`<span><i style="background:${esc(k.color)}"></i>${esc(k.name)} · ${k.count}</span>`).join(''):`<span>—</span>`;
+          const top=Math.max(1,...places.map(p=>p.n));
+          $('#mapPlaces').innerHTML=places.length?places.map(p=>`<li><span>${esc(p.name)}</span><b class="num">${esc(p.count)}</b><span class="mb"><i style="width:${Math.max(3,Math.round(100*p.n/top))}%"></i></span><small>${esc(p.matches)}</small></li>`).join(''):`<li><small>—</small></li>`;
           $('#mapSrc').textContent=MD.source?T.mapSource+': '+MD.source:'';
-          $('#mapEmpty').style.display=MD.points.length?'none':'flex';
+          $('#mapEmpty').style.display=(kl?kills.length:MD.points.length)?'none':'flex';
+          drawMap();
           $('#mapSel').innerHTML=`<option value="-1">${esc(T.mapAllMatches)}</option>`+MD.matches.map((m,i)=>`<option value="${i}" ${i===mapMatch?'selected':''}>${esc(m.label)}</option>`).join('');
           fillMatchCard();
         }
@@ -915,13 +1009,23 @@ public static class GuiPage
           const g=c.getContext('2d'),s=mapView.s,k=W/s,x0=mapView.cx-s/2,y0=mapView.cy-s*mapView.a/2;
           g.setTransform(1,0,0,1,0,0);g.fillStyle='#0d3a5c';g.fillRect(0,0,W,H);
           if(mapImg&&mapImg.complete&&mapImg.naturalWidth){g.setTransform(k,0,0,k,-x0*k,-y0*k);g.imageSmoothingQuality='high';g.drawImage(mapImg,0,0,1000,1000);g.setTransform(1,0,0,1,0,0)}
-          const pts=mapMatch>=0?MD.points.filter(p=>p[4]===mapMatch).sort((a,b)=>a[5]-b[5]):MD.points.filter(p=>mapF==='all'||p[3]&({week:1,last:2,storm:4}[mapF])),X=p=>(p[0]-x0)*k,Y=p=>(p[1]-y0)*k;
+          const kl=mapLayer==='kills'&&mapMatch<0,KILL='#ff4d4d',BOT='#a7b0c0';
+          const pts=mapMatch>=0?MD.points.filter(p=>p[4]===mapMatch).sort((a,b)=>a[5]-b[5])
+            :kl?(MD.kills||[]).filter(p=>mapF==='all'||p[2]&({week:1,last:2}[mapF]||0))
+            :MD.points.filter(p=>mapF==='all'||p[3]&({week:1,last:2,storm:4}[mapF])),X=p=>(p[0]-x0)*k,Y=p=>(p[1]-y0)*k;
+          // An elimination: a red disc with a white cross (grey for a bot).
+          const killMark=(x,y,r,bot)=>{g.beginPath();g.arc(x,y,r,0,6.2832);g.fillStyle=bot?BOT:KILL;g.fill();g.lineWidth=1.5*dpr;g.strokeStyle='rgba(8,12,20,.9)';g.stroke();g.beginPath();const q=r*.55;g.moveTo(x-q,y-q);g.lineTo(x+q,y+q);g.moveTo(x+q,y-q);g.lineTo(x-q,y+q);g.lineWidth=Math.max(1.5,r*.32);g.strokeStyle='#fff';g.stroke()};
           if(mapMatch>=0){
             // One match: its chests in the order they were opened, joined by its route, numbered.
             g.lineJoin='round';g.lineCap='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(p),Y(p)):g.moveTo(X(p),Y(p)));
             g.lineWidth=7*dpr;g.strokeStyle='rgba(8,12,20,.75)';g.stroke();g.lineWidth=3*dpr;g.strokeStyle='#ffffff';g.setLineDash([9*dpr,7*dpr]);g.stroke();g.setLineDash([]);
             const r=11*dpr;g.font=`700 ${Math.round(11*dpr)}px Bahnschrift,"Segoe UI",sans-serif`;g.textAlign='center';g.textBaseline='middle';
             pts.forEach((p,i)=>{const x=X(p),y=Y(p);g.beginPath();g.arc(x,y,r,0,6.2832);g.fillStyle=(MD.kinds[p[2]]||{}).color||'#c9a24f';g.fill();g.lineWidth=(p[3]&4?4:2)*dpr;g.strokeStyle=p[3]&4?'#b48cff':'rgba(8,12,20,.9)';g.stroke();g.fillStyle='#0b0f18';g.fillText(String(i+1),x,y+.5*dpr)});
+            // And its eliminations, where the player stood.
+            (MD.kills||[]).filter(p=>p[3]===mapMatch).forEach(p=>killMark(X(p),Y(p),9*dpr,p[2]&8));
+          }else if(kl&&mapMode!=='heat'){
+            const r=Math.min(9*dpr,Math.max(5.5*dpr,2.4*k));
+            for(const p of pts){const x=X(p),y=Y(p);if(x<-r||y<-r||x>W+r||y>H+r)continue;killMark(x,y,r,p[2]&8)}
           }else if(mapMode==='heat'){
             const R=Math.min(70*dpr,Math.max(12*dpr,20*k)),off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
             for(const p of pts){const x=X(p),y=Y(p);if(x<-R||y<-R||x>W+R||y>H+R)continue;const gr=o.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,'rgba(0,0,0,.28)');gr.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=gr;o.fillRect(x-R,y-R,2*R,2*R)}
@@ -984,6 +1088,7 @@ public static class GuiPage
         function overlay(T){
           const o=S.overlay;
           const look=scard('overlay',esc(T.inGame),esc(T.overlayCardHelp),row(esc(T.showInGame),'',sw('ov',o.show,'showOverlay'))
+            +row(esc(T.ovContent),esc(T.ovContentHelp),sel('overlayContent',o.content,[['chests',T.ovChests],['kills',T.kills],['both',T.ovBoth]]))
             +row(esc(T.style),'',sel('overlayStyle',o.style,[['hud',T.hud],['icons',T.icons],['clean',T.clean],['stack',T.stack],['classic',T.classic]]))
             +(o.show?row(esc(T.size),'',sel('overlaySize',o.size,o.sizes.map(x=>[x,x+' %'])))+row(esc(T.opacity),'',sel('overlayOpacity',o.opacity,o.opacities.map(x=>[x,x+' %']))):'')
             +row(esc(T.squadToggle)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(T.squadHelp),sw('sq',o.squad,'showSquadTotal'))

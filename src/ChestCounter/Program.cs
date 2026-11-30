@@ -185,7 +185,8 @@ if (previewPath != null)
     NativeOverlay.SetAppearance(config.OverlaySize, config.OverlayOpacity);
     // Locked, as in game. Each style in its three states: idle, match in progress, live count.
     NativeOverlay.Start(-20000, -20000, true, (_, _) => { }, _ => { });
-    var fakeLive = new MatchRecord { ChestsOpened = 12, TreasureFinds = { new TreasureFind { Item = "Trésor" } } };
+    OverlayModel.Content = config.OverlayContent;
+    var fakeLive = new MatchRecord { ChestsOpened = 12, TreasureFinds = { new TreasureFind { Item = "Trésor" } }, Events = [new MatchEvent { T = 120, Kind = "elim" }, new MatchEvent { T = 300, Kind = "elim" }] };
     foreach (var style in NativeOverlay.Styles)
     {
         NativeOverlay.SetStyle(style);
@@ -1100,6 +1101,7 @@ object BuildGuiState()
             visible = OperatingSystem.IsWindows() && NativeOverlay.IsVisible,
             locked = OperatingSystem.IsWindows() && NativeOverlay.IsLocked,
             style = config.OverlayStyle,
+            content = config.OverlayContent,
             size = config.OverlaySize,
             opacity = config.OverlayOpacity,
             sizes = OverlayAppearance.Sizes,
@@ -1195,6 +1197,15 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             if (Array.IndexOf(NativeOverlay.Styles, Str()) >= 0)
             {
                 config.OverlayStyle = Str();
+                if (OperatingSystem.IsWindows()) NativeOverlay.SetStyle(config.OverlayStyle);
+            }
+            break;
+        case "overlayContent":
+            if (Array.IndexOf(OverlayModel.Contents, Str()) >= 0)
+            {
+                config.OverlayContent = Str();
+                OverlayModel.Content = config.OverlayContent;
+                // Another icon and other facts: measured again from scratch.
                 if (OperatingSystem.IsWindows()) NativeOverlay.SetStyle(config.OverlayStyle);
             }
             break;
@@ -1338,6 +1349,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "copyObsPath": CopyToClipboard(Path.GetFullPath(store.OverlayPath)); settingsChanged = false; break;
         case "openDataFolder": Open(store.Folder); settingsChanged = false; break;
         case "spriteData": result = Sprites.Stats(Profiles.View(data, config)); settingsChanged = false; break;
+        case "killData": result = Kills.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "vehicleData": result = Vehicles.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "mapData": result = MapView.Data(Profiles.View(data, config)); settingsChanged = false; break;
         case "recap": result = Insights.Recap(Profiles.View(data, config), Str() == "season"); settingsChanged = false; break;
@@ -1375,6 +1387,7 @@ static bool AcquireInstance(Mutex m, TimeSpan wait)
 static void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord? live, bool inProgress)
 {
     ReportWriter.OverlayStyle = config.OverlayStyle;
+    OverlayModel.Content = config.OverlayContent;
     var view = OverlayModel.Build(Profiles.View(d, config), live, inProgress, config.ShowSquadTotal);
     ReportWriter.WriteOverlay(store, view);
     if (OperatingSystem.IsWindows() && NativeOverlay.IsRunning)

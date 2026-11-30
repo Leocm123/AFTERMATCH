@@ -515,25 +515,34 @@ public static class ReportStats
                 .GroupBy(x => x.t.EpicId ?? x.t.Name)
                 .Select(g =>
                 {
-                    var byMatch = g.GroupBy(x => x.m.SessionId).Select(mg => (M: mg.First().m, Chests: mg.Sum(x => x.t.Chests), Destroyed: mg.Sum(x => x.t.Destroyed), Name: mg.First().t.Name)).ToList();
+                    var byMatch = g.GroupBy(x => x.m.SessionId).Select(mg => (M: mg.First().m, Chests: mg.Sum(x => x.t.Chests), Destroyed: mg.Sum(x => x.t.Destroyed), Name: mg.First().t.Name,
+                        Kills: mg.Any(x => x.t.Kills != null) ? mg.Sum(x => x.t.Kills ?? 0) : (int?)null)).ToList();
                     var squad = byMatch.Sum(x => SquadTotal(x.M));
+                    // Eliminations: only the matches that tell them (analyzed since version 1.17) count in the average.
+                    var killMatches = byMatch.Where(x => x.Kills != null).ToList();
                     return new object[]
                     {
                         g.OrderByDescending(x => Goals.When(x.m)).First().t.Name, 0, byMatch.Count, byMatch.Sum(x => x.Chests),
                         Math.Round((double)byMatch.Sum(x => x.Chests) / byMatch.Count, 2), byMatch.Max(x => x.Chests), byMatch.Sum(x => x.Destroyed),
                         byMatch.Sum(x => x.M.TeamTreasureFinds.Count(f => f.Teammate == x.Name)),
                         squad == 0 ? 0 : (int)Math.Round(100.0 * byMatch.Sum(x => x.Chests) / squad),
+                        killMatches.Sum(x => x.Kills!.Value),
+                        killMatches.Count == 0 ? 0 : Math.Round((double)killMatches.Sum(x => x.Kills!.Value) / killMatches.Count, 2),
                     };
                 })
                 .OrderByDescending(r => (int)r[2]).Take(60).ToList();
             if (list.Count > 0)
             {
                 var squad = list.Sum(SquadTotal);
+                // The same matches as the teammates' eliminations: those whose teammates' figures are known.
+                var killMatches = list.Where(m => m.TeamChests.Any(t => t.Kills != null) && Kills.Of(m) != null).ToList();
                 rows.Add(new object[]
                 {
                     you, 1, list.Count, list.Sum(m => m.ChestsOpened), Math.Round((double)list.Sum(m => m.ChestsOpened) / list.Count, 2),
                     list.Max(m => m.ChestsOpened), list.Sum(m => m.Chests.Count(c => c.Destroyed)), list.Sum(m => m.TreasureFinds.Count),
                     squad == 0 ? 0 : (int)Math.Round(100.0 * list.Sum(m => m.ChestsOpened) / squad),
+                    killMatches.Sum(m => Kills.Of(m)!.Value),
+                    killMatches.Count == 0 ? 0 : Math.Round((double)killMatches.Sum(m => Kills.Of(m)!.Value) / killMatches.Count, 2),
                 });
             }
             return rows;
@@ -559,6 +568,8 @@ public static class ReportStats
             ("d", L.T("Détruits", "Destroyed", "Destruidos", "Destruídos")),
             ("share", L.T("% de l'équipe", "% of squad", "% del equipo", "% do esquadrão")),
             ("t", L.T("Trésors", "Treasures", "Tesoros", "Tesouros")),
+            ("k", L.T("Éliminations", "Eliminations", "Eliminaciones", "Abates")),
+            ("ka", L.T("Élim. par partie", "Elims per match", "Elim. por partida", "Abates por partida")),
             ("m", L.T("Parties ensemble", "Matches together", "Partidas juntos", "Partidas juntos")),
         };
         var periods = new[]
@@ -581,11 +592,11 @@ public static class ReportStats
         sb.Append("""
             <script>(function(){
             var s=document.getElementById('squad'),D=JSON.parse(document.getElementById('sqdata').textContent),tb=s.querySelector('tbody'),more=s.querySelector('.moresq'),empty=s.querySelector('.sqempty');
-            var COL={avg:4,c:3,best:5,d:6,share:8,t:7,m:2},key='avg',per='all',shown=5;
+            var COL={avg:4,c:3,best:5,d:6,share:8,t:7,k:9,ka:10,m:2},key='avg',per='all',shown=5;
             function get(k){try{return localStorage.getItem(k)}catch(e){return null}}function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
             if(COL[get('cc-sqsort')]!=null)key=get('cc-sqsort');if(D[get('cc-sqper')])per=get('cc-sqper');
             function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-            function num(v,k){return k==='avg'?Number(v).toLocaleString(D.locale,{minimumFractionDigits:1,maximumFractionDigits:1}):k==='share'?v+'%':Number(v).toLocaleString(D.locale)}
+            function num(v,k){return k==='avg'||k==='ka'?Number(v).toLocaleString(D.locale,{minimumFractionDigits:1,maximumFractionDigits:1}):k==='share'?v+'%':Number(v).toLocaleString(D.locale)}
             function draw(){
               var rows=D[per].slice(),i=COL[key];
               rows.sort(function(a,b){return (b[i]-a[i])||(b[2]-a[2])||(b[3]-a[3])});

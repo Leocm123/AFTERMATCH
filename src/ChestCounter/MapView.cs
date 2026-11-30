@@ -52,8 +52,14 @@ public static class MapView
         var weekStart = Goals.WeekStart(Goals.Today);
         var last = matches.OrderByDescending(Goals.When).FirstOrDefault();
         var kinds = points.Select(p => ChestKinds.Canonical(p.Chest.Kind)).Distinct().ToList();
-        // The latest matches with placed chests, to show one of them as a route (newest first).
-        var recentMatches = matches.Where(m => m.Chests.Any(c => c.X != null)).OrderByDescending(Goals.When).Take(60).ToList();
+        // The player's eliminations that have a place (since version 1.17).
+        var killPoints = matches.SelectMany(m => (m.Events ?? []).Where(e => e.Kind == "elim" && e.X != null && e.Y != null).Select(e =>
+        {
+            var (u, v) = MapData.Project(e.X!.Value, e.Y!.Value);
+            return (Match: m, Event: e, U: u, V: v);
+        })).ToList();
+        // The latest matches with placed chests or eliminations, to show one of them as a route (newest first).
+        var recentMatches = matches.Where(m => m.Chests.Any(c => c.X != null) || (m.Events?.Any(e => e.X != null) ?? false)).OrderByDescending(Goals.When).Take(60).ToList();
         var matchIndex = recentMatches.Select((m, i) => (m.SessionId, i)).ToDictionary(x => x.SessionId, x => x.i);
         var image = MapData.HasImage && MapData.Folder != null
             ? $"/images/{MapData.ImageName}?v={File.GetLastWriteTimeUtc(Path.Combine(MapData.Folder, MapData.ImageName)).Ticks}"
@@ -92,6 +98,22 @@ public static class MapView
                 .ToDictionary(id => id, id => { var (k, v) = Sprites.Parse(id); return new { name = Sprites.Name(id), img = Sprites.Image(k, v) }; }),
             pois = pois.Select(p => { var (u, v) = MapData.Project(p.X, p.Y); return new { name = p.Name, u = Math.Round(u * 1000, 1), v = Math.Round(v * 1000, 1) }; }).ToList(),
             places = Places(points, pois).Select(p => new { name = p.Name, count = L.N(p.Count), matches = L.Count(p.Matches, "partie", "parties", "match", "matches", "partida", "partidas", "partida", "partidas"), n = p.Count }).ToList(),
+            // The "Eliminations" layer: each elimination as [u, v, flags, match, time] (flags: 1 = this week, 2 = last
+            // match, 8 = a bot), where the player stood when it happened.
+            kills = killPoints.Select(k => new[]
+            {
+                (int)Math.Round(k.U * 1000), (int)Math.Round(k.V * 1000),
+                (Goals.When(k.Match).Date >= weekStart ? 1 : 0) | (k.Match.SessionId == last?.SessionId ? 2 : 0) | (k.Event.Bot == true ? 8 : 0),
+                matchIndex.GetValueOrDefault(k.Match.SessionId, -1), (int)Math.Round(k.Event.T),
+            }).ToList(),
+            killPlaces = killPoints.GroupBy(k => MapData.Nearest(pois, k.Event.X!.Value, k.Event.Y!.Value)?.Name ?? Between)
+                .Select(g => (Name: g.Key, Count: g.Count(), Matches: g.Select(x => x.Match.SessionId).Distinct().Count()))
+                .OrderByDescending(x => x.Count).Take(10)
+                .Select(p => new { name = p.Name, count = L.N(p.Count), matches = L.Count(p.Matches, "partie", "parties", "match", "matches", "partida", "partidas", "partida", "partidas"), n = p.Count }).ToList(),
+            killTotal = L.N(killPoints.Count),
+            killWeek = L.N(killPoints.Count(k => Goals.When(k.Match).Date >= weekStart)),
+            killLast = L.N(killPoints.Count(k => k.Match.SessionId == last?.SessionId)),
+            killBots = killPoints.Count(k => k.Event.Bot == true),
             total = L.N(points.Count),
             week = L.N(points.Count(p => Goals.When(p.Match).Date >= weekStart)),
             lastCount = L.N(points.Count(p => p.Match.SessionId == last?.SessionId)),

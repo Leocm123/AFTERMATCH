@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.17.0**
+- **Nova aba Abates**: total, média por partida, K/D, abates por minuto vivo, derrubadas, recorde, abate mais longo e a hora média do primeiro abate. Também mostra distância dos abates, bots × jogadores, por modo, por colocação e as últimas 8 semanas
+- **Abates com o resto do contador**: por elemental carregado, de dentro de veículos, média de abates conforme os baús abertos e abates antes e depois do seu primeiro baú
+- **Mapa com Baús | Abates**: veja onde você mais elimina, em pontos ou mapa de calor. Ao escolher uma partida, os abates aparecem junto com o caminho dos baús
+- **Ranking do esquadrão com abates**: novas colunas Abates e Abates por partida, também para ordenar (o placar de cada colega vem do próprio replay)
+- **Overlay de abates**: na aba Overlay, escolha o que ele conta: Baús, Abates (total, partida atual, última, sessão e recorde, com uma mira no lugar do baú) ou Baús + abates. Vale para todos os estilos e para a página do OBS
+- Os replays que ainda estão no PC são analisados de novo para pegar os detalhes de cada abate
+
 **Novidades da 1.16.1**
 - Aba Veículos: a "Immunity Carriage" agora aparece com o nome certo, **Van de Reinicialização** (a van dirigível que voltou nesta temporada), e o **Canhão Pirata** deixa de aparecer como "Veículo desconhecido"
 - "Gizmo" virou **Dispositivo**, com a lista do que ele pode ser: Localizador da Sorte, Localizador de Elementais, Extrator Portátil, Acelerador de Extração ou Fogos de Artifício Dourados

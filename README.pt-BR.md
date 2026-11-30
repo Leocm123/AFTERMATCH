@@ -20,6 +20,7 @@
 > - uma seção **Suas estatísticas** no relatório (baús por hora, sequência de dias, semana atual × anterior, fase recente, por modo e por colocação);
 > - **metas** diárias e semanais no overlay, **21 conquistas**, **ranking do esquadrão**, **ritmo na partida**, **baús × resultado** e o **loot** dos seus baús;
 > - abas **Elementais** e **Veículos** (baús por elemental carregado e baús destruídos com cada veículo);
+> - aba **Abates** (K/D, distância, bots × jogadores, abates por elemental e por baús abertos), abates no **mapa** e um **overlay de abates**;
 > - chances da **Golden Week** (todos os tesouros da temporada de volta, sem os que você já tem);
 > - **mapa dos seus baús** no relatório (mapa e locais baixados de fortnite-api.com, atualizados toda semana);
 > - **modo desempenho** para PCs mais fracos (sem leitura durante a partida, prioridade mínima, relatório enxuto);

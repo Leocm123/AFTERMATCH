@@ -15,7 +15,10 @@ public sealed record OverlayRow(string Label, string Value, bool Treasure = fals
 /// <param name="Current">Right counter (match in progress, or last match); null = "—".</param>
 /// <param name="CurrentLive">Right counter is the match in progress (green).</param>
 /// <param name="Badge">Header badge ("● EN DIRECT" / "● LIVE", "● PARTIE EN COURS" / "● MATCH IN PROGRESS") or null.</param>
-public sealed record OverlayView(string Total, string? Current, string CurrentCaption, bool CurrentLive, string? Badge, IReadOnlyList<OverlayRow> Rows, string Treasures = "0", string Session = "0", string? Last = null, string? Squad = null, IReadOnlyList<Goals.Progress>? Goals = null);
+/// <param name="Kills">The overlay counts eliminations: a crosshair instead of the chest, "eliminations in total".</param>
+/// <param name="Facts">The small facts under the total, when they are not the chest ones (last, session, squad, treasures).</param>
+public sealed record OverlayView(string Total, string? Current, string CurrentCaption, bool CurrentLive, string? Badge, IReadOnlyList<OverlayRow> Rows, string Treasures = "0", string Session = "0", string? Last = null, string? Squad = null, IReadOnlyList<Goals.Progress>? Goals = null,
+    bool Kills = false, IReadOnlyList<OverlayRow>? Facts = null);
 
 [SupportedOSPlatform("windows")]
 public static class NativeOverlay
@@ -450,6 +453,10 @@ public static class NativeOverlay
 
     private static List<Fact> Facts(OverlayView v)
     {
+        if (v.Facts != null)
+        {
+            return v.Facts.Select(f => new Fact(f.Label, f.Value, f.Treasure)).ToList();
+        }
         var facts = new List<Fact>
         {
             new(L.T("Dernière", "Last", "Última", "Última"), v.Last ?? "—"),
@@ -617,7 +624,7 @@ public static class NativeOverlay
         return (inner + 2 * Sc(14), h);
     }
 
-    private static string CaptionTotalLine1 => L.T("coffres", "chests", "cofres", "baús");
+    private static string CaptionTotalLine1 => _view.Kills ? L.T("éliminations", "eliminations", "eliminaciones", "abates") : L.T("coffres", "chests", "cofres", "baús");
     private static string CaptionTotalLine2 => L.T("au total", "in total", "en total", "no total");
 
     private static void Text(IntPtr hdc, IntPtr font, uint color, string text, int left, int top, int right, int bottom, uint align = DT_LEFT)
@@ -727,7 +734,7 @@ public static class NativeOverlay
         var iw = Sc(26);
         var ih = Sc(22);
         var ix = right - bigW - Sc(8) - iw;
-        Chest(hdc, ix, y + (_hudBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
+        TotalIcon(hdc, ix, y + (_hudBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
         if (v.CurrentLive)
         {
             var d = Sc(11);
@@ -810,7 +817,7 @@ public static class NativeOverlay
         var iw = Sc(22);
         var ih = Sc(18);
         var ix = right - bigW - Sc(7) - iw;
-        Chest(hdc, ix, y + (_cleanBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
+        TotalIcon(hdc, ix, y + (_cleanBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
         if (v.CurrentLive)
         {
             var d = Sc(9);
@@ -840,7 +847,7 @@ public static class NativeOverlay
         var iw = Sc(22);
         var ih = Sc(18);
         var ix = totalRight - bigW - Sc(7) - iw;
-        Chest(hdc, ix, bigTop + (_cleanBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
+        TotalIcon(hdc, ix, bigTop + (_cleanBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
         if (v.CurrentLive)
         {
             var d = Sc(9);
@@ -897,7 +904,7 @@ public static class NativeOverlay
         //                        in total
         var iw = Sc(26);
         var ih = Sc(22);
-        Chest(hdc, x, y + (_panelTop - ih) / 2, iw, ih, Rgb(Themes.Current.Accent), Rgb(Themes.Current.AccentDeep), Ink, Ink);
+        TotalIcon(hdc, x, y + (_panelTop - ih) / 2, iw, ih, Rgb(Themes.Current.Accent), Rgb(Themes.Current.AccentDeep), Ink, Ink);
         var tx = x + iw + Sc(8);
         Text(hdc, _fontPanelBig, LiveFigures(v) ? Rgb(Themes.Current.Accent) : white, v.Total, tx, y, right, y + _panelTop);
         if (v.CurrentLive)
@@ -963,6 +970,46 @@ public static class NativeOverlay
         SetTextColor(hdc, color);
         var rc = new RECT { Left = left, Top = top, Right = right, Bottom = bottom };
         DrawTextW(hdc, text, -1, ref rc, DT_SINGLELINE | DT_NOPREFIX | DT_NOCLIP | align); // italic glyphs lean past the box
+    }
+
+    /// <summary>The icon next to the total: the chest, or a crosshair when the overlay counts eliminations.</summary>
+    private static void TotalIcon(IntPtr hdc, int x, int y, int w, int h, uint body, uint lid, uint latch, uint outline)
+    {
+        if (_view.Kills)
+        {
+            Crosshair(hdc, x, y, w, h, body, outline);
+        }
+        else
+        {
+            Chest(hdc, x, y, w, h, body, lid, latch, outline);
+        }
+    }
+
+    /// <summary>A crosshair (eliminations): a ring and four ticks, outlined like the text.</summary>
+    private static void Crosshair(IntPtr hdc, int x, int y, int w, int h, uint color, uint outline)
+    {
+        var s = Math.Min(w, h);
+        var cx = x + w / 2;
+        var cy = y + h / 2;
+        var r = s / 2 - Sc(2.5);
+        void Draw(uint c, int width)
+        {
+            var pen = CreatePen(0, width, c);
+            var oldPen = SelectObject(hdc, pen);
+            var oldBrush = SelectObject(hdc, GetStockObject(NULL_BRUSH));
+            Ellipse(hdc, cx - r, cy - r, cx + r + 1, cy + r + 1);
+            var inner = Math.Max(1, r / 3);
+            var outer = r + Sc(3);
+            MoveToEx(hdc, cx - outer, cy, IntPtr.Zero); LineTo(hdc, cx - inner, cy);
+            MoveToEx(hdc, cx + inner, cy, IntPtr.Zero); LineTo(hdc, cx + outer, cy);
+            MoveToEx(hdc, cx, cy - outer, IntPtr.Zero); LineTo(hdc, cx, cy - inner);
+            MoveToEx(hdc, cx, cy + inner, IntPtr.Zero); LineTo(hdc, cx, cy + outer);
+            SelectObject(hdc, oldBrush);
+            SelectObject(hdc, oldPen);
+            DeleteObject(pen);
+        }
+        Draw(outline, Math.Max(3, Sc(5)));
+        Draw(color, Math.Max(2, Sc(2.4)));
     }
 
     /// <summary>A treasure chest made of three shapes: body, rounded lid, latch.</summary>

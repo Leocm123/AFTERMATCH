@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using FortniteReplayReader;
 using FortniteReplayReader.Models;
+using FortniteReplayReader.Models.Events;
 using FortniteReplayReader.Models.NetFieldExports;
 using FortniteReplayReader.Models.NetFieldExports.Items;
 using FortniteReplayReader.Models.NetFieldExports.Vehicles;
@@ -282,7 +283,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly List<GrantEvent> _grants = new();
 
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
-    public const int CurrentVersion = 25; // 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
+    public const int CurrentVersion = 26; // 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
 
@@ -1101,6 +1102,10 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                     IsBot = mate.IsBot,
                     Chests = mateChests.Count,
                     Destroyed = mateChests.Count(s => s.Destroyed),
+                    // The server's own figure (their player state), else their eliminations in the match's events.
+                    Kills = mate.Kills is uint k ? (int)k
+                        : string.IsNullOrEmpty(mate.EpicId) ? null
+                        : (replay.Eliminations ?? []).Count(e => !e.Knocked && !e.IsSelfElimination && string.Equals(e.Eliminator, mate.EpicId, StringComparison.OrdinalIgnoreCase)),
                 });
             }
         }
@@ -1269,16 +1274,50 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
         if (!string.IsNullOrEmpty(target?.EpicId))
         {
             bool Me(string? id) => string.Equals(id, target.EpicId, StringComparison.OrdinalIgnoreCase);
+            // The rest of each event: where the eliminated player stood, how far apart the two were, whether the other
+            // one was a bot, and what the player carried or drove then (the same timelines as the chests').
+            // The event's own locations are zero in this season's replays: positions come from the pawns' tracks
+            // (the player's for "elim"/"knock", where the player stood; the victim's when it is in the replay).
+            Pt? Where(string? epicId, float t)
+            {
+                var player = players.FirstOrDefault(p => string.Equals(p.EpicId, epicId, StringComparison.OrdinalIgnoreCase));
+                if (player == null) return null;
+                foreach (var pawn in _pawnToPlayerState.Where(kv => _playerStateToPlayerId.TryGetValue(kv.Value, out var pid) && pid == player.Id).Select(kv => kv.Key))
+                {
+                    if (PositionOf(pawn, t) is { } at) return at;
+                }
+                return null;
+            }
+            bool? IsBot(string? epicId) => string.IsNullOrEmpty(epicId) ? null
+                : epicId == "Bot" ? true
+                : players.FirstOrDefault(p => string.Equals(p.EpicId, epicId, StringComparison.OrdinalIgnoreCase))?.IsBot;
+            MatchEvent Event(PlayerElimination e, float t, string kind, bool mine)
+            {
+                var me = targetPawns.Select(p => PositionOf(p, t)).FirstOrDefault(p => p != null);
+                var other = Where(mine ? e.Eliminated : e.Eliminator, t);
+                var at = mine ? me : me ?? other;
+                return new MatchEvent
+                {
+                    T = t,
+                    Kind = kind,
+                    X = at is { } a ? (int)MathF.Round(a.X) : null,
+                    Y = at is { } b ? (int)MathF.Round(b.Y) : null,
+                    Dist = me is { } m && other is { } o ? (int)MathF.Round(Distance(m, o) / 100) : null,
+                    Bot = IsBot(mine ? e.Eliminated : e.Eliminator),
+                    Sprite = spriteSpans.FirstOrDefault(s => s.From <= t && t < s.To).Item,
+                    Vehicle = vehicleSpans.Where(s => t >= s.From - 0.25f && t <= s.To).Select(s => s.Id).FirstOrDefault(),
+                };
+            }
             foreach (var e in replay.Eliminations ?? [])
             {
                 var t = MathF.Round((e.Info?.StartTime ?? 0) / 1000f, 1);
                 if (Me(e.Eliminator) && !e.IsSelfElimination)
                 {
-                    events.Add(new MatchEvent { T = t, Kind = e.Knocked ? "knock" : "elim" });
+                    events.Add(Event(e, t, e.Knocked ? "knock" : "elim", mine: true));
                 }
                 else if (Me(e.Eliminated))
                 {
-                    events.Add(new MatchEvent { T = t, Kind = e.Knocked ? "downed" : "death" });
+                    events.Add(Event(e, t, e.Knocked ? "downed" : "death", mine: false));
                 }
             }
             events.Sort((a, b) => a.T.CompareTo(b.T));

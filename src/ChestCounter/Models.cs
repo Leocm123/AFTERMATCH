@@ -38,6 +38,17 @@ public sealed class MatchEvent
 {
     public float T { get; set; }
     public string Kind { get; set; } = "";
+    /// <summary>Where the eliminated player was (world units, cm): the victim for "elim"/"knock", the player for "downed"/"death". Null before version 1.17.</summary>
+    public int? X { get; set; }
+    public int? Y { get; set; }
+    /// <summary>Distance between the two players, in meters (null when the replay does not give the eliminator's place).</summary>
+    public int? Dist { get; set; }
+    /// <summary>The other player was a bot (the victim for "elim"/"knock", the one who got the player for "downed"/"death").</summary>
+    public bool? Bot { get; set; }
+    /// <summary>The sprite the player carried at that moment ("ESD_..."), if any.</summary>
+    public string? Sprite { get; set; }
+    /// <summary>The vehicle the player sat in at that moment (<see cref="Vehicles"/> kind), if any.</summary>
+    public string? Vehicle { get; set; }
 }
 
 /// <summary>A sprite carried from one moment of the match to another (seconds since the start of the replay).</summary>
@@ -115,6 +126,8 @@ public sealed class TeamChestCount
     public bool IsBot { get; set; }
     public int Chests { get; set; }
     public int Destroyed { get; set; }
+    /// <summary>The teammate's eliminations in the match; null before version 1.17 (or when the replay does not tell).</summary>
+    public int? Kills { get; set; }
 }
 
 /// <summary>A treasure seen in a match, from a golden chest opened by another player.</summary>
@@ -271,6 +284,8 @@ public sealed class Config
 
     /// <summary>Look of the overlay: "hud" (figures only, like the game's HUD) or "classic" (dark card).</summary>
     public string OverlayStyle { get; set; } = "hud";
+    /// <summary>What the overlay counts: "chests", "kills" (eliminations) or "both" (chests, with the eliminations as facts).</summary>
+    public string OverlayContent { get; set; } = "chests";
     public int? OverlayX { get; set; }
     public int? OverlayY { get; set; }
     /// <summary>Locked overlay = click-through, cannot be moved (Ctrl+Shift+L to toggle).</summary>
