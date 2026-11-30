@@ -19,6 +19,17 @@ public sealed class ChestRecord
     public List<string> TreasureItems { get; set; } = new();
     /// <summary>The sprite ("elemental") the player carried at that moment ("ESD_WhiteTigerSprite_Variant_Cursed"); null without one (or before version 1.14).</summary>
     public string? Sprite { get; set; }
+    /// <summary>The vehicle the player sat in at that moment ("Valet_SportsCar_Vehicle"); null on foot (or before version 1.16).</summary>
+    public string? Vehicle { get; set; }
+}
+
+/// <summary>A vehicle the player sat in (driver or passenger), from one moment of the match to another, and how far it went.</summary>
+public sealed class VehicleSpan
+{
+    public float From { get; set; }
+    public float To { get; set; }
+    public string Id { get; set; } = "";
+    public int Meters { get; set; }
 }
 
 /// <summary>Something that happened to the player during the match: "elim" (eliminated someone), "knock" (knocked someone
@@ -144,6 +155,8 @@ public sealed class MatchRecord
     public List<SpriteSpan>? Sprites { get; set; }
     /// <summary>Eliminations, knocks and death of the player, in order; null for matches analyzed before version 1.15.</summary>
     public List<MatchEvent>? Events { get; set; }
+    /// <summary>The vehicles the player sat in, in order; null for matches analyzed before version 1.16.</summary>
+    public List<VehicleSpan>? Vehicles { get; set; }
     /// <summary>Kept for the files of older versions; what counts is decided by <see cref="GameModes.Counts"/>.</summary>
     public bool IsBattleRoyale { get; set; } = true;
 

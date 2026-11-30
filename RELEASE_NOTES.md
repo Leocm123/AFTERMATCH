@@ -2,6 +2,12 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.16.0**
+- **Nova aba Veículos**: quantos baús você destruiu com cada veículo (lancha, SUV, carro esportivo...), com tesouros, baús por minuto e por km, tempo e distância ao volante, tipos de baú e o quanto dos seus baús destruídos veio de veículos. Um cartão "A pé" fica ao lado para comparar
+- **Golden Week** em Suas chances: os tesouros de todas as semanas voltaram aos baús. As chances agora contam os baús desde 28/11, os itens de cada tipo que ainda faltam para você (os que você já tem ficam de fora) e o traje dourado ×2 a semana toda
+- Prêmios da semana 5 (The Final Hunt) com nome e imagem
+- Os replays que ainda estão no PC são analisados de novo para pegar os veículos
+
 **Novidades da 1.15.0**
 - **Linha do tempo da partida**: ao escolher uma partida no Mapa (ou clicar nela no relatório), uma faixa mostra os elementais usados, cada baú (aberto, destruído, na tempestade), os tesouros, suas eliminações, derrubadas e a hora em que você caiu, cada um no seu minuto
 - **Ranking do esquadrão** com novos critérios (melhor partida, destruídos, % do esquadrão) e período: tudo, este mês ou esta semana

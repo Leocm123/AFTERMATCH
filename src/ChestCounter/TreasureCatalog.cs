@@ -15,6 +15,13 @@ public sealed record TreasureWeek(int Number, DateTime From, DateTime To, string
 /// </summary>
 public sealed record TreasureHour(DateTime StartUtc, DateTime EndUtc, IReadOnlyDictionary<string, double> Boosts, bool Confirmed);
 
+/// <summary>
+/// A "Golden Week": the prizes of every week are back in the chests (each one with its own odds, the ones already owned
+/// left out), and some kinds are more likely all week long (gold outfits ×2). Its multipliers add to the Treasure
+/// Hours' (7.5 × 2 = 15 for a gold outfit). Times in UTC.
+/// </summary>
+public sealed record GoldenWeek(DateTime FromUtc, DateTime ToUtc, IReadOnlyDictionary<string, double> Boosts);
+
 /// <summary>Odds of one kind of treasure, per chest opened in a normal match.</summary>
 public sealed record TreasureOdds(string Kind, int OneIn, bool Weekly);
 
@@ -61,7 +68,14 @@ public static class TreasureCatalog
 
     /// <summary>The data in use (swapped as a whole when a newer content.json is accepted).</summary>
     private sealed record Data(int Revision, IReadOnlyList<TreasureOdds> Odds, TreasurePrize PirateShopAccess, IReadOnlyList<TreasureWeek> Weeks,
-        IReadOnlyList<TreasureHour> TreasureHours, IReadOnlyList<Notice> Notices, string OddsSource, string HoursSource);
+        IReadOnlyList<TreasureHour> TreasureHours, IReadOnlyList<Notice> Notices, string OddsSource, string HoursSource, IReadOnlyList<GoldenWeek> GoldenWeeks);
+
+    /// <summary>
+    /// The Golden Week of this hunt (announced by Epic, November 2026): from Saturday November 28 14:00 UTC to the end of
+    /// the hunt. Used when content.json has no "goldenWeeks" (the original project's file does not have it).
+    /// </summary>
+    private static readonly GoldenWeek DefaultGoldenWeek = new(new DateTime(2026, 11, 28, 14, 0, 0, DateTimeKind.Utc), new DateTime(2026, 12, 5, 14, 0, 0, DateTimeKind.Utc),
+        new Dictionary<string, double> { [GoldOutfit] = 2 });
 
     /// <summary>Where the odds were published (Epic Games), when content.json does not say.</summary>
     public const string DefaultOddsSource = "https://x.com/FortniteStatus/status/2119202610322227327";
@@ -84,6 +98,7 @@ public static class TreasureCatalog
     public static IReadOnlyList<TreasureWeek> Weeks => _data.Weeks;
     public static IReadOnlyList<TreasureHour> TreasureHours => _data.TreasureHours;
     public static IReadOnlyList<Notice> Notices => _data.Notices;
+    public static IReadOnlyList<GoldenWeek> GoldenWeeks => _data.GoldenWeeks;
 
     /// <summary>Page where Epic Games published the odds ("sources.odds" in content.json).</summary>
     public static string OddsSource => _data.OddsSource;
@@ -240,6 +255,15 @@ public static class TreasureCatalog
                 n.TryGetProperty("link", out var lk) ? (lk.GetString() is { Length: <= 300 } url && Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps ? url : throw new InvalidDataException("notice link")) : null,
                 Ver(n, "minVersion"), Ver(n, "maxVersion"))).ToList() : new List<Notice>();
 
+            // Golden Weeks: optional. Absent = the one built in (DefaultGoldenWeek); an empty list = none.
+            var golden = root.TryGetProperty("goldenWeeks", out var gw) ? gw.EnumerateArray().Take(10).Select(g =>
+            {
+                var boosts = g.TryGetProperty("boosts", out var gb) ? gb.EnumerateObject().ToDictionary(b => Array.IndexOf(Kinds, b.Name) >= 0 ? b.Name : throw new InvalidDataException("golden kind"),
+                    b => b.Value.GetDouble() is var x and >= 1 and <= 100 ? x : throw new InvalidDataException("golden boost")) : new Dictionary<string, double>();
+                var week = new GoldenWeek(When(g.GetProperty("start")), When(g.GetProperty("end")), boosts);
+                return week.ToUtc > week.FromUtc && week.ToUtc - week.FromUtc <= TimeSpan.FromDays(31) ? week : throw new InvalidDataException("golden dates");
+            }).ToList() : new List<GoldenWeek> { DefaultGoldenWeek };
+
             var pirate = Prize(root.GetProperty("pirateShop"));
             if (pirate.Kind != PirateShop) throw new InvalidDataException("pirateShop");
 
@@ -248,7 +272,7 @@ public static class TreasureCatalog
                 root.TryGetProperty("sources", out var src) && src.TryGetProperty(name, out var v)
                     ? (v.GetString() is { Length: <= 300 } url && Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps ? url : throw new InvalidDataException("sources." + name))
                     : fallback;
-            return new Data(revision, odds, pirate, weeks, hours, notices, Source("odds", DefaultOddsSource), Source("treasureHours", DefaultHoursSource));
+            return new Data(revision, odds, pirate, weeks, hours, notices, Source("odds", DefaultOddsSource), Source("treasureHours", DefaultHoursSource), golden);
         }
         catch (Exception ex)
         {
@@ -262,9 +286,26 @@ public static class TreasureCatalog
         Weeks.SelectMany(w => w.Prizes).Prepend(PirateShopAccess)
             .FirstOrDefault(p => p.PrizeIds.Any(id => string.Equals(id, prizeId, StringComparison.OrdinalIgnoreCase)));
 
-    /// <summary>The multiplier of a kind of treasure at a moment (1 outside the Treasure Hours).</summary>
-    public static double Boost(string kind, DateTime utc) =>
+    /// <summary>The multiplier of a kind of treasure at a moment: its Treasure Hour's times its Golden Week's (1 outside both).</summary>
+    public static double Boost(string kind, DateTime utc) => HourBoost(kind, utc) * (GoldenWeekAt(utc)?.Boosts.GetValueOrDefault(kind, 1) is { } g and > 0 ? g : 1);
+
+    /// <summary>The multiplier of the Treasure Hour going on at that moment alone (1 outside the Treasure Hours).</summary>
+    public static double HourBoost(string kind, DateTime utc) =>
         TreasureHours.FirstOrDefault(h => utc >= h.StartUtc && utc < h.EndUtc)?.Boosts.GetValueOrDefault(kind, 1) is { } b and > 0 ? b : 1;
+
+    /// <summary>The Golden Week going on at that moment (null outside one).</summary>
+    public static GoldenWeek? GoldenWeekAt(DateTime utc) => GoldenWeeks.FirstOrDefault(g => utc >= g.FromUtc && utc < g.ToUtc);
+
+    /// <summary>
+    /// The Golden Week whose chances the report shows: the one going on, or the last one if it ended while its week is
+    /// still the one shown (the hunt is over).
+    /// </summary>
+    public static GoldenWeek? ShownGoldenWeek(DateTime utc) =>
+        GoldenWeekAt(utc) ?? (ShownWeek(utc) is { } w && WeekOf(utc) == null ? GoldenWeeks.LastOrDefault(g => g.ToUtc <= utc && g.ToUtc > w.From) : null);
+
+    /// <summary>The prizes of a kind that can drop during a Golden Week: those of every week that started before it ended.</summary>
+    public static IReadOnlyList<TreasurePrize> GoldenPool(GoldenWeek golden, string kind) =>
+        Weeks.Where(w => w.From < golden.ToUtc).SelectMany(w => w.Prizes).Where(p => p.Kind == kind).ToList();
 
     /// <summary>The week a moment falls in (null outside the hunt).</summary>
     public static TreasureWeek? WeekOf(DateTime utc) => Weeks.FirstOrDefault(w => utc >= w.From && utc < w.To);

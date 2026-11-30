@@ -389,17 +389,26 @@
         "pirate-shop": 1.5,
         "car": 10
       },
-      "confirmed": false
+      "confirmed": true
     },
     {
       "start": "2026-11-29T02:00:00Z",
       "end": "2026-11-29T04:00:00Z",
       "boosts": {
         "outfit": 7.5,
-        "pirate-shop": 1.5,
+        "pirate-shop": 2,
         "car": 10
       },
-      "confirmed": false
+      "confirmed": true
+    }
+  ],
+  "goldenWeeks": [
+    {
+      "start": "2026-11-28T14:00:00Z",
+      "end": "2026-12-05T14:00:00Z",
+      "boosts": {
+        "outfit": 2
+      }
     }
   ],
   "notices": []

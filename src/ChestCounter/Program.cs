@@ -459,7 +459,7 @@ tracker.BetweenFiles = () =>
 tracker.StopRequested = () => quit;
 
 nextScan = DateTime.UtcNow.AddSeconds(backlog > 0 ? 1 : 2);
-var reportWeek = TreasureCatalog.ShownWeek(DateTime.UtcNow)?.Number;
+var reportWeek = TreasureCatalog.ShownWeek(DateTime.UtcNow)?.Number * 10 + (TreasureCatalog.ShownGoldenWeek(DateTime.UtcNow) != null ? 1 : 0);
 while (!quit)
 {
     if (DateTime.UtcNow >= nextScan)
@@ -503,7 +503,8 @@ while (!quit)
 
     // A new treasure week (Sunday): the chances of the weekly treasures start again from that week's chests, even for
     // a counter left open with no match played.
-    var shownWeek = TreasureCatalog.ShownWeek(DateTime.UtcNow)?.Number;
+    // A Golden Week starting or ending changes them too.
+    var shownWeek = TreasureCatalog.ShownWeek(DateTime.UtcNow)?.Number * 10 + (TreasureCatalog.ShownGoldenWeek(DateTime.UtcNow) != null ? 1 : 0);
     if (shownWeek != reportWeek)
     {
         reportWeek = shownWeek;
@@ -1337,6 +1338,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "copyObsPath": CopyToClipboard(Path.GetFullPath(store.OverlayPath)); settingsChanged = false; break;
         case "openDataFolder": Open(store.Folder); settingsChanged = false; break;
         case "spriteData": result = Sprites.Stats(Profiles.View(data, config)); settingsChanged = false; break;
+        case "vehicleData": result = Vehicles.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "mapData": result = MapView.Data(Profiles.View(data, config)); settingsChanged = false; break;
         case "recap": result = Insights.Recap(Profiles.View(data, config), Str() == "season"); settingsChanged = false; break;
         case "dismissSession": sessionSummary = null; settingsChanged = false; break;

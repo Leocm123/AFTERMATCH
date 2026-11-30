@@ -19,6 +19,8 @@
 > - **temas de cores** (Pirata, Brasil, Neon, Gelo, Lava) para a janela, o relatório e o overlay;
 > - uma seção **Suas estatísticas** no relatório (baús por hora, sequência de dias, semana atual × anterior, fase recente, por modo e por colocação);
 > - **metas** diárias e semanais no overlay, **21 conquistas**, **ranking do esquadrão**, **ritmo na partida**, **baús × resultado** e o **loot** dos seus baús;
+> - abas **Elementais** e **Veículos** (baús por elemental carregado e baús destruídos com cada veículo);
+> - chances da **Golden Week** (todos os tesouros da temporada de volta, sem os que você já tem);
 > - **mapa dos seus baús** no relatório (mapa e locais baixados de fortnite-api.com, atualizados toda semana);
 > - **modo desempenho** para PCs mais fracos (sem leitura durante a partida, prioridade mínima, relatório enxuto);
 > - resumo opcional das partidas num canal do **Discord** (via webhook; desligado por padrão, e nada além do resumo é enviado).
@@ -51,11 +53,11 @@ Instale o [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) e dê
 
 ### Puxar novidades do projeto original
 
-O histórico deste fork foi reescrito, então ele não compartilha commits com o original e um `git merge` não funciona de forma limpa. Traga as novidades com `cherry-pick`, a partir do último commit do original já incluído aqui (`a2c309b`, "Merge pull request #59"):
+O histórico deste fork foi reescrito, então ele não compartilha commits com o original e um `git merge` não funciona de forma limpa. Traga as novidades com `cherry-pick`, a partir do último commit do original já incluído aqui (`fc73900`, "week 5 prizes (The Final Hunt), revision 5"):
 
 ```
 git fetch upstream
-git cherry-pick --no-merges a2c309b..upstream/main
+git cherry-pick --no-merges fc73900..upstream/main
 ```
 
 Depois de sincronizar, anote o novo último commit do original para usar na próxima vez.

@@ -39,6 +39,8 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private sealed record OrphanDestroy(float Time, string ActorKey, string Label, uint Actor);
 
     private static readonly Regex VehicleClass = new(@"_Vehicle(_Static)?_C$|MeatballVehicle", RegexOptions.Compiled);
+    /// <summary>A vehicle's channel label (class name, "_C" or not).</summary>
+    private static readonly Regex VehicleLabel = new(@"_Vehicle(_Static)?(_C)?$|MeatballVehicle", RegexOptions.Compiled);
     private sealed record EquipEvent(float Time, string Item, uint Pawn);
 
     /// <summary>
@@ -187,6 +189,8 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly Dictionary<uint, List<Pt>> _vehicleTrack = new();
     private readonly List<SeatSpan> _seatSpans = new();
     private readonly Dictionary<(uint Vehicle, int Seat), SeatSpan> _seated = new();
+    /// <summary>The class of each vehicle (actor id -> "Valet_SportsCar_Vehicle"), from its channel.</summary>
+    private readonly Dictionary<uint, string> _vehicleClass = new();
     private readonly List<OrphanDestroy> _orphans = new();
     private readonly HashSet<uint> _orphanChannels = new();
     /// <summary>Containers the replay shows opened or destroyed (actor ids): the loot they dropped is explained.</summary>
@@ -276,7 +280,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly List<GrantEvent> _grants = new();
 
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
-    public const int CurrentVersion = 23; // 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
+    public const int CurrentVersion = 24; // 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
 
@@ -625,6 +629,10 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             _containerLoc[_channelKey[channelIndex]] = new Pt(Now, (float)standsAt.X, (float)standsAt.Y, (float)standsAt.Z);
         }
         _channelLabel[channelIndex] = label;
+        if (channel?.ActorId is uint vehicleActor && VehicleLabel.IsMatch(label))
+        {
+            _vehicleClass[vehicleActor] = Vehicles.Normalize(label);
+        }
         _channelOpenAt[channelIndex] = Now;
         _channelSearched.Remove(channelIndex);
         _lastSearcher.Remove(channelIndex);
@@ -924,6 +932,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
         var chests = new List<ChestRecord>();
         var others = new Dictionary<string, int>();
         var spriteSpans = SpriteTimeline(targetPawns, Now);
+        var vehicleSpans = VehicleTimeline(targetPawns, Now);
         foreach (var search in interactions)
         {
             if (!ChestKinds.IsChest(search.Kind))
@@ -954,6 +963,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                 Items = items,
                 TreasureItems = items.Where(i => TreasureItem.IsMatch(i) && !EventItem.IsMatch(i)).ToList(),
                 Sprite = spriteSpans.FirstOrDefault(s => s.From <= search.Time && search.Time < s.To).Item,
+                Vehicle = VehicleAt(vehicleSpans, search.Time, search.Destroyed),
             });
         }
 
@@ -969,6 +979,14 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             foreach (var sp in SpriteTimeline(targetPawns, Now))
             {
                 Console.Error.WriteLine($"DBG sprite {sp.From,7:F1}s -> {sp.To,7:F1}s {sp.Item}");
+            }
+            foreach (var vs in vehicleSpans)
+            {
+                Console.Error.WriteLine($"DBG vehicle {vs.From,7:F1}s -> {vs.To,7:F1}s {vs.Id} {vs.Meters} m");
+            }
+            foreach (var c in chests.Where(c => c.Destroyed || c.Vehicle != null))
+            {
+                Console.Error.WriteLine($"DBG chest {c.TimeSeconds,7:F1}s {c.Blueprint}{(c.Destroyed ? " DESTROYED" : "")} vehicle={c.Vehicle ?? "-"}");
             }
             foreach (var e in _equips)
             {
@@ -1282,6 +1300,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             Chests = chests,
             Events = events,
             Sprites = spriteSpans.Select(s => new SpriteSpan { From = MathF.Round(s.From, 1), To = MathF.Round(s.To, 1), Id = s.Item }).ToList(),
+            Vehicles = vehicleSpans.Select(s => new VehicleSpan { From = MathF.Round(s.From, 1), To = MathF.Round(s.To, 1), Id = s.Id, Meters = s.Meters }).ToList(),
             TreasureFinds = finds,
             TeamTreasureFinds = teamFinds,
             SeenPrizes = seen,
@@ -1347,6 +1366,48 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     /// intact in its own replay viewer): the chests are not in the replay and cannot be counted, but the loot left
     /// behind shows that something is missing.
     /// </summary>
+    /// <summary>
+    /// Every time one of these pawns sat in a vehicle: (from, to, vehicle class, meters driven). A vehicle whose class
+    /// never came through is "?" (still counted as a vehicle).
+    /// </summary>
+    private List<(float From, float To, string Id, int Meters)> VehicleTimeline(HashSet<uint> pawns, float end)
+    {
+        var spans = new List<(float From, float To, string Id, int Meters)>();
+        foreach (var span in _seatSpans.Where(s => pawns.Contains(s.Pawn)).OrderBy(s => s.From))
+        {
+            var to = Math.Min(span.To, end);
+            if (to <= span.From)
+            {
+                continue;
+            }
+            var points = (_vehicleTrack.GetValueOrDefault(span.Vehicle) ?? new List<Pt>()).Where(p => p.T >= span.From && p.T <= to).ToList();
+            var cm = 0f;
+            for (var i = 1; i < points.Count; i++)
+            {
+                cm += Distance(points[i - 1], points[i]);
+            }
+            var id = _vehicleClass.GetValueOrDefault(span.Vehicle, "?");
+            var meters = (int)MathF.Round(cm / 100);
+            // Switching seats in the same vehicle (driver to passenger...) is the same ride.
+            if (spans.Count > 0 && spans[^1].Id == id && span.From - spans[^1].To <= 1f)
+            {
+                var last = spans[^1];
+                spans[^1] = (last.From, Math.Max(last.To, to), id, last.Meters + meters);
+                continue;
+            }
+            spans.Add((span.From, to, id, meters));
+        }
+        return spans;
+    }
+
+    /// <summary>
+    /// The vehicle the player sat in when a chest was counted. A destroyed chest gets a margin after getting out: the
+    /// vehicle keeps rolling into chests for a moment after its driver jumped off (measured: up to about 2 s). An
+    /// opened chest only counts while seated (getting out and opening one right away is on foot).
+    /// </summary>
+    private static string? VehicleAt(List<(float From, float To, string Id, int Meters)> spans, float t, bool destroyed) =>
+        spans.Where(s => t >= s.From - 0.25f && t <= s.To + (destroyed ? 2.5f : 0f)).OrderBy(s => t >= s.From && t <= s.To ? 0 : 1).Select(s => s.Id).FirstOrDefault();
+
     private (int Seconds, int Meters, int UnrecordedLoot) VehicleRuns(HashSet<uint> pawns)
     {
         var path = new List<Pt>();

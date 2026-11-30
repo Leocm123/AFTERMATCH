@@ -201,6 +201,37 @@ public static class GuiPage
         ["spPerMin"] = L.T("par minute", "per minute", "por minuto", "por minuto"),
         ["spCarried1"] = L.T("Porté dans {0} partie · {1} min", "Carried in {0} match · {1} min", "Llevado en {0} partida · {1} min", "Usado em {0} partida · {1} min"),
         ["spCarried"] = L.T("Porté dans {0} parties · {1} min", "Carried in {0} matches · {1} min", "Llevado en {0} partidas · {1} min", "Usado em {0} partidas · {1} min"),
+        ["vehicles"] = L.T("Véhicules", "Vehicles", "Vehículos", "Veículos"),
+        ["veEmptyT"] = L.T("Aucun véhicule pour l'instant", "No vehicles yet", "Aún no hay vehículos", "Nenhum veículo ainda"),
+        ["veEmpty"] = L.T("Monte dans un véhicule et fonce dans les coffres : chaque coffre détruit est associé au véhicule où tu étais.",
+            "Get in a vehicle and drive into chests: each chest destroyed is tied to the vehicle you were in.",
+            "Sube a un vehículo y choca contra los cofres: cada cofre destruido se asocia al vehículo en el que ibas.",
+            "Entre num veículo e passe por cima dos baús: cada baú destruído fica ligado ao veículo em que você estava."),
+        ["veOld"] = L.T("Tes parties ont été analysées avant cette version : les replays encore sur le PC sont analysés de nouveau, les plus anciens n'ont pas cette info.",
+            "Your matches were analyzed before this version: replays still on your PC are analyzed again, older ones do not have this.",
+            "Tus partidas se analizaron antes de esta versión: los replays que siguen en el PC se analizan de nuevo, los más antiguos no tienen este dato.",
+            "Suas partidas foram analisadas antes desta versão: os replays que ainda estão no PC são analisados de novo, os mais antigos não têm essa informação."),
+        ["veIntro"] = L.T("{0} coffres depuis un véhicule en {1} parties · {2} min au volant · {3} km.",
+            "{0} chests from a vehicle in {1} matches · {2} min driving · {3} km.",
+            "{0} cofres desde un vehículo en {1} partidas · {2} min al volante · {3} km.",
+            "{0} baús de dentro de um veículo em {1} partidas · {2} min ao volante · {3} km."),
+        ["veShare"] = L.T("{0} des {1} coffres que tu as détruits l'ont été en véhicule ({2}%).",
+            "{0} of the {1} chests you destroyed were destroyed from a vehicle ({2}%).",
+            "{0} de los {1} cofres que destruiste fueron desde un vehículo ({2}%).",
+            "{0} dos {1} baús que você destruiu foram de dentro de um veículo ({2}%)."),
+        ["veUnrec"] = L.T("Dans {1} parties, Fortnite n'a pas enregistré tout ce que le véhicule a cassé : {0} tas de butin le long de tes trajets sans coffre pour les expliquer (ces coffres manquent au total).",
+            "In {1} matches Fortnite did not record everything the vehicle broke: {0} loot piles along your drives with no chest to explain them (those chests are missing from the total).",
+            "En {1} partidas Fortnite no grabó todo lo que rompió el vehículo: {0} montones de botín en tus trayectos sin cofre que los explique (esos cofres faltan en el total).",
+            "Em {1} partidas o Fortnite não gravou tudo o que o veículo quebrou: {0} pilhas de loot pelo caminho sem baú que as explique (esses baús ficam fora do total)."),
+        ["veFoot"] = L.T("À pied", "On foot", "A pie", "A pé"),
+        ["veFootSub"] = L.T("pour comparer", "to compare", "para comparar", "para comparar"),
+        ["vePerKm"] = L.T("par km", "per km", "por km", "por km"),
+        ["veUsed1"] = L.T("{0} partie · {1} trajets · {2} min · {3} km", "{0} match · {1} rides · {2} min · {3} km", "{0} partida · {1} trayectos · {2} min · {3} km", "{0} partida · {1} viagens · {2} min · {3} km"),
+        ["veUsed"] = L.T("{0} parties · {1} trajets · {2} min · {3} km", "{0} matches · {1} rides · {2} min · {3} km", "{0} partidas · {1} trayectos · {2} min · {3} km", "{0} partidas · {1} viagens · {2} min · {3} km"),
+        ["veSkin"] = L.T("Les voitures sous licence (Mercedes, Lamborghini…) comptent avec leur modèle de base : le replay ne les distingue pas.",
+            "Licensed cars (Mercedes, Lamborghini…) count with their base model: the replay does not tell them apart.",
+            "Los coches con licencia (Mercedes, Lamborghini…) cuentan con su modelo base: el replay no los distingue.",
+            "Carros licenciados (Mercedes, Lamborghini…) contam junto com o modelo base: o replay não diferencia."),
         ["account"] = L.T("Compte", "Account", "Cuenta", "Conta"),
         ["recent"] = L.T("le plus récent en haut", "newest first", "lo más reciente arriba", "mais recentes no topo"),
         ["today"] = L.T("aujourd'hui", "today", "hoy", "hoje"),
@@ -606,7 +637,7 @@ public static class GuiPage
         <div id="shell"><aside id="side"></aside><div id="scroll"><main id="main"><div id="app"><p class="note">…</p></div><aside id="activityPane" class="panel hidden"><h3 class="ttl"></h3><div class="log"></div></aside><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><section id="mapPane" class="hidden"></section></main></div></div>
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="ttl" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
         <script>
-        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','report','map','sprites','overlay','settings','help'];
+        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','report','map','sprites','vehicles','overlay','settings','help'];
         let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{const t=localStorage.getItem('cc-gui-tab');return TABS.includes(t)?t:'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
@@ -626,7 +657,7 @@ public static class GuiPage
         function row(title,help,control){return `<div class="row"><div><div class="t">${title}</div>${help?`<div class="h">${help}</div>`:''}</div><div>${control}</div></div>`}
         function sel(act,value,opts){return `<select onchange="api('${act}',this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`}
         function setTab(t){const was=tab;tab=t;try{localStorage.setItem('cc-gui-tab',t)}catch(e){}render(true);if(t!==was)scroller().scrollTop=0}
-        const NAV={home:'home',report:'report',map:'map',sprites:'spirit',overlay:'overlay',settings:'gear',help:'help'};
+        const NAV={home:'home',report:'report',map:'map',sprites:'spirit',vehicles:'car',overlay:'overlay',settings:'gear',help:'help'};
         // The side bar: the app, its tabs, and what the counter is doing (with the account and, in a browser, quit).
         function side(T){
           const tabs=TABS.filter(t=>t!=='map'||!S.perf);
@@ -650,7 +681,7 @@ public static class GuiPage
           if(!force&&pressedAt&&Date.now()-pressedAt<3000)return;
           $('#main').classList.toggle('home',tab==='home');
           let v='';
-          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
+          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
           // Rebuilt only when something changed: the buttons stay the same elements between two refreshes.
           const app=notices(T)+v;
           if(force||app!==appHtml){$('#app').innerHTML=app;appHtml=app}
@@ -739,6 +770,39 @@ public static class GuiPage
               ${kinds?`<ul class="spkl">${kinds}</ul>`:''}</div>`;
           }
           return h+'</div>';
+        }
+        // ---- The Vehicles tab: chests counted from each vehicle (destroyed by driving into them, mostly), same layout as
+        // the Elementals tab, with the chests destroyed on foot as the last card to compare.
+        let VD=null,vdKey=null,vdLoading=false;
+        async function loadVehicles(key){
+          vdLoading=true;
+          try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'vehicleData'})});VD=(await r.json()).result;vdKey=key}catch(e){}
+          vdLoading=false;if(tab==='vehicles')render(true);
+        }
+        function vehicles(T){
+          const key=S.reportStamp+'|'+S.lang;
+          if(vdKey!==key&&!vdLoading)loadVehicles(key);
+          let h=header(T,'');
+          if(!VD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
+          if(!VD.rows.length)return h+`<div class="card spempty">${IC.car}<div><b>${esc(T.veEmptyT)}</b><p>${esc(VD.skipped&&!VD.matches?T.veOld:T.veEmpty)}</p></div></div>`;
+          const max=Math.max(1,...VD.rows.map(r=>r.chests)),n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':v.toLocaleString(S.locale,{maximumFractionDigits:2}),one=v=>v.toLocaleString(S.locale,{maximumFractionDigits:1});
+          h+=`<p class="spintro">${esc(fmt(T.veIntro,n(VD.total),n(VD.matches),one(VD.minutes),one(VD.km)))}${VD.skipped?' '+esc(fmt(T.spSkipped,n(VD.skipped))):''}`;
+          if(VD.destroyedAll)h+=`<br>${esc(fmt(T.veShare,n(VD.destroyedInVehicles),n(VD.destroyedAll),Math.round(100*VD.destroyedInVehicles/VD.destroyedAll)))}`;
+          h+=`</p><div class="spgrid">`;
+          const kl=r=>r.kinds.length?`<ul class="spkl">${r.kinds.map(k=>`<li><span>${esc(k.name)}</span><span class="spk"><i style="width:${r.chests?Math.round(100*k.n/r.chests):0}%"></i></span><b class="num">${n(k.n)}</b></li>`).join('')}</ul>`:'';
+          for(const r of VD.rows){
+            h+=`<div class="kpi spc"><div class="sph"><span class="spi">${IC[r.icon]||IC.car}</span><div><b>${esc(r.name)}</b></div></div>
+              <div class="spn"><span class="v num">${n(r.chests)}</span><span class="s">${esc(T.spChests)} · ${r.share}%</span></div><div class="bar"><i style="width:${Math.round(100*r.chests/max)}%"></i></div>
+              <div class="spf"><div><b class="num">${n(r.destroyed)}</b><span>${esc(T.spDestroyed)}</span></div><div><b class="num">${n(r.treasures)}</b><span>${esc(T.spTreasures)}</span></div><div><b class="num">${d(r.perMin)}</b><span>${esc(T.spPerMin)}</span></div><div><b class="num">${d(r.perKm)}</b><span>${esc(T.vePerKm)}</span></div></div>
+              <div class="s spm">${esc(fmt(r.matches===1?T.veUsed1:T.veUsed,n(r.matches),n(r.rides),one(r.minutes),one(r.km)))}</div>${kl(r)}</div>`;
+          }
+          const f=VD.foot;
+          if(f.chests)h+=`<div class="kpi spc none"><div class="sph"><span class="spi">${IC.route}</span><div><b>${esc(T.veFoot)}</b><div class="spv">${esc(T.veFootSub)}</div></div></div>
+            <div class="spn"><span class="v num">${n(f.chests)}</span><span class="s">${esc(T.spChests)}</span></div>
+            <div class="spf"><div><b class="num">${n(f.opened)}</b><span>${esc(T.spOpened)}</span></div><div><b class="num">${n(f.destroyed)}</b><span>${esc(T.spDestroyed)}</span></div><div><b class="num">${n(f.treasures)}</b><span>${esc(T.spTreasures)}</span></div></div></div>`;
+          h+='</div>';
+          if(VD.unrecorded)h+=`<p class="spintro" style="margin-top:14px">${IC.warning} ${esc(fmt(T.veUnrec,n(VD.unrecorded),n(VD.unrecordedMatches)))}</p>`;
+          return h+`<p class="spintro" style="margin-top:6px">${esc(T.veSkin)}</p>`;
         }
         // ---- The Map tab: drawn on a canvas (light even with thousands of chests), its data asked for when the tab opens
         // and again only when the counter rewrote its figures. Wheel: zoom around the pointer; drag: move; points or heat.

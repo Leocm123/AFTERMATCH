@@ -535,7 +535,7 @@ public static class ReportWriter
             sb.Append("</section></div>");
         }
 
-        sb.Append(ChancesSection(grandTotal, matches, data.ManualEntries));
+        sb.Append(ChancesSection(grandTotal, matches, data.ManualEntries, data.ObtainedIds.ToHashSet()));
         if (!Performance.On)
         {
             sb.Append(SeenSection(matches));
@@ -694,7 +694,7 @@ public static class ReportWriter
     /// <summary>A small percentage with enough decimals to be meaningful (0.0064 %, 2.8 %, 63 %).</summary>
     private static string Percent(double p)
     {
-        var v = p * 100;
+        var v = p > 0 ? p * 100 : 0; // no chest yet: 1 − e^0 is -0, shown "-0%"
         if (v >= 99.95)
         {
             // Would round to 100: at least once over many chests is never certain.
@@ -716,7 +716,7 @@ public static class ReportWriter
     /// Pirate Shop Access and gizmos count every chest of the hunt. The weekly ones over the whole season and the way
     /// it is computed are in two folded parts at the bottom.
     /// </summary>
-    private static string ChancesSection(int chests, IReadOnlyList<MatchRecord> matches, IReadOnlyList<ManualEntry> manualEntries)
+    private static string ChancesSection(int chests, IReadOnlyList<MatchRecord> matches, IReadOnlyList<ManualEntry> manualEntries, IReadOnlyCollection<string> obtained)
     {
         var now = DateTime.UtcNow;
         if (now >= TreasureCatalog.Weeks[^1].To.AddDays(14))
@@ -738,38 +738,71 @@ public static class ReportWriter
         var manual = chests - chestTimes.Count;
         var seasonChests = Math.Max(0, huntTimes.Count + manual);
         var week = TreasureCatalog.ShownWeek(now);
-        var weekTimes = week == null ? new List<DateTime>() : huntTimes.Where(t => t >= week.From && t < week.To).ToList();
+        // Golden Week: every week's prizes are back, so the "weekly" chances are those of the Golden Week (its chests,
+        // the prizes of that kind still missing), not of the week alone.
+        var golden = TreasureCatalog.ShownGoldenWeek(now);
+        DateTime? periodFrom = golden?.FromUtc ?? week?.From, periodTo = golden?.ToUtc ?? week?.To;
+        var weekTimes = periodFrom == null ? new List<DateTime>() : huntTimes.Where(t => t >= periodFrom && t < periodTo).ToList();
         var weekManual = week == null ? 0 : Math.Max(0, manualEntries.Where(e => e.WeekFromUtc == week.From).Sum(e => e.Chests));
         var weekChests = weekTimes.Count + weekManual;
-        var boosted = huntTimes.Count(t => TreasureCatalog.Boost(TreasureCatalog.GoldOutfit, t) > 1);
+        var boosted = huntTimes.Count(t => TreasureCatalog.HourBoost(TreasureCatalog.GoldOutfit, t) > 1);
+
+        // What the player already has: ticked in the counter, or seen in the replays (a teammate's treasure too).
+        var seenIds = matches.SelectMany(m => m.TreasureFinds.Concat(m.TeamTreasureFinds)).Select(f => f.PrizeId).Where(id => id != null).Select(id => id!.ToLowerInvariant()).ToHashSet();
+        bool Owned(TreasurePrize p) => obtained.Contains(p.Id) || p.PrizeIds.Any(id => seenIds.Contains(id.ToLowerInvariant()));
+        List<TreasurePrize> Missing(string kind) => golden == null ? new() : TreasureCatalog.GoldenPool(golden, kind).Where(p => !Owned(p)).ToList();
+        // A chest of the Golden Week gives any of the missing prizes of a kind, each with its own odds: n of them, n times
+        // as likely (the ×2 of the gold outfits comes on top, chest by chest, from TreasureCatalog.Boost). Null: none
+        // missing any more.
+        TreasureOdds? Effective(TreasureOdds odds)
+        {
+            if (golden == null || !odds.Weekly) return odds;
+            var n = Missing(odds.Kind).Count;
+            return n == 0 ? null : odds with { OneIn = Math.Max(1, (int)Math.Round((double)odds.OneIn / n)) };
+        }
+        // The odds of one chest right now, as shown ("1 in 156,250"): with the Golden Week's multiplier, not the hour's.
+        int OneInNow(TreasureOdds odds) => golden != null && odds.Weekly
+            ? Math.Max(1, (int)Math.Round(odds.OneIn / golden.Boosts.GetValueOrDefault(odds.Kind, 1)))
+            : odds.OneIn;
 
         Chance Season(TreasureOdds odds) => manual >= 0
             ? Chance.Of(odds, huntTimes, manual)
             : Chance.Of(odds, Array.Empty<DateTime>(), seasonChests);
         Chance Week(TreasureOdds odds) => Chance.Of(odds, weekTimes, weekManual);
-        Chance Shown(TreasureOdds odds) => odds.Weekly ? Week(odds) : Season(odds);
+        Chance Shown(TreasureOdds odds) => odds.Weekly ? Week(Effective(odds) ?? odds) : Season(odds);
         TreasureOdds Odds(string kind) => TreasureCatalog.Odds.First(o => o.Kind == kind);
-        TreasurePrize? PrizeOf(string kind) => week?.Prizes.FirstOrDefault(p => p.Kind == kind);
+        TreasurePrize? PrizeOf(string kind) => golden != null ? Missing(kind).LastOrDefault() : week?.Prizes.FirstOrDefault(p => p.Kind == kind);
+        // In a Golden Week: "3 of 5 still missing" (or "you have all 5").
+        string GoldenName(string kind)
+        {
+            var all = TreasureCatalog.GoldenPool(golden!, kind).Count;
+            var n = Missing(kind).Count;
+            return n == 0
+                ? L.T($"Tu as les {all}", $"You have all {all}", $"Tienes los {all}", $"Você já tem os {all}")
+                : L.T($"{n} sur {all} qu'il te manque, de toutes les semaines", $"{n} of {all} still missing, from every week", $"{n} de {all} que te faltan, de todas las semanas", $"{n} de {all} que faltam, de todas as semanas");
+        }
 
         // Pace: chests per day this week (from its second day), else over the hunt. Used to project the chance at the
         // end of the week (or of the hunt) if the player keeps going like this, with the normal odds.
         static double PerDay(int count, DateTime from, DateTime to) => (to - from).TotalDays is var d && d >= 1 ? count / d : 0;
         var seasonPace = huntTimes.Count > 0 ? PerDay(huntTimes.Count, huntTimes[0], now) : 0;
-        var weekPace = week != null ? PerDay(weekChests, week.From, now) : 0;
+        var weekPace = periodFrom is DateTime pf ? PerDay(weekChests, pf, now) : 0;
         if (weekPace <= 0)
         {
             weekPace = seasonPace;
         }
         string Projection(TreasureOdds odds, Chance c, bool weekly)
         {
-            var end = weekly ? week?.To ?? now : huntEnd;
+            var end = weekly ? periodTo ?? now : huntEnd;
             var pace = weekly ? weekPace : seasonPace;
-            // Only while it is still in doubt: a projection of ">99.9%" says nothing.
-            if (pace <= 0 || now >= end || c.P >= 0.75)
+            // Only while it is still in doubt: a projection of ">99.9%" says nothing. Nothing left to get: none either.
+            if (pace <= 0 || now >= end || c.P >= 0.75 || (weekly ? Effective(odds) : odds) is not { } eff)
             {
                 return "";
             }
-            var log = c.LogNever + pace * (end - now).TotalDays * double.LogP1(-1.0 / odds.OneIn);
+            // The chests still to come: the Golden Week's multiplier applies to them too (not the Treasure Hours').
+            var oneIn = weekly && golden != null ? eff.OneIn / golden.Boosts.GetValueOrDefault(odds.Kind, 1) : eff.OneIn;
+            var log = c.LogNever + pace * (end - now).TotalDays * double.LogP1(-1.0 / oneIn);
             var p = PercentHtml(new Chance(-double.ExpM1(log), log, 0, 0));
             return weekly
                 ? L.T($"≈ {p} d'ici la fin de la semaine à ton rythme", $"≈ {p} by the end of the week at your pace", $"≈ {p} al final de la semana a tu ritmo", $"≈ {p} até o fim da semana no seu ritmo")
@@ -810,15 +843,26 @@ public static class ReportWriter
         {
             var odds = Odds(kind);
             var weekly = odds.Weekly;
+            var gold = weekly && golden != null;
             var c = Shown(odds);
             var prize = weekly ? PrizeOf(kind) : TreasureCatalog.PirateShopAccess;
-            var items = prize?.Id ?? "";
-            var name = weekly ? prize?.Name ?? TreasureCatalog.KindName(kind) : L.T("Toute la saison", "Lasts all season", "Toda la temporada", "Vale a temporada toda");
+            // A Golden Week card stands for several prizes: no single one to tick, "got" only once none is missing.
+            var items = gold ? "" : prize?.Id ?? "";
+            var allOwned = gold && Effective(odds) == null;
+            var name = gold ? GoldenName(kind) : weekly ? prize?.Name ?? TreasureCatalog.KindName(kind) : L.T("Toute la saison", "Lasts all season", "Toda la temporada", "Vale a temporada toda");
             var about = c.P > 0 && c.P < 0.5 ? " · " + L.T($"environ 1 sur {N((int)Math.Round(1 / c.P))}", $"about 1 in {N((int)Math.Round(1 / c.P))}", $"aproximadamente 1 entre {N((int)Math.Round(1 / c.P))}", $"cerca de 1 em {N((int)Math.Round(1 / c.P))}") : "";
-            var scope = weekly
+            var scope = gold
+                ? L.T("chance qu'un d'eux soit tombé pour toi pendant la Golden Week", "chance one of them dropped for you during Golden Week", "probabilidad de que te haya tocado uno durante la Golden Week", "chance de um deles ter caído para você na Golden Week")
+                : weekly
                 ? L.T("chance qu'il soit tombé pour toi cette semaine", "chance it dropped for you this week", "probabilidad de que te haya tocado esta semana", "chance de ter caído para você nesta semana")
                 : L.T("chance qu'il soit tombé pour toi cette saison", "chance it dropped for you this season", "probabilidad de que te haya tocado esta temporada", "chance de ter caído para você nesta temporada");
-            var line = L.T($"Chaque coffre : {OneIn(odds.OneIn)} · {N(c.Chests)} coffres {(weekly ? "cette semaine" : "cette saison")}",
+            var shownOneIn = OneInNow(Effective(odds) ?? odds);
+            var line = gold
+                ? L.T($"Chaque coffre : {OneIn(shownOneIn)} pour un d'eux ({OneIn(OneInNow(odds))} chacun) · {N(c.Chests)} coffres pendant la Golden Week",
+                    $"Each chest: {OneIn(shownOneIn)} for one of them ({OneIn(OneInNow(odds))} each) · {N(c.Chests)} chests during Golden Week",
+                    $"Cada cofre: {OneIn(shownOneIn)} para uno de ellos ({OneIn(OneInNow(odds))} cada uno) · {N(c.Chests)} cofres en la Golden Week",
+                    $"Cada baú: {OneIn(shownOneIn)} para um deles ({OneIn(OneInNow(odds))} cada) · {N(c.Chests)} baús na Golden Week")
+                : L.T($"Chaque coffre : {OneIn(odds.OneIn)} · {N(c.Chests)} coffres {(weekly ? "cette semaine" : "cette saison")}",
                 $"Each chest: {OneIn(odds.OneIn)} · {N(c.Chests)} chests {(weekly ? "this week" : "this season")}",
                 $"Cada cofre: {OneIn(odds.OneIn)} · {N(c.Chests)} cofres {(weekly ? "esta semana" : "esta temporada")}", $"Cada baú: {OneIn(odds.OneIn)} · {N(c.Chests)} baús {(weekly ? "nesta semana" : "nesta temporada")}");
             var extra = new StringBuilder();
@@ -826,7 +870,11 @@ public static class ReportWriter
             {
                 var s = Season(odds);
                 extra.Append($"<div class=\"cfoot\">{L.T($"Toutes les semaines réunies : <b>{PercentHtml(s)}</b> sur {N(s.Chests)} coffres", $"All weeks combined: <b>{PercentHtml(s)}</b> over {N(s.Chests)} chests", $"Todas las semanas juntas: <b>{PercentHtml(s)}</b> en {N(s.Chests)} cofres", $"Todas as semanas juntas: <b>{PercentHtml(s)}</b> em {N(s.Chests)} baús")}</div>");
-                if (week != null && now < week.To)
+                if (gold && now < golden!.ToUtc)
+                {
+                    extra.Append($"<div class=\"cfoot\">{L.T("La Golden Week se termine dans", "Golden Week ends in", "La Golden Week termina en", "A Golden Week acaba em")} <b>{Countdown(golden.ToUtc)}</b></div>");
+                }
+                else if (!gold && week != null && now < week.To)
                 {
                     extra.Append($"<div class=\"cfoot\">{L.T("Cette tenue part dans", "This outfit leaves in", "Este traje se va en", "Este traje sai em")} <b>{Countdown(week.To)}</b></div>");
                 }
@@ -843,7 +891,7 @@ public static class ReportWriter
                 extra.Append($"<div class=\"cfoot\">{projection}</div>");
             }
             return $"""
-                <div class="hcard" data-items="{items}" data-kind="{kind}" data-p="{c.P.ToString("R", CultureInfo.InvariantCulture)}">
+                <div class="hcard{(allOwned ? " got" : "")}"{(items.Length > 0 ? $" data-items=\"{items}\"" : "")} data-kind="{kind}" data-p="{c.P.ToString("R", CultureInfo.InvariantCulture)}">
                 <div class="htop">{Img(prize, "cthumb")}<div class="hname"><div class="k">{H(TreasureCatalog.KindName(kind))}<span class="boost" hidden></span></div><div class="ciname">{H(name)}</div></div>{Tag(weekly)}{GotBadge()}</div>
                 <div class="hval"><span class="big num">{PercentHtml(c)}</span>{Chip(c.P)}</div>
                 <div class="hexp">{scope}{about}</div>
@@ -860,15 +908,41 @@ public static class ReportWriter
         string Row(TreasureOdds odds, string note)
         {
             var c = Shown(odds);
+            var gold = odds.Weekly && golden != null;
             var prize = odds.Weekly ? PrizeOf(odds.Kind) : null;
-            var name = prize != null ? $"<span class=\"iname\">{H(prize.Name)}</span>" : "";
+            var name = gold ? $"<span class=\"iname\">{H(GoldenName(odds.Kind))}</span>" : prize != null ? $"<span class=\"iname\">{H(prize.Name)}</span>" : "";
             var projection = odds.Weekly ? Projection(odds, c, weekly: true) : "";
             var below = string.Join("", new[] { note, projection }.Where(x => x.Length > 0).Select(x => $"<span class=\"iname\">{x}</span>"));
-            return $"<tr data-kind=\"{odds.Kind}\"{(prize != null ? $" data-items=\"{prize.Id}\"" : "")}><td><div class=\"tflex\">{Img(prize, "thumb")}<div><div class=\"tk\">{H(TreasureCatalog.KindName(odds.Kind))}<span class=\"boost\" hidden></span>{GotBadge()}</div>{name}<span class=\"iname mo\">{OneIn(odds.OneIn)} {L.T("par coffre", "each chest", "por cofre", "cada baú")}</span>{below}</div></div></td>"
-                + $"<td class=\"n pc\">{OneIn(odds.OneIn)}</td><td class=\"tchance\"><div class=\"tcv\">{Chip(c.P)}<b>{PercentHtml(c)}</b></div>{Bar(c.P)}</td><td class=\"n\">{Expected(c.Average)}</td></tr>";
+            var oneIn = OneInNow(Effective(odds) ?? odds);
+            var done = gold && Effective(odds) == null; // Golden Week, none missing: nothing left to drop
+            var attrs = gold ? (done ? " class=\"got\"" : "") : prize != null ? $" data-items=\"{prize.Id}\"" : "";
+            var per = done ? "" : $"<span class=\"iname mo\">{OneIn(oneIn)} {L.T("par coffre", "each chest", "por cofre", "cada baú")}</span>";
+            return $"<tr data-kind=\"{odds.Kind}\"{attrs}><td><div class=\"tflex\">{Img(prize, "thumb")}<div><div class=\"tk\">{H(TreasureCatalog.KindName(odds.Kind))}<span class=\"boost\" hidden></span>{GotBadge()}</div>{name}{per}{below}</div></div></td>"
+                + (done
+                    ? "<td class=\"n pc\">—</td><td class=\"tchance\">—</td><td class=\"n\">—</td></tr>"
+                    : $"<td class=\"n pc\">{OneIn(oneIn)}</td><td class=\"tchance\"><div class=\"tcv\">{Chip(c.P)}<b>{PercentHtml(c)}</b></div>{Bar(c.P)}</td><td class=\"n\">{Expected(c.Average)}</td></tr>");
         }
 
-        if (week != null)
+        if (golden != null)
+        {
+            var ends = now < golden.ToUtc
+                ? $" · {L.T("se termine", "ends", "termina", "acaba")} {TimeEl(golden.ToUtc, "dayTime")}</div></div><div class=\"cdbox\"><span class=\"cdl\">{L.T("Se termine dans", "Ends in", "Termina en", "Acaba em")}</span>{Countdown(golden.ToUtc)}</div></div>"
+                : "</div></div></div>";
+            var boosts = string.Join(", ", golden.Boosts.Where(b => b.Value > 1).Select(b => $"{TreasureCatalog.KindName(b.Key)} ×{b.Value.ToString("0.#", Fr)}"));
+            var about = L.T(
+                $"Les trésors de toutes les semaines sont de retour dans les coffres, chacun avec ses propres chances, sans ceux que tu as déjà{(boosts.Length > 0 ? $" ({boosts} toute la semaine)" : "")}.",
+                $"Every week's treasures are back in the chests, each with its own odds, without the ones you already have{(boosts.Length > 0 ? $" ({boosts} all week)" : "")}.",
+                $"Los tesoros de todas las semanas vuelven a los cofres, cada uno con su probabilidad, sin los que ya tienes{(boosts.Length > 0 ? $" ({boosts} toda la semana)" : "")}.",
+                $"Os tesouros de todas as semanas voltaram aos baús, cada um com a sua chance, sem os que você já tem{(boosts.Length > 0 ? $" ({boosts} a semana toda)" : "")}.");
+            sb.Append($"<div class=\"cgroup\"><div class=\"ghead\">{Tag(true)}<div><div class=\"gt\">Golden Week · {L.T("toutes les semaines", "every week", "todas las semanas", "todas as semanas")}</div><div class=\"gs\">{H(about)}<br><b>{L.Count(weekChests, "coffre", "coffres", "chest", "chests", "cofre", "cofres", "baú", "baús")}</b> {L.T("depuis", "since", "desde", "desde")} {TimeEl(golden.FromUtc, "dayTime")}{(weekManual > 0 ? L.T($", dont {N(weekManual)} ajoutés à la main", $", including {N(weekManual)} added by hand", $", incluidos {N(weekManual)} añadidos a mano", $", incluindo {N(weekManual)} adicionados manualmente") : "")}{ends}");
+            sb.Append($"<div class=\"card tcard\"><table class=\"ctable\">{head}");
+            foreach (var odds in TreasureCatalog.Odds.Where(o => o.Weekly && o.Kind != TreasureCatalog.GoldOutfit))
+            {
+                sb.Append(Row(odds, ""));
+            }
+            sb.Append("</table></div></div>");
+        }
+        else if (week != null)
         {
             var leaves = now < week.To
                 ? $" · {L.T("part", "leaves", "se va", "sai")} {TimeEl(week.To, "dayTime")}</div></div><div class=\"cdbox\"><span class=\"cdl\">{L.T("Part dans", "Leaves in", "Se va en", "Sai em")}</span>{Countdown(week.To)}</div></div>"
@@ -920,6 +994,14 @@ public static class ReportWriter
             $"<li><b>Chaque coffre est indépendant.</b> Un écran de chargement, c'est {OneIn(Odds(TreasureCatalog.LoadingScreen).OneIn)} à chaque coffre, peu importe combien tu en as ouvert.</li><li><b>Chance de l'avoir eu</b> = 1 − (1 − 1/X)<sup>coffres</sup>. Elle se rapproche de 100 % sans jamais l'atteindre.</li><li><b>Hebdo</b> : ces trésors changent chaque dimanche, et un coffre ne donne que celui de sa semaine : seuls les coffres de cette semaine comptent.</li><li><b>Saison</b> : l'accès à la boutique pirate et les gizmos comptent tous les coffres depuis le début de la chasse, y compris ceux ajoutés à la main. Ceux-là n'ont pas de date : ils ne comptent pour une semaine que si tu as coché « Ouverts cette semaine ».</li><li><b>Heures du trésor</b> : certaines chances sont multipliées (par exemple ×10 pour les véhicules).{hoursText} Les coffres ouverts pendant l'une d'elles comptent avec les chances augmentées ({N(boosted)} des tiens).</li><li><b>Attendu</b> : combien tu en aurais en moyenne avec ces coffres. <b>À ton rythme</b> : la même chance à la fin de la semaine (ou de la chasse) si tu continues à ouvrir autant de coffres par jour.</li><li>Cotes publiées par {Link(TreasureCatalog.OddsSource, "Epic Games (Fortnite Status)")}, horaires des heures du trésor d'après {Link(TreasureCatalog.HoursSource, "fortnite.bot")}.</li>",
             $"<li><b>Each chest is independent.</b> A loading screen is {OneIn(Odds(TreasureCatalog.LoadingScreen).OneIn)} on every chest, no matter how many you've opened.</li><li><b>Chance you've had it</b> = 1 − (1 − 1/X)<sup>chests</sup>. It gets close to 100% but never reaches it.</li><li><b>Weekly</b> treasures change every Sunday, and a chest only gives that week's one, so only this week's chests count.</li><li><b>Season</b> treasures (Pirate Shop Access, gizmos) count every chest since the hunt started, including the ones you added by hand. Those have no date, so they count toward a week only if you ticked \"Opened this week\".</li><li><b>Treasure Hours</b> boost some odds (for example ×10 for vehicles).{hoursText} Chests opened during one count with the boosted odds ({N(boosted)} of yours).</li><li><b>Expected</b> is how many you'd get on average with these chests. <b>At your pace</b> is the same chance at the end of the week (or of the hunt) if you keep opening as many chests a day.</li><li>Odds published by {Link(TreasureCatalog.OddsSource, "Epic Games (Fortnite Status)")}, Treasure Hour times from {Link(TreasureCatalog.HoursSource, "fortnite.bot")}.</li>",
             $"<li><b>Cada cofre es independiente.</b> Una pantalla de carga es {OneIn(Odds(TreasureCatalog.LoadingScreen).OneIn)} en cada cofre, sin importar cuántos hayas abierto.</li><li><b>Probabilidad de tenerlo</b> = 1 − (1 − 1/X)<sup>cofres</sup>. Se acerca al 100 % sin llegar nunca.</li><li><b>Semanal</b>: estos tesoros cambian cada domingo y un cofre solo da el de su semana, así que solo cuentan los cofres de esta semana.</li><li><b>Temporada</b>: el acceso a la tienda pirata y los artilugios cuentan todos los cofres desde el inicio de la búsqueda, incluidos los añadidos a mano. Esos no tienen fecha: solo cuentan para una semana si marcaste «Abiertos esta semana».</li><li><b>Horas del tesoro</b>: algunas probabilidades se multiplican (por ejemplo ×10 para los vehículos).{hoursText} Los cofres abiertos durante una de ellas cuentan con la probabilidad aumentada ({N(boosted)} de los tuyos).</li><li><b>Esperado</b>: cuántos tendrías de media con esos cofres. <b>A tu ritmo</b>: la misma probabilidad al final de la semana (o de la búsqueda) si sigues abriendo tantos cofres al día.</li><li>Probabilidades publicadas por {Link(TreasureCatalog.OddsSource, "Epic Games (Fortnite Status)")}, horarios de las horas del tesoro según {Link(TreasureCatalog.HoursSource, "fortnite.bot")}.</li>", $"<li><b>Cada baú é independente.</b> Uma tela de carregamento é {OneIn(Odds(TreasureCatalog.LoadingScreen).OneIn)} em todo baú, não importa quantos você já abriu.</li><li><b>Chance de já ter</b> = 1 − (1 − 1/X)<sup>baús</sup>. Ela chega perto de 100% mas nunca alcança.</li><li>Os tesouros <b>semanais</b> mudam todo domingo, e um baú só dá o da semana, então só os baús desta semana contam.</li><li>Os tesouros da <b>temporada</b> (Acesso à Loja Pirata, gizmos) contam todos os baús desde o início da caça, incluindo os que você adicionou manualmente. Esses não têm data, então só contam para uma semana se você marcou \"Abertos nesta semana\".</li><li>As <b>Horas do Tesouro</b> aumentam algumas chances (por exemplo ×10 para veículos).{hoursText} Os baús abertos durante uma delas contam com as chances aumentadas ({N(boosted)} dos seus).</li><li><b>Esperado</b> é quantos você conseguiria em média com esses baús. <b>No seu ritmo</b> é a mesma chance no fim da semana (ou da caça) se você continuar abrindo a mesma quantidade de baús por dia.</li><li>Chances publicadas pela {Link(TreasureCatalog.OddsSource, "Epic Games (Fortnite Status)")}, horários das Horas do Tesouro do {Link(TreasureCatalog.HoursSource, "fortnite.bot")}.</li>"));
+        if (golden != null)
+        {
+            sb.Append(L.T(
+                "<li><b>Golden Week</b> : les trésors de toutes les semaines reviennent, chacun avec ses propres chances. Ceux que tu as déjà (cochés dans ta collection ou vus dans tes replays) ne peuvent plus tomber : un coffre donne l'un de ceux qui te manquent, et plus il t'en manque, plus c'est probable. Les tenues dorées sont ×2 toute la semaine, en plus des heures du trésor.</li>",
+                "<li><b>Golden Week</b>: every week's treasures come back, each with its own odds. The ones you already have (ticked in your collection or seen in your replays) cannot drop again: a chest gives one of those you're missing, and the more you're missing, the likelier it is. Gold outfits are ×2 all week, on top of the Treasure Hours.</li>",
+                "<li><b>Golden Week</b>: los tesoros de todas las semanas vuelven, cada uno con su probabilidad. Los que ya tienes (marcados en tu colección o vistos en tus repeticiones) no pueden volver a tocar: un cofre da uno de los que te faltan, y cuantos más te falten, más probable. Los trajes dorados son ×2 toda la semana, además de las horas del tesoro.</li>",
+                "<li><b>Golden Week</b>: os tesouros de todas as semanas voltaram, cada um com a sua chance. Os que você já tem (marcados na sua coleção ou vistos nos seus replays) não caem de novo: um baú dá um dos que faltam, e quanto mais faltam, mais provável. Os trajes dourados ficam ×2 a semana toda, além das Horas do Tesouro.</li>"));
+        }
         sb.Append($"</ul></details>{FoldEnd}");
         return sb.ToString();
     }
