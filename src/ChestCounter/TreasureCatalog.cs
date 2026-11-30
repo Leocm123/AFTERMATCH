@@ -3,7 +3,12 @@ namespace ChestCounter;
 /// <summary>A treasure the player can tick as obtained in the report (gizmos are left out: they can be found again).</summary>
 /// <param name="Id">Key saved by the report page (browser storage).</param>
 /// <param name="PrizeIds">Prize ids sent by the golden chest, when known: the item is then ticked by itself.</param>
-public sealed record TreasurePrize(string Id, string Kind, string Name, string? Image, params string[] PrizeIds);
+public sealed record TreasurePrize(string Id, string Kind, string Name, string? Image, params string[] PrizeIds)
+{
+    /// <summary>The name to show: the game's Portuguese name in Portuguese (content.json only has the English one).</summary>
+    public string DisplayName => Kind == TreasureCatalog.PirateShop ? TreasureCatalog.KindName(Kind)
+        : L.Pt && TreasureCatalog.PortugueseNames.TryGetValue(Id, out var pt) ? pt : Name;
+}
 
 /// <summary>One week of the treasure hunt: its own outfit, pickaxe or back bling, car decal, jam track and loading screen.</summary>
 /// <param name="From">Start, UTC (weeks change on Sundays at 14:00 UTC).</param>
@@ -319,16 +324,49 @@ public static class TreasureCatalog
     /// </summary>
     public static TreasureWeek? ShownWeek(DateTime utc) => WeekOf(utc) ?? Weeks.LastOrDefault(w => w.To <= utc);
 
+    /// <summary>
+    /// The prizes' names in the pt-BR game (prize id of content.json -> name), from fortnite-api.com (cosmetics, language
+    /// pt-BR). Jam tracks keep their title. The car decals are all "Equipe da Lhama Dourada": the car is added.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string> PortugueseNames = new Dictionary<string, string>
+    {
+        ["w1-outfit"] = "Rugahand Ouro Maciço",
+        ["w1-pickaxe"] = "Manoplas Ouro Maciço",
+        ["w1-car"] = "Equipe da Lhama Dourada (Mercedes-AMG G 63)",
+        ["w1-jam"] = "NO TRESPASSING",
+        ["w1-loading"] = "Saques no Paraíso",
+        ["w2-outfit"] = "Lil Uzi Vert Ouro Maciço",
+        ["w2-backbling"] = "Ouro e Diamante",
+        ["w2-car"] = "Equipe da Lhama Dourada (Cadillac CT5-V Blackwing)",
+        ["w2-loading"] = "Tão Kawaii",
+        ["w3-outfit"] = "Miku Ouro Maciço",
+        ["w3-backbling"] = "Takarabako da Miku",
+        ["w3-car"] = "Equipe da Lhama Dourada (Chevrolet Corvette ZR1)",
+        ["w3-loading"] = "Que a Fortuna te Encontre",
+        ["w4-outfit"] = "Kasane Teto Ouro Maciço",
+        ["w4-pickaxe"] = "Maré Alta e Corta-marés Ouro Maciço",
+        ["w4-loading"] = "Faixas do Oscar",
+        ["w4-car"] = "Equipe da Lhama Dourada (Lamborghini Urus SE)",
+        ["w5-outfit"] = "Capitão X Ouro Maciço",
+        ["w5-pickaxe"] = "Carne Assada Ouro Maciço",
+        ["w5-loading"] = "Jones e os Chapéus de Palha",
+        ["w5-car"] = "Equipe da Lhama Dourada - Elegante (Mercedes-AMG G 63)",
+    };
+
     public static string KindName(string kind) => kind switch
     {
         GoldOutfit => L.T("Tenue en or", "Gold Outfit", "Traje de oro", "Traje Dourado"),
         PirateShop => L.T("Accès à la boutique pirate", "Pirate Shop Access", "Acceso a la tienda pirata", "Acesso à Loja Pirata"),
-        VehicleDecal => L.T("Véhicule et autocollant", "Vehicle & Decal", "Vehículo y adhesivo", "Veículo e Adesivo"),
+        VehicleDecal => L.T("Véhicule et autocollant", "Vehicle & Decal", "Vehículo y adhesivo", "Veículo e Visual"),
         PickaxeOrBackBling => L.T("Pioche ou sac à dos", "Pickaxe or Back Bling", "Pico o mochila", "Picareta ou Acessório para as Costas"),
         JamTrack => L.T("Piste musicale", "Jam Track", "Pista musical", "Faixa de Improviso"),
         LoadingScreen => L.T("Écran de chargement", "Loading Screen", "Pantalla de carga", "Tela de Carregamento"),
-        _ => L.T("Gizmo (n'importe lequel)", "Gizmo (any)", "Artilugio (cualquiera)", "Gizmo (qualquer)"),
+        // "Gizmo" has no Portuguese name players would know: "Dispositivo", as Brazilian guides call them.
+        _ => L.T("Gizmo (n'importe lequel)", "Gizmo (any)", "Artilugio (cualquiera)", "Dispositivo (qualquer)"),
     };
+
+    /// <summary>What a gizmo can be, for the players who do not know the word: the five of the hunt.</summary>
+    public static string GizmoList => string.Join(", ", new[] { "Localisateur chanceux", "Localisateur d'esprit", "Extracteur portable", "Accélérateur d'extraction", "Feu d'artifice doré" }.Select(L.Name));
 
     /// <summary>
     /// Chance of having obtained it at least once in <paramref name="chests"/> chests: 1 − (1 − p)^n. Each chest keeps

@@ -16,6 +16,8 @@ public static class Vehicles
     public static string Normalize(string label)
     {
         if (label.StartsWith("MeatballVehicle", StringComparison.Ordinal)) return "Motorboat";
+        // The cannon players climb into and get fired from ("PurpleDrool_PushCannon_C").
+        if (label.Contains("Cannon", StringComparison.Ordinal)) return "PirateCannon";
         var name = Suffix.Replace(label, "");
         return name.StartsWith("Valet_", StringComparison.Ordinal) ? name["Valet_".Length..] : name;
     }
@@ -29,6 +31,10 @@ public static class Vehicles
         ["BasicTruck"] = ("Pick-up", "Pickup Truck", "Camioneta", "Caminhonete"),
         ["BigRig"] = ("Semi-remorque", "Big Rig", "Camión", "Caminhão"),
         ["Motorboat"] = ("Hors-bord", "Motorboat", "Lancha", "Lancha"),
+        // "ImmunityCarriage" is the drivable Reboot Van (back in v43.00, Treasure Hunters): placed on the 18 Reboot Van
+        // spawners, parked as "_Static" while booted (cannot be driven nor destroyed then). pt-BR name from Epic's notes.
+        ["ImmunityCarriage"] = ("Camionnette de redéploiement", "Reboot Van", "Furgoneta de reinicio", "Van de Reinicialização"),
+        ["PirateCannon"] = ("Canon pirate", "Pirate Cannon", "Cañón pirata", "Canhão Pirata"),
     };
 
     public static string Name(string kind)
@@ -39,7 +45,7 @@ public static class Vehicles
     }
 
     /// <summary>Icon of the tab's cards: a boat for boats, a car for the rest.</summary>
-    public static string Icon(string kind) => kind == "Motorboat" ? "boat" : "car";
+    public static string Icon(string kind) => kind switch { "Motorboat" => "boat", "PirateCannon" => "burst", _ => "car" };
 
     /// <summary>
     /// The Vehicles tab: per vehicle, the chests counted while sitting in it (destroyed by driving into them, mostly),

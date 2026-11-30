@@ -672,7 +672,7 @@ public static class GuiPage
           return `<div class="top"><div><h1 class="ttl">${esc(T[tab])}</h1><div class="sub">${esc(day.charAt(0).toUpperCase()+day.slice(1))}</div></div>${buttons?`<div class="btnrow">${buttons}</div>`:''}</div>`;
         }
         function render(force){
-          const T=S.txt;document.documentElement.lang=S.lang;document.documentElement.dataset.accent=S.settings.theme||'pirate';document.body.classList.toggle('perf',!!S.perf);
+          const T=S.txt;document.documentElement.lang=S.lang;if(document.title!==T.brand)document.title=T.brand;document.documentElement.dataset.accent=S.settings.theme||'pirate';document.body.classList.toggle('perf',!!S.perf);
           if(tab==='map'&&S.perf)tab='report';
           if(!(busySide()&&!force)){const sd=side(T);if(force||sd!==sideHtml){$('#side').innerHTML=sd;sideHtml=sd}}
           if(!force&&busy())return;

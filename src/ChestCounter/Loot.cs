@@ -150,8 +150,22 @@ public static class Loot
         return Rarities.First(r => r.Id == code);
     }
 
+    /// <summary>
+    /// The pt-BR game's names, only those read in an official Epic text: the v39.00 update notes in Portuguese and in
+    /// English side by side (fortnite.com, archived by the Wayback Machine). The others keep the game's English name.
+    /// </summary>
+    private static readonly Dictionary<string, string> Portuguese = new()
+    {
+        ["Small Shield Potion"] = "Minipoção de Escudo",
+        ["Shield Potion"] = "Poção de Escudo",
+        ["Med Kit"] = "Kit Médico",
+        ["Bandage"] = "Ataduras",
+        ["Chug Jug"] = "Vira Vira",
+        ["Shield Bubble Jr."] = "Minibolha de Proteção",
+    };
+
     /// <summary>The name in the game, or null when the id is not in the table.</summary>
-    public static string? NameOf(string item) => Find(item)?.Name;
+    public static string? NameOf(string item) => Find(item)?.Name is { } name ? (L.Pt && Portuguese.TryGetValue(name, out var pt) ? pt : name) : null;
 
     /// <summary>The name to show: the game's name, else "Unidentified" (the id is kept for the tooltip).</summary>
     public static string Pretty(string item) => NameOf(item) ?? L.T("Objet non identifié", "Unidentified item", "Objeto sin identificar", "Item não identificado");

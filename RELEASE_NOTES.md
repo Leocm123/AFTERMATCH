@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.16.1**
+- Aba Veículos: a "Immunity Carriage" agora aparece com o nome certo, **Van de Reinicialização** (a van dirigível que voltou nesta temporada), e o **Canhão Pirata** deixa de aparecer como "Veículo desconhecido"
+- "Gizmo" virou **Dispositivo**, com a lista do que ele pode ser: Localizador da Sorte, Localizador de Elementais, Extrator Portátil, Acelerador de Extração ou Fogos de Artifício Dourados
+- Prêmios da caça com os **nomes oficiais em português** (Capitão X Ouro Maciço, Saques no Paraíso, Equipe da Lhama Dourada...), e "Veículo e Adesivo" virou **Veículo e Visual**, como no jogo
+- Nomes oficiais do jogo em português, tirados das notas de atualização da Epic: o modo Zero Build agora aparece como **Trocação**, e o loot mostra **Kit Médico, Ataduras, Poção de Escudo, Minipoção de Escudo, Vira Vira e Minibolha de Proteção**
+- "Baú de espírito" virou **Baú de Elemental** (baús, missões), e a janela tem o título em português
+- Os replays que ainda estão no PC são analisados de novo para dar nome ao canhão
+
 **Novidades da 1.16.0**
 - **Nova aba Veículos**: quantos baús você destruiu com cada veículo (lancha, SUV, carro esportivo...), com tesouros, baús por minuto e por km, tempo e distância ao volante, tipos de baú e o quanto dos seus baús destruídos veio de veículos. Um cartão "A pé" fica ao lado para comparar
 - **Golden Week** em Suas chances: os tesouros de todas as semanas voltaram aos baús. As chances agora contam os baús desde 28/11, os itens de cada tipo que ainda faltam para você (os que você já tem ficam de fora) e o traje dourado ×2 a semana toda

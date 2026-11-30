@@ -47,7 +47,7 @@ public static class Missions
             ("storm", "storm", Target("storm", 3), n => L.T($"Ouvre {n} coffres dans la tempête", $"Open {n} chests in the storm", $"Abre {n} cofres en la tormenta", $"Abra {n} baús na tempestade"), true),
             ("destroyed", "hammer", Target("destroyed", 10), n => L.T($"Détruis {n} coffres", $"Destroy {n} chests", $"Destruye {n} cofres", $"Destrua {n} baús"), true),
             ("rare", "gem", Target("rare", 3), n => L.T($"Ouvre {n} coffres rares", $"Open {n} rare chests", $"Abre {n} cofres raros", $"Abra {n} baús raros"), Metric("rare", history, null) > 0),
-            ("spirit", "spirit", Target("spirit", 2), n => L.T($"Ouvre {n} coffres d'esprit", $"Open {n} sprite chests", $"Abre {n} cofres de espíritu", $"Abra {n} baús de espírito"), Metric("spirit", history, null) > 0),
+            ("spirit", "spirit", Target("spirit", 2), n => L.T($"Ouvre {n} coffres d'esprit", $"Open {n} sprite chests", $"Abre {n} cofres de espíritu", $"Abra {n} baús de Elemental"), Metric("spirit", history, null) > 0),
             ("treasure", "star", Target("treasure", 1), n => L.T($"Trouve {n} trésors", $"Find {n} treasures", $"Encuentra {n} tesoros", $"Encontre {n} tesouros"), Metric("treasure", history, null) > 0),
             ("best", "bolt", Math.Max(8, (int)Math.Ceiling((history.Count > 0 ? history.Average(m => m.ChestsOpened) : 6) * 1.5)),
                 n => L.T($"Ouvre {n} coffres en une partie", $"Open {n} chests in one match", $"Abre {n} cofres en una partida", $"Abra {n} baús numa partida"), true),

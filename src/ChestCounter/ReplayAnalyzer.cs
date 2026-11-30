@@ -191,6 +191,8 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly Dictionary<(uint Vehicle, int Seat), SeatSpan> _seated = new();
     /// <summary>The class of each vehicle (actor id -> "Valet_SportsCar_Vehicle"), from its channel.</summary>
     private readonly Dictionary<uint, string> _vehicleClass = new();
+    /// <summary>The class of every actor (actor id -> channel label): names what a player sat in that is not a vehicle (a cannon...).</summary>
+    private readonly Dictionary<uint, string> _actorLabel = new();
     private readonly List<OrphanDestroy> _orphans = new();
     private readonly HashSet<uint> _orphanChannels = new();
     /// <summary>Containers the replay shows opened or destroyed (actor ids): the loot they dropped is explained.</summary>
@@ -280,7 +282,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly List<GrantEvent> _grants = new();
 
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
-    public const int CurrentVersion = 24; // 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
+    public const int CurrentVersion = 25; // 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
 
@@ -629,9 +631,13 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             _containerLoc[_channelKey[channelIndex]] = new Pt(Now, (float)standsAt.X, (float)standsAt.Y, (float)standsAt.Z);
         }
         _channelLabel[channelIndex] = label;
-        if (channel?.ActorId is uint vehicleActor && VehicleLabel.IsMatch(label))
+        if (channel?.ActorId is uint vehicleActor)
         {
-            _vehicleClass[vehicleActor] = Vehicles.Normalize(label);
+            if (VehicleLabel.IsMatch(label))
+            {
+                _vehicleClass[vehicleActor] = Vehicles.Normalize(label);
+            }
+            _actorLabel[vehicleActor] = label;
         }
         _channelOpenAt[channelIndex] = Now;
         _channelSearched.Remove(channelIndex);
@@ -979,6 +985,12 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             foreach (var sp in SpriteTimeline(targetPawns, Now))
             {
                 Console.Error.WriteLine($"DBG sprite {sp.From,7:F1}s -> {sp.To,7:F1}s {sp.Item}");
+            }
+            foreach (var ss in _seatSpans)
+            {
+                var track = _vehicleTrack.GetValueOrDefault(ss.Vehicle);
+                var first = track?.FirstOrDefault(p => p.T >= ss.From);
+                Console.Error.WriteLine($"DBG seat {ss.From,7:F1}s -> {(ss.To == float.MaxValue ? Now : ss.To),7:F1}s actor{ss.Vehicle} {_actorLabel.GetValueOrDefault(ss.Vehicle, "?")} by {NameOfPawn(ss.Pawn)}{(targetPawns.Contains(ss.Pawn) ? " (TARGET)" : "")} at {(first is { } f ? $"{f.X / 100:F0},{f.Y / 100:F0},{f.Z / 100:F0}" : "-")} track={track?.Count ?? 0}");
             }
             foreach (var vs in vehicleSpans)
             {
@@ -1386,7 +1398,9 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             {
                 cm += Distance(points[i - 1], points[i]);
             }
-            var id = _vehicleClass.GetValueOrDefault(span.Vehicle, "?");
+            // Not a vehicle class: something else with seats (the pirate cannon), named after its own class.
+            var id = _vehicleClass.TryGetValue(span.Vehicle, out var vehicleId) ? vehicleId
+                : _actorLabel.TryGetValue(span.Vehicle, out var other) ? Vehicles.Normalize(other) : "?";
             var meters = (int)MathF.Round(cm / 100);
             // Switching seats in the same vehicle (driver to passenger...) is the same ride.
             if (spans.Count > 0 && spans[^1].Id == id && span.From - spans[^1].To <= 1f)
@@ -1532,7 +1546,7 @@ public static class TreasureNames
             return TreasureCatalog.KindName(prize.Kind);
         }
         var kind = TreasureCatalog.KindName(prize.Kind);
-        return $"{prize.Name} ({(L.Code == "en" ? kind : char.ToLower(kind[0]) + kind[1..])})";
+        return $"{prize.DisplayName} ({(L.Code == "en" ? kind : char.ToLower(kind[0]) + kind[1..])})";
     }
 
     /// <summary>Display name of a prize id, or of a treasure item blueprint.</summary>
