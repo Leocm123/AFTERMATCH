@@ -246,6 +246,15 @@ public static class GuiPage
         ["kiAfter"] = L.T("Après", "After it", "Después", "Depois dele"),
         ["kiVehicles"] = L.T("Depuis un véhicule", "From a vehicle", "Desde un vehículo", "De dentro de um veículo"),
         ["kiNoVehicle"] = L.T("Aucune pour l'instant.", "None yet.", "Ninguna por ahora.", "Nenhum ainda."),
+        ["kiGameT"] = L.T("Éliminations de la saison", "Season eliminations", "Eliminaciones de la temporada", "Abates da temporada"),
+        ["kiGameSub"] = L.T("selon l'onglet Carrière · {0} comptées dans tes replays", "from the Career tab · {0} counted in your replays", "según la pestaña Carrera · {0} contadas en tus replays", "pela aba Carreira · {0} contados nos seus replays"),
+        ["kiGameEdit"] = L.T("Éliminations de la saison (onglet Carrière)", "Season eliminations (Career tab)", "Eliminaciones de la temporada (pestaña Carrera)", "Abates da temporada (aba Carreira)"),
+        ["kiGameHelp"] = L.T("Tape le total d'éliminations de la saison affiché dans l'onglet Carrière de Fortnite. Le compteur y ajoute ensuite chaque partie qu'il compte, jusqu'à la saison suivante. Les moyennes, le K/D et le reste continuent d'utiliser seulement tes replays.",
+            "Type the season eliminations shown in Fortnite's Career tab. The counter then adds each match it counts, until the next season. Averages, K/D and the rest keep using your replays only.",
+            "Escribe el total de eliminaciones de la temporada que muestra la pestaña Carrera de Fortnite. El contador le suma después cada partida que cuenta, hasta la próxima temporada. Las medias, el K/D y lo demás siguen usando solo tus replays.",
+            "Digite o total de abates da temporada que aparece na aba Carreira do Fortnite. O contador soma a ele cada partida que contar depois, até a próxima temporada. Médias, K/D e o resto continuam usando só os seus replays."),
+        ["kiGameRemove"] = L.T("Retirer", "Remove", "Quitar", "Remover"),
+        ["kiGameWhen"] = L.T("Saisi le {0}.", "Typed on {0}.", "Introducido el {0}.", "Informado em {0}."),
         ["kiInMatches"] = L.T("en {0} parties", "in {0} matches", "en {0} partidas", "em {0} partidas"),
         ["kiSpritesSub"] = L.T("éliminations selon l'esprit porté à ce moment-là", "eliminations by the sprite carried at that moment", "eliminaciones según el espíritu llevado en ese momento", "abates pelo elemental que você carregava no momento"),
         ["kiRank"] = L.T("Classement de l'équipe", "Squad ranking", "Clasificación del equipo", "Ranking do esquadrão"),
@@ -493,6 +502,7 @@ public static class GuiPage
         .spintro{margin:0 0 14px;color:var(--muted);font-size:13.5px}
         .kpis.kikpis{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis.kikpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .kikpis .kpi .k span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .kitot{position:relative}.kiedit{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--smuted);cursor:pointer;display:grid;place-items:center}.kiedit:hover{background:var(--strack);color:var(--sink)}.kitot .k{padding-right:30px}
         .kig .spkl{padding-left:0;margin-left:0}.kirank .kim .spk{display:block}
         .kisec{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:17px}.kisec .ic{width:20px;height:20px;color:var(--accent)}.kisec small{font-size:12.5px;font-weight:400;color:var(--muted)}
         .kidet{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 34px;padding:18px 20px}
@@ -895,7 +905,9 @@ public static class GuiPage
           const sect=(icon,title,sub)=>`<h2 class="kisec">${IC[icon]}<span>${esc(title)}</span>${sub?`<small>${esc(sub)}</small>`:''}</h2>`;
           h+=`<p class="spintro">${esc(fmt(T.kiIntro,n(KD.total),n(KD.matches)))}${KD.detailed<KD.matches?' '+esc(fmt(T.kiDetailed,n(KD.detailed))):''}</p>`;
           // The figures: nine tiles of the same size.
-          h+=`<section class="kpis kikpis">${kpi('crosshair',T.kiTotal,n(KD.total),fmt(T.kiInMatches,n(KD.matches)))}${kpi('avg',T.kiAvg,d(KD.avg),'')}${kpi('skull',T.kiKd,d(KD.kd),fmt(T.kiKdSub,n(KD.deaths)))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('minus',T.kiNoKill,n(KD.noKill),'')}${kpi('trophy',T.kiBest,KD.best?n(KD.best.n):'—',KD.best?KD.best.label:'')}${kpi('target',T.kiLongest,KD.longest?n(KD.longest.n)+' m':'—',KD.longest?KD.longest.label:'')}${kpi('clock',T.kiFirst,KD.firstKill||'—',T.kiFirstSub)}</section>`;
+          // The total: the Career tab's season figure when typed (the pencil), else what the replays counted.
+          const totalTile=`<div class="kpi kitot"><button type="button" class="kiedit" onclick="openSeasonKills()" title="${esc(T.kiGameEdit)}" aria-label="${esc(T.kiGameEdit)}">__PENCIL__</button><div class="k">${IC.crosshair}<span>${esc(KD.game!=null?T.kiGameT:T.kiTotal)}</span></div><div class="v num">${n(KD.game!=null?KD.game:KD.total)}</div><div class="s">${esc(KD.game!=null?fmt(T.kiGameSub,n(KD.seasonCounted)):fmt(T.kiInMatches,n(KD.matches)))}</div></div>`;
+          h+=`<section class="kpis kikpis">${totalTile}${kpi('avg',T.kiAvg,d(KD.avg),'')}${kpi('skull',T.kiKd,d(KD.kd),fmt(T.kiKdSub,n(KD.deaths)))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('minus',T.kiNoKill,n(KD.noKill),'')}${kpi('trophy',T.kiBest,KD.best?n(KD.best.n):'—',KD.best?KD.best.label:'')}${kpi('target',T.kiLongest,KD.longest?n(KD.longest.n)+' m':'—',KD.longest?KD.longest.label:'')}${kpi('clock',T.kiFirst,KD.firstKill||'—',T.kiFirstSub)}</section>`;
           // By sprite: the same cards as the Elementals tab.
           if(KD.sprites.length){
             h+=sect('spirit',T.kiSprites,T.kiSpritesSub);
@@ -922,6 +934,15 @@ public static class GuiPage
           h+=group(T.kiWeeks,'',KD.weeks.map(x=>[x.label,x.kills,n(x.kills)]));
           return h+'</div>';
         }
+        // The Career tab's season eliminations: typed in a dialog, removed by saving it empty.
+        function openSeasonKills(){
+          const T=S.txt,d=$('#dlg');$('#dlgT').textContent=T.kiGameEdit;$('#dlgX').setAttribute('aria-label',T.close);
+          $('#dlgB').innerHTML=`<p class="note" style="margin-top:0">${esc(T.kiGameHelp)}</p>
+            <div class="actions" style="align-items:center"><input type="number" id="dsk" min="0" step="1" value="${KD&&KD.game!=null?KD.game:''}" placeholder="0" style="width:140px"><button class="b main" onclick="saveSeasonKills($('#dsk').value)">${esc(T.save)}</button>${KD&&KD.game!=null?`<button class="b" onclick="saveSeasonKills('')">${esc(T.kiGameRemove)}</button>`:''}</div>
+            ${KD&&KD.gameSet?`<p class="note">${esc(fmt(T.kiGameWhen,KD.gameSet))}</p>`:''}`;
+          if(!d.open)d.showModal();const i=$('#dsk');if(i){i.focus();i.select()}
+        }
+        async function saveSeasonKills(v){kdKey=null;await api('seasonKills',String(v||''));$('#dlg').close();render(true)}
         // The squad's eliminations ranking: period and sort kept in this browser. Rows: [name, you, matches together,
         // eliminations, per match, best match, knocks].
         let kRS=(()=>{try{return localStorage.getItem('cc-krank-sort')||'avg'}catch(e){return 'avg'}})(),kRP=(()=>{try{return localStorage.getItem('cc-krank-per')||'all'}catch(e){return 'all'}})(),kRN=5;

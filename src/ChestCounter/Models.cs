@@ -315,6 +315,22 @@ public sealed class Config
     public bool ShowTeamTreasuresInReport { get; set; }
 }
 
+/// <summary>
+/// The season's eliminations as Fortnite's Career tab shows them, typed by the player. The counter keeps what it had
+/// counted in the replays at that moment: the difference (eliminations before the counter, in other modes, in replays
+/// that are gone) is added to what it counts from then on, until the next season.
+/// </summary>
+public sealed class SeasonKills
+{
+    /// <summary>The figure typed (the Career tab's season eliminations).</summary>
+    public int Game { get; set; }
+    /// <summary>The season's eliminations the counter had counted in the replays when it was typed.</summary>
+    public int CountedThen { get; set; }
+    public DateTime SetUtc { get; set; }
+    /// <summary>Start of the season it belongs to: a figure of another season is not used.</summary>
+    public DateTime SeasonStartUtc { get; set; }
+}
+
 public sealed class TrackerData
 {
     public int Version { get; set; } = 1;
@@ -339,6 +355,12 @@ public sealed class TrackerData
 
     /// <summary>Treasures ticked as obtained in the collection, per profile key (saved by the graphical window).</summary>
     public Dictionary<string, List<string>> Obtained { get; set; } = new();
+
+    /// <summary>The season's eliminations typed from Fortnite's Career tab, per profile key (see <see cref="SeasonKills"/>).</summary>
+    public Dictionary<string, SeasonKills> SeasonKills { get; set; } = new();
+
+    /// <summary>The Career figure of the profile shown, when typed this season (set by <see cref="Profiles.View"/>).</summary>
+    [JsonIgnore] public SeasonKills? SeasonKillsShown { get; set; }
 
     /// <summary>Treasures ticked for the profile shown (filled by <see cref="Profiles.View"/>, not saved).</summary>
     [JsonIgnore] public List<string> ObtainedIds { get; set; } = new();

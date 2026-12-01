@@ -2,6 +2,9 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.19.0**
+- **Abates da temporada pela aba Carreira**: no lápis do bloco Abates, digite o total de abates da temporada que o Fortnite mostra na aba Carreira. O contador soma a ele cada partida que contar depois, e esse total aparece na aba Abates e no overlay. Médias, K/D, elementais e o resto continuam usando só os seus replays. Na temporada seguinte, o número antigo deixa de valer
+
 **Novidades da 1.18.0**
 - **Aba Abates reorganizada**: os números principais em blocos do mesmo tamanho, uma seção **Por elemental carregado** com cartões no estilo da aba Elementais (abates, derrubadas, abates por minuto, partidas e tempo com cada elemental) e os demais detalhes em listas num só painel
 - **Ranking de abates do esquadrão** dentro da aba Abates (por partida, abates, melhor partida, derrubadas, partidas juntos), separado do ranking do relatório, que volta a ser só de baús

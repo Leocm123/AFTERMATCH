@@ -1349,6 +1349,12 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "copyObsPath": CopyToClipboard(Path.GetFullPath(store.OverlayPath)); settingsChanged = false; break;
         case "openDataFolder": Open(store.Folder); settingsChanged = false; break;
         case "spriteData": result = Sprites.Stats(Profiles.View(data, config)); settingsChanged = false; break;
+        case "seasonKills":
+            // The Career tab's season eliminations (empty or 0 removes the figure).
+            Profiles.SetSeasonKills(data, config, value.ValueKind == System.Text.Json.JsonValueKind.Number && value.GetInt32() > 0 ? value.GetInt32()
+                : value.ValueKind == System.Text.Json.JsonValueKind.String && int.TryParse(value.GetString(), out var sk) && sk > 0 ? sk : null);
+            store.SaveData(data);
+            break;
         case "killData": result = Kills.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "vehicleData": result = Vehicles.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "mapData": result = MapView.Data(Profiles.View(data, config)); settingsChanged = false; break;

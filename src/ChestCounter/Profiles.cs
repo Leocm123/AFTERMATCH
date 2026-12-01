@@ -54,6 +54,8 @@ public static class Profiles
                 ManualEntries = ManualHistory(d, c),
                 Obtained = d.Obtained,
                 ObtainedIds = d.Obtained.GetValueOrDefault("") ?? new(),
+                SeasonKills = d.SeasonKills,
+                SeasonKillsShown = Kills.ThisSeason(d.SeasonKills.GetValueOrDefault("")),
             };
         }
         return new TrackerData
@@ -68,6 +70,30 @@ public static class Profiles
             ManualEntries = ManualHistory(d, c),
             Obtained = d.Obtained,
             ObtainedIds = (d.Obtained.GetValueOrDefault(current.Key) ?? new()).Concat(d.Obtained.GetValueOrDefault("") ?? new()).Distinct().ToList(),
+            SeasonKills = d.SeasonKills,
+            SeasonKillsShown = Kills.ThisSeason(d.SeasonKills.GetValueOrDefault(current.Key) ?? d.SeasonKills.GetValueOrDefault("")),
+        };
+    }
+
+    /// <summary>
+    /// Sets the Career tab's season eliminations of the profile shown (null or a negative figure removes it). What the
+    /// counter has counted this season is kept with it, so that the matches counted afterwards add to it.
+    /// </summary>
+    public static void SetSeasonKills(TrackerData d, Config c, int? game)
+    {
+        var key = Current(d, c)?.Key ?? "";
+        d.SeasonKills.Remove("");
+        if (game is not int n || n < 0)
+        {
+            d.SeasonKills.Remove(key);
+            return;
+        }
+        d.SeasonKills[key] = new SeasonKills
+        {
+            Game = n,
+            CountedThen = Kills.CountedThisSeason(View(d, c).Matches),
+            SetUtc = DateTime.UtcNow,
+            SeasonStartUtc = Kills.SeasonStart,
         };
     }
 

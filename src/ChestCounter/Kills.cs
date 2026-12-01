@@ -15,6 +15,30 @@ public static class Kills
 
     public static int Total(IEnumerable<MatchRecord> matches) => matches.Sum(m => Of(m) ?? 0);
 
+    // ---- The Career tab's figure (typed by the player) ---------------------------------------------------------
+
+    /// <summary>Start of the current season: the treasure hunt's first week (content.json).</summary>
+    public static DateTime SeasonStart => TreasureCatalog.HuntStart;
+
+    private static bool InSeason(MatchRecord m) => (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= SeasonStart;
+
+    /// <summary>The season's eliminations counted in the replays.</summary>
+    public static int CountedThisSeason(IEnumerable<MatchRecord> matches) => Total(matches.Where(InSeason));
+
+    /// <summary>The typed figure when it belongs to the current season, null otherwise.</summary>
+    public static SeasonKills? ThisSeason(SeasonKills? s) => s != null && s.SeasonStartUtc == SeasonStart ? s : null;
+
+    /// <summary>
+    /// The season's eliminations as the game counts them: the Career figure typed, plus what the counter counted since.
+    /// Null when no figure was typed this season. <paramref name="live"/>: eliminations of the match in progress.
+    /// </summary>
+    public static int? GameSeason(TrackerData d, int live = 0) => d.SeasonKillsShown is { } s
+        ? Math.Max(0, s.Game + CountedThisSeason(d.Matches) - s.CountedThen) + live
+        : null;
+
+    /// <summary>The total the overlay and the tab show: the game's season figure when typed, else everything counted.</summary>
+    public static int Shown(TrackerData d, int live = 0) => GameSeason(d, live) ?? Total(d.Matches) + live;
+
     /// <summary>The player was eliminated in this match (null when the replay does not tell).</summary>
     private static bool? Died(MatchRecord m) => m.Events != null ? m.Events.Any(e => e.Kind == "death") : m.Placement is int p ? p > 1 : null;
 
@@ -121,6 +145,10 @@ public static class Kills
             afterFirstChest = elims.Count - beforeFirstChest,
             detailedKills = elims.Count,
             ranking = Ranking(all),
+            // The Career tab's season figure, when typed: the total shown, and what it is made of.
+            game = GameSeason(data),
+            seasonCounted = CountedThisSeason(all),
+            gameSet = data.SeasonKillsShown is { } s ? L.DateTimeShort(L.Shown(s.SetUtc)) : null,
         };
     }
 

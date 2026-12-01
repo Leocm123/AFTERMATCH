@@ -57,7 +57,7 @@ public static class OverlayModel
             facts.Add(new(SquadLabel, view.Squad));
         }
         facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), view.Treasures, Treasure: true));
-        return view with { Facts = facts, KillsTotal = L.N(Kills.Total(d.Matches) + liveKills) };
+        return view with { Facts = facts, KillsTotal = L.N(Kills.Shown(d, liveKills)) };
     }
 
     /// <summary>
@@ -67,7 +67,7 @@ public static class OverlayModel
     private static OverlayView BuildKills(TrackerData d, MatchRecord? live, bool inProgress)
     {
         var liveKills = Kills.Live(live);
-        var total = Kills.Total(d.Matches) + liveKills;
+        var total = Kills.Shown(d, liveKills); // the Career season figure when typed
         var session = d.Matches.Where(ReportWriter.IsThisSession).ToList();
         var sessionKills = Kills.Total(session) + liveKills;
         var last = d.Matches.OrderByDescending(m => m.MatchStartUtc ?? m.AnalyzedAtUtc).FirstOrDefault();
