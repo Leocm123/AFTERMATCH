@@ -1339,7 +1339,7 @@ public static class ReportWriter
         }
     }
 
-    public static string Overlay(OverlayView v) => OverlayStyle switch { "classic" => OverlayPanel(v), "icons" => OverlayHud(v, icons: true), "clean" => OverlayClean(v, stacked: false), "stack" => OverlayClean(v, stacked: true), _ => OverlayHud(v, icons: false) };
+    public static string Overlay(OverlayView v) => OverlayStyle switch { "classic" => OverlayPanel(v), "clean" => OverlayClean(v, stacked: false), "stack" => OverlayClean(v, stacked: true), _ => OverlayHud(v, icons: false) };
 
     /// <summary>The clean look as a web page, for OBS: outlined figures, no goals, no background; on one line or stacked.</summary>
     private static string OverlayClean(OverlayView v, bool stacked)
@@ -1364,7 +1364,7 @@ public static class ReportWriter
             .f i{font-style:inherit;color:{{label}}}.f .t{color:#d6beff}
             body.stack{flex-direction:column;align-items:flex-end;gap:0}body.stack .f{flex-direction:column;align-items:flex-end;gap:0;line-height:1.2}
             </style></head><body{{(stacked ? " class=\"stack\"" : "")}}>
-            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{TotalSvg(v, accent)}}{{H(v.Total)}}</div>
+            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{TotalsHtml(v, accent)}}</div>
             <div class="f">{{facts}}</div>
             </body></html>
             """;
@@ -1378,6 +1378,11 @@ public static class ReportWriter
     /// <summary>The icon next to the total: the chest, or the crosshair when the overlay counts eliminations.</summary>
     private static string TotalSvg(OverlayView v, string accent) =>
         v.Kills ? string.Format(CrosshairSvg, accent) : string.Format(ChestSvg, accent, Hex(Themes.Current.AccentDeep));
+
+    /// <summary>The big figure(s): "[chest] 40", "[crosshair] 5", or both side by side ("Chests + eliminations").</summary>
+    private static string TotalsHtml(OverlayView v, string accent) =>
+        TotalSvg(v, accent) + H(v.Total)
+        + (v.KillsTotal is { } k ? $"<span style=\"display:inline-flex;align-items:center;gap:inherit;margin-left:.45em\">{string.Format(CrosshairSvg, accent)}{H(k)}</span>" : "");
 
     private static string OverlayTitle(OverlayView v) => v.Kills
         ? L.T("Overlay éliminations", "Eliminations overlay", "Overlay de eliminaciones", "Overlay de abates")
@@ -1438,7 +1443,7 @@ public static class ReportWriter
             .tr.big{width:170px;height:24px;border-radius:12px}
             .tr em{position:relative;display:block;text-align:center;font-size:15px;line-height:24px;-webkit-text-stroke:3px #0b0f18;paint-order:stroke fill}
             </style></head><body class="o">
-            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{TotalSvg(v, accent)}}{{H(v.Total)}}</div>
+            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{TotalsHtml(v, accent)}}</div>
             <div class="chips">{{chips}}</div>
             {{((v.Goals?.Count ?? 0) == 0 ? "" : icons ? $"<div class=\"gis\">{goals}</div>" : $"<div class=\"goals\">{goals}</div>")}}
             </body></html>
@@ -1472,7 +1477,7 @@ public static class ReportWriter
             .tr{position:relative;height:7px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:4px;overflow:hidden}
             .tr b{position:absolute;inset:0 auto 0 0;background:{{accent}}}.tr b.done{background:#3fdc8a}
             </style></head><body><div class="p">
-            <div class="total{{(live ? " live" : "")}}">{{TotalSvg(v, accent)}}{{H(v.Total)}}{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}<small>{{(v.Kills ? L.T("éliminations<br>au total", "eliminations<br>in total", "eliminaciones<br>en total", "abates<br>no total") : L.T("coffres<br>au total", "chests<br>in total", "cofres<br>en total", "baús<br>no total"))}}</small></div>
+            <div class="total{{(live ? " live" : "")}}">{{TotalsHtml(v, accent)}}{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{(v.KillsTotal != null ? "" : "<small>" + (v.Kills ? L.T("éliminations<br>au total", "eliminations<br>in total", "eliminaciones<br>en total", "abates<br>no total") : L.T("coffres<br>au total", "chests<br>in total", "cofres<br>en total", "baús<br>no total")) + "</small>")}}</div>
             <div class="facts">{{facts}}</div>
             {{goals}}
             </div></body></html>

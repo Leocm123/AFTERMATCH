@@ -27,7 +27,6 @@ public static class OverlayModel
     public static readonly string[] Contents = { "chests", "kills", "both" };
 
     private static string Elims(int n) => L.Count(n, "élimination", "elimination", "eliminación", "abate");
-    private static string KillsLabel => L.T("Élims", "Elims", "Elims", "Abates");
 
     /// <param name="live">Figures of the match in progress, when the replay could be read (null otherwise).</param>
     /// <param name="inProgress">A match is being recorded (even if its figures are not readable yet).</param>
@@ -42,16 +41,23 @@ public static class OverlayModel
         {
             return view;
         }
-        // Chests, with the session's eliminations among the facts (before the treasures).
-        var sessionKills = Kills.Total(d.Matches.Where(ReportWriter.IsThisSession)) + Kills.Live(live);
-        var facts = new List<OverlayRow> { new(L.T("Dernière", "Last", "Última", "Última"), view.Last ?? "—"), new(L.T("Session", "Session", "Sesión", "Sessão"), view.Session) };
+        // Both totals side by side (chests, then eliminations), and each fact as "chests · eliminations", in the
+        // same order as the totals.
+        var liveKills = Kills.Live(live);
+        var sessionKills = Kills.Total(d.Matches.Where(ReportWriter.IsThisSession)) + liveKills;
+        var last = d.Matches.OrderByDescending(m => m.MatchStartUtc ?? m.AnalyzedAtUtc).FirstOrDefault();
+        var lastKills = last != null ? Kills.Of(last) : null;
+        var facts = new List<OverlayRow>
+        {
+            new(L.T("Dernière", "Last", "Última", "Última"), view.Last == null ? "—" : $"{view.Last} · {(lastKills is int lk ? L.N(lk) : "—")}"),
+            new(L.T("Session", "Session", "Sesión", "Sessão"), $"{view.Session} · {L.N(sessionKills)}"),
+        };
         if (view.Squad != null)
         {
             facts.Add(new(SquadLabel, view.Squad));
         }
-        facts.Add(new(KillsLabel, L.N(sessionKills)));
         facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), view.Treasures, Treasure: true));
-        return view with { Facts = facts };
+        return view with { Facts = facts, KillsTotal = L.N(Kills.Total(d.Matches) + liveKills) };
     }
 
     /// <summary>

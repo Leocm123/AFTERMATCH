@@ -59,11 +59,12 @@ public static class GuiPage
             "Small always-on-top window that shows your chests in game (Fortnite in \"Windowed Fullscreen\"). Ctrl+Shift+O: show / hide, Ctrl+Shift+L: lock.",
             "Pequeña ventana siempre visible que muestra tus cofres en el juego (Fortnite en «Pantalla completa en ventana»). Ctrl+Mayús+O: mostrar / ocultar, Ctrl+Mayús+L: bloquear.", "Janelinha sempre por cima que mostra seus baús no jogo (Fortnite em \"Tela Cheia em Janela\"). Ctrl+Shift+O: mostrar / esconder, Ctrl+Shift+L: travar."),
         ["style"] = L.T("Style", "Style", "Estilo", "Estilo"),
-        ["hud"] = L.T("Bloc aligné (objectifs en barres)", "Aligned block (goal bars)", "Bloque alineado (metas en barras)", "Bloco alinhado (metas em barras)"),
-        ["icons"] = L.T("Barres avec icônes", "Bars with icons", "Barras con iconos", "Barras com ícones"),
-        ["clean"] = L.T("Épuré (une ligne, sans fond)", "Clean (one line, no background)", "Limpio (una línea, sin fondo)", "Clean (uma linha, sem fundo)"),
+        ["hud"] = L.T("HUD (chiffres du jeu, objectifs en barres)", "HUD (game-style figures, goal bars)", "HUD (cifras del juego, metas en barras)", "HUD (números do jogo, metas em barras)"),
+        ["clean"] = L.T("Épuré (sans fond ni objectifs)", "Clean (no background, no goals)", "Limpio (sin fondo ni metas)", "Limpo (sem fundo nem metas)"),
+        ["stacked"] = L.T("Empilé", "Stacked", "Apilado", "Empilhado"),
+        ["stackedHelp"] = L.T("Un chiffre par ligne au lieu d'une seule ligne.", "One figure per line instead of a single line.", "Una cifra por línea en vez de una sola línea.", "Um número por linha em vez de uma linha só."),
         ["stack"] = L.T("Épuré empilé (sans fond)", "Clean stacked (no background)", "Limpio apilado (sin fondo)", "Clean empilhado (sem fundo)"),
-        ["classic"] = L.T("Panneau de quêtes", "Quest panel", "Panel de misiones", "Painel de missões"),
+        ["classic"] = L.T("Panneau (avec fond)", "Panel (with background)", "Panel (con fondo)", "Painel (com fundo)"),
         ["size"] = L.T("Taille", "Size", "Tamaño", "Tamanho"),
         ["opacity"] = L.T("Opacité", "Opacity", "Opacidad", "Opacidade"),
         ["squadToggle"] = L.T("Afficher le total d'équipe", "Show the squad total", "Mostrar el total del equipo", "Mostrar o total do esquadrão"),
@@ -245,6 +246,18 @@ public static class GuiPage
         ["kiAfter"] = L.T("Après", "After it", "Después", "Depois dele"),
         ["kiVehicles"] = L.T("Depuis un véhicule", "From a vehicle", "Desde un vehículo", "De dentro de um veículo"),
         ["kiNoVehicle"] = L.T("Aucune pour l'instant.", "None yet.", "Ninguna por ahora.", "Nenhum ainda."),
+        ["kiInMatches"] = L.T("en {0} parties", "in {0} matches", "en {0} partidas", "em {0} partidas"),
+        ["kiSpritesSub"] = L.T("éliminations selon l'esprit porté à ce moment-là", "eliminations by the sprite carried at that moment", "eliminaciones según el espíritu llevado en ese momento", "abates pelo elemental que você carregava no momento"),
+        ["kiRank"] = L.T("Classement de l'équipe", "Squad ranking", "Clasificación del equipo", "Ranking do esquadrão"),
+        ["kiRankSub"] = L.T("éliminations des parties jouées ensemble", "eliminations in the matches played together", "eliminaciones de las partidas jugadas juntos", "abates das partidas jogadas junto"),
+        ["kiRankEmpty"] = L.T("Aucune partie en équipe sur cette période (depuis la version 1.17).", "No squad match in this period (since version 1.17).", "Ninguna partida en equipo en este periodo (desde la versión 1.17).", "Nenhuma partida em equipe neste período (a partir da versão 1.17)."),
+        ["kiRankPlayer"] = L.T("Joueur", "Player", "Jugador", "Jogador"),
+        ["kiRankBest"] = L.T("Meilleure partie", "Best match", "Mejor partida", "Melhor partida"),
+        ["kiRankTogether"] = L.T("Parties ensemble", "Matches together", "Partidas juntos", "Partidas juntos"),
+        ["kiYou"] = L.T("toi", "you", "tú", "você"),
+        ["kiMonth"] = L.T("Ce mois", "This month", "Este mes", "Este mês"),
+        ["kiMore"] = L.T("Plus de détails", "More details", "Más detalles", "Mais detalhes"),
+        ["kiMore5"] = L.T("Afficher plus", "Show more", "Mostrar más", "Mostrar mais"),
         ["kiFirstChest"] = L.T("Ton premier coffre", "Your first chest", "Tu primer cofre", "Seu primeiro baú"),
         ["kiOf"] = L.T("{0} sur {1} éliminations", "{0} of {1} eliminations", "{0} de {1} eliminaciones", "{0} de {1} abates"),
         ["kiChestsN"] = L.T("{0} coffres", "{0} chests", "{0} cofres", "{0} baús"),
@@ -478,7 +491,16 @@ public static class GuiPage
         .note{font-size:13px;color:var(--smuted)}
         .path{font:13px Consolas,monospace;word-break:break-all;background:var(--strack);padding:6px 8px;border-radius:6px;display:block;margin:6px 0}
         .spintro{margin:0 0 14px;color:var(--muted);font-size:13.5px}
-        .spgrid.kigrid{align-items:start}.spgrid.kigrid .spc .spkl{margin-top:12px}
+        .kpis.kikpis{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis.kikpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .kikpis .kpi .k span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .kig .spkl{padding-left:0;margin-left:0}.kirank .kim .spk{display:block}
+        .kisec{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:17px}.kisec .ic{width:20px;height:20px;color:var(--accent)}.kisec small{font-size:12.5px;font-weight:400;color:var(--muted)}
+        .kidet{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 34px;padding:18px 20px}
+        .kig h4{margin:0;font-size:14px}.kig .kis{font-size:12px;color:var(--smuted);margin-top:2px}.kig .spkl{margin-top:8px;padding-top:8px}
+        .kirank{padding:14px 16px;overflow-x:auto}.kirbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.kirbar>span{flex:1}
+        .kirank table{width:100%;border-collapse:collapse;font-size:13.5px}.kirank th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--smuted);padding:6px 8px;white-space:nowrap}
+        .kirank td{padding:8px;border-top:1px solid var(--sline)}.kirank .r{text-align:right}.kirank th.on,.kirank td.on{color:var(--sink);font-weight:700}.kirank td.on{font-size:16px}
+        .kirank tr.me td{background:color-mix(in srgb,var(--accent) 10%,transparent)}.kirank .kim{width:140px}.kirank .rank svg{width:22px;height:22px;vertical-align:middle}
         .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:stretch}.spc{display:flex;flex-direction:column}.spc .spkl{margin-top:auto}.spc .spm{margin-bottom:12px}.spkl li.z{opacity:.5}
         .spc .sph{display:flex;gap:10px;align-items:center}.spc .sph b{font-size:15.5px}
         .spi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);flex:none}.spi .ic{width:20px;height:20px}
@@ -866,28 +888,59 @@ public static class GuiPage
           if(!KD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
           if(!KD.matches)return h+`<div class="card spempty">${IC.crosshair}<div><b>${esc(T.kiEmptyT)}</b><p>${esc(T.kiEmpty)}</p></div></div>`;
           const n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':Number(v).toLocaleString(S.locale,{maximumFractionDigits:2});
-          const kpi=(icon,label,value,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${value}</div><div class="s">${sub?esc(sub):'&nbsp;'}</div></div>`;
-          // A card holding a list of bars: [label, value, shown, img?].
-          const bars=(title,sub,rows,icon)=>{const max=Math.max(1,...rows.map(r=>r[1]));return `<div class="kpi spc"><div class="sph"><span class="spi">${IC[icon]}</span><div><b>${esc(title)}</b>${sub?`<div class="spv">${esc(sub)}</div>`:''}</div></div>
-            <ul class="spkl">${rows.map(r=>`<li${r[1]?'':' class="z"'}><span>${r[3]?`<img src="${r[3]}" alt="" style="width:18px;height:18px;vertical-align:-4px;margin-right:5px">`:''}${esc(r[0])}</span><span class="spk"><i style="width:${Math.round(100*r[1]/max)}%"></i></span><b class="num">${r[2]}</b></li>`).join('')}</ul></div>`};
+          const kpi=(icon,label,value,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${value}</div><div class="s" title="${sub?esc(sub):''}">${sub?esc(sub):'&nbsp;'}</div></div>`;
+          // A group of the details panel: a title and bars [label, value, shown].
+          const group=(title,sub,rows)=>{const max=Math.max(1,...rows.map(r=>r[1]));return `<div class="kig"><h4>${esc(title)}</h4>${sub?`<div class="kis">${esc(sub)}</div>`:''}
+            <ul class="spkl">${rows.length?rows.map(r=>`<li${r[1]?'':' class="z"'}><span>${esc(r[0])}</span><span class="spk"><i style="width:${Math.round(100*r[1]/max)}%"></i></span><b class="num">${r[2]}</b></li>`).join(''):`<li class="z"><span>—</span></li>`}</ul></div>`};
+          const sect=(icon,title,sub)=>`<h2 class="kisec">${IC[icon]}<span>${esc(title)}</span>${sub?`<small>${esc(sub)}</small>`:''}</h2>`;
           h+=`<p class="spintro">${esc(fmt(T.kiIntro,n(KD.total),n(KD.matches)))}${KD.detailed<KD.matches?' '+esc(fmt(T.kiDetailed,n(KD.detailed))):''}</p>`;
-          h+=`<section class="kpis">${kpi('crosshair',T.kiTotal,n(KD.total),'')}${kpi('avg',T.kiAvg,d(KD.avg),'')}${kpi('skull',T.kiKd,d(KD.kd),fmt(T.kiKdSub,n(KD.deaths)))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('minus',T.kiNoKill,n(KD.noKill),'')}</section>`;
-          h+=`<section class="kpis" style="margin-top:12px">${kpi('trophy',T.kiBest,KD.best?n(KD.best.n):'—',KD.best?KD.best.label:'')}${kpi('target',T.kiLongest,KD.longest?n(KD.longest.n)+' m':'—',KD.longest?KD.longest.label:'')}${kpi('clock',T.kiFirst,KD.firstKill||'—',T.kiFirstSub)}</section>`;
-          h+=`<div class="spgrid kigrid" style="margin-top:14px">`;
-          if(KD.detailedKills){
-            h+=bars(T.kiDistance,fmt(T.kiDistSub,n(KD.withDist)),KD.distance.map(x=>[x.name,x.n,n(x.n)]),'target');
-            h+=bars(T.kiWho,KD.botsPct+'% bots',[[T.kiPeople,KD.people,n(KD.people)],[T.kiBots,KD.bots,n(KD.bots)]],'team');
+          // The figures: nine tiles of the same size.
+          h+=`<section class="kpis kikpis">${kpi('crosshair',T.kiTotal,n(KD.total),fmt(T.kiInMatches,n(KD.matches)))}${kpi('avg',T.kiAvg,d(KD.avg),'')}${kpi('skull',T.kiKd,d(KD.kd),fmt(T.kiKdSub,n(KD.deaths)))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('minus',T.kiNoKill,n(KD.noKill),'')}${kpi('trophy',T.kiBest,KD.best?n(KD.best.n):'—',KD.best?KD.best.label:'')}${kpi('target',T.kiLongest,KD.longest?n(KD.longest.n)+' m':'—',KD.longest?KD.longest.label:'')}${kpi('clock',T.kiFirst,KD.firstKill||'—',T.kiFirstSub)}</section>`;
+          // By sprite: the same cards as the Elementals tab.
+          if(KD.sprites.length){
+            h+=sect('spirit',T.kiSprites,T.kiSpritesSub);
+            const max=Math.max(1,...KD.sprites.map(r=>r.kills));
+            h+=`<div class="spgrid">`+KD.sprites.map(r=>`<div class="kpi spc${r.none?' none':''}"><div class="sph"><span class="spi${r.img?' pic':''}">${r.img?`<img src="${r.img}" alt="">`:IC.spirit}</span><div><b>${esc(r.name)}</b></div></div>
+              <div class="spn"><span class="v num">${n(r.kills)}</span><span class="s">${esc(T.kiTotal).toLowerCase()} · ${r.share}%</span></div><div class="bar"><i style="width:${Math.round(100*r.kills/max)}%"></i></div>
+              <div class="spf"><div><b class="num">${n(r.knocks)}</b><span>${esc(T.kiKnocks).toLowerCase()}</span></div><div><b class="num">${d(r.perMin)}</b><span>${esc(T.spPerMin)}</span></div><div><b class="num">${n(r.matches)}</b><span>${esc(T.matches)}</span></div><div><b class="num">${r.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})}</b><span>min</span></div></div></div>`).join('')+`</div>`;
           }
-          h+=bars(T.kiModes,T.kiAvgShort,KD.modes.map(x=>[x.name+' ('+n(x.matches)+')',x.avg,d(x.avg)]),'controller');
-          if(KD.placements.length)h+=bars(T.kiPlaces,T.kiAvgShort,KD.placements.map(x=>[x.name+' ('+n(x.matches)+')',x.avg,d(x.avg)]),'medal');
-          h+=bars(T.kiWeeks,'',KD.weeks.map(x=>[x.label,x.kills,n(x.kills)]),'calendar');
-          if(KD.detailedKills)h+=bars(T.kiSprites,'',KD.sprites.map(x=>[x.name,x.n,n(x.n),x.img]),'spirit');
-          h+=bars(T.kiChests,T.kiChestsSub,KD.chestBuckets.map(x=>[fmt(T.kiChestsN,x.name)+' ('+n(x.matches)+')',x.avg,d(x.avg)]),'chest');
+          // The squad's ranking, by eliminations.
+          h+=sect('trophy',T.kiRank,T.kiRankSub)+kRanking(T,n,d);
+          // Everything else, as lists in one panel.
+          h+=sect('layers',T.kiMore,'')+`<div class="card kidet">`;
           if(KD.detailedKills){
-            h+=bars(T.kiFirstChest,'',[[T.kiBefore,KD.beforeFirstChest,n(KD.beforeFirstChest)],[T.kiAfter,KD.afterFirstChest,n(KD.afterFirstChest)]],'chest');
-            h+=bars(T.kiVehicles,KD.inVehicle?fmt(T.kiOf,n(KD.inVehicle),n(KD.detailedKills)):T.kiNoVehicle,KD.vehicles.map(x=>[x.name,x.n,n(x.n)]),'car');
+            h+=group(T.kiDistance,fmt(T.kiDistSub,n(KD.withDist)),KD.distance.map(x=>[x.name,x.n,n(x.n)]));
+            h+=group(T.kiWho,KD.botsPct+'% bots',[[T.kiPeople,KD.people,n(KD.people)],[T.kiBots,KD.bots,n(KD.bots)]]);
           }
+          h+=group(T.kiModes,T.kiAvgShort,KD.modes.map(x=>[x.name+' ('+n(x.matches)+')',x.avg,d(x.avg)]));
+          h+=group(T.kiPlaces,T.kiAvgShort,KD.placements.map(x=>[x.name+' ('+n(x.matches)+')',x.avg,d(x.avg)]));
+          h+=group(T.kiChests,T.kiChestsSub,KD.chestBuckets.map(x=>[fmt(T.kiChestsN,x.name)+' ('+n(x.matches)+')',x.avg,d(x.avg)]));
+          if(KD.detailedKills){
+            h+=group(T.kiFirstChest,'',[[T.kiBefore,KD.beforeFirstChest,n(KD.beforeFirstChest)],[T.kiAfter,KD.afterFirstChest,n(KD.afterFirstChest)]]);
+            h+=group(T.kiVehicles,KD.inVehicle?fmt(T.kiOf,n(KD.inVehicle),n(KD.detailedKills)):T.kiNoVehicle,KD.vehicles.map(x=>[x.name,x.n,n(x.n)]));
+          }
+          h+=group(T.kiWeeks,'',KD.weeks.map(x=>[x.label,x.kills,n(x.kills)]));
           return h+'</div>';
+        }
+        // The squad's eliminations ranking: period and sort kept in this browser. Rows: [name, you, matches together,
+        // eliminations, per match, best match, knocks].
+        let kRS=(()=>{try{return localStorage.getItem('cc-krank-sort')||'avg'}catch(e){return 'avg'}})(),kRP=(()=>{try{return localStorage.getItem('cc-krank-per')||'all'}catch(e){return 'all'}})(),kRN=5;
+        function setKRank(k,v){if(k==='s')kRS=v;else{kRP=v;kRN=5}try{localStorage.setItem(k==='s'?'cc-krank-sort':'cc-krank-per',v)}catch(e){}render(true)}
+        function kRanking(T,n,d){
+          const R=KD.ranking,COL={avg:4,k:3,best:5,kn:6,m:2},cols=[['avg',T.kiAvg],['k',T.kiTotal],['best',T.kiRankBest],['kn',T.kiKnocks],['m',T.kiRankTogether]];
+          if(!COL[kRS])kRS='avg';if(!R[kRP])kRP='all';
+          const rows=R[kRP].slice(),i=COL[kRS];rows.sort((a,b)=>(b[i]-a[i])||(b[3]-a[3])||(b[2]-a[2]));
+          const top=rows.length?Math.max(1e-9,rows[0][i]):1,shown=rows.slice(0,kRN);
+          const seg=(k,items,cur)=>`<div class="seg">${items.map(([v,t])=>`<button type="button" class="${v===cur?'on':''}" onclick="setKRank('${k}','${v}')">${esc(t)}</button>`).join('')}</div>`;
+          let h=`<div class="card kirank"><div class="kirbar">${seg('p',[['all',T.mapAll],['month',T.kiMonth],['week',T.mapWeek]],kRP)}<span></span>${seg('s',cols,kRS)}</div>`;
+          if(!rows.length)return h+`<p class="note">${esc(T.kiRankEmpty)}</p></div>`;
+          h+=`<table><thead><tr><th>#</th><th>${esc(T.kiRankPlayer)}</th><th></th>${cols.map(([k,t])=>`<th class="r${k===kRS?' on':''}">${esc(t)}</th>`).join('')}</tr></thead><tbody>`;
+          shown.forEach((r,j)=>{
+            h+=`<tr${r[1]?' class="me"':''}><td class="num">${j<3?`<span class="rank r${j+1}">${R.medals[j]}</span>`:j+1}</td><td>${r[1]?`<b>${esc(r[0])}</b> (${esc(T.kiYou)})`:esc(r[0])}</td><td class="kim"><span class="spk"><i style="width:${Math.max(2,Math.round(100*r[i]/top))}%"></i></span></td>`
+              +cols.map(([k])=>`<td class="num r${k===kRS?' on':''}">${k==='avg'?d(r[COL[k]]):n(r[COL[k]])}</td>`).join('')+`</tr>`;
+          });
+          h+=`</tbody></table>${rows.length>kRN?`<button class="b" style="margin-top:10px" onclick="kRN+=5;render(true)">${esc(T.kiMore5)}</button>`:''}</div>`;
+          return h;
         }
         // ---- The Map tab: drawn on a canvas (light even with thousands of chests), its data asked for when the tab opens
         // and again only when the counter rewrote its figures. Wheel: zoom around the pointer; drag: move; points or heat.
@@ -1089,7 +1142,8 @@ public static class GuiPage
           const o=S.overlay;
           const look=scard('overlay',esc(T.inGame),esc(T.overlayCardHelp),row(esc(T.showInGame),'',sw('ov',o.show,'showOverlay'))
             +row(esc(T.ovContent),esc(T.ovContentHelp),sel('overlayContent',o.content,[['chests',T.ovChests],['kills',T.kills],['both',T.ovBoth]]))
-            +row(esc(T.style),'',sel('overlayStyle',o.style,[['hud',T.hud],['icons',T.icons],['clean',T.clean],['stack',T.stack],['classic',T.classic]]))
+            +row(esc(T.style),'',sel('overlayStyle',o.style==='stack'?'clean':o.style==='icons'?'hud':o.style,[['hud',T.hud],['clean',T.clean],['classic',T.classic]]))
+            +(o.style==='clean'||o.style==='stack'?row(esc(T.stacked),esc(T.stackedHelp),`<label class="switch"><input type="checkbox" ${o.style==='stack'?'checked':''} onchange="api('overlayStyle',this.checked?'stack':'clean')"><span></span></label>`):'')
             +(o.show?row(esc(T.size),'',sel('overlaySize',o.size,o.sizes.map(x=>[x,x+' %'])))+row(esc(T.opacity),'',sel('overlayOpacity',o.opacity,o.opacities.map(x=>[x,x+' %']))):'')
             +row(esc(T.squadToggle)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(T.squadHelp),sw('sq',o.squad,'showSquadTotal'))
             +(o.running?`<div class="actions" style="margin-top:12px"><button class="b" onclick="api('toggleOverlayVisible')">${IC.eye}${esc(o.visible?T.hideOverlay:T.showOverlay)}</button><button class="b" onclick="api('toggleOverlayLock')">${IC.lock}${esc(o.locked?T.unlock:T.lock)}</button></div>`:''));

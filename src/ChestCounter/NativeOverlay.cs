@@ -18,7 +18,7 @@ public sealed record OverlayRow(string Label, string Value, bool Treasure = fals
 /// <param name="Kills">The overlay counts eliminations: a crosshair instead of the chest, "eliminations in total".</param>
 /// <param name="Facts">The small facts under the total, when they are not the chest ones (last, session, squad, treasures).</param>
 public sealed record OverlayView(string Total, string? Current, string CurrentCaption, bool CurrentLive, string? Badge, IReadOnlyList<OverlayRow> Rows, string Treasures = "0", string Session = "0", string? Last = null, string? Squad = null, IReadOnlyList<Goals.Progress>? Goals = null,
-    bool Kills = false, IReadOnlyList<OverlayRow>? Facts = null);
+    bool Kills = false, IReadOnlyList<OverlayRow>? Facts = null, string? KillsTotal = null);
 
 [SupportedOSPlatform("windows")]
 public static class NativeOverlay
@@ -56,7 +56,7 @@ public static class NativeOverlay
     private static readonly uint KeyColor = 0x00010001;
 
     /// <summary>"hud" (aligned block), "icons" (bars with icons), "clean" (one line, no goals), "stack" (clean, stacked), "classic" (quest panel).</summary>
-    public static string[] Styles => new[] { "hud", "icons", "clean", "stack", "classic" };
+    public static string[] Styles => new[] { "hud", "clean", "stack", "classic" };
 
     /// <summary>Changes the look of the overlay at once.</summary>
     public static void SetStyle(string style)
@@ -541,7 +541,7 @@ public static class NativeOverlay
         var pad = Sc(6);
         var bigW = TextWidth(hdc, _fontCleanBig, v.Total, out _cleanBigH);
         var factsW = FactsWidth(hdc, CleanFacts(v), out _hudSmallH);
-        var w = Sc(22) + pad + Sc(16) + Sc(22) + Sc(7) + bigW + Sc(22) + factsW + pad + Sc(12);
+        var w = Sc(22) + pad + Sc(16) + Sc(22) + Sc(7) + bigW + KillsPairWidth(hdc, _fontCleanBig, Sc(22), Sc(7)) + Sc(22) + factsW + pad + Sc(12);
         return (w, pad + Math.Max(_cleanBigH, _hudSmallH) + pad);
     }
 
@@ -552,7 +552,7 @@ public static class NativeOverlay
         var bigW = TextWidth(hdc, _fontCleanBig, v.Total, out _cleanBigH);
         var facts = CleanFacts(v);
         var factW = facts.Max(f => FactsWidth(hdc, [f], out _hudSmallH));
-        var w = Sc(22) + pad + Math.Max(Sc(16) + Sc(22) + Sc(7) + bigW, factW) + pad + Sc(12);
+        var w = Sc(22) + pad + Math.Max(Sc(16) + Sc(22) + Sc(7) + bigW + KillsPairWidth(hdc, _fontCleanBig, Sc(22), Sc(7)), factW) + pad + Sc(12);
         return (w, pad + _cleanBigH + Sc(1) + facts.Count * _hudSmallH + pad);
     }
 
@@ -569,24 +569,16 @@ public static class NativeOverlay
         }
         var pad = Sc(8);
         var bigW = TextWidth(hdc, _fontHudBig, v.Total, out _hudBigH);
-        var topW = Sc(18) + Sc(26) + Sc(8) + bigW; // room for the in-match dot is always kept
+        var topW = Sc(18) + Sc(26) + Sc(8) + bigW + KillsPairWidth(hdc, _fontHudBig, Sc(26), Sc(8)); // room for the in-match dot is always kept
         var chipsW = FactsWidth(hdc, Facts(v), out _hudSmallH);
         var goals = v.Goals ?? [];
         var goalsW = 0;
         if (goals.Count > 0)
         {
-            if (_style == "icons")
-            {
-                _goalRowH = Math.Max(Sc(22), Sc(20));
-                goalsW = Sc(22) + Sc(7) + Sc(IconBarW);
-            }
-            else
-            {
-                _goalLabelW = goals.Max(g => TextWidth(hdc, _fontHudSmall, g.Short, out _));
-                _goalNumW = goals.Max(g => TextWidth(hdc, _fontHudSmall, g.Numbers, out _));
-                _goalRowH = _hudSmallH;
-                goalsW = _goalLabelW + Sc(8) + Sc(HudBarW) + Sc(8) + _goalNumW;
-            }
+            _goalLabelW = goals.Max(g => TextWidth(hdc, _fontHudSmall, g.Short, out _));
+            _goalNumW = goals.Max(g => TextWidth(hdc, _fontHudSmall, g.Numbers, out _));
+            _goalRowH = _hudSmallH;
+            goalsW = _goalLabelW + Sc(8) + Sc(HudBarW) + Sc(8) + _goalNumW;
         }
         var w = Sc(22) + pad + Math.Max(topW, Math.Max(chipsW, goalsW)) + pad + Sc(14); // italic glyphs lean right
         var h = pad + _hudBigH + Sc(2) + _hudSmallH + (goals.Count > 0 ? Sc(6) + goals.Count * (_goalRowH + Sc(5)) : 0) + pad;
@@ -612,7 +604,8 @@ public static class NativeOverlay
     {
         var v = _view;
         var facts = Facts(v);
-        var totalW = Sc(26) + Sc(8) + TextWidth(hdc, _fontPanelBig, v.Total, out _panelTop) + Sc(10) + TextWidth(hdc, _fontCaption, CaptionTotalLine1, out _) + Sc(30);
+        var totalW = Sc(26) + Sc(8) + TextWidth(hdc, _fontPanelBig, v.Total, out _panelTop) + Sc(10)
+            + (v.KillsTotal != null ? KillsPairWidth(hdc, _fontPanelBig, Sc(26), Sc(8)) + Sc(16) : TextWidth(hdc, _fontCaption, CaptionTotalLine1, out _)) + Sc(30);
         var factsW = facts.Sum(f => TextWidth(hdc, _fontCaption, f.Label, out _) + Sc(4) + TextWidth(hdc, _fontPanelNum, f.Value, out _)) + (facts.Count - 1) * Sc(14);
         TextWidth(hdc, _fontPanelNum, "0", out _panelNumH);
         _panelFactsH = _panelNumH;
@@ -728,18 +721,8 @@ public static class NativeOverlay
         }
         var y = pad;
 
-        // Total, with the chest, and the red dot while a match is in progress.
-        var bigW = TextWidth(hdc, _fontHudBig, v.Total, out _);
-        Outlined(hdc, _fontHudBig, LiveFigures(v) ? gold : white, v.Total, left, y, right, y + _hudBigH, DT_RIGHT);
-        var iw = Sc(26);
-        var ih = Sc(22);
-        var ix = right - bigW - Sc(8) - iw;
-        TotalIcon(hdc, ix, y + (_hudBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
-        if (v.CurrentLive)
-        {
-            var d = Sc(11);
-            Disc(hdc, ix - Sc(7) - d, y + (_hudBigH - d) / 2, d, Rgb(255, 59, 48), Ink, Math.Max(1, Sc(1.5)));
-        }
+        // Total(s), with the chest (and the crosshair), and the red dot while a match is in progress.
+        Totals(hdc, _fontHudBig, _hudBigH, right, y, Sc(26), Sc(22), Sc(8), Sc(11));
         y += _hudBigH + Sc(2);
 
         DrawFacts(hdc, Facts(v), left, right, y);
@@ -747,33 +730,58 @@ public static class NativeOverlay
 
         foreach (var g in v.Goals ?? [])
         {
-            if (_style == "icons")
+            // Label | bar | number, in three aligned columns.
+            var numLeft = right - _goalNumW;
+            var barW = Sc(HudBarW);
+            var barH = Sc(10);
+            var barLeft = numLeft - Sc(8) - barW;
+            Bar(hdc, barLeft, y + (_goalRowH - barH) / 2, barW, barH, g.Percent, g.Done, outlined: true, Rgb(24, 28, 38));
+            Outlined(hdc, _fontHudSmall, g.Done ? Green : white, g.Numbers, numLeft, y, right + Sc(12), y + _goalRowH, DT_LEFT, thin: true);
+            Outlined(hdc, _fontHudSmall, labelColor, g.Short, left, y, barLeft - Sc(8), y + _goalRowH, DT_RIGHT, thin: true);
+            y += _goalRowH + Sc(5);
+        }
+    }
+
+    /// <summary>Room taken by the eliminations total next to the chests one ("Chests + eliminations"), 0 otherwise.</summary>
+    private static int KillsPairWidth(IntPtr hdc, IntPtr font, int iw, int iconGap) =>
+        _view.KillsTotal is { } k ? Sc(18) + iw + iconGap + TextWidth(hdc, font, k, out _) : 0;
+
+    /// <summary>
+    /// The big figure(s) of the outlined looks, right-aligned at <paramref name="right"/>: "[chest] 40", or "[chest] 40
+    /// [crosshair] 5" with both, or "[crosshair] 5" for eliminations alone; the red dot before them during a match.
+    /// Returns where the block starts on the left.
+    /// </summary>
+    private static int Totals(IntPtr hdc, IntPtr font, int bigH, int right, int y, int iw, int ih, int iconGap, int dot)
+    {
+        var v = _view;
+        var gold = Rgb(Themes.Current.Accent);
+        var color = LiveFigures(v) ? gold : Rgb(255, 255, 255);
+        int Pair(string text, bool kills, int r)
+        {
+            var w = TextWidth(hdc, font, text, out _);
+            Outlined(hdc, font, color, text, 0, y, r, y + bigH, DT_RIGHT);
+            var ix = r - w - iconGap - iw;
+            if (kills)
             {
-                // [icon] (bar with its number inside)
-                var barW = Sc(IconBarW);
-                var barH = Sc(20);
-                var barLeft = right - barW;
-                var top = y + (_goalRowH - barH) / 2;
-                Bar(hdc, barLeft, top, barW, barH, g.Percent, g.Done, outlined: true, Rgb(24, 28, 38));
-                Outlined(hdc, _fontHudTiny, white, g.Numbers, barLeft, top, barLeft + barW, top + barH, DT_CENTER | DT_VCENTER, thin: true);
-                var d = Sc(22);
-                var cx = barLeft - Sc(7) - d;
-                Disc(hdc, cx, y + (_goalRowH - d) / 2, d, Ink, Ink, 1);
-                GoalIcon(hdc, cx + d / 2, y + _goalRowH / 2, Sc(6), g.Label == Goals.DailyLabel, labelColor);
+                Crosshair(hdc, ix, y + (bigH - ih) / 2, iw, ih, gold, Ink);
             }
             else
             {
-                // Label | bar | number, in three aligned columns.
-                var numLeft = right - _goalNumW;
-                var barW = Sc(HudBarW);
-                var barH = Sc(10);
-                var barLeft = numLeft - Sc(8) - barW;
-                Bar(hdc, barLeft, y + (_goalRowH - barH) / 2, barW, barH, g.Percent, g.Done, outlined: true, Rgb(24, 28, 38));
-                Outlined(hdc, _fontHudSmall, g.Done ? Green : white, g.Numbers, numLeft, y, right + Sc(12), y + _goalRowH, DT_LEFT, thin: true);
-                Outlined(hdc, _fontHudSmall, labelColor, g.Short, left, y, barLeft - Sc(8), y + _goalRowH, DT_RIGHT, thin: true);
+                Chest(hdc, ix, y + (bigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
             }
-            y += _goalRowH + Sc(5);
+            return ix;
         }
+        var x = right;
+        if (v.KillsTotal is { } k)
+        {
+            x = Pair(k, kills: true, x) - Sc(18);
+        }
+        x = Pair(v.Total, v.Kills, x);
+        if (v.CurrentLive)
+        {
+            Disc(hdc, x - Sc(7) - dot, y + (bigH - dot) / 2, dot, Rgb(255, 59, 48), Ink, Math.Max(1, Sc(1.5)));
+        }
+        return x;
     }
 
     /// <summary>"Last 6  Session 31  ★ 1", right-aligned, drawn from the right. Returns where its left end is.</summary>
@@ -810,19 +818,8 @@ public static class NativeOverlay
         var v = _view;
         var pad = Sc(6);
         var right = rc.Right - pad - Sc(12);
-        var gold = Rgb(Themes.Current.Accent);
         var y = pad;
-        var bigW = TextWidth(hdc, _fontCleanBig, v.Total, out _);
-        Outlined(hdc, _fontCleanBig, LiveFigures(v) ? gold : Rgb(255, 255, 255), v.Total, left, y, right, y + _cleanBigH, DT_RIGHT);
-        var iw = Sc(22);
-        var ih = Sc(18);
-        var ix = right - bigW - Sc(7) - iw;
-        TotalIcon(hdc, ix, y + (_cleanBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
-        if (v.CurrentLive)
-        {
-            var d = Sc(9);
-            Disc(hdc, ix - Sc(6) - d, y + (_cleanBigH - d) / 2, d, Rgb(255, 59, 48), Ink, Math.Max(1, Sc(1.5)));
-        }
+        Totals(hdc, _fontCleanBig, _cleanBigH, right, y, Sc(22), Sc(18), Sc(7), Sc(9));
         y += _cleanBigH + Sc(1);
         foreach (var f in CleanFacts(v))
         {
@@ -838,21 +835,8 @@ public static class NativeOverlay
         var pad = Sc(6);
         var right = rc.Right - pad - Sc(12);
         var lineH = Math.Max(_cleanBigH, _hudSmallH);
-        var gold = Rgb(Themes.Current.Accent);
         var factsLeft = DrawFacts(hdc, CleanFacts(v), left, right, pad + lineH - _hudSmallH - Sc(2));
-        var totalRight = factsLeft - Sc(22);
-        var bigTop = pad + lineH - _cleanBigH;
-        var bigW = TextWidth(hdc, _fontCleanBig, v.Total, out _);
-        Outlined(hdc, _fontCleanBig, LiveFigures(v) ? gold : Rgb(255, 255, 255), v.Total, left, bigTop, totalRight + Sc(6), bigTop + _cleanBigH, DT_RIGHT);
-        var iw = Sc(22);
-        var ih = Sc(18);
-        var ix = totalRight - bigW - Sc(7) - iw;
-        TotalIcon(hdc, ix, bigTop + (_cleanBigH - ih) / 2, iw, ih, gold, Rgb(Themes.Current.AccentDeep), Ink, Ink);
-        if (v.CurrentLive)
-        {
-            var d = Sc(9);
-            Disc(hdc, ix - Sc(6) - d, bigTop + (_cleanBigH - d) / 2, d, Rgb(255, 59, 48), Ink, Math.Max(1, Sc(1.5)));
-        }
+        Totals(hdc, _fontCleanBig, _cleanBigH, factsLeft - Sc(22) + Sc(6), pad + lineH - _cleanBigH, Sc(22), Sc(18), Sc(7), Sc(9));
     }
 
     /// <summary>The goal's icon: a target (day) or a calendar (week), drawn with lines.</summary>
@@ -906,16 +890,28 @@ public static class NativeOverlay
         var ih = Sc(22);
         TotalIcon(hdc, x, y + (_panelTop - ih) / 2, iw, ih, Rgb(Themes.Current.Accent), Rgb(Themes.Current.AccentDeep), Ink, Ink);
         var tx = x + iw + Sc(8);
-        Text(hdc, _fontPanelBig, LiveFigures(v) ? Rgb(Themes.Current.Accent) : white, v.Total, tx, y, right, y + _panelTop);
+        var bigColor = LiveFigures(v) ? Rgb(Themes.Current.Accent) : white;
+        Text(hdc, _fontPanelBig, bigColor, v.Total, tx, y, right, y + _panelTop);
+        var endX = tx + TextWidth(hdc, _fontPanelBig, v.Total, out _);
+        if (v.KillsTotal is { } kills)
+        {
+            // Chests + eliminations: the second total right after the first, no caption.
+            var kx = endX + Sc(18);
+            Crosshair(hdc, kx, y + (_panelTop - ih) / 2, iw, ih, Rgb(Themes.Current.Accent), Ink);
+            Text(hdc, _fontPanelBig, bigColor, kills, kx + iw + Sc(8), y, right, y + _panelTop);
+            endX = kx + iw + Sc(8) + TextWidth(hdc, _fontPanelBig, kills, out _);
+        }
         if (v.CurrentLive)
         {
             var d = Sc(9);
-            var dx = tx + TextWidth(hdc, _fontPanelBig, v.Total, out _) + Sc(7);
-            Disc(hdc, dx, y + (_panelTop - d) / 2, d, Rgb(255, 59, 48), Rgb(14, 20, 34), 1);
+            Disc(hdc, endX + Sc(7), y + (_panelTop - d) / 2, d, Rgb(255, 59, 48), Rgb(14, 20, 34), 1);
         }
-        var capRight = _lockRect.Left - Sc(6);
-        Text(hdc, _fontCaption, muted, CaptionTotalLine1, x, y + _panelTop / 2 - Sc(13), capRight, y + _panelTop / 2, DT_RIGHT);
-        Text(hdc, _fontCaption, muted, CaptionTotalLine2, x, y + _panelTop / 2, capRight, y + _panelTop / 2 + Sc(13), DT_RIGHT);
+        if (v.KillsTotal == null)
+        {
+            var capRight = _lockRect.Left - Sc(6);
+            Text(hdc, _fontCaption, muted, CaptionTotalLine1, x, y + _panelTop / 2 - Sc(13), capRight, y + _panelTop / 2, DT_RIGHT);
+            Text(hdc, _fontCaption, muted, CaptionTotalLine2, x, y + _panelTop / 2, capRight, y + _panelTop / 2 + Sc(13), DT_RIGHT);
+        }
         y += _panelTop + Sc(8);
 
         // Last 6   Session 31   Treasures 1, spread over the width.

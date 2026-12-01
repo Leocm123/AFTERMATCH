@@ -128,6 +128,8 @@ public sealed class TeamChestCount
     public int Destroyed { get; set; }
     /// <summary>The teammate's eliminations in the match; null before version 1.17 (or when the replay does not tell).</summary>
     public int? Kills { get; set; }
+    /// <summary>Players the teammate knocked down in the match; null before version 1.18.</summary>
+    public int? Knocks { get; set; }
 }
 
 /// <summary>A treasure seen in a match, from a golden chest opened by another player.</summary>

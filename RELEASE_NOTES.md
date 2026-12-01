@@ -2,6 +2,12 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.18.0**
+- **Aba Abates reorganizada**: os números principais em blocos do mesmo tamanho, uma seção **Por elemental carregado** com cartões no estilo da aba Elementais (abates, derrubadas, abates por minuto, partidas e tempo com cada elemental) e os demais detalhes em listas num só painel
+- **Ranking de abates do esquadrão** dentro da aba Abates (por partida, abates, melhor partida, derrubadas, partidas juntos), separado do ranking do relatório, que volta a ser só de baús
+- **Overlay com menos estilos e mais claro**: HUD, Limpo (em linha ou empilhado) e Painel. No modo **Baús + abates**, os dois totais aparecem lado a lado, cada um com seu ícone, e os números pequenos mostram baús · abates
+- Quem usava "Barras com ícones" passa para o HUD
+
 **Novidades da 1.17.0**
 - **Nova aba Abates**: total, média por partida, K/D, abates por minuto vivo, derrubadas, recorde, abate mais longo e a hora média do primeiro abate. Também mostra distância dos abates, bots × jogadores, por modo, por colocação e as últimas 8 semanas
 - **Abates com o resto do contador**: por elemental carregado, de dentro de veículos, média de abates conforme os baús abertos e abates antes e depois do seu primeiro baú

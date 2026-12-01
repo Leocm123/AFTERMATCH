@@ -80,9 +80,7 @@ public static class Kills
         }).ToList();
 
         // With the rest of the counter: sprite carried, vehicle, chests.
-        var sprites = elims.GroupBy(x => x.e.Sprite == null ? "" : Sprites.Parse(x.e.Sprite).Kind)
-            .Select(g => new { name = g.Key.Length == 0 ? L.T("Sans esprit", "No sprite", "Sin espíritu", "Sem elemental") : Sprites.KindName(g.Key), img = g.Key.Length == 0 ? null : Sprites.Image(g.Key, "A"), n = g.Count() })
-            .OrderByDescending(x => x.n).ToList();
+        var sprites = SpriteCards(detailed);
         var inVehicle = elims.Count(x => x.e.Vehicle != null);
         var chestBuckets = new[] { (0, 4, "0–4"), (5, 9, "5–9"), (10, 14, "10–14"), (15, 19, "15–19"), (20, int.MaxValue, "20+") }
             .Select(b => (b.Item3, list: matches.Where(m => m.ChestsOpened >= b.Item1 && m.ChestsOpened <= b.Item2).ToList()))
@@ -122,6 +120,98 @@ public static class Kills
             beforeFirstChest,
             afterFirstChest = elims.Count - beforeFirstChest,
             detailedKills = elims.Count,
+            ranking = Ranking(all),
+        };
+    }
+
+    /// <summary>
+    /// One card per sprite: eliminations and knocks while carrying it, how long it was carried (until the player's
+    /// elimination), eliminations per minute carried, and its most used look. "No sprite" last.
+    /// </summary>
+    private static List<object> SpriteCards(List<MatchRecord> detailed)
+    {
+        var acc = new Dictionary<string, (int Kills, int Knocks, double Seconds, HashSet<string> Matches, Dictionary<string, double> Looks)>();
+        (int Kills, int Knocks, double Seconds, HashSet<string> Matches, Dictionary<string, double> Looks) Get(string k) =>
+            acc.TryGetValue(k, out var a) ? a : acc[k] = (0, 0, 0, new HashSet<string>(), new Dictionary<string, double>());
+        foreach (var m in detailed)
+        {
+            var end = m.Events!.FirstOrDefault(e => e.Kind == "death")?.T ?? m.DurationSeconds ?? float.MaxValue;
+            foreach (var s in m.Sprites ?? [])
+            {
+                var secs = Math.Max(0, Math.Min(s.To, end) - s.From);
+                if (secs <= 0) continue;
+                var (kind, variant) = Sprites.Parse(s.Id);
+                var a = Get(kind);
+                a.Seconds += secs;
+                a.Matches.Add(m.SessionId);
+                a.Looks[variant] = a.Looks.GetValueOrDefault(variant) + secs;
+                acc[kind] = a;
+            }
+            foreach (var e in m.Events!.Where(e => e.Kind is "elim" or "knock"))
+            {
+                var kind = e.Sprite == null ? "" : Sprites.Parse(e.Sprite).Kind;
+                var a = Get(kind);
+                if (e.Kind == "elim") a.Kills++; else a.Knocks++;
+                a.Matches.Add(m.SessionId);
+                acc[kind] = a;
+            }
+        }
+        var total = acc.Values.Sum(a => a.Kills);
+        return acc.Where(x => x.Value.Kills > 0 || x.Value.Knocks > 0 || x.Value.Seconds >= 60)
+            .OrderBy(x => x.Key.Length == 0).ThenByDescending(x => x.Value.Kills).ThenByDescending(x => x.Value.Seconds)
+            .Select(x => (object)new
+            {
+                name = x.Key.Length == 0 ? L.T("Sans esprit", "No sprite", "Sin espíritu", "Sem elemental") : Sprites.KindName(x.Key),
+                none = x.Key.Length == 0,
+                img = x.Key.Length == 0 ? null : Sprites.Image(x.Key, x.Value.Looks.OrderByDescending(l => l.Value).Select(l => l.Key).FirstOrDefault() ?? "A"),
+                kills = x.Value.Kills,
+                knocks = x.Value.Knocks,
+                share = total == 0 ? 0 : (int)Math.Round(100.0 * x.Value.Kills / total),
+                matches = x.Value.Matches.Count,
+                minutes = Math.Round(x.Value.Seconds / 60, 1),
+                perMin = x.Value.Seconds >= 60 ? Math.Round(x.Value.Kills / (x.Value.Seconds / 60), 2) : (double?)null,
+            }).ToList();
+    }
+
+    /// <summary>
+    /// The squad's eliminations ranking, per period (all, this month, this week): rows [name, you, matches together,
+    /// eliminations, per match, best match, knocks], over the matches whose teammates' figures are known (since 1.17).
+    /// </summary>
+    private static object Ranking(List<MatchRecord> all)
+    {
+        var you = all.Select(m => m.PlayerName).FirstOrDefault(n => !string.IsNullOrEmpty(n)) ?? L.T("toi", "you", "tú", "você");
+        var squadMatches = all.Where(m => Of(m) != null && m.TeamChests.Any(t => !t.IsBot && t.Kills != null)).ToList();
+        List<object[]> Rows(List<MatchRecord> list)
+        {
+            var rows = list.SelectMany(m => m.TeamChests.Where(t => !t.IsBot && t.Kills != null).Select(t => (m, t)))
+                .GroupBy(x => x.t.EpicId ?? x.t.Name)
+                .Select(g =>
+                {
+                    var byMatch = g.GroupBy(x => x.m.SessionId).Select(mg => (Kills: mg.Sum(x => x.t.Kills ?? 0), Knocks: mg.Sum(x => x.t.Knocks ?? 0))).ToList();
+                    return new object[]
+                    {
+                        g.OrderByDescending(x => Goals.When(x.m)).First().t.Name, 0, byMatch.Count, byMatch.Sum(x => x.Kills),
+                        Math.Round((double)byMatch.Sum(x => x.Kills) / byMatch.Count, 2), byMatch.Max(x => x.Kills), byMatch.Sum(x => x.Knocks),
+                    };
+                }).OrderByDescending(r => (int)r[2]).Take(60).ToList();
+            if (list.Count > 0)
+            {
+                rows.Add(new object[]
+                {
+                    you, 1, list.Count, list.Sum(m => Of(m)!.Value), Math.Round((double)list.Sum(m => Of(m)!.Value) / list.Count, 2),
+                    list.Max(m => Of(m)!.Value), list.Sum(m => m.Events?.Count(e => e.Kind == "knock") ?? 0),
+                });
+            }
+            return rows;
+        }
+        var weekStart = Goals.WeekStart(Goals.Today);
+        var monthStart = new DateTime(Goals.Today.Year, Goals.Today.Month, 1);
+        return new
+        {
+            all = Rows(squadMatches),
+            month = Rows(squadMatches.Where(m => Goals.When(m).Date >= monthStart).ToList()),
+            week = Rows(squadMatches.Where(m => Goals.When(m).Date >= weekStart).ToList()),
+            medals = new[] { Icons.Medal(1), Icons.Medal(2), Icons.Medal(3) },
         };
     }
 }

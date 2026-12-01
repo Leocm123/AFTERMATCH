@@ -283,7 +283,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly List<GrantEvent> _grants = new();
 
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
-    public const int CurrentVersion = 26; // 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
+    public const int CurrentVersion = 27; // 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
 
@@ -1106,6 +1106,8 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                     Kills = mate.Kills is uint k ? (int)k
                         : string.IsNullOrEmpty(mate.EpicId) ? null
                         : (replay.Eliminations ?? []).Count(e => !e.Knocked && !e.IsSelfElimination && string.Equals(e.Eliminator, mate.EpicId, StringComparison.OrdinalIgnoreCase)),
+                    Knocks = string.IsNullOrEmpty(mate.EpicId) ? null
+                        : (replay.Eliminations ?? []).Count(e => e.Knocked && !e.IsSelfElimination && string.Equals(e.Eliminator, mate.EpicId, StringComparison.OrdinalIgnoreCase)),
                 });
             }
         }
