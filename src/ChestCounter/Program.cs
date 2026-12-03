@@ -1042,6 +1042,17 @@ object BuildGuiState()
         autoClose = autoCloseAt != null,
         status = new { kind, text },
         total = L.N(view.TotalChests),
+        // The live mode (Kills tab): refreshed with the state, so that the ranking follows the match in progress.
+        streamLive = StreamLive.BoardOf(view, tracker.LiveMatch) is not { } board ? null : new
+        {
+            since = L.Shown(board.Since).Date == Goals.Today ? L.Clock(L.Shown(board.Since)) : L.DateTimeShort(L.Shown(board.Since)),
+            matches = board.Matches,
+            mine = board.MyKills,
+            squad = board.SquadKills,
+            rows = board.Rows.Select(r => new { name = r.Name, you = r.You, kills = r.Kills, knocks = r.Knocks, matches = r.Matches, best = r.Best }),
+            mvp = board.Mvp is { } mv ? new { name = mv.Name, kills = mv.Kills, you = mv.You } : null,
+            goals = board.Goals.Select(g => new { label = g.Label, text = g.Text, pct = g.Percent, done = g.Done }),
+        },
         manual = view.ManualAdjust,
         manualText = (view.ManualAdjust > 0 ? "+" : "") + L.N(view.ManualAdjust),
         // "Opened this week" is offered while a treasure week is running (its number).
@@ -1121,6 +1132,10 @@ object BuildGuiState()
             performanceRecommended = Performance.Recommended,
             dailyGoal = config.DailyGoal,
             weeklyGoal = config.WeeklyGoal,
+            killDailyGoal = config.KillDailyGoal,
+            killWeeklyGoal = config.KillWeeklyGoal,
+            liveKillGoal = config.LiveKillGoal,
+            liveSquadKillGoal = config.LiveSquadKillGoal,
             autoGoals = config.AutoGoals,
             suggestedDaily = Goals.SuggestedDaily(matches),
             suggestedWeekly = Goals.SuggestedWeekly(matches),
@@ -1233,6 +1248,17 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "dailyGoal": config.DailyGoal = Int(); config.ApplyGoals(); break;
         case "weeklyGoal": config.WeeklyGoal = Int(); config.ApplyGoals(); break;
         case "autoGoals": config.AutoGoals = Bool(); config.ApplyGoals(); break;
+        case "killDailyGoal": config.KillDailyGoal = Int(); config.ApplyGoals(); break;
+        case "killWeeklyGoal": config.KillWeeklyGoal = Int(); config.ApplyGoals(); break;
+        case "liveKillGoal": config.LiveKillGoal = Int(); config.ApplyGoals(); break;
+        case "liveSquadKillGoal": config.LiveSquadKillGoal = Int(); config.ApplyGoals(); break;
+        // The live mode: from now on (a match already in progress counts with it, from its start), or off.
+        case "liveStart":
+            config.LiveSinceUtc = tracker.IsLive && tracker.LiveMatch?.MatchStartUtc is DateTime matchStart ? matchStart : DateTime.UtcNow;
+            config.ApplyGoals();
+            break;
+        case "liveStop": config.LiveSinceUtc = null; config.ApplyGoals(); break;
+        case "copyLivePath": CopyToClipboard(Path.GetFullPath(store.LivePagePath)); settingsChanged = false; break;
         case "discordWebhook":
             if (Str().Trim() is var url && (url.Length == 0 || DiscordNotify.IsValid(url)))
             {
@@ -1394,8 +1420,10 @@ static void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord
 {
     ReportWriter.OverlayStyle = config.OverlayStyle;
     OverlayModel.Content = config.OverlayContent;
-    var view = OverlayModel.Build(Profiles.View(d, config), live, inProgress, config.ShowSquadTotal);
+    var profileView = Profiles.View(d, config);
+    var view = OverlayModel.Build(profileView, live, inProgress, config.ShowSquadTotal);
     ReportWriter.WriteOverlay(store, view);
+    ReportWriter.WriteLivePage(store, StreamLive.BoardOf(profileView, live));
     if (OperatingSystem.IsWindows() && NativeOverlay.IsRunning)
     {
         NativeOverlay.Update(view);

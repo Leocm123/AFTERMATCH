@@ -1,8 +1,10 @@
 namespace ChestCounter;
 
 /// <summary>
-/// The player's eliminations: counted from the replay's own figure (the match stats, the same as the game's) or, when
-/// it is missing (the player did not record the replay, a match in progress), from the elimination events. The Kills
+/// The player's eliminations: the replay's end-of-match stats (the game's end screen), else the player's score as the
+/// server keeps it (sent for every player of the match, whatever the distance), else the elimination events. The
+/// teammates' come from their score the same way. The details (distance, place, sprite...) come from the events, whose
+/// credit can differ by one now and then from the score (who finished a knocked player). The Kills
 /// tab, the map's "Eliminations" layer and the overlay's kill figures all come from here.
 /// </summary>
 public static class Kills
@@ -10,8 +12,11 @@ public static class Kills
     /// <summary>Eliminations in a match, or null when the replay does not tell (matches analyzed before version 1.15 without stats).</summary>
     public static int? Of(MatchRecord m) => m.Eliminations ?? (m.Events != null ? m.Events.Count(e => e.Kind == "elim") : null);
 
-    /// <summary>Eliminations of a match in progress (its stats only come at the end).</summary>
-    public static int Live(MatchRecord? live) => live?.Events?.Count(e => e.Kind == "elim") ?? 0;
+    /// <summary>
+    /// Eliminations of a match in progress: the player's score as the server keeps it (the end-of-match stats only
+    /// come at the end), else the elimination events.
+    /// </summary>
+    public static int Live(MatchRecord? live) => live?.Eliminations ?? live?.Events?.Count(e => e.Kind == "elim") ?? 0;
 
     public static int Total(IEnumerable<MatchRecord> matches) => matches.Sum(m => Of(m) ?? 0);
 

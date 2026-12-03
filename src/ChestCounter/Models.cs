@@ -234,6 +234,15 @@ public sealed class Config
     /// <summary>Goals suggested by the counter from the recent days and weeks (the numbers above are used while there is no history).</summary>
     public bool AutoGoals { get; set; }
 
+    /// <summary>Elimination goals (0 = none): per day, per week, during the live, and the squad's during the live (see <see cref="KillGoals"/>).</summary>
+    public int KillDailyGoal { get; set; }
+    public int KillWeeklyGoal { get; set; }
+    public int LiveKillGoal { get; set; }
+    public int LiveSquadKillGoal { get; set; }
+
+    /// <summary>When the live (stream) started; null = no live going on (see <see cref="StreamLive"/>).</summary>
+    public DateTime? LiveSinceUtc { get; set; }
+
     /// <summary>Discord webhook the summaries are posted to (null = off), and "match" or "treasure" (see <see cref="DiscordNotify"/>).</summary>
     public string? DiscordWebhook { get; set; }
     public string DiscordMode { get; set; } = "match";
@@ -246,6 +255,15 @@ public sealed class Config
         Goals.Daily = DailyGoal;
         Goals.Weekly = WeeklyGoal;
         Goals.Auto = AutoGoals;
+        KillDailyGoal = Math.Clamp(KillDailyGoal, 0, 100_000);
+        KillWeeklyGoal = Math.Clamp(KillWeeklyGoal, 0, 1_000_000);
+        LiveKillGoal = Math.Clamp(LiveKillGoal, 0, 100_000);
+        LiveSquadKillGoal = Math.Clamp(LiveSquadKillGoal, 0, 100_000);
+        KillGoals.Daily = KillDailyGoal;
+        KillGoals.Weekly = KillWeeklyGoal;
+        KillGoals.Live = LiveKillGoal;
+        KillGoals.LiveSquad = LiveSquadKillGoal;
+        StreamLive.Since = LiveSinceUtc;
     }
 
     /// <summary>Selected profile (Epic id or name of the account the player plays on); null = most recent one.</summary>
@@ -424,6 +442,8 @@ public sealed class Store
     public string DataPath => Path.Combine(Folder, "data.json");
     public string ReportPath => Path.Combine(Folder, "report.html");
     public string OverlayPath => Path.Combine(Folder, "overlay.html");
+    /// <summary>The live's OBS page: the squad's eliminations, the viewers' ranking and the last match's MVP.</summary>
+    public string LivePagePath => Path.Combine(Folder, "live.html");
     public string CsvPath => Path.Combine(Folder, "matches.csv");
     public string ErrorLogPath => Path.Combine(Folder, "errors.log");
 

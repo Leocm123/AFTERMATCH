@@ -42,13 +42,14 @@ public static class Goals
         return (d > 0 ? d : Daily, w > 0 ? w : Weekly);
     }
 
-    public sealed record Progress(string Label, int Value, int Target)
+    /// <param name="ShortLabel">The label of the overlay's goal bars when it is not "Day" / "Week" (eliminations goals).</param>
+    public sealed record Progress(string Label, int Value, int Target, string? ShortLabel = null)
     {
         public bool Done => Value >= Target;
         public string Text => $"{L.N(Value)}/{L.N(Target)}{(Done ? " ✓" : "")}";
         public int Percent => Target <= 0 ? 0 : Math.Min(100, (int)Math.Round(100.0 * Value / Target));
         /// <summary>"Day" / "Week": the label of the overlay's goal bars.</summary>
-        public string Short => Label == DailyLabel ? L.T("Jour", "Day", "Día", "Dia") : L.T("Semaine", "Week", "Semana", "Semana");
+        public string Short => ShortLabel ?? (Label == DailyLabel ? L.T("Jour", "Day", "Día", "Dia") : L.T("Semaine", "Week", "Semana", "Semana"));
         /// <summary>"44/30", without the check mark (the overlay's bars show a goal reached in green).</summary>
         public string Numbers => $"{L.N(Value)}/{L.N(Target)}";
     }

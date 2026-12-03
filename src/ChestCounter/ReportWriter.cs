@@ -1339,6 +1339,70 @@ public static class ReportWriter
         }
     }
 
+    /// <summary>
+    /// The live's OBS page ("Browser" source, local file, transparent): the squad's eliminations since the live
+    /// started, its goals, the last match's MVP and the ranking of everybody who played in it (top 8). Refreshes
+    /// itself every 5 seconds; without a live, a short line says so.
+    /// </summary>
+    public static void WriteLivePage(Store store, StreamLive.Board? board)
+    {
+        if (Performance.On)
+        {
+            return;
+        }
+        try
+        {
+            WriteAtomic(store.LivePagePath, LivePage(board));
+        }
+        catch
+        {
+            // a convenience: never stop the tracker for it
+        }
+    }
+
+    private static string LivePage(StreamLive.Board? b)
+    {
+        var accent = Hex(Themes.Current.Accent);
+        string body;
+        if (b == null)
+        {
+            body = $"<div class=\"off\">{H(L.T("Pas de live en cours : lance-le dans l'onglet Éliminations.", "No live going on: start it in the Eliminations tab.", "Ningún directo en curso: inícialo en la pestaña Eliminaciones.", "Nenhuma live em andamento: comece na aba Abates."))}</div>";
+        }
+        else
+        {
+            var rows = string.Concat(b.Rows.Take(8).Select((r, i) =>
+                $"<tr{(r.You ? " class=\"me\"" : "")}><td class=\"n\">{i + 1}</td><td class=\"nm\">{H(r.Name)}</td><td class=\"k\">{L.N(r.Kills)}</td><td class=\"m\">{L.N(r.Matches)}</td></tr>"));
+            var goals = string.Concat(b.Goals.Select(g =>
+                $"<div class=\"g\"><div class=\"gh\"><span>{H(g.Label)}</span><b{(g.Done ? " class=\"ok\"" : "")}>{H(g.Numbers)}</b></div><div class=\"tr\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></div></div>"));
+            var mvp = b.Mvp is { } m ? $"<div class=\"mvp\"><span>MVP</span><b>{H(m.Name)}</b><em>{H(L.Count(m.Kills, "élimination", "elimination", "eliminación", "abate"))}</em></div>" : "";
+            body = $"""
+                <div class="top"><div><b>{L.N(b.SquadKills)}</b><span>{H(L.T("éliminations de l'équipe", "squad eliminations", "eliminaciones del equipo", "abates do squad"))}</span></div><div><b>{L.N(b.MyKills)}</b><span>{H(L.T("les tiennes", "yours", "tuyas", "seus"))}</span></div><div><b>{L.N(b.Matches)}</b><span>{H(L.T("parties", "matches", "partidas", "partidas"))}</span></div></div>
+                {goals}{mvp}
+                <table><thead><tr><th>#</th><th>{H(L.T("Joueur", "Player", "Jugador", "Jogador"))}</th><th class="k">{H(L.T("Élim.", "Elims", "Elim.", "Abates"))}</th><th class="m">{H(L.T("Parties", "Matches", "Partidas", "Partidas"))}</th></tr></thead><tbody>{rows}</tbody></table>
+                """;
+        }
+        return $$"""
+            <!doctype html><html lang="{{L.Code}}"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">
+            <title>{{L.T("Live : classement", "Live ranking", "Directo: clasificación", "Ranking da live")}}</title>
+            <style>
+            html,body{margin:0;background:transparent}
+            body{padding:8px;display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;color:#fff}
+            .p{width:300px;padding:12px 14px 12px;border-radius:10px;background:rgba(14,20,34,.8);border:1px solid rgba(68,86,120,.6)}
+            .h{font:700 13px "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:{{accent}};margin-bottom:8px}
+            .top{display:flex;gap:16px}.top div{display:flex;flex-direction:column}.top b{font:700 30px Bahnschrift,"Segoe UI",sans-serif;line-height:1}.top div:first-child b{color:{{accent}}}
+            .top span{font-size:11.5px;color:#b9c4d6}
+            .g{margin-top:9px}.gh{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}.gh b{font:700 14px Bahnschrift,"Segoe UI",sans-serif}.gh b.ok{color:#3fdc8a}
+            .tr{position:relative;height:6px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:4px;overflow:hidden}.tr b{position:absolute;inset:0 auto 0 0;background:{{accent}}}.tr b.done{background:#3fdc8a}
+            .mvp{display:flex;align-items:baseline;gap:8px;margin-top:10px;padding:7px 10px;border-radius:7px;background:rgba(255,255,255,.07)}
+            .mvp span{font:700 12px Bahnschrift,"Segoe UI",sans-serif;color:#14161f;background:{{accent}};padding:1px 6px;border-radius:4px}.mvp b{font-size:14px}.mvp em{margin-left:auto;font-style:normal;color:#b9c4d6;font-size:12.5px}
+            table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#b9c4d6;text-align:left;padding:3px 4px}
+            td{padding:4px;border-top:1px solid rgba(255,255,255,.1)}.n{width:18px;color:#b9c4d6}.nm{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+            .k,.m{text-align:right}td.k{font:700 15px Bahnschrift,"Segoe UI",sans-serif}td.m{color:#b9c4d6}tr.me td{color:{{accent}}}
+            .off{font-size:13px;color:#b9c4d6}
+            </style></head><body><div class="p"><div class="h">{{H(L.T("Live", "Live", "Directo", "Live"))}}</div>{{body}}</div></body></html>
+            """;
+    }
+
     public static string Overlay(OverlayView v) => OverlayStyle switch { "classic" => OverlayPanel(v), "clean" => OverlayClean(v, stacked: false), "stack" => OverlayClean(v, stacked: true), _ => OverlayHud(v, icons: false) };
 
     /// <summary>The clean look as a web page, for OBS: outlined figures, no goals, no background; on one line or stacked.</summary>

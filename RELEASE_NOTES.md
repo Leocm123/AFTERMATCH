@@ -2,6 +2,13 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.20.0**
+- **Modo live** (aba Abates), para quem joga com quem assiste: clique em **Começar live** e o contador acompanha os seus abates, os do squad, o **ranking da live** (todo mundo que jogou com você e quantos abates fez) e o **MVP da última partida**. Tudo isso também numa **página para o OBS** (botão "Página para o OBS" copia o caminho)
+- **Metas de abates** (Configurações → Metas): por dia, por semana, seus abates na live e abates do squad na live, com barras no overlay (modos Abates e Baús + abates) e na página do OBS
+- Com a live ligada, o overlay de abates mostra "Live" e "Squad" no lugar da sessão
+- Abates contados sempre pelo **placar oficial** de cada jogador (o mesmo da tela de fim de partida), que o replay guarda para todos, a qualquer distância. Durante a partida, os seus abates ao vivo também passam a vir desse placar
+- **Missões com abates**: toda semana, uma das três missões é de abates (com o seu elemental, a mais de 50 m, antes do primeiro baú, numa partida, de veículo ou com o squad todo pontuando)
+
 **Novidades da 1.19.0**
 - **Abates da temporada pela aba Carreira**: no lápis do bloco Abates, digite o total de abates da temporada que o Fortnite mostra na aba Carreira. O contador soma a ele cada partida que contar depois, e esse total aparece na aba Abates e no overlay. Médias, K/D, elementais e o resto continuam usando só os seus replays. Na temporada seguinte, o número antigo deixa de valer
 

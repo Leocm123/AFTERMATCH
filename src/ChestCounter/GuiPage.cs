@@ -246,6 +246,28 @@ public static class GuiPage
         ["kiAfter"] = L.T("Après", "After it", "Después", "Depois dele"),
         ["kiVehicles"] = L.T("Depuis un véhicule", "From a vehicle", "Desde un vehículo", "De dentro de um veículo"),
         ["kiNoVehicle"] = L.T("Aucune pour l'instant.", "None yet.", "Ninguna por ahora.", "Nenhum ainda."),
+        ["kgDaily"] = L.T("Éliminations par jour", "Eliminations per day", "Eliminaciones por día", "Abates por dia"),
+        ["kgWeekly"] = L.T("Éliminations par semaine", "Eliminations per week", "Eliminaciones por semana", "Abates por semana"),
+        ["kgLive"] = L.T("Tes éliminations pendant le live", "Your eliminations during the live", "Tus eliminaciones en el directo", "Seus abates na live"),
+        ["kgLiveHelp"] = L.T("Comptées depuis « Lancer le live » (onglet Éliminations).", "Counted from \"Start the live\" (Eliminations tab).", "Contadas desde «Iniciar directo» (pestaña Eliminaciones).", "Contados desde \"Começar live\" (aba Abates)."),
+        ["kgSquad"] = L.T("Éliminations de l'équipe pendant le live", "Squad eliminations during the live", "Eliminaciones del equipo en el directo", "Abates do squad na live"),
+        ["kgSquadHelp"] = L.T("Les tiennes et celles de tes coéquipiers, toutes parties du live.", "Yours and your teammates', every match of the live.", "Las tuyas y las de tus compañeros, todas las partidas del directo.", "Os seus e os dos seus colegas, em todas as partidas da live."),
+        ["lvTitle"] = L.T("Mode live", "Live mode", "Modo directo", "Modo live"),
+        ["lvHelp"] = L.T("Pour jouer avec tes viewers : à partir du lancement, le compteur suit tes éliminations, celles de l'équipe et le classement de tous ceux qui jouent avec toi, aussi sur une page pour OBS.",
+            "To play with your viewers: from the start, the counter follows your eliminations, the squad's and the ranking of everybody who plays with you, also on a page for OBS.",
+            "Para jugar con tus espectadores: desde el inicio, el contador sigue tus eliminaciones, las del equipo y la clasificación de todos los que juegan contigo, también en una página para OBS.",
+            "Para jogar com quem assiste: a partir do início, o contador acompanha os seus abates, os do squad e o ranking de todo mundo que joga com você, também numa página para o OBS."),
+        ["lvStart"] = L.T("Lancer le live", "Start the live", "Iniciar directo", "Começar live"),
+        ["lvStop"] = L.T("Terminer le live", "End the live", "Terminar directo", "Encerrar live"),
+        ["lvSince"] = L.T("En cours depuis {0} · {1} parties", "Going on since {0} · {1} matches", "En curso desde las {0} · {1} partidas", "Rolando desde {0} · {1} partidas"),
+        ["lvSquad"] = L.T("Éliminations de l'équipe", "Squad eliminations", "Eliminaciones del equipo", "Abates do squad"),
+        ["lvMine"] = L.T("Les tiennes", "Yours", "Tuyas", "Seus"),
+        ["lvMvp"] = L.T("MVP de la dernière partie", "MVP of the last match", "MVP de la última partida", "MVP da última partida"),
+        ["lvRank"] = L.T("Classement du live", "Live ranking", "Clasificación del directo", "Ranking da live"),
+        ["lvEmpty"] = L.T("Personne pour l'instant : le classement se remplit à la fin de chaque partie.", "Nobody yet: the ranking fills in at the end of each match.", "Nadie por ahora: la clasificación se llena al final de cada partida.", "Ninguém ainda: o ranking enche ao fim de cada partida."),
+        ["lvObs"] = L.T("Page pour OBS", "Page for OBS", "Página para OBS", "Página para o OBS"),
+        ["lvObsHelp"] = L.T("Source « Navigateur » d'OBS, fichier local : copie le chemin et colle-le.", "An OBS \"Browser\" source, local file: copy the path and paste it.", "Fuente «Navegador» de OBS, archivo local: copia la ruta y pégala.", "Fonte \"Navegador\" do OBS, arquivo local: copie o caminho e cole."),
+        ["lvCopy"] = L.T("Copier le chemin", "Copy the path", "Copiar la ruta", "Copiar o caminho"),
         ["kiGameT"] = L.T("Éliminations de la saison", "Season eliminations", "Eliminaciones de la temporada", "Abates da temporada"),
         ["kiGameSub"] = L.T("selon l'onglet Carrière · {0} comptées dans tes replays", "from the Career tab · {0} counted in your replays", "según la pestaña Carrera · {0} contadas en tus replays", "pela aba Carreira · {0} contados nos seus replays"),
         ["kiGameEdit"] = L.T("Éliminations de la saison (onglet Carrière)", "Season eliminations (Career tab)", "Eliminaciones de la temporada (pestaña Carrera)", "Abates da temporada (aba Carreira)"),
@@ -502,6 +524,14 @@ public static class GuiPage
         .spintro{margin:0 0 14px;color:var(--muted);font-size:13.5px}
         .kpis.kikpis{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.kpis.kikpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .kikpis .kpi .k span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .lvcard{padding:16px 18px;margin-bottom:16px}.lvcard.off{display:flex;gap:14px;align-items:center}.lvcard.off p{margin:3px 0 0;color:var(--smuted);font-size:13px}.lvcard.off>div{flex:1}
+        .lvi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);flex:none}.lvi .ic{width:20px;height:20px}
+        .lvhead{display:flex;align-items:center;gap:10px}.lvhead>span:nth-child(3){flex:1}.lvs{font-size:12.5px;color:var(--smuted)}
+        .lvdot{width:12px;height:12px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 4px color-mix(in srgb,#ff3b30 25%,transparent);flex:none;animation:lvp 1.6s infinite}@keyframes lvp{50%{opacity:.45}}
+        .lvnums{display:flex;gap:28px;align-items:flex-end;margin-top:14px;flex-wrap:wrap}.lvnums>div{display:flex;flex-direction:column}.lvnums b{font-size:40px;line-height:1}.lvnums b.acc{color:var(--accent)}.lvnums span{font-size:12px;color:var(--smuted)}
+        .lvmvp{margin-left:auto;padding:8px 12px;border-radius:10px;background:var(--strack)}.lvmvp b{font-size:16px !important;line-height:1.3 !important}.lvmvp .tag{align-self:flex-start;font-size:11px;font-weight:800;color:#14161f;background:var(--accent);padding:1px 6px;border-radius:4px}
+        .lvgoals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:14px}.lvg>div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.lvg b.ok{color:var(--team)}.lvg .spk{display:block;height:8px}
+        .lvrt{margin:16px 0 4px;font-size:14px}
         .kitot{position:relative}.kiedit{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--smuted);cursor:pointer;display:grid;place-items:center}.kiedit:hover{background:var(--strack);color:var(--sink)}.kitot .k{padding-right:30px}
         .kig .spkl{padding-left:0;margin-left:0}.kirank .kim .spk{display:block}
         .kisec{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:17px}.kisec .ic{width:20px;height:20px;color:var(--accent)}.kisec small{font-size:12.5px;font-weight:400;color:var(--muted)}
@@ -894,7 +924,7 @@ public static class GuiPage
         function kills(T){
           const key=S.reportStamp+'|'+S.lang;
           if(kdKey!==key&&!kdLoading)loadKills(key);
-          let h=header(T,'');
+          let h=header(T,'')+liveCard(T);
           if(!KD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
           if(!KD.matches)return h+`<div class="card spempty">${IC.crosshair}<div><b>${esc(T.kiEmptyT)}</b><p>${esc(T.kiEmpty)}</p></div></div>`;
           const n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':Number(v).toLocaleString(S.locale,{maximumFractionDigits:2});
@@ -933,6 +963,18 @@ public static class GuiPage
           }
           h+=group(T.kiWeeks,'',KD.weeks.map(x=>[x.label,x.kills,n(x.kills)]));
           return h+'</div>';
+        }
+        // The live mode (streamers playing with their viewers): off, a button to start it; on, the squad's and the
+        // player's eliminations since it started, the live goals, the last match's MVP, the ranking and the OBS page.
+        function liveCard(T){
+          const L=S.streamLive,n=v=>Number(v).toLocaleString(S.locale);
+          if(!L)return `<div class="card lvcard off"><span class="lvi">${IC.play}</span><div><b>${esc(T.lvTitle)}</b><p>${esc(T.lvHelp)}</p></div><button class="b main" onclick="api('liveStart')">${esc(T.lvStart)}</button></div>`;
+          const goals=L.goals.map(g=>`<div class="lvg"><div><span>${esc(g.label)}</span><b class="num${g.done?' ok':''}">${esc(g.text)}</b></div><span class="spk"><i style="width:${g.pct}%${g.done?';background:var(--team)':''}"></i></span></div>`).join('');
+          const rows=L.rows.map((r,i)=>`<tr${r.you?' class="me"':''}><td class="num">${i+1}</td><td>${r.you?`<b>${esc(r.name)}</b> (${esc(T.kiYou)})`:esc(r.name)}</td><td class="num r on">${n(r.kills)}</td><td class="num r">${n(r.best)}</td><td class="num r">${n(r.matches)}</td></tr>`).join('');
+          return `<div class="card lvcard on"><div class="lvhead"><span class="lvdot"></span><div><b>${esc(T.lvTitle)}</b><div class="lvs">${esc(fmt(T.lvSince,L.since,n(L.matches)))}</div></div><span></span><button class="b" onclick="api('copyLivePath')" title="${esc(T.lvObsHelp)}">${IC.layers}${esc(T.lvObs)}</button><button class="b" onclick="api('liveStop')">${esc(T.lvStop)}</button></div>
+            <div class="lvnums"><div><b class="num acc">${n(L.squad)}</b><span>${esc(T.lvSquad)}</span></div><div><b class="num">${n(L.mine)}</b><span>${esc(T.lvMine)}</span></div>${L.mvp?`<div class="lvmvp"><span class="tag">MVP</span><b>${esc(L.mvp.name)}</b><span>${esc(T.lvMvp)} · ${n(L.mvp.kills)}</span></div>`:''}</div>
+            ${goals?`<div class="lvgoals">${goals}</div>`:''}
+            <h4 class="lvrt">${esc(T.lvRank)}</h4>${L.rows.length?`<div class="kirank" style="padding:0"><table><thead><tr><th>#</th><th>${esc(T.kiRankPlayer)}</th><th class="r on">${esc(T.kiTotal)}</th><th class="r">${esc(T.kiRankBest)}</th><th class="r">${esc(T.kiRankTogether)}</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="note">${esc(T.lvEmpty)}</p>`}</div>`;
         }
         // The Career tab's season eliminations: typed in a dialog, removed by saving it empty.
         function openSeasonKills(){
@@ -1187,7 +1229,10 @@ public static class GuiPage
             +`<div class="row"><div style="flex:1"><div class="t">${esc(T.demos)}</div>${s.demosExists?'':`<div class="h">${esc(T.demosMissing)}</div>`}<div class="actions" style="margin-top:6px"><input type="text" id="demos" value="${esc(s.demos)}" style="flex:1;min-width:0"><button class="b" onclick="api('demosFolder',$('#demos').value)">${esc(T.save)}</button></div></div></div>`);
           const sugg=s.suggestedDaily||s.suggestedWeekly?fmt(T.autoGoalsNow,s.suggestedDaily||'—',s.suggestedWeekly||'—'):T.autoGoalsNone;
           const goals=scard('target',esc(T.goals),esc(T.goalsHelp),row(esc(T.autoGoals),esc(T.autoGoalsHelp)+(s.autoGoals?'<br><b>'+esc(sugg)+'</b>':''),sw('autog',s.autoGoals,'autoGoals'))+row(esc(s.autoGoals?T.goalDailyFallback:T.goalDaily),'',`<div class="actions"><input type="number" id="gday" min="0" step="1" value="${s.dailyGoal||''}" placeholder="0" style="width:100px"><button class="b" onclick="api('dailyGoal',$('#gday').value||'0')">${esc(T.save)}</button></div>`)
-            +row(esc(T.goalWeekly),'',`<div class="actions"><input type="number" id="gweek" min="0" step="1" value="${s.weeklyGoal||''}" placeholder="0" style="width:100px"><button class="b" onclick="api('weeklyGoal',$('#gweek').value||'0')">${esc(T.save)}</button></div>`));
+            +row(esc(T.goalWeekly),'',`<div class="actions"><input type="number" id="gweek" min="0" step="1" value="${s.weeklyGoal||''}" placeholder="0" style="width:100px"><button class="b" onclick="api('weeklyGoal',$('#gweek').value||'0')">${esc(T.save)}</button></div>`)
+            // Eliminations goals: per day, per week, and during the live (the player's and the squad's).
+            +[['killDailyGoal','gkd',s.killDailyGoal,T.kgDaily,''],['killWeeklyGoal','gkw',s.killWeeklyGoal,T.kgWeekly,''],['liveKillGoal','gkl',s.liveKillGoal,T.kgLive,T.kgLiveHelp],['liveSquadKillGoal','gks',s.liveSquadKillGoal,T.kgSquad,T.kgSquadHelp]]
+              .map(([act,id,v,label,help])=>row(esc(label),esc(help),`<div class="actions"><input type="number" id="${id}" min="0" step="1" value="${v||''}" placeholder="0" style="width:100px"><button class="b" onclick="api('${act}',$('#${id}').value||'0')">${esc(T.save)}</button></div>`)).join(''));
           const discord=scard('chat','Discord',esc(T.discordHelp),`<div class="row"><div style="flex:1"><div class="t">${esc(T.discordUrl)}</div><div class="actions" style="margin-top:6px"><input type="text" id="dhook" value="${esc(s.discordWebhook)}" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:0"><button class="b" onclick="saveDiscord()">${esc(T.save)}</button><button class="b" onclick="testDiscord()">${esc(T.discordTest)}</button></div>${discordMsg?`<div class="h" style="margin-top:6px">${esc(discordMsg)}</div>`:''}</div></div>`
             +row(esc(T.discordMode),'',sel('discordMode',s.discordMode,[['match',T.discordAll],['treasure',T.discordNotable]])));
           return header(T,'')+`<div class="cards">${look}${perf}${time}${win}${replays}${goals}${discord}</div>`;

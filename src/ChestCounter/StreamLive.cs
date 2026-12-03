@@ -1,0 +1,154 @@
+namespace ChestCounter;
+
+/// <summary>
+/// Elimination goals (Settings): per day, per week, during the live, and the squad's during the live. Shown on the
+/// overlay (eliminations, or chests + eliminations) and in the Kills tab.
+/// </summary>
+public static class KillGoals
+{
+    public static int Daily { get; set; }
+    public static int Weekly { get; set; }
+    public static int Live { get; set; }
+    public static int LiveSquad { get; set; }
+
+    public static string DailyLabel => L.T("Éliminations du jour", "Eliminations today", "Eliminaciones del día", "Abates do dia");
+    public static string WeeklyLabel => L.T("Éliminations de la semaine", "Eliminations this week", "Eliminaciones de la semana", "Abates da semana");
+    public static string LiveLabel => L.T("Éliminations du live", "Live eliminations", "Eliminaciones del directo", "Abates na live");
+    public static string LiveSquadLabel => L.T("Équipe pendant le live", "Squad during the live", "Equipo en el directo", "Squad na live");
+
+    /// <param name="live">The match in progress (its eliminations count at once).</param>
+    public static List<Goals.Progress> Of(IReadOnlyList<MatchRecord> matches, MatchRecord? live)
+    {
+        var list = new List<Goals.Progress>();
+        var liveKills = Kills.Live(live);
+        if (Daily > 0)
+        {
+            list.Add(new(DailyLabel, Kills.Total(matches.Where(m => Goals.When(m).Date == Goals.Today)) + liveKills, Daily, L.T("Jour", "Day", "Día", "Dia")));
+        }
+        if (Weekly > 0)
+        {
+            var from = Goals.WeekStart(Goals.Today);
+            list.Add(new(WeeklyLabel, Kills.Total(matches.Where(m => Goals.When(m).Date >= from)) + liveKills, Weekly, L.T("Semaine", "Week", "Semana", "Semana")));
+        }
+        if (StreamLive.On && Live > 0)
+        {
+            list.Add(new(LiveLabel, StreamLive.MyKills(matches, live), Live, "Live"));
+        }
+        if (StreamLive.On && LiveSquad > 0)
+        {
+            list.Add(new(LiveSquadLabel, StreamLive.SquadKills(matches, live), LiveSquad, "Squad"));
+        }
+        return list;
+    }
+}
+
+/// <summary>
+/// The live mode, for streamers who play with their viewers: from "Start the live" on, the player's and the squad's
+/// eliminations, the viewers' ranking (everybody who played with the streamer since) and the MVP of the last match.
+/// </summary>
+public static class StreamLive
+{
+    /// <summary>When the live started (UTC); null = no live.</summary>
+    public static DateTime? Since { get; set; }
+
+    public static bool On => Since != null;
+
+    public static bool InLive(MatchRecord m) => Since is { } s && (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= s;
+
+    /// <summary>The live's finished matches.</summary>
+    public static List<MatchRecord> Matches(IEnumerable<MatchRecord> matches) => matches.Where(InLive).ToList();
+
+    /// <summary>The squad's eliminations in a match: the player's and every teammate's.</summary>
+    private static int Squad(MatchRecord m, bool inProgress) =>
+        (inProgress ? Kills.Live(m) : Kills.Of(m) ?? 0) + m.TeamChests.Sum(t => t.Kills ?? 0);
+
+    public static int MyKills(IEnumerable<MatchRecord> matches, MatchRecord? live) =>
+        On ? Kills.Total(Matches(matches)) + Kills.Live(live) : 0;
+
+    public static int SquadKills(IEnumerable<MatchRecord> matches, MatchRecord? live) =>
+        On ? Matches(matches).Sum(m => Squad(m, false)) + (live != null ? Squad(live, true) : 0) : 0;
+
+    /// <summary>
+    /// Everything the live shows (Kills tab, OBS page): its start, the player's and the squad's eliminations, the
+    /// ranking of everybody who played in it, and the MVP of its last finished match. Null when no live is going on.
+    /// </summary>
+    public static Board? BoardOf(TrackerData d, MatchRecord? live)
+    {
+        if (!On)
+        {
+            return null;
+        }
+        var you = d.Matches.Select(m => m.PlayerName).FirstOrDefault(n => !string.IsNullOrEmpty(n)) ?? L.T("toi", "you", "tú", "você");
+        var matches = Matches(d.Matches).OrderBy(Goals.When).ToList();
+        var rows = new Dictionary<string, BoardRow>();
+        void Add(string key, string name, bool isYou, int kills, int knocks)
+        {
+            if (!rows.TryGetValue(key, out var r))
+            {
+                rows[key] = r = new BoardRow { Name = name, You = isYou };
+            }
+            r.Name = name;
+            r.Kills += kills;
+            r.Knocks += knocks;
+            r.Matches++;
+            r.Best = Math.Max(r.Best, kills);
+        }
+        void AddMatch(MatchRecord m, bool inProgress)
+        {
+            Add("", you, true, inProgress ? Kills.Live(m) : Kills.Of(m) ?? 0, m.Events?.Count(e => e.Kind == "knock") ?? 0);
+            foreach (var t in m.TeamChests.Where(t => !t.IsBot))
+            {
+                Add(t.EpicId ?? t.Name, t.Name, false, t.Kills ?? 0, t.Knocks ?? 0);
+            }
+        }
+        matches.ForEach(m => AddMatch(m, false));
+        if (live != null)
+        {
+            AddMatch(live, true);
+        }
+
+        // The MVP of the last finished match: who of the squad eliminated the most (the player first on a tie).
+        BoardRow? mvp = null;
+        if (matches.LastOrDefault() is { } last)
+        {
+            var squad = new List<(string Name, int Kills)> { (you, Kills.Of(last) ?? 0) };
+            squad.AddRange(last.TeamChests.Where(t => !t.IsBot).Select(t => (t.Name, t.Kills ?? 0)));
+            var top = squad.OrderByDescending(x => x.Kills).First();
+            if (top.Kills > 0)
+            {
+                mvp = new BoardRow { Name = top.Name, Kills = top.Kills, You = top.Name == you };
+            }
+        }
+        return new Board
+        {
+            Since = Since!.Value,
+            Matches = matches.Count + (live != null ? 1 : 0),
+            MyKills = MyKills(d.Matches, live),
+            SquadKills = SquadKills(d.Matches, live),
+            Rows = rows.Values.OrderByDescending(r => r.Kills).ThenByDescending(r => r.You).ThenBy(r => r.Name).ToList(),
+            Mvp = mvp,
+            Goals = KillGoals.Of(d.Matches, live).Where(g => g.Label == KillGoals.LiveLabel || g.Label == KillGoals.LiveSquadLabel).ToList(),
+        };
+    }
+
+    public sealed class BoardRow
+    {
+        public string Name { get; set; } = "";
+        public bool You { get; set; }
+        public int Kills { get; set; }
+        public int Knocks { get; set; }
+        public int Matches { get; set; }
+        public int Best { get; set; }
+    }
+
+    public sealed class Board
+    {
+        public DateTime Since { get; set; }
+        public int Matches { get; set; }
+        public int MyKills { get; set; }
+        public int SquadKills { get; set; }
+        public List<BoardRow> Rows { get; set; } = new();
+        public BoardRow? Mvp { get; set; }
+        public List<Goals.Progress> Goals { get; set; } = new();
+    }
+}

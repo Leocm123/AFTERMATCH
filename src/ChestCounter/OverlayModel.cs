@@ -50,19 +50,37 @@ public static class OverlayModel
         var facts = new List<OverlayRow>
         {
             new(L.T("Dernière", "Last", "Última", "Última"), view.Last == null ? "—" : $"{view.Last} · {(lastKills is int lk ? L.N(lk) : "—")}"),
-            new(L.T("Session", "Session", "Sesión", "Sessão"), $"{view.Session} · {L.N(sessionKills)}"),
         };
-        if (view.Squad != null)
+        if (StreamLive.On)
         {
-            facts.Add(new(SquadLabel, view.Squad));
+            // During a live: its chests and eliminations, and the squad's eliminations.
+            var liveMatches = StreamLive.Matches(d.Matches);
+            facts.Add(new(LiveLabel, $"{L.N(liveMatches.Sum(m => m.ChestsOpened) + (live?.ChestsOpened ?? 0))} · {L.N(StreamLive.MyKills(d.Matches, live))}"));
+            facts.Add(new(LiveSquadLabel, L.N(StreamLive.SquadKills(d.Matches, live))));
+        }
+        else
+        {
+            facts.Add(new(L.T("Session", "Session", "Sesión", "Sessão"), $"{view.Session} · {L.N(sessionKills)}"));
+            if (view.Squad != null)
+            {
+                facts.Add(new(SquadLabel, view.Squad));
+            }
         }
         facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), view.Treasures, Treasure: true));
-        return view with { Facts = facts, KillsTotal = L.N(Kills.Shown(d, liveKills)) };
+        // The goals of both: chests, then eliminations.
+        var goals = (view.Goals ?? []).Concat(KillGoals.Of(d.Matches, live)).ToList();
+        return view with { Facts = facts, KillsTotal = L.N(Kills.Shown(d, liveKills)), Goals = goals };
     }
+
+    /// <summary>"Live": the facts of the live (its own word in every language, as streamers say it).</summary>
+    private static string LiveLabel => "Live";
+
+    /// <summary>The squad's eliminations during the live.</summary>
+    private static string LiveSquadLabel => "Squad";
 
     /// <summary>
     /// The eliminations overlay: the total, the match in progress, and as facts the last match, the session and the
-    /// record (most in one match). No goals: those count chests.
+    /// record (most in one match), or during a live its own figures; the eliminations goals.
     /// </summary>
     private static OverlayView BuildKills(TrackerData d, MatchRecord? live, bool inProgress)
     {
@@ -73,12 +91,21 @@ public static class OverlayModel
         var last = d.Matches.OrderByDescending(m => m.MatchStartUtc ?? m.AnalyzedAtUtc).FirstOrDefault();
         var lastKills = last != null ? Kills.Of(last) : null;
         var record = Math.Max(d.Matches.Select(m => Kills.Of(m) ?? 0).DefaultIfEmpty(0).Max(), liveKills);
-        var facts = new List<OverlayRow>
-        {
-            new(L.T("Dernière", "Last", "Última", "Última"), lastKills is int lk ? L.N(lk) : "—"),
-            new(L.T("Session", "Session", "Sesión", "Sessão"), L.N(sessionKills)),
-            new(L.T("Record", "Best", "Récord", "Recorde"), L.N(record)),
-        };
+        // During a live: the player's and the squad's eliminations since it started, instead of the session's.
+        var facts = StreamLive.On
+            ? new List<OverlayRow>
+            {
+                new(L.T("Dernière", "Last", "Última", "Última"), lastKills is int lk0 ? L.N(lk0) : "—"),
+                new(LiveLabel, L.N(StreamLive.MyKills(d.Matches, live))),
+                new(LiveSquadLabel, L.N(StreamLive.SquadKills(d.Matches, live))),
+            }
+            : new List<OverlayRow>
+            {
+                new(L.T("Dernière", "Last", "Última", "Última"), lastKills is int lk ? L.N(lk) : "—"),
+                new(L.T("Session", "Session", "Sesión", "Sessão"), L.N(sessionKills)),
+                new(L.T("Record", "Best", "Récord", "Recorde"), L.N(record)),
+            };
+        var goals = KillGoals.Of(d.Matches, live);
         var rows = new List<OverlayRow>
         {
             new(L.T("Session", "Session", "Sesión", "Sessão"), Elims(sessionKills)),
@@ -87,13 +114,13 @@ public static class OverlayModel
         };
         if (live != null)
         {
-            return new OverlayView(L.N(total), L.N(liveKills), L.T("partie en cours", "current match", "partida actual", "partida atual"), true, L.T("● EN DIRECT", "● LIVE", "● EN DIRECTO", "● AO VIVO"), rows, Session: L.N(sessionKills), Last: lastKills is int a ? L.N(a) : null, Kills: true, Facts: facts);
+            return new OverlayView(L.N(total), L.N(liveKills), L.T("partie en cours", "current match", "partida actual", "partida atual"), true, L.T("● EN DIRECT", "● LIVE", "● EN DIRECTO", "● AO VIVO"), rows, Session: L.N(sessionKills), Last: lastKills is int a ? L.N(a) : null, Goals: goals, Kills: true, Facts: facts);
         }
         if (inProgress)
         {
-            return new OverlayView(L.N(total), "…", L.T("en cours", "in progress", "en curso", "em andamento"), true, L.T("● PARTIE EN COURS", "● MATCH IN PROGRESS", "● PARTIDA EN CURSO", "● PARTIDA EM ANDAMENTO"), rows, Session: L.N(sessionKills), Last: lastKills is int b ? L.N(b) : null, Kills: true, Facts: facts);
+            return new OverlayView(L.N(total), "…", L.T("en cours", "in progress", "en curso", "em andamento"), true, L.T("● PARTIE EN COURS", "● MATCH IN PROGRESS", "● PARTIDA EN CURSO", "● PARTIDA EM ANDAMENTO"), rows, Session: L.N(sessionKills), Last: lastKills is int b ? L.N(b) : null, Goals: goals, Kills: true, Facts: facts);
         }
-        return new OverlayView(L.N(total), lastKills is int c ? L.N(c) : null, LastMatchCaption, false, null, rows, Session: L.N(sessionKills), Last: lastKills is int e ? L.N(e) : null, Kills: true, Facts: facts);
+        return new OverlayView(L.N(total), lastKills is int c ? L.N(c) : null, LastMatchCaption, false, null, rows, Session: L.N(sessionKills), Last: lastKills is int e ? L.N(e) : null, Goals: goals, Kills: true, Facts: facts);
     }
 
     private static OverlayView BuildChests(TrackerData d, MatchRecord? live, bool inProgress, bool showSquad)
