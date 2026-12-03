@@ -272,6 +272,12 @@ public static class GuiPage
         ["kgLiveHelp"] = L.T("Comptées depuis « Lancer le live » (onglet Éliminations).", "Counted from \"Start the live\" (Eliminations tab).", "Contadas desde «Iniciar directo» (pestaña Eliminaciones).", "Contados desde \"Começar live\" (aba Abates)."),
         ["kgSquad"] = L.T("Éliminations de l'équipe pendant le live", "Squad eliminations during the live", "Eliminaciones del equipo en el directo", "Abates do squad na live"),
         ["kgSquadHelp"] = L.T("Les tiennes et celles de tes coéquipiers, toutes parties du live.", "Yours and your teammates', every match of the live.", "Las tuyas y las de tus compañeros, todas las partidas del directo.", "Os seus e os dos seus colegas, em todas as partidas da live."),
+        ["lvHideMe"] = L.T("Me cacher sur la page OBS", "Hide me on the OBS page", "Ocultarme en la página de OBS", "Esconder meu nome na página do OBS"),
+        ["lvHideMeHelp"] = L.T("Les viewers ne voient que leur classement et le total de l'équipe : pas ta ligne, pas tes éliminations, le MVP entre eux. Pour que personne ne se compare à toi.",
+            "Viewers only see their own ranking and the squad's total: not your row, not your eliminations, the MVP among them. So that nobody compares themselves with you.",
+            "Los espectadores solo ven su clasificación y el total del equipo: ni tu fila ni tus eliminaciones, el MVP entre ellos. Para que nadie se compare contigo.",
+            "Quem assiste vê só o ranking deles e o total do squad: sem a sua linha, sem os seus abates, e o MVP entre eles. Para ninguém se comparar com você."),
+        ["lvHidden"] = L.T("caché sur OBS", "hidden on OBS", "oculto en OBS", "oculto no OBS"),
         ["lvTitle"] = L.T("Mode live", "Live mode", "Modo directo", "Modo live"),
         ["lvHelp"] = L.T("Pour jouer avec tes viewers : à partir du lancement, le compteur suit tes éliminations, celles de l'équipe et le classement de tous ceux qui jouent avec toi, aussi sur une page pour OBS.",
             "To play with your viewers: from the start, the counter follows your eliminations, the squad's and the ranking of everybody who plays with you, also on a page for OBS.",
@@ -551,7 +557,7 @@ public static class GuiPage
         .lvnums{display:flex;gap:28px;align-items:flex-end;margin-top:14px;flex-wrap:wrap}.lvnums>div{display:flex;flex-direction:column}.lvnums b{font-size:40px;line-height:1}.lvnums b.acc{color:var(--accent)}.lvnums span{font-size:12px;color:var(--smuted)}
         .lvmvp{margin-left:auto;padding:8px 12px;border-radius:10px;background:var(--strack)}.lvmvp b{font-size:16px !important;line-height:1.3 !important}.lvmvp .tag{align-self:flex-start;font-size:11px;font-weight:800;color:#14161f;background:var(--accent);padding:1px 6px;border-radius:4px}
         .lvgoals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:14px}.lvg>div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.lvg b.ok{color:var(--team)}.lvg .spk{display:block;height:8px}
-        .lvrt{margin:16px 0 4px;font-size:14px}
+        .lvrt{margin:16px 0 4px;font-size:14px}.lvcard .lvhide{margin-top:12px;border-top:1px solid var(--sline)}.lvhid{font-size:11px;color:var(--smuted);border:1px solid var(--sline);border-radius:999px;padding:0 7px}
         .ktabs{margin:0 0 18px;width:max-content;max-width:100%;flex-wrap:wrap;background:var(--surface);color:var(--sink);border:1px solid var(--sline);padding:4px;border-radius:12px}.ktabs button{padding:7px 14px;font-size:13.5px}.ktdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:1px}
         .kpis.kikpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:980px){.kpis.kikpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .kup{color:var(--team);font-weight:700}.kdown{color:#c8412f;font-weight:700}
@@ -1014,14 +1020,16 @@ public static class GuiPage
         // The live mode (streamers playing with their viewers): off, a button to start it; on, the squad's and the
         // player's eliminations since it started, the live goals, the last match's MVP, the ranking and the OBS page.
         function liveCard(T){
-          const L=S.streamLive,n=v=>Number(v).toLocaleString(S.locale);
-          if(!L)return `<div class="card lvcard off"><span class="lvi">${IC.play}</span><div><b>${esc(T.lvTitle)}</b><p>${esc(T.lvHelp)}</p></div><button class="b main" onclick="api('liveStart')">${esc(T.lvStart)}</button></div>`;
+          const L=S.streamLive,n=v=>Number(v).toLocaleString(S.locale),hideMe=!!S.settings.liveHideMe;
+          // Optional: the OBS page without the streamer (so that nobody watching compares themselves with them).
+          const hideRow=`<div class="lvhide">${row(esc(T.lvHideMe),esc(T.lvHideMeHelp),sw('lvhide',hideMe,'liveHideMe'))}</div>`;
+          if(!L)return `<div class="card lvcard off"><span class="lvi">${IC.play}</span><div><b>${esc(T.lvTitle)}</b><p>${esc(T.lvHelp)}</p></div><button class="b main" onclick="api('liveStart')">${esc(T.lvStart)}</button></div><div class="card" style="padding:4px 18px">${hideRow}</div>`;
           const goals=L.goals.map(g=>`<div class="lvg"><div><span>${esc(g.label)}</span><b class="num${g.done?' ok':''}">${esc(g.text)}</b></div><span class="spk"><i style="width:${g.pct}%${g.done?';background:var(--team)':''}"></i></span></div>`).join('');
-          const rows=L.rows.map((r,i)=>`<tr${r.you?' class="me"':''}><td class="num">${i+1}</td><td>${r.you?`<b>${esc(r.name)}</b> (${esc(T.kiYou)})`:esc(r.name)}</td><td class="num r on">${n(r.kills)}</td><td class="num r">${n(r.best)}</td><td class="num r">${n(r.matches)}</td></tr>`).join('');
+          const rows=L.rows.map((r,i)=>`<tr${r.you?' class="me"':''}><td class="num">${i+1}</td><td>${r.you?`<b>${esc(r.name)}</b> (${esc(T.kiYou)})${hideMe?` <span class="lvhid">${esc(T.lvHidden)}</span>`:''}`:esc(r.name)}</td><td class="num r on">${n(r.kills)}</td><td class="num r">${n(r.best)}</td><td class="num r">${n(r.matches)}</td></tr>`).join('');
           return `<div class="card lvcard on"><div class="lvhead"><span class="lvdot"></span><div><b>${esc(T.lvTitle)}</b><div class="lvs">${esc(fmt(T.lvSince,L.since,n(L.matches)))}</div></div><span></span><button class="b" onclick="api('copyLivePath')" title="${esc(T.lvObsHelp)}">${IC.layers}${esc(T.lvObs)}</button><button class="b" onclick="api('liveStop')">${esc(T.lvStop)}</button></div>
             <div class="lvnums"><div><b class="num acc">${n(L.squad)}</b><span>${esc(T.lvSquad)}</span></div><div><b class="num">${n(L.mine)}</b><span>${esc(T.lvMine)}</span></div>${L.mvp?`<div class="lvmvp"><span class="tag">MVP</span><b>${esc(L.mvp.name)}</b><span>${esc(T.lvMvp)} · ${n(L.mvp.kills)}</span></div>`:''}</div>
             ${goals?`<div class="lvgoals">${goals}</div>`:''}
-            <h4 class="lvrt">${esc(T.lvRank)}</h4>${L.rows.length?`<div class="kirank" style="padding:0"><table><thead><tr><th>#</th><th>${esc(T.kiRankPlayer)}</th><th class="r on">${esc(T.kiTotal)}</th><th class="r">${esc(T.kiRankBest)}</th><th class="r">${esc(T.kiRankTogether)}</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="note">${esc(T.lvEmpty)}</p>`}</div>`;
+            <h4 class="lvrt">${esc(T.lvRank)}</h4>${L.rows.length?`<div class="kirank" style="padding:0"><table><thead><tr><th>#</th><th>${esc(T.kiRankPlayer)}</th><th class="r on">${esc(T.kiTotal)}</th><th class="r">${esc(T.kiRankBest)}</th><th class="r">${esc(T.kiRankTogether)}</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="note">${esc(T.lvEmpty)}</p>`}${hideRow}</div>`;
         }
         // The Career tab's season eliminations: typed in a dialog, removed by saving it empty.
         function openSeasonKills(){

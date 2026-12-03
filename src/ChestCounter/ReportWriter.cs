@@ -1422,7 +1422,7 @@ public static class ReportWriter
                 $"<div class=\"g\"><div class=\"gh\"><span>{H(g.Label)}</span><b{(g.Done ? " class=\"ok\"" : "")}>{H(g.Numbers)}</b></div><div class=\"tr\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></div></div>"));
             var mvp = b.Mvp is { } m ? $"<div class=\"mvp\"><span>MVP</span><b>{H(m.Name)}</b><em>{H(L.Count(m.Kills, "élimination", "elimination", "eliminación", "abate"))}</em></div>" : "";
             body = $"""
-                <div class="top"><div><b>{L.N(b.SquadKills)}</b><span>{H(L.T("éliminations de l'équipe", "squad eliminations", "eliminaciones del equipo", "abates do squad"))}</span></div><div><b>{L.N(b.MyKills)}</b><span>{H(L.T("les tiennes", "yours", "tuyas", "seus"))}</span></div><div><b>{L.N(b.Matches)}</b><span>{H(L.T("parties", "matches", "partidas", "partidas"))}</span></div></div>
+                <div class="top"><div><b>{L.N(b.SquadKills)}</b><span>{H(L.T("éliminations de l'équipe", "squad eliminations", "eliminaciones del equipo", "abates do squad"))}</span></div>{(b.MyKills < 0 ? "" : $"<div><b>{L.N(b.MyKills)}</b><span>{H(L.T("les tiennes", "yours", "tuyas", "seus"))}</span></div>")}<div><b>{L.N(b.Matches)}</b><span>{H(L.T("parties", "matches", "partidas", "partidas"))}</span></div></div>
                 {goals}{mvp}
                 <table><thead><tr><th>#</th><th>{H(L.T("Joueur", "Player", "Jugador", "Jogador"))}</th><th class="k">{H(L.T("Élim.", "Elims", "Elim.", "Abates"))}</th><th class="m">{H(L.T("Parties", "Matches", "Partidas", "Partidas"))}</th></tr></thead><tbody>{rows}</tbody></table>
                 """;

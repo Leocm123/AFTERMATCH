@@ -2,6 +2,9 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.23.0**
+- **Esconder meu nome na página do OBS** (aba Abates → Live), opcional: quem assiste vê só o ranking dos espectadores e o total do squad, sem a sua linha, sem os seus abates e com o MVP escolhido entre eles. Para que ninguém deixe de jogar por se comparar com você. Na janela do contador, você continua vendo tudo
+
 **Novidades da 1.22.0**
 - **Aba Abates em sub-abas**: Resumo, Live, Elementais, Esquadrão, Mais detalhes e Partidas, uma de cada vez (a última aberta fica lembrada; um ponto vermelho em Live enquanto a live está ligada)
 - **Resumo com mais informação**: abates de hoje, da semana (comparando com a semana passada), sequência de partidas com abate e o recorde dela, melhor dia, gráfico de abates dos últimos 30 dias e as metas de abates

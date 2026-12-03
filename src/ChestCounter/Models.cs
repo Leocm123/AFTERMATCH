@@ -243,6 +243,12 @@ public sealed class Config
     /// <summary>When the live (stream) started; null = no live going on (see <see cref="StreamLive"/>).</summary>
     public DateTime? LiveSinceUtc { get; set; }
 
+    /// <summary>
+    /// The live's OBS page leaves the streamer out: no row in the ranking, no "yours", no personal goal, the MVP among
+    /// the viewers. So that nobody watching compares themselves with the streamer (off by default).
+    /// </summary>
+    public bool LiveHideMe { get; set; }
+
     /// <summary>Discord webhook the summaries are posted to (null = off), and "match" or "treasure" (see <see cref="DiscordNotify"/>).</summary>
     public string? DiscordWebhook { get; set; }
     public string DiscordMode { get; set; } = "match";

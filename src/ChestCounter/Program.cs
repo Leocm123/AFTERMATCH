@@ -1150,6 +1150,7 @@ object BuildGuiState()
             performanceRecommended = Performance.Recommended,
             dailyGoal = config.DailyGoal,
             weeklyGoal = config.WeeklyGoal,
+            liveHideMe = config.LiveHideMe,
             killDailyGoal = config.KillDailyGoal,
             killWeeklyGoal = config.KillWeeklyGoal,
             liveKillGoal = config.LiveKillGoal,
@@ -1276,6 +1277,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             config.ApplyGoals();
             break;
         case "liveStop": config.LiveSinceUtc = null; config.ApplyGoals(); break;
+        case "liveHideMe": config.LiveHideMe = Bool(); break;
         case "copyLivePath": CopyToClipboard(Path.GetFullPath(store.LivePagePath)); settingsChanged = false; break;
         case "discordWebhook":
             if (Str().Trim() is var url && (url.Length == 0 || DiscordNotify.IsValid(url)))
@@ -1441,7 +1443,9 @@ static void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord
     var profileView = Profiles.View(d, config);
     var view = OverlayModel.Build(profileView, live, inProgress, config.ShowSquadTotal);
     ReportWriter.WriteOverlay(store, view);
-    ReportWriter.WriteLivePage(store, StreamLive.BoardOf(profileView, live));
+    // The OBS page of the live: without the streamer when they chose so (the window keeps everything).
+    var liveBoard = StreamLive.BoardOf(profileView, live);
+    ReportWriter.WriteLivePage(store, config.LiveHideMe ? liveBoard?.WithoutMe() : liveBoard);
     if (OperatingSystem.IsWindows() && NativeOverlay.IsRunning)
     {
         NativeOverlay.Update(view);

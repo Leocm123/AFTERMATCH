@@ -107,16 +107,22 @@ public static class StreamLive
             AddMatch(live, true);
         }
 
-        // The MVP of the last finished match: who of the squad eliminated the most (the player first on a tie).
-        BoardRow? mvp = null;
+        // The MVP of the last finished match: who of the squad eliminated the most (the player first on a tie), and the
+        // best of the teammates alone (for the OBS page when the streamer leaves themselves out).
+        BoardRow? mvp = null, mvpViewers = null;
         if (matches.LastOrDefault() is { } last)
         {
+            var mates = last.TeamChests.Where(t => !t.IsBot).Select(t => (Name: t.Name, Kills: t.Kills ?? 0)).ToList();
             var squad = new List<(string Name, int Kills)> { (you, Kills.Of(last) ?? 0) };
-            squad.AddRange(last.TeamChests.Where(t => !t.IsBot).Select(t => (t.Name, t.Kills ?? 0)));
+            squad.AddRange(mates);
             var top = squad.OrderByDescending(x => x.Kills).First();
             if (top.Kills > 0)
             {
                 mvp = new BoardRow { Name = top.Name, Kills = top.Kills, You = top.Name == you };
+            }
+            if (mates.Count > 0 && mates.OrderByDescending(x => x.Kills).First() is { Kills: > 0 } best)
+            {
+                mvpViewers = new BoardRow { Name = best.Name, Kills = best.Kills };
             }
         }
         return new Board
@@ -127,6 +133,7 @@ public static class StreamLive
             SquadKills = SquadKills(d.Matches, live),
             Rows = rows.Values.OrderByDescending(r => r.Kills).ThenByDescending(r => r.You).ThenBy(r => r.Name).ToList(),
             Mvp = mvp,
+            MvpViewers = mvpViewers,
             Goals = KillGoals.Of(d.Matches, live).Where(g => g.Label == KillGoals.LiveLabel || g.Label == KillGoals.LiveSquadLabel).ToList(),
         };
     }
@@ -149,6 +156,24 @@ public static class StreamLive
         public int SquadKills { get; set; }
         public List<BoardRow> Rows { get; set; } = new();
         public BoardRow? Mvp { get; set; }
+        /// <summary>The MVP among the teammates only (the streamer left out).</summary>
+        public BoardRow? MvpViewers { get; set; }
         public List<Goals.Progress> Goals { get; set; } = new();
+
+        /// <summary>
+        /// The board as the OBS page shows it when the streamer leaves themselves out: the viewers' ranking only, their
+        /// MVP, the squad's goal (not the personal one), and no "yours".
+        /// </summary>
+        public Board WithoutMe() => new()
+        {
+            Since = Since,
+            Matches = Matches,
+            MyKills = -1,
+            SquadKills = SquadKills,
+            Rows = Rows.Where(r => !r.You).ToList(),
+            Mvp = MvpViewers,
+            MvpViewers = MvpViewers,
+            Goals = Goals.Where(g => g.Label != KillGoals.LiveLabel).ToList(),
+        };
     }
 }
