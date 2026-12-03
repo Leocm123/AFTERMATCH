@@ -2,6 +2,11 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.22.0**
+- **Aba Abates em sub-abas**: Resumo, Live, Elementais, Esquadrão, Mais detalhes e Partidas, uma de cada vez (a última aberta fica lembrada; um ponto vermelho em Live enquanto a live está ligada)
+- **Resumo com mais informação**: abates de hoje, da semana (comparando com a semana passada), sequência de partidas com abate e o recorde dela, melhor dia, gráfico de abates dos últimos 30 dias e as metas de abates
+- **Partidas**: tabela das últimas partidas com abates, derrubadas, abates do squad, colocação e o abate mais longo; clique numa partida para vê-la no mapa
+
 **Novidades da 1.21.0**
 - **Relatório em abas**: Resumo, Caça ao tesouro, Estatísticas, Esquadrão e Partidas, uma de cada vez (a última aberta fica lembrada). O mapa saiu do relatório (ele tem a própria aba) e a seção "Quando você joga melhor" foi removida
 - **Missões do dia**: duas missões novas todo dia, além das três da semana

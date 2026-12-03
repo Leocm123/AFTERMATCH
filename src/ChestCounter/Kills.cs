@@ -150,12 +150,78 @@ public static class Kills
             afterFirstChest = elims.Count - beforeFirstChest,
             detailedKills = elims.Count,
             ranking = Ranking(all),
+            periods = Periods(matches),
+            perDay = PerDay(matches),
+            goals = KillGoals.Of(all, null).Select(g => new { label = g.Label, text = g.Text, pct = g.Percent, done = g.Done }),
+            recent = Recent(matches),
             // The Career tab's season figure, when typed: the total shown, and what it is made of.
             game = GameSeason(data),
             seasonCounted = CountedThisSeason(all),
             gameSet = data.SeasonKillsShown is { } s ? L.DateTimeShort(L.Shown(s.SetUtc)) : null,
         };
     }
+
+    /// <summary>
+    /// Today, this week (against the week before), the best day and week, and the streaks of matches with at least
+    /// one elimination (the current one, the best one).
+    /// </summary>
+    private static object Periods(List<MatchRecord> matches)
+    {
+        var today = Goals.Today;
+        var week = Goals.WeekStart(today);
+        var todayList = matches.Where(m => Goals.When(m).Date == today).ToList();
+        var weekList = matches.Where(m => Goals.When(m).Date >= week).ToList();
+        var lastWeek = matches.Where(m => Goals.When(m).Date >= week.AddDays(-7) && Goals.When(m).Date < week).ToList();
+        var byDay = matches.GroupBy(m => Goals.When(m).Date).Select(g => (Day: g.Key, Kills: Total(g))).OrderByDescending(x => x.Kills).ThenByDescending(x => x.Day).FirstOrDefault();
+        var byWeek = matches.GroupBy(m => Goals.WeekStart(Goals.When(m).Date)).Select(g => (Week: g.Key, Kills: Total(g))).OrderByDescending(x => x.Kills).ThenByDescending(x => x.Week).FirstOrDefault();
+        // Streaks: matches in a row (oldest to newest) with at least one elimination.
+        int current = 0, best = 0, run = 0;
+        foreach (var m in matches.OrderBy(Goals.When))
+        {
+            run = (Of(m) ?? 0) > 0 ? run + 1 : 0;
+            best = Math.Max(best, run);
+        }
+        current = run;
+        return new
+        {
+            today = Total(todayList),
+            todayMatches = todayList.Count,
+            week = Total(weekList),
+            weekMatches = weekList.Count,
+            lastWeek = Total(lastWeek),
+            bestDay = byDay.Kills > 0 ? new { n = byDay.Kills, label = byDay.Day.ToString("dd/MM", L.Culture) } : null,
+            bestWeek = byWeek.Kills > 0 ? new { n = byWeek.Kills, label = byWeek.Week.ToString("dd/MM", L.Culture) } : null,
+            streak = current,
+            bestStreak = best,
+        };
+    }
+
+    /// <summary>Eliminations per day over the last 30 days (oldest first), for the chart.</summary>
+    private static object PerDay(List<MatchRecord> matches)
+    {
+        var today = Goals.Today;
+        return Enumerable.Range(0, 30).Select(i => today.AddDays(i - 29)).Select(d =>
+        {
+            var list = matches.Where(m => Goals.When(m).Date == d).ToList();
+            return new { label = d.ToString("dd/MM", L.Culture), day = d.ToString("ddd dd/MM", L.Culture), kills = Total(list), matches = list.Count };
+        }).ToList();
+    }
+
+    /// <summary>The latest matches (newest first, 60 at most): eliminations, knocks, the squad's, placement, longest elimination.</summary>
+    private static object Recent(List<MatchRecord> matches) =>
+        matches.OrderByDescending(Goals.When).Take(60).Select(m => new
+        {
+            id = m.SessionId,
+            when = L.DateTimeShort(Goals.When(m)),
+            mode = Pretty.Playlist(m.Playlist),
+            place = Pretty.Placement(m),
+            win = m.Placement == 1,
+            kills = Of(m) ?? 0,
+            knocks = m.Events?.Count(e => e.Kind == "knock"),
+            squad = m.TeamChests.Any(t => !t.IsBot && t.Kills != null) ? (Of(m) ?? 0) + m.TeamChests.Sum(t => t.Kills ?? 0) : (int?)null,
+            longest = m.Events?.Where(e => e.Kind == "elim" && e.Dist != null).Select(e => e.Dist).Max(),
+            died = m.Events?.Any(e => e.Kind == "death"),
+        }).ToList();
 
     /// <summary>
     /// One card per sprite: eliminations and knocks while carrying it, how long it was carried (until the player's

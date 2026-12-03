@@ -248,6 +248,24 @@ public static class GuiPage
         ["kiAfter"] = L.T("Après", "After it", "Después", "Depois dele"),
         ["kiVehicles"] = L.T("Depuis un véhicule", "From a vehicle", "Desde un vehículo", "De dentro de um veículo"),
         ["kiNoVehicle"] = L.T("Aucune pour l'instant.", "None yet.", "Ninguna por ahora.", "Nenhum ainda."),
+        ["ktSummary"] = L.T("Résumé", "Summary", "Resumen", "Resumo"),
+        ["ktLive"] = L.T("Live", "Live", "Directo", "Live"),
+        ["ktSquad"] = L.T("Équipe", "Squad", "Equipo", "Esquadrão"),
+        ["ktMatches"] = L.T("Parties", "Matches", "Partidas", "Partidas"),
+        ["ktToday"] = L.T("Aujourd'hui", "Today", "Hoy", "Hoje"),
+        ["ktTodayLow"] = L.T("aujourd'hui", "today", "hoy", "hoje"),
+        ["ktWeek"] = L.T("Cette semaine", "This week", "Esta semana", "Esta semana"),
+        ["ktLastWeek"] = L.T("semaine passée : {0}", "last week: {0}", "semana pasada: {0}", "semana passada: {0}"),
+        ["ktStreak"] = L.T("Série de parties avec élim.", "Matches in a row with an elim", "Partidas seguidas con elim.", "Partidas seguidas com abate"),
+        ["ktStreakBest"] = L.T("record : {0}", "best: {0}", "récord: {0}", "recorde: {0}"),
+        ["ktBestDay"] = L.T("Meilleur jour", "Best day", "Mejor día", "Melhor dia"),
+        ["ktPerDay"] = L.T("Éliminations par jour", "Eliminations per day", "Eliminaciones por día", "Abates por dia"),
+        ["ktGoals"] = L.T("Objectifs d'éliminations", "Eliminations goals", "Metas de eliminaciones", "Metas de abates"),
+        ["ktDate"] = L.T("Date", "Date", "Fecha", "Data"),
+        ["ktMode"] = L.T("Mode", "Mode", "Modo", "Modo"),
+        ["ktPlace"] = L.T("Place", "Placement", "Puesto", "Colocação"),
+        ["ktLongestShort"] = L.T("Plus loin", "Longest", "Más lejos", "Mais longo"),
+        ["ktOnMap"] = L.T("Voir cette partie sur la carte", "See this match on the map", "Ver esta partida en el mapa", "Ver esta partida no mapa"),
         ["kgDaily"] = L.T("Éliminations par jour", "Eliminations per day", "Eliminaciones por día", "Abates por dia"),
         ["kgWeekly"] = L.T("Éliminations par semaine", "Eliminations per week", "Eliminaciones por semana", "Abates por semana"),
         ["kgLive"] = L.T("Tes éliminations pendant le live", "Your eliminations during the live", "Tus eliminaciones en el directo", "Seus abates na live"),
@@ -534,6 +552,13 @@ public static class GuiPage
         .lvmvp{margin-left:auto;padding:8px 12px;border-radius:10px;background:var(--strack)}.lvmvp b{font-size:16px !important;line-height:1.3 !important}.lvmvp .tag{align-self:flex-start;font-size:11px;font-weight:800;color:#14161f;background:var(--accent);padding:1px 6px;border-radius:4px}
         .lvgoals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:14px}.lvg>div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.lvg b.ok{color:var(--team)}.lvg .spk{display:block;height:8px}
         .lvrt{margin:16px 0 4px;font-size:14px}
+        .ktabs{margin:0 0 18px;width:max-content;max-width:100%;flex-wrap:wrap;background:var(--surface);color:var(--sink);border:1px solid var(--sline);padding:4px;border-radius:12px}.ktabs button{padding:7px 14px;font-size:13.5px}.ktdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:1px}
+        .kpis.kikpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:980px){.kpis.kikpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .kup{color:var(--team);font-weight:700}.kdown{color:#c8412f;font-weight:700}
+        .kchart{padding:16px 18px 10px}.kbars{display:flex;align-items:flex-end;gap:4px;height:130px}.kb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+        .kb i{display:block;width:100%;border-radius:4px 4px 1px 1px;background:color-mix(in srgb,var(--accent) 55%,transparent)}.kb.today i{background:var(--accent)}.kb b{order:-1;font-size:10.5px;color:var(--smuted);margin-bottom:2px}
+        .kaxis{display:flex;justify-content:space-between;font-size:12px;color:var(--smuted);margin-top:6px}
+        .kmrow{cursor:pointer}.kmrow:hover td{background:var(--strack)}.kwin{color:#b9821c;font-weight:700}
         .kitot{position:relative}.kiedit{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--smuted);cursor:pointer;display:grid;place-items:center}.kiedit:hover{background:var(--strack);color:var(--sink)}.kitot .k{padding-right:30px}
         .kig .spkl{padding-left:0;margin-left:0}.kirank .kim .spk{display:block}
         .kisec{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:17px}.kisec .ic{width:20px;height:20px;color:var(--accent)}.kisec small{font-size:12.5px;font-weight:400;color:var(--muted)}
@@ -923,35 +948,55 @@ public static class GuiPage
           try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'killData'})});KD=(await r.json()).result;kdKey=key}catch(e){}
           kdLoading=false;if(tab==='kills')render(true);
         }
+        // The tab's own tabs (kept in this browser): Summary, Live, Sprites, Squad, Details, Matches.
+        // ?ktab=matches (address of the page): opens on that sub-tab (tests, shortcuts).
+        let kTab=(()=>{const q=new URLSearchParams(location.search).get('ktab');if(q)return q;try{return localStorage.getItem('cc-ktab')||'summary'}catch(e){return 'summary'}})();
+        function setKTab(t){kTab=t;try{localStorage.setItem('cc-ktab',t)}catch(e){}render(true);scroller().scrollTop=0}
         function kills(T){
           const key=S.reportStamp+'|'+S.lang;
           if(kdKey!==key&&!kdLoading)loadKills(key);
-          let h=header(T,'')+liveCard(T);
+          let h=header(T,'');
+          const tabs=[['summary',T.ktSummary],['live',T.ktLive],['sprites',T.sprites],['squad',T.ktSquad],['details',T.kiMore],['matches',T.ktMatches]];
+          if(!tabs.some(t=>t[0]===kTab))kTab='summary';
+          h+=`<div class="seg ktabs">${tabs.map(([k,t])=>`<button type="button" class="${k===kTab?'on':''}" onclick="setKTab('${k}')">${k==='live'&&S.streamLive?'<span class="ktdot"></span>':''}${esc(t)}</button>`).join('')}</div>`;
+          if(kTab==='live')return h+liveCard(T);
           if(!KD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
           if(!KD.matches)return h+`<div class="card spempty">${IC.crosshair}<div><b>${esc(T.kiEmptyT)}</b><p>${esc(T.kiEmpty)}</p></div></div>`;
           const n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':Number(v).toLocaleString(S.locale,{maximumFractionDigits:2});
-          const kpi=(icon,label,value,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${value}</div><div class="s" title="${sub?esc(sub):''}">${sub?esc(sub):'&nbsp;'}</div></div>`;
-          // A group of the details panel: a title and bars [label, value, shown].
-          const group=(title,sub,rows)=>{const max=Math.max(1,...rows.map(r=>r[1]));return `<div class="kig"><h4>${esc(title)}</h4>${sub?`<div class="kis">${esc(sub)}</div>`:''}
-            <ul class="spkl">${rows.length?rows.map(r=>`<li${r[1]?'':' class="z"'}><span>${esc(r[0])}</span><span class="spk"><i style="width:${Math.round(100*r[1]/max)}%"></i></span><b class="num">${r[2]}</b></li>`).join(''):`<li class="z"><span>—</span></li>`}</ul></div>`};
+          const kpi=(icon,label,value,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${value}</div><div class="s" title="${sub?esc(sub):''}">${sub?sub:'&nbsp;'}</div></div>`;
           const sect=(icon,title,sub)=>`<h2 class="kisec">${IC[icon]}<span>${esc(title)}</span>${sub?`<small>${esc(sub)}</small>`:''}</h2>`;
-          h+=`<p class="spintro">${esc(fmt(T.kiIntro,n(KD.total),n(KD.matches)))}${KD.detailed<KD.matches?' '+esc(fmt(T.kiDetailed,n(KD.detailed))):''}</p>`;
-          // The figures: nine tiles of the same size.
-          // The total: the Career tab's season figure when typed (the pencil), else what the replays counted.
-          const totalTile=`<div class="kpi kitot"><button type="button" class="kiedit" onclick="openSeasonKills()" title="${esc(T.kiGameEdit)}" aria-label="${esc(T.kiGameEdit)}">__PENCIL__</button><div class="k">${IC.crosshair}<span>${esc(KD.game!=null?T.kiGameT:T.kiTotal)}</span></div><div class="v num">${n(KD.game!=null?KD.game:KD.total)}</div><div class="s">${esc(KD.game!=null?fmt(T.kiGameSub,n(KD.seasonCounted)):fmt(T.kiInMatches,n(KD.matches)))}</div></div>`;
-          h+=`<section class="kpis kikpis">${totalTile}${kpi('avg',T.kiAvg,d(KD.avg),'')}${kpi('skull',T.kiKd,d(KD.kd),fmt(T.kiKdSub,n(KD.deaths)))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('minus',T.kiNoKill,n(KD.noKill),'')}${kpi('trophy',T.kiBest,KD.best?n(KD.best.n):'—',KD.best?KD.best.label:'')}${kpi('target',T.kiLongest,KD.longest?n(KD.longest.n)+' m':'—',KD.longest?KD.longest.label:'')}${kpi('clock',T.kiFirst,KD.firstKill||'—',T.kiFirstSub)}</section>`;
-          // By sprite: the same cards as the Elementals tab.
-          if(KD.sprites.length){
-            h+=sect('spirit',T.kiSprites,T.kiSpritesSub);
+          if(kTab==='summary'){
+            const P=KD.periods;
+            // This week against the week before: ▲ / ▼ and the difference in percent.
+            const trend=P.lastWeek>0?(P.week>=P.lastWeek?`<span class="kup">▲ +${Math.round(100*(P.week-P.lastWeek)/P.lastWeek)}%</span>`:`<span class="kdown">▼ −${Math.round(100*(P.lastWeek-P.week)/P.lastWeek)}%</span>`):'';
+            const totalTile=`<div class="kpi kitot"><button type="button" class="kiedit" onclick="openSeasonKills()" title="${esc(T.kiGameEdit)}" aria-label="${esc(T.kiGameEdit)}">__PENCIL__</button><div class="k">${IC.crosshair}<span>${esc(KD.game!=null?T.kiGameT:T.kiTotal)}</span></div><div class="v num">${n(KD.game!=null?KD.game:KD.total)}</div><div class="s">${esc(KD.game!=null?fmt(T.kiGameSub,n(KD.seasonCounted)):fmt(T.kiInMatches,n(KD.matches)))}</div></div>`;
+            h+=`<p class="spintro">${esc(fmt(T.kiIntro,n(KD.total),n(KD.matches)))}${KD.detailed<KD.matches?' '+esc(fmt(T.kiDetailed,n(KD.detailed))):''}</p>`;
+            h+=`<section class="kpis kikpis k4">${totalTile}${kpi('calendar',T.ktToday,n(P.today),esc(fmt(T.kiInMatches,n(P.todayMatches))))}${kpi('calendar-check',T.ktWeek,n(P.week),esc(fmt(T.ktLastWeek,n(P.lastWeek)))+' '+trend)}${kpi('avg',T.kiAvg,d(KD.avg),'')}`
+              +`${kpi('skull',T.kiKd,d(KD.kd),esc(fmt(T.kiKdSub,n(KD.deaths))))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('repeat',T.ktStreak,n(P.streak),esc(fmt(T.ktStreakBest,n(P.bestStreak))))}`
+              +`${kpi('trophy',T.kiBest,KD.best?n(KD.best.n):'—',KD.best?esc(KD.best.label):'')}${kpi('star',T.ktBestDay,P.bestDay?n(P.bestDay.n):'—',P.bestDay?esc(P.bestDay.label):'')}${kpi('target',T.kiLongest,KD.longest?n(KD.longest.n)+' m':'—',KD.longest?esc(KD.longest.label):'')}${kpi('clock',T.kiFirst,KD.firstKill||'—',esc(T.kiFirstSub))}</section>`;
+            // The last 30 days, one bar per day.
+            const dmax=Math.max(1,...KD.perDay.map(x=>x.kills));
+            h+=sect('calendar',T.ktPerDay,'')+`<div class="card kchart"><div class="kbars">${KD.perDay.map((x,i)=>`<div class="kb${i===KD.perDay.length-1?' today':''}" title="${esc(x.day)}: ${n(x.kills)} · ${esc(fmt(T.kiInMatches,n(x.matches)))}"><i style="height:${Math.max(2,Math.round(100*x.kills/dmax))}%"></i>${x.kills?`<b class="num">${n(x.kills)}</b>`:''}</div>`).join('')}</div><div class="kaxis"><span>${esc(KD.perDay[0].label)}</span><span>${esc(T.ktTodayLow)}</span></div></div>`;
+            // The eliminations goals (Settings).
+            if(KD.goals.length)h+=sect('target',T.ktGoals,'')+`<div class="card lvgoals" style="padding:16px 18px;margin-top:0">${KD.goals.map(g=>`<div class="lvg"><div><span>${esc(g.label)}</span><b class="num${g.done?' ok':''}">${esc(g.text)}</b></div><span class="spk"><i style="width:${g.pct}%${g.done?';background:var(--team)':''}"></i></span></div>`).join('')}</div>`;
+            return h;
+          }
+          if(kTab==='sprites'){
+            if(!KD.sprites.length)return h+`<div class="card spempty">${IC.spirit}<div><b>${esc(T.spEmptyT)}</b><p>${esc(T.spEmpty)}</p></div></div>`;
             const max=Math.max(1,...KD.sprites.map(r=>r.kills));
-            h+=`<div class="spgrid">`+KD.sprites.map(r=>`<div class="kpi spc${r.none?' none':''}"><div class="sph"><span class="spi${r.img?' pic':''}">${r.img?`<img src="${r.img}" alt="">`:IC.spirit}</span><div><b>${esc(r.name)}</b></div></div>
+            return h+`<p class="spintro">${esc(T.kiSpritesSub)}</p><div class="spgrid">`+KD.sprites.map(r=>`<div class="kpi spc${r.none?' none':''}"><div class="sph"><span class="spi${r.img?' pic':''}">${r.img?`<img src="${r.img}" alt="">`:IC.spirit}</span><div><b>${esc(r.name)}</b></div></div>
               <div class="spn"><span class="v num">${n(r.kills)}</span><span class="s">${esc(T.kiTotal).toLowerCase()} · ${r.share}%</span></div><div class="bar"><i style="width:${Math.round(100*r.kills/max)}%"></i></div>
               <div class="spf"><div><b class="num">${n(r.knocks)}</b><span>${esc(T.kiKnocks).toLowerCase()}</span></div><div><b class="num">${d(r.perMin)}</b><span>${esc(T.spPerMin)}</span></div><div><b class="num">${n(r.matches)}</b><span>${esc(T.matches)}</span></div><div><b class="num">${r.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})}</b><span>min</span></div></div></div>`).join('')+`</div>`;
           }
-          // The squad's ranking, by eliminations.
-          h+=sect('trophy',T.kiRank,T.kiRankSub)+kRanking(T,n,d);
-          // Everything else, as lists in one panel.
-          h+=sect('layers',T.kiMore,'')+`<div class="card kidet">`;
+          if(kTab==='squad')return h+`<p class="spintro">${esc(T.kiRankSub)}</p>`+kRanking(T,n,d);
+          if(kTab==='matches'){
+            const rows=KD.recent.map(m=>`<tr class="kmrow" data-sid="${esc(m.id)}" title="${esc(T.ktOnMap)}" onclick="pendingMatch=this.dataset.sid;setTab('map');openPendingMatch()"><td class="num">${esc(m.when)}</td><td>${esc(m.mode)}</td><td class="num${m.win?' kwin':''}">${esc(m.place)}</td><td class="num r on">${n(m.kills)}</td><td class="num r">${m.knocks==null?'—':n(m.knocks)}</td><td class="num r">${m.squad==null?'—':n(m.squad)}</td><td class="num r">${m.longest==null?'—':n(m.longest)+' m'}</td></tr>`).join('');
+            return h+`<div class="card kirank"><table><thead><tr><th>${esc(T.ktDate)}</th><th>${esc(T.ktMode)}</th><th>${esc(T.ktPlace)}</th><th class="r on">${esc(T.kiTotal)}</th><th class="r">${esc(T.kiKnocks)}</th><th class="r">Squad</th><th class="r">${esc(T.ktLongestShort)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+          }
+          // Details: everything else, as lists in one panel.
+          const group=(title,sub,rows)=>{const max=Math.max(1,...rows.map(r=>r[1]));return `<div class="kig"><h4>${esc(title)}</h4>${sub?`<div class="kis">${esc(sub)}</div>`:''}
+            <ul class="spkl">${rows.length?rows.map(r=>`<li${r[1]?'':' class="z"'}><span>${esc(r[0])}</span><span class="spk"><i style="width:${Math.round(100*r[1]/max)}%"></i></span><b class="num">${r[2]}</b></li>`).join(''):`<li class="z"><span>—</span></li>`}</ul></div>`};
+          h+=`<div class="card kidet">`;
           if(KD.detailedKills){
             h+=group(T.kiDistance,fmt(T.kiDistSub,n(KD.withDist)),KD.distance.map(x=>[x.name,x.n,n(x.n)]));
             h+=group(T.kiWho,KD.botsPct+'% bots',[[T.kiPeople,KD.people,n(KD.people)],[T.kiBots,KD.bots,n(KD.bots)]]);
