@@ -105,6 +105,8 @@ public static class GuiPage
         ["autoGoalsNone"] = L.T("Pas encore d'historique : les nombres ci-dessous sont utilisés.", "No history yet: the numbers below are used.", "Aún no hay historial: se usan los números de abajo.", "Ainda sem histórico: os números abaixo são usados."),
         ["goalDailyFallback"] = L.T("Objectif du jour (sans historique)", "Daily goal (without history)", "Meta del día (sin historial)", "Meta do dia (sem histórico)"),
         ["missions"] = L.T("Missions de la semaine", "Weekly missions", "Misiones de la semana", "Missões da semana"),
+        ["dailyMissions"] = L.T("Missions du jour", "Today's missions", "Misiones del día", "Missões do dia"),
+        ["dailyMissionsHelp"] = L.T("{0}/{1} accomplies · nouvelles demain", "{0}/{1} done · new ones tomorrow", "{0}/{1} cumplidas · nuevas mañana", "{0}/{1} concluídas · novas amanhã"),
         ["missionsHelp"] = L.T("{0}/{1} accomplies · nouvelles lundi", "{0}/{1} done · new ones on Monday", "{0}/{1} cumplidas · nuevas el lunes", "{0}/{1} concluídas · novas na segunda"),
         ["goalWeekly"] = L.T("Objectif de la semaine (depuis lundi)", "Weekly goal (from Monday)", "Meta de la semana (desde el lunes)", "Meta da semana (a partir de segunda)"),
         ["achievements"] = L.T("Succès", "Achievements", "Logros", "Conquistas"),
@@ -1192,6 +1194,8 @@ public static class GuiPage
           const goals=(S.goals||[]).map(g=>`<div class="goal${g.done?' done':''}">${ring(g.pct/100,g.done?IC.check:g.pct+'%')}<div><div class="t">${esc(g.label)}</div><div class="v num">${esc(g.text.replace(' ✓','').replace('/',' / '))}</div><div class="s">${g.done?esc(T.goalDone):esc(fmt(T.goalLeft,g.left))}</div></div></div>`);
           if(S.achievements)goals.push(`<div class="goal">${ring(S.achPct,esc(S.achievements.split(' ')[0]))}<div><div class="t">${esc(T.achievements)}</div><div class="v num">${esc(S.achievements)}</div><div class="ach">${(S.achIcons||[]).map(i=>`<i>${IC[i]||''}</i>`).join('')}</div></div></div>`);
           if(goals.length)h+=`<section class="goals">${goals.join('')}</section>`;
+          const msi=m=>`<div class="msi${m.done?' done':''}"><span class="msic">${m.img?`<img src="${m.img}" alt="">`:IC[m.icon]}</span><div class="msb"><div class="mst"><span>${esc(m.title)}</span><b class="num">${m.done?IC.check:''}${esc(m.value)} / ${esc(m.target)}</b></div><div class="bar"><i style="width:${m.pct}%"></i></div></div></div>`;
+          if(S.dailyMissions&&S.dailyMissions.length)h+=`<section class="card missions"><div class="msh"><h3>${IC.calendar}${esc(T.dailyMissions)}</h3><small>${esc(fmt(T.dailyMissionsHelp,S.dailyMissions.filter(m=>m.done).length,S.dailyMissions.length))}</small></div>${S.dailyMissions.map(msi).join('')}</section>`;
           if(S.missions&&S.missions.length)h+=`<section class="card missions"><div class="msh"><h3>${IC.flag}${esc(T.missions)}</h3><small>${esc(fmt(T.missionsHelp,S.missions.filter(m=>m.done).length,S.missions.length))}</small></div>${S.missions.map(m=>`<div class="msi${m.done?' done':''}"><span class="msic">${m.img?`<img src="${m.img}" alt="">`:IC[m.icon]}</span><div class="msb"><div class="mst"><span>${esc(m.title)}</span><b class="num">${m.done?IC.check:''}${esc(m.value)} / ${esc(m.target)}</b></div><div class="bar"><i style="width:${m.pct}%"></i></div></div></div>`).join('')}</section>`;
           if(!S.update&&S.updatesOn)h+=`<div><button class="b" onclick="api('checkUpdate')">${IC.refresh}${esc(T.checkUpdate)}</button></div>`;
           return h;

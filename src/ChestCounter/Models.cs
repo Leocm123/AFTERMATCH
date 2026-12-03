@@ -380,6 +380,12 @@ public sealed class TrackerData
     /// <summary>The Career figure of the profile shown, when typed this season (set by <see cref="Profiles.View"/>).</summary>
     [JsonIgnore] public SeasonKills? SeasonKillsShown { get; set; }
 
+    /// <summary>The missions drawn for this week and today, per profile key: kept so that they never change during their period.</summary>
+    public Dictionary<string, List<MissionPlan>> MissionPlans { get; set; } = new();
+
+    /// <summary>Key of the profile shown ("" before the first match), set by <see cref="Profiles.View"/>.</summary>
+    [JsonIgnore] public string? ProfileKey { get; set; }
+
     /// <summary>Treasures ticked for the profile shown (filled by <see cref="Profiles.View"/>, not saved).</summary>
     [JsonIgnore] public List<string> ObtainedIds { get; set; } = new();
 

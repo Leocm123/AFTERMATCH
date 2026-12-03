@@ -108,27 +108,17 @@ public static class ReportStats
         return pct > 0 ? $"<span class=\"trend up\">▲ +{pct}%</span>" : $"<span class=\"trend down\">▼ −{-pct}%</span>";
     }
 
-    public static string Section(IReadOnlyList<MatchRecord> matches, int manual)
-    {
-        if (matches.Count == 0)
-        {
-            return "";
-        }
-        var sb = new StringBuilder();
-        sb.Append(YourStats(matches));
-        sb.Append(RecordsSection(matches));
-        sb.Append(MapSection(matches));
-        sb.Append(AchievementsSection(matches, manual));
-        sb.Append(WeeklySection(matches));
-        sb.Append("<div class=\"two\">").Append(ByMode(matches)).Append(ByPlacement(matches)).Append("</div>");
-        sb.Append(WhenSection(matches));
-        sb.Append(Rhythm(matches));
-        sb.Append(LandingSection(matches));
-        sb.Append(ChestsAndResult(matches));
-        sb.Append(SquadRanking(matches));
-        sb.Append(LootSection(matches));
-        return sb.ToString();
-    }
+    /// <summary>The Summary tab: your stats (with the goals), your records, the achievements.</summary>
+    public static string Summary(IReadOnlyList<MatchRecord> matches, int manual) => matches.Count == 0 ? ""
+        : YourStats(matches) + RecordsSection(matches) + AchievementsSection(matches, manual);
+
+    /// <summary>The Statistics tab: week by week, by mode and placement, rhythm, landing, chests and result, loot.</summary>
+    public static string Stats(IReadOnlyList<MatchRecord> matches) => matches.Count == 0 ? ""
+        : WeeklySection(matches) + "<div class=\"two\">" + ByMode(matches) + ByPlacement(matches) + "</div>"
+          + Rhythm(matches) + LandingSection(matches) + ChestsAndResult(matches) + LootSection(matches);
+
+    /// <summary>The Squad tab: the squad's chests ranking.</summary>
+    public static string Squad(IReadOnlyList<MatchRecord> matches) => matches.Count == 0 ? "" : SquadRanking(matches);
 
     // ---- Your stats --------------------------------------------------------------------------------------------
 
@@ -172,76 +162,6 @@ public static class ReportStats
         return $"<section>{Title(L.T("Tes statistiques", "Your stats", "Tus estadísticas", "Suas estatísticas"))}<section class=\"tiles stats\">{pace}{streak}{week}{form}</section>{goalsHtml}</section>";
     }
 
-    // ---- Map of the chests -------------------------------------------------------------------------------------
-
-    private static string MapSection(IReadOnlyList<MatchRecord> matches)
-    {
-        var title = L.T("Où tu ouvres tes coffres", "Where you open your chests", "Dónde abres tus cofres", "Onde você abre seus baús");
-        var points = matches.SelectMany(m => m.Chests.Where(c => c.X != null && c.Y != null).Select(c => (m, c))).ToList();
-        if (points.Count == 0)
-        {
-            return $"<section id=\"mapa\">{Title(title)}<div class=\"card\"><p class=\"items\">{L.T(
-                "La carte se remplit avec les parties analysées à partir de la version 1.8 (les replays encore sur ton PC sont réanalysés).",
-                "The map fills up with the matches analyzed from version 1.8 on (the replays still on your PC are analyzed again).",
-                "El mapa se llena con las partidas analizadas desde la versión 1.8 (las repeticiones que siguen en tu PC se analizan de nuevo).",
-                "O mapa é preenchido com as partidas analisadas a partir da versão 1.8 (os replays que ainda estão no seu PC são analisados de novo).")}</p></div></section>";
-        }
-
-        var pois = MapData.Pois(L.Code);
-        var weekStart = Goals.WeekStart(Goals.Today);
-        var last = matches.OrderByDescending(Goals.When).First();
-
-        // Crop on the island: the named places and the chests, with a margin, as a square (picture units 0..1000).
-        var mapPoints = MapView.Points(matches);
-        var (cropU, cropV, size) = MapView.Crop(mapPoints, pois);
-        string N1(double v) => v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
-        var box = $"{N1(cropU * 1000)} {N1(cropV * 1000)} {N1(size * 1000)} {N1(size * 1000)}";
-        var r = size * 1000 * 0.0065;
-        var font = size * 1000 * 0.021;
-
-        var svg = new StringBuilder($"<svg viewBox=\"{box}\" class=\"chestmap\" role=\"img\" aria-label=\"{H(title)}\">");
-        svg.Append(MapData.HasImage
-            ? $"<image href=\"images/{MapData.ImageName}\" x=\"0\" y=\"0\" width=\"1000\" height=\"1000\"/>"
-            : "<defs><pattern id=\"mgrid\" width=\"50\" height=\"50\" patternUnits=\"userSpaceOnUse\"><path d=\"M50 0H0V50\" fill=\"none\" stroke=\"#2c4a5e\" stroke-width=\"1\"/></pattern></defs><rect x=\"0\" y=\"0\" width=\"1000\" height=\"1000\" fill=\"#123247\"/><rect x=\"0\" y=\"0\" width=\"1000\" height=\"1000\" fill=\"url(#mgrid)\"/>");
-        foreach (var (m, c) in points)
-        {
-            var (u, v) = MapData.Project(c.X!.Value, c.Y!.Value);
-            var cls = "pt" + (Goals.When(m).Date >= weekStart ? " w" : "") + (m.SessionId == last.SessionId ? " l" : "");
-            var color = ReportWriter.KindColor.GetValueOrDefault(ChestKinds.Canonical(c.Kind), "#9a8f7a");
-            svg.Append($"<circle class=\"{cls}\" cx=\"{N1(u * 1000)}\" cy=\"{N1(v * 1000)}\" r=\"{N1(r)}\" fill=\"{color}\"/>");
-        }
-        foreach (var p in pois)
-        {
-            var (u, v) = MapData.Project(p.X, p.Y);
-            svg.Append($"<text x=\"{N1(u * 1000)}\" y=\"{N1(v * 1000)}\" font-size=\"{N1(font)}\">{H(p.Name)}</text>");
-        }
-        svg.Append("</svg>");
-
-        // Legend: the kinds of chest seen on the map.
-        var legend = string.Concat(points.GroupBy(p => ChestKinds.Canonical(p.c.Kind)).OrderByDescending(g => g.Count()).Select(g =>
-            $"<span><span class=\"sw\" style=\"background:{ReportWriter.KindColor.GetValueOrDefault(g.Key, "#9a8f7a")}\"></span>{H(L.Name(g.Key))} · {L.N(g.Count())}</span>"));
-
-        // Where: the named place closest to each chest (within 300 m).
-        var places = MapView.Places(mapPoints, pois);
-        var top = Math.Max(1, places.Count > 0 ? places.Max(x => x.Count) : 1);
-        var placesHtml = new StringBuilder($"<div class=\"card\"><b>{L.T("Là où tu en ouvres le plus", "Where you open the most", "Donde más abres", "Onde você mais abre")}</b><table>");
-        foreach (var p in places)
-        {
-            placesHtml.Append($"<tr><td>{H(p.Name)}</td><td style=\"width:110px\">{Bar((int)Math.Round(100.0 * p.Count / top))}</td><td class=\"n num\">{L.N(p.Count)}</td><td class=\"sub num\">{L.Count(p.Matches, "partie", "parties", "match", "matches", "partida", "partidas", "partida", "partidas")}</td></tr>");
-        }
-        placesHtml.Append("</table></div>");
-
-        var filters = string.Join("", new[] { ("all", L.T("Tout", "All", "Todo", "Tudo")), ("week", L.T("Cette semaine", "This week", "Esta semana", "Esta semana")), ("last", L.T("Dernière partie", "Last match", "Última partida", "Última partida")) }
-            .Select(f => $"<label><input type=\"radio\" name=\"mapf\" value=\"{f.Item1}\"{(f.Item1 == "all" ? " checked" : "")} onchange=\"document.getElementById('mapbox').dataset.f=this.value;try{{localStorage.setItem('cc-mapf',this.value)}}catch(e){{}}\">{f.Item2}</label>"));
-        // The page reloads itself: the filter chosen is kept.
-        const string keepFilter = "<script>try{var f=localStorage.getItem('cc-mapf'),b=document.getElementById('mapbox'),i=f&&b.querySelector('input[value=\"'+f+'\"]');if(i){i.checked=true;b.dataset.f=f}}catch(e){}</script>";
-
-        return $"<section id=\"mapa\">{Title(title, L.T($"{L.N(points.Count)} coffres placés", $"{L.N(points.Count)} chests placed", $"{L.N(points.Count)} cofres situados", $"{L.N(points.Count)} baús no mapa"))}"
-            + $"<div class=\"mapgrid\"><div><div class=\"card mapcard\" id=\"mapbox\" data-f=\"all\"><div class=\"mapf\">{filters}</div>{svg}<div class=\"maplegend\">{legend}</div></div>"
-            + (MapData.HasImage ? $"<div class=\"items\" style=\"margin-top:6px\">{L.T("Carte : fortnite-api.com", "Map: fortnite-api.com", "Mapa: fortnite-api.com", "Mapa: fortnite-api.com")}</div>" : "")
-            + $"</div>{placesHtml}</div>{keepFilter}</section>";
-    }
-
     // ---- Records -----------------------------------------------------------------------------------------------
 
     private static string RecordsSection(IReadOnlyList<MatchRecord> matches)
@@ -276,45 +196,6 @@ public static class ReportStats
         var previous = weeks[^2];
         return $"<section>{Title(L.T("Évolution semaine par semaine", "Week by week", "Semana a semana", "Evolução semanal"), L.T("coffres par semaine · moyenne par partie en dessous", "chests per week · average per match below", "cofres por semana · media por partida debajo", "baús por semana · média por partida embaixo"))}"
             + $"<div class=\"card chart\"><div class=\"wks\">{bars}</div><div class=\"plegend\" style=\"margin-top:10px\"><span>{L.T("Cette semaine", "This week", "Esta semana", "Esta semana")}: <b>{L.N(current.Chests)}</b> {Trend(current.Chests, previous.Chests)}</span><span>{L.T("Trésors sur 8 semaines", "Treasures over 8 weeks", "Tesoros en 8 semanas", "Tesouros em 8 semanas")}: <b>{L.N(weeks.Sum(w => w.Treasures))}</b></span></div></div></section>";
-    }
-
-    // ---- When the player does best -----------------------------------------------------------------------------
-
-    private static string WhenSection(IReadOnlyList<MatchRecord> matches)
-    {
-        if (matches.Count < 10)
-        {
-            return "";
-        }
-        var slots = Insights.Slots(matches);
-        var max = slots.Max(s => s.AvgChests);
-        var min = slots.Min(s => s.AvgChests);
-        var days = Enumerable.Range(0, 7).Select(i => new DateTime(2024, 1, 1).AddDays(i).ToString("ddd", L.Culture)).ToList(); // 1 Jan 2024 is a Monday
-        var head = "<div></div>" + string.Concat(Enumerable.Range(0, 6).Select(b => $"<div class=\"hh\">{b * 4}h–{b * 4 + 4}h</div>"));
-        var cells = new StringBuilder(head);
-        for (var d = 0; d < 7; d++)
-        {
-            cells.Append($"<div class=\"hd\">{H(days[d])}</div>");
-            for (var b = 0; b < 6; b++)
-            {
-                var s = slots.FirstOrDefault(x => x.Day == d && x.Block == b);
-                if (s == null)
-                {
-                    cells.Append("<div class=\"hc empty\"></div>");
-                    continue;
-                }
-                var k = max > min ? (s.AvgChests - min) / (max - min) : 1;
-                var tip = $"{days[d]} {b * 4}h–{b * 4 + 4}h: {F1(s.AvgChests)} {L.T("coffres par partie", "chests per match", "cofres por partida", "baús por partida")} · {L.Count(s.Matches, "partie", "parties", "match", "matches", "partida", "partidas", "partida", "partidas")}";
-                cells.Append($"<div class=\"hc\" style=\"--k:{k.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}\" title=\"{H(tip)}\"><b class=\"num\">{F1(s.AvgChests)}</b><small>{s.Matches}</small></div>");
-            }
-        }
-        var top = slots.Where(s => s.Matches >= 2).OrderByDescending(s => s.AvgChests).FirstOrDefault();
-        var note = top == null ? "" : L.T($"Tu fais le mieux le {days[top.Day]} entre {top.Block * 4}h et {top.Block * 4 + 4}h : {F1(top.AvgChests)} coffres par partie.",
-            $"You do best on {days[top.Day]} between {top.Block * 4}h and {top.Block * 4 + 4}h: {F1(top.AvgChests)} chests per match.",
-            $"Rindes mejor el {days[top.Day]} entre las {top.Block * 4}h y las {top.Block * 4 + 4}h: {F1(top.AvgChests)} cofres por partida.",
-            $"Você rende mais na {days[top.Day]} entre {top.Block * 4}h e {top.Block * 4 + 4}h: {F1(top.AvgChests)} baús por partida.");
-        return $"<section>{Title(L.T("Quand tu joues le mieux", "When you do best", "Cuándo rindes más", "Quando você joga melhor"), L.T("moyenne de coffres par partie · nombre de parties en petit", "average chests per match · matches in small", "media de cofres por partida · partidas en pequeño", "média de baús por partida · partidas em miúdo"))}"
-            + $"<div class=\"card chart\"><div class=\"heat\">{cells}</div>{(note.Length > 0 ? $"<p class=\"items\" style=\"margin:10px 0 0\">{H(note)}</p>" : "")}</div></section>";
     }
 
     // ---- Landing spots -----------------------------------------------------------------------------------------

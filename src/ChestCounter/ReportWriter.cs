@@ -435,6 +435,7 @@ public static class ReportWriter
             <header><div class="brand">{ChestIcon}<div><h1 class="pirate">{title}</h1>{(player.Length > 0 ? $"<div class=\"who\"><b>{H(player)}</b></div>" : "")}</div></div>
             <span class="muted" style="font-size:13px">{updated}</span></header>
             {LoadingCard(progress)}{NoticeCards()}{ProfilesLine(profiles, player)}
+            {TabBar()}{TabStart("summary")}
             <section class="tiles{(teamChests > 0 ? " hassquad" : "")}">
               <div class="tile hero"><button type="button" class="editbtn" id="editchests" title="{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres", "Editar meu número de baús"))}" aria-label="{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres", "Editar meu número de baús"))}">{PencilIcon}</button><div class="k">{L.T("Coffres au total", "Chests in total", "Cofres en total", "Baús no total")}</div><div class="v num">{grandTotal.ToString("N0", Fr)}</div><div class="l">{L.T($"ouverts ou détruits par toi · {session.ToString("N0", Fr)} depuis le lancement", $"opened or destroyed by you · {session.ToString("N0", Fr)} since the tool started", $"abiertos o destruidos por ti · {session.ToString("N0", Fr)} desde que se abrió", $"abertos ou destruídos por você · {session.ToString("N0", Fr)} desde que a ferramenta abriu")}{(data.ManualAdjust != 0 ? "<br>" + L.T($"dont {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} ajoutés à la main", $"{data.ManualAdjust.ToString("+#,0;-#,0", Fr)} of them added by hand", $"de ellos, {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} añadidos a mano", $"{data.ManualAdjust.ToString("+#,0;-#,0", Fr)} deles adicionados manualmente") : "")}</div></div>
               {(teamChests > 0 ? Tile((grandTotal + teamChests).ToString("N0", Fr), L.T("total de l'équipe", "squad total", "total del equipo", "total do esquadrão") + SquadInfo, L.T($"toi + {teamChests.ToString("N0", Fr)} par tes coéquipiers", $"you + {teamChests.ToString("N0", Fr)} by your teammates", $"tú + {teamChests.ToString("N0", Fr)} de tus compañeros", $"você + {teamChests.ToString("N0", Fr)} dos seus colegas de equipe")).Replace("<div class=\"tile\">", "<div class=\"tile squadtile\">") : "")}
@@ -473,9 +474,18 @@ public static class ReportWriter
             sb.Append($"</div><div class=\"axis\"><span>{days[0].ToString(L.T("dd/MM", "d MMM", "dd/MM", "dd/MM"), Fr)}</span>"
                 + (bestDay > 0 ? $"<span>{L.T("meilleur jour", "best day", "mejor día", "melhor dia")}{L.T(" : ", ": ", ": ", ": ")}{bestDate.ToString(L.T("dd/MM", "d MMM", "dd/MM", "dd/MM"), Fr)} · {L.Count(bestDay, "coffre", "chest", "cofre", "baú")}</span>" : "")
                 + $"<span>{L.T("aujourd'hui", "today", "hoy", "hoje")}</span></div></div></section>");
-            sb.Append(ReportStats.Section(matches, data.ManualAdjust));
+            sb.Append(ReportStats.Summary(matches, data.ManualAdjust));
+        }
+        sb.Append(TabEnd);
 
-            // By chest type (with the other interactions, not in the total) | where the player's treasures come from.
+        // Statistics, and the squad's ranking (each in its own tab).
+        var sources = new StringBuilder();
+        if (!Performance.On)
+        {
+            sb.Append(TabStart("stats")).Append(ReportStats.Stats(matches));
+
+            // By chest type (with the other interactions, not in the total); where the player's treasures come from
+            // goes to the treasure hunt tab.
             var byKind = matches.SelectMany(m => m.Chests).GroupBy(c => ChestKinds.Canonical(c.Kind)).OrderByDescending(g => g.Count()).ToList();
             var kindMax = Math.Max(1, byKind.Count > 0 ? byKind.Max(g => g.Count()) : 1);
             var otherKinds = matches
@@ -487,7 +497,7 @@ public static class ReportWriter
                 .Where(x => x.Count > 0)
                 .OrderByDescending(x => x.Count)
                 .ToList();
-            sb.Append($"<div class=\"two\"><section><h2 class=\"pirate\">{L.T("Par type de coffre", "By chest type", "Por tipo de cofre", "Por tipo de baú")}</h2><div class=\"card\"><table>");
+            sb.Append($"<section><h2 class=\"pirate\">{L.T("Par type de coffre", "By chest type", "Por tipo de cofre", "Por tipo de baú")}</h2><div class=\"card\"><table>");
             foreach (var g in byKind)
             {
                 var color = KindColor.GetValueOrDefault(g.Key, "#9a8f7a");
@@ -510,32 +520,36 @@ public static class ReportWriter
                 sb.Append($"<div class=\"items\" style=\"padding:10px 0 8px\">{string.Join(" · ", notes)}</div>");
             }
             sb.Append("</div></section>");
+            sb.Append(TabEnd);
+            sb.Append(TabStart("squad")).Append(ReportStats.Squad(matches)).Append(TabEnd);
 
-            sb.Append($"<section><h2 class=\"pirate\">{L.T("D'où viennent tes trésors", "Where your treasures come from", "De dónde vienen tus tesoros", "De onde vêm seus tesouros")}</h2><div class=\"card\"><table>");
+            sources.Append($"<section><h2 class=\"pirate\">{L.T("D'où viennent tes trésors", "Where your treasures come from", "De dónde vienen tus tesoros", "De onde vêm seus tesouros")}</h2><div class=\"card\"><table>");
             if (treasureRows.Count == 0)
             {
-                sb.Append($"<tr><td class=\"items\">{L.T("Pas encore de trésor.", "No treasure yet.", "Todavía ningún tesoro.", "Nenhum tesouro ainda.")}</td></tr>");
+                sources.Append($"<tr><td class=\"items\">{L.T("Pas encore de trésor.", "No treasure yet.", "Todavía ningún tesoro.", "Nenhum tesouro ainda.")}</td></tr>");
             }
             foreach (var g in treasureRows.GroupBy(r => r.f.SourceLabel).OrderByDescending(g => g.Count()))
             {
                 var isChest = g.First().f.SourceIsChest;
-                sb.Append(isChest
+                sources.Append(isChest
                     ? $"<tr><td>{H(g.Key)}</td><td class=\"n num big\">{g.Count()}</td></tr>"
                     : $"<tr class=\"unusual\"><td class=\"warn\">{H(g.Key)} <span style=\"font-size:12px\">· {L.T("fiabilité faible", "low reliability", "fiabilidad baja", "confiabilidade baixa")}</span></td><td class=\"n num big warn\">{g.Count()}</td></tr>");
             }
-            sb.Append("</table></div>");
+            sources.Append("</table></div>");
             var unusual = treasureRows.Where(r => !r.f.SourceIsChest).ToList();
             if (unusual.Count > 0)
             {
                 var count = L.Count(unusual.Count, "trésor obtenu", "trésors obtenus", "treasure", "treasures", "tesoro obtenido", "tesoros obtenidos", "tesouro obtido", "tesouros obtidos");
-                sb.Append($"<div class=\"flag\">{FlagIcon}<span>" + L.T(
+                sources.Append($"<div class=\"flag\">{FlagIcon}<span>" + L.T(
                     $"<b>{count} autrement qu'avec un coffre.</b> Fiabilité faible : il s'agit très probablement d'une erreur dans la façon dont les replays sont analysés.",
                     $"<b>{count} obtained other than from a chest.</b> Low reliability: most likely a mistake in the way the replays are analyzed.",
                     $"<b>{count} de otra forma que con un cofre.</b> Fiabilidad baja: muy probablemente un error en la forma de analizar las repeticiones.", $"<b>{count} de outra forma que não um baú.</b> Confiabilidade baixa: muito provavelmente um erro na forma como os replays são analisados.") + "</span></div>");
             }
-            sb.Append("</section></div>");
+            sources.Append("</section>");
         }
 
+        // The treasure hunt: chances, collection, treasures found, where they come from, who else got one.
+        sb.Append(TabStart("hunt"));
         sb.Append(ChancesSection(grandTotal, matches, data.ManualEntries, data.ObtainedIds.ToHashSet()));
         if (!Performance.On)
         {
@@ -580,8 +594,11 @@ public static class ReportWriter
             sb.Append($"</table>{Pager("t-treasures")}</div>{FoldEnd}");
         }
 
-        // Latest matches.
-        sb.Append(FoldStart("matches", $"{L.T("Dernières parties", "Latest matches", "Últimas partidas", "Últimas partidas")} · <span class=\"num\">{matches.Count.ToString("N0", Fr)}</span>", open: false));
+        sb.Append(sources).Append(TabEnd);
+
+        // Latest matches (their own tab: open).
+        sb.Append(TabStart("matches"));
+        sb.Append(FoldStart("matches", $"{L.T("Dernières parties", "Latest matches", "Últimas partidas", "Últimas partidas")} · <span class=\"num\">{matches.Count.ToString("N0", Fr)}</span>", open: true));
         sb.Append($"<div class=\"card\"><table id=\"t-matches\"><tr><th>{L.T("Date", "Date", "Fecha", "Data")}</th><th>{L.T("Mode", "Mode", "Modo", "Modo")}</th><th>{L.T("Place", "Placement", "Puesto", "Colocação")}</th><th style=\"text-align:right\">{L.T("Coffres", "Chests", "Cofres", "Baús")}</th>{(teamChests > 0 ? $"<th class=\"sq\" style=\"text-align:right\">{H(OverlayModel.SquadLabel)}</th>" : "")}<th>{L.T("Trésor", "Treasure", "Tesoro", "Tesouro")}</th></tr>");
         foreach (var m in matches)
         {
@@ -596,7 +613,7 @@ public static class ReportWriter
         {
             sb.Append($"<div class=\"flag\">{FlagIcon}<span><b>{Icons.Svg("warning", "ic ici")} {L.Count(blind, "partie", "parties", "match", "matches", "partida", "partidas", "partida", "partidas")}</b> · {H(VehicleWarning)}</span></div>");
         }
-        sb.Append(FoldEnd);
+        sb.Append(FoldEnd).Append(TabEnd);
 
         // Page script: team rows shown or not, long tables folded ("show more"), treasures ticked as obtained.
         // Everything is remembered in this browser only (the page is rewritten every few seconds by the counter).
@@ -605,6 +622,12 @@ public static class ReportWriter
             function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
             function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
             var pagers=[];
+            // Tabs: one part at a time, the last one opened kept; an empty tab has no button.
+            var rtabs=[].slice.call(document.querySelectorAll('.rtab')),rbtns=[].slice.call(document.querySelectorAll('.rtabs button'));
+            rbtns.forEach(function(b){var t=document.querySelector('.rtab[data-rtab="'+b.getAttribute('data-t')+'"]');if(!t||!t.textContent.trim())b.hidden=true});
+            function showTab(id){rtabs.forEach(function(t){t.hidden=t.getAttribute('data-rtab')!==id});rbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===id);b.setAttribute('aria-selected',b.getAttribute('data-t')===id?'true':'false')});put('chestcounter-rtab',id)}
+            var rcur=get('chestcounter-rtab');if(!rbtns.some(function(b){return b.getAttribute('data-t')===rcur&&!b.hidden}))rcur='summary';
+            rbtns.forEach(function(b){b.onclick=function(){showTab(b.getAttribute('data-t'));window.scrollTo(0,0)}});showTab(rcur);
             [].forEach.call(document.querySelectorAll('.pager'),function(box){
               var t=document.getElementById(box.getAttribute('data-for'));if(!t)return;
               var step=+box.getAttribute('data-step')||10,key='chestcounter-rows-'+t.id,n=parseInt(get(key),10);if(!(n>=step))n=step;
@@ -680,6 +703,29 @@ public static class ReportWriter
         $"""<section class="fold{(open ? "" : " closed")}" data-fold="{key}" data-open="{(open ? 1 : 0)}"><div class="head"><h2 class="pirate"><button type="button" class="foldbtn" aria-expanded="{(open ? "true" : "false")}"><span class="chev" aria-hidden="true"></span>{title}</button>{info}</h2>{right}</div><div class="foldbody">""";
 
     private const string FoldEnd = "</div></section>";
+
+    // ---- The report's tabs: one part shown at a time (the last one opened is remembered in the browser) ----------
+
+    /// <summary>The tab bar: Summary, Treasure hunt, Statistics, Squad, Matches (a tab with nothing in it is hidden by the script).</summary>
+    private static string TabBar()
+    {
+        var tabs = new[]
+        {
+            ("summary", L.T("Résumé", "Summary", "Resumen", "Resumo")),
+            ("hunt", L.T("Chasse au trésor", "Treasure hunt", "Búsqueda del tesoro", "Caça ao tesouro")),
+            ("stats", L.T("Statistiques", "Statistics", "Estadísticas", "Estatísticas")),
+            ("squad", L.T("Équipe", "Squad", "Equipo", "Esquadrão")),
+            ("matches", L.T("Parties", "Matches", "Partidas", "Partidas")),
+        };
+        return "<style>.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 22px;padding:5px;border-radius:12px;background:var(--card);width:max-content;max-width:100%}"
+            + ".rtabs button{border:0;background:transparent;font:600 14px \"Segoe UI\",system-ui,sans-serif;color:var(--cmuted);padding:8px 14px;border-radius:9px;cursor:pointer}"
+            + ".rtabs button:hover{color:var(--cink);background:var(--track)}.rtabs button.on{background:var(--gold);color:var(--cink)}.rtab[hidden]{display:none}.rtab .statsbar{margin:10px 0 0}</style>"
+            + "<nav class=\"rtabs\" role=\"tablist\">" + string.Concat(tabs.Select(t => $"<button type=\"button\" role=\"tab\" data-t=\"{t.Item1}\">{H(t.Item2)}</button>")) + "</nav>";
+    }
+
+    private static string TabStart(string id) => $"<div class=\"rtab\" data-rtab=\"{id}\" role=\"tabpanel\">";
+
+    private const string TabEnd = "</div>";
 
     /// <summary>A small pencil (edit), drawn with the current text color.</summary>
     public const string PencilIcon = """<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>""";

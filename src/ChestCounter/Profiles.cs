@@ -56,6 +56,8 @@ public static class Profiles
                 ObtainedIds = d.Obtained.GetValueOrDefault("") ?? new(),
                 SeasonKills = d.SeasonKills,
                 SeasonKillsShown = Kills.ThisSeason(d.SeasonKills.GetValueOrDefault("")),
+                MissionPlans = d.MissionPlans,
+                ProfileKey = "",
             };
         }
         return new TrackerData
@@ -72,6 +74,8 @@ public static class Profiles
             ObtainedIds = (d.Obtained.GetValueOrDefault(current.Key) ?? new()).Concat(d.Obtained.GetValueOrDefault("") ?? new()).Distinct().ToList(),
             SeasonKills = d.SeasonKills,
             SeasonKillsShown = Kills.ThisSeason(d.SeasonKills.GetValueOrDefault(current.Key) ?? d.SeasonKills.GetValueOrDefault("")),
+            MissionPlans = d.MissionPlans,
+            ProfileKey = current.Key,
         };
     }
 

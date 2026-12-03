@@ -2,6 +2,11 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.21.0**
+- **Relatório em abas**: Resumo, Caça ao tesouro, Estatísticas, Esquadrão e Partidas, uma de cada vez (a última aberta fica lembrada). O mapa saiu do relatório (ele tem a própria aba) e a seção "Quando você joga melhor" foi removida
+- **Missões do dia**: duas missões novas todo dia, além das três da semana
+- As missões **não mudam mais** durante a semana (ou o dia): ficam guardadas assim que são sorteadas, concluídas ou não
+
 **Novidades da 1.20.0**
 - **Modo live** (aba Abates), para quem joga com quem assiste: clique em **Começar live** e o contador acompanha os seus abates, os do squad, o **ranking da live** (todo mundo que jogou com você e quantos abates fez) e o **MVP da última partida**. Tudo isso também numa **página para o OBS** (botão "Página para o OBS" copia o caminho)
 - **Metas de abates** (Configurações → Metas): por dia, por semana, seus abates na live e abates do squad na live, com barras no overlay (modos Abates e Baús + abates) e na página do OBS
