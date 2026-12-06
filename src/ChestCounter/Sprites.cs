@@ -33,6 +33,11 @@ public static class Sprites
         ["DaffodilChurn"] = ("Mini Miku", "Mini Miku"),
         ["YortMelee"] = ("Zee", "Ponto Zé"),
         ["StarLight"] = ("Sweet Dreams", "Doces Sonhos"),
+        // Fortnite Infinite season 1 (December 2026): names from the season's sprite lists (English; the pt-BR client's
+        // names are not known yet). Bookwyrm and Knight are not in those lists under these codenames: shown as is.
+        ["Nox"] = ("Nox", null),
+        ["Burdee"] = ("Burdie", null),
+        ["Ghost"] = ("Ghost", null),
     };
 
     private static readonly Dictionary<string, string?> Images = new();
@@ -74,7 +79,8 @@ public static class Sprites
     /// <summary>"Cursed", "Jeweled"...; empty for the plain one.</summary>
     public static string VariantName(string variant) => variant switch
     {
-        "A" or "" => "",
+        "A" or "" or "Base" => "",
+        "Gold" => L.T("Doré", "Gold", "Dorado", "Dourado"),
         "Cursed" => L.T("Maudit", "Cursed", "Maldito", "Amaldiçoado"),
         "Jeweled" => L.T("Fortune", "Fortune", "Fortuna", "Valioso"),
         "LiquidGold" => L.T("Doré", "Gold", "Dorado", "Dourado"),

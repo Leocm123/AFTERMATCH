@@ -188,7 +188,7 @@ public static class Missions
         }
         if (Metric("rare", history, null) > 0) chests.Add(new() { Id = "rare", Target = Target("rare", 3, 1) });
         if (Metric("spirit", history, null) > 0) chests.Add(new() { Id = "spirit", Target = Target("spirit", 2, 1) });
-        if (!daily && Metric("treasure", history, null) > 0) chests.Add(new() { Id = "treasure", Target = Target("treasure", 1, 1) });
+        if (!daily && !TreasureCatalog.HuntOver && Metric("treasure", history, null) > 0) chests.Add(new() { Id = "treasure", Target = Target("treasure", 1, 1) });
         if (favorite != null) chests.Add(new() { Id = "sprite", Target = Target("sprite", 10, 4, favorite), Sprite = favorite });
 
         var kills = new List<MissionPlan>();

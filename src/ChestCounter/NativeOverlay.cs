@@ -466,7 +466,10 @@ public static class NativeOverlay
         {
             facts.Add(new(OverlayModel.SquadLabel, v.Squad));
         }
-        facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), v.Treasures, Treasure: true));
+        if (!TreasureCatalog.HuntOver) // no treasures to find once the hunt is over
+        {
+            facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), v.Treasures, Treasure: true));
+        }
         return facts;
     }
 

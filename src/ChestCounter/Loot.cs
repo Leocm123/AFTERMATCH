@@ -46,6 +46,14 @@ public static class Loot
     // comes before a shorter one ("Apple_X" before "Apple", "PurpleDrool_..._M" before "PurpleDrool").
     private static readonly Item[] Known =
     {
+        // Fortnite Infinite season 1 ("TurtlePecan" items, December 2026): ids checked on the wiki's pages.
+        new(R(@"Shotgun_TurtlePecan_ThunderPump"), "Thunder Shotgun", "shotgun"),
+        new(R(@"SMG_FirePetal_Quirky"), "Surgefire SMG", "smg"),
+        new(R(@"SMG_FirePetal_Athena"), "Veiled Precision SMG", "smg"),
+        new(R(@"TurtlePecan_ShieldSmall"), "Small Shield Potion", "heal"),
+        new(R(@"TurtlePecan_ShieldPot"), "Shield Potion", "heal"),
+        new(R(@"Athena_ShieldGenerator"), "Shield Keg", "heal"),
+        new(R(@"Athena_ShockGrenade"), "Shockwave Grenade", "utility"),
         // Weapons
         new(R(@"Pistol_Scavenger"), "Tactical Submachine Gun", "smg"),
         new(R(@"Pistol_Machine"), "Machine SMG", "smg"),
@@ -111,7 +119,7 @@ public static class Loot
         (R(@"Shotgun"), "shotgun"),
         (R(@"_SMG_|SMG"), "smg"),
         (R(@"Sniper|DMR"), "sniper"),
-        (R(@"Assault|_AR_"), "rifle"),
+        (R(@"Assault|_AR_|FastAR|AR_(C|UC|R|VR|SR)$"), "rifle"),
         (R(@"Pistol"), "pistol"),
         (R(@"Launcher|Rocket|Grenade"), "explosive"),
         (R(@"Shield|Medkit|Bandage|Heal|Chug|Slurp"), "heal"),
@@ -162,6 +170,8 @@ public static class Loot
         ["Bandage"] = "Ataduras",
         ["Chug Jug"] = "Vira Vira",
         ["Shield Bubble Jr."] = "Minibolha de Proteção",
+        ["Shockwave Grenade"] = "Granada de Onda de Choque",
+        ["Shield Keg"] = "Barril de Escudo",
     };
 
     /// <summary>The name in the game, or null when the id is not in the table.</summary>

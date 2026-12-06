@@ -283,7 +283,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly List<GrantEvent> _grants = new();
 
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
-    public const int CurrentVersion = 28; // 28 (1.20.0): the player's eliminations from their server score when the end stats are missing; 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
+    public const int CurrentVersion = 29; // 29 (1.24.0): Battle Royale on any map, not only the last season's (the new season's matches, refused, are read again); 28 (1.20.0): the player's eliminations from their server score when the end stats are missing; 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
 
@@ -1637,6 +1637,8 @@ public static class ChestKinds
     /// <summary>Rare sprite chest, behind the locked vault doors (needs a key): B_TieredChest_Relics_C and its variants.</summary>
     public const string Extraction = "Coffre d'esprit (rare)";
     public const string PosterChest = "Coffre des affiches d'esprit";
+    /// <summary>Locked chest of Fortnite Infinite (B_BrightCalm_LockedChest_Container_C).</summary>
+    public const string Locked = "Coffre verrouillé";
     public const string Other = "Autre coffre";
 
     // Other interactions (tracked separately, not in the chest total)
@@ -1645,7 +1647,7 @@ public static class ChestKinds
     public const string FoodBox = "Caisse de nourriture";
     public const string OtherContainer = "Autre conteneur";
 
-    private static readonly HashSet<string> ChestSet = new() { Normal, Rare, Buried, Extraction, PosterChest, Other };
+    private static readonly HashSet<string> ChestSet = new() { Normal, Rare, Buried, Extraction, PosterChest, Locked, Other };
 
     public static bool IsChest(string kind) => ChestSet.Contains(Canonical(kind));
 
@@ -1662,6 +1664,7 @@ public static class ChestKinds
         if (b.Contains("supplydrop") || b.Contains("supply_drop") || b.Contains("airdrop") || b.Contains("barrel") || b.Contains("cooler")) return OtherContainer;
         if (b.Contains("rarechest") || b.Contains("legendary") || b.Contains("rare_chest")) return Rare;
         if (b.Contains("buried")) return Buried;
+        if (b.Contains("lockedchest") || b.Contains("locked_chest")) return Locked;
         if (b.Contains("spriteposter") || b.Contains("booty")) return PosterChest;
         if (b.Contains("relic") || b.Contains("extraction")) return Extraction;
         if (b.Contains("tiered_chest") || b.Contains("normalchest") || b.Contains("standardchest")) return Normal;

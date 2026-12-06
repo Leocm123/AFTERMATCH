@@ -66,7 +66,10 @@ public static class OverlayModel
                 facts.Add(new(SquadLabel, view.Squad));
             }
         }
-        facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), view.Treasures, Treasure: true));
+        if (!TreasureCatalog.HuntOver)
+        {
+            facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), view.Treasures, Treasure: true));
+        }
         // The goals of both: chests, then eliminations.
         var goals = (view.Goals ?? []).Concat(KillGoals.Of(d.Matches, live)).ToList();
         return view with { Facts = facts, KillsTotal = L.N(Kills.Shown(d, liveKills)), Goals = goals };

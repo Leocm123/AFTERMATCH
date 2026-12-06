@@ -16,12 +16,14 @@ public static class MapData
     private static string PoisUrl(string lang) => $"https://fortnite-api.com/v1/map?language={lang}";
 
     /// <summary>
-    /// World area shown by fortnite-api.com's map picture (centimeters): fitted on the named places of Chapter 7
-    /// season 3 (error about 10 m). Can be adjusted in config.json (MapMinX, MapMinY, MapSpan) if a new season moves it.
+    /// World area shown by fortnite-api.com's map picture (centimeters): fitted on the 14 named places of Fortnite
+    /// Infinite season 1 (Barrier Bay, December 2026), from where their names are drawn on the labelled picture.
+    /// Chapter 7 had -146349 / -152558 / 307797 (about 15 m away). Can be adjusted in config.json (MapMinX, MapMinY,
+    /// MapSpan) if a new season moves it.
     /// </summary>
-    public static double MinX { get; set; } = -146349;
-    public static double MinY { get; set; } = -152558;
-    public static double Span { get; set; } = 307797;
+    public static double MinX { get; set; } = -147894;
+    public static double MinY { get; set; } = -153985;
+    public static double Span { get; set; } = 310078;
 
     /// <summary>Folder of the local copies (data folder\images), set at startup.</summary>
     public static string? Folder { get; set; }
@@ -35,10 +37,13 @@ public static class MapData
 
     public static bool HasImage => ImagePath is { } p && File.Exists(p);
 
-    /// <summary>True when the picture or the places of this language are missing or older than a week.</summary>
+    /// <summary>True when the picture or the places of this language are missing, older than a week, or from before the current season (a new map).</summary>
     public static bool Stale(string code) =>
         ImagePath is { } img && PoisPath(code) is { } pois
-        && (!File.Exists(img) || !File.Exists(pois) || DateTime.UtcNow - File.GetLastWriteTimeUtc(img) > TimeSpan.FromDays(7));
+        && (!File.Exists(img) || !File.Exists(pois) || Old(img));
+
+    private static bool Old(string path) =>
+        DateTime.UtcNow - File.GetLastWriteTimeUtc(path) > TimeSpan.FromDays(7) || File.GetLastWriteTimeUtc(path) < GameModes.SeasonStart;
 
     /// <summary>Downloads the picture (resized to 1024 px, JPEG) and the named places. True when something changed.</summary>
     public static async Task<bool> RefreshAsync(string code)
@@ -67,7 +72,7 @@ public static class MapData
                 }
             }
 
-            if (!File.Exists(imagePath) || DateTime.UtcNow - File.GetLastWriteTimeUtc(imagePath) > TimeSpan.FromDays(7))
+            if (!File.Exists(imagePath) || Old(imagePath))
             {
                 var bytes = await http.GetByteArrayAsync(ImageUrl);
                 if (bytes.Length > 8 && bytes[0] == 0x89 && bytes[1] == 'P' && bytes[2] == 'N' && bytes[3] == 'G' && OperatingSystem.IsWindows())

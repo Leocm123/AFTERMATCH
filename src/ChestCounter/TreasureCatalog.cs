@@ -318,6 +318,9 @@ public static class TreasureCatalog
     /// <summary>Start of the treasure hunt (its first week): a chest opened before it could not give a treasure.</summary>
     public static DateTime HuntStart => Weeks.Count > 0 ? Weeks[0].From : DateTime.MinValue;
 
+    /// <summary>The treasure hunt is over (its last week ended): no more chances, treasures or treasure missions.</summary>
+    public static bool HuntOver => Weeks.Count > 0 && DateTime.UtcNow >= Weeks[^1].To;
+
     /// <summary>
     /// The week whose chances the report shows: the current one, or the last one once the hunt is over (null before
     /// it starts).

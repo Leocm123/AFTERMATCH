@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.24.0**
+- **Temporada nova (Fortnite Infinito)**: as partidas no mapa novo voltam a ser contadas. As partidas da temporada nova que ficaram de fora são analisadas de novo ao abrir o contador (se o replay ainda estiver no PC)
+- O modo **Primeira pessoa** também conta (inclusive as partidas que você invade numa Infinite Run), com o nome "Primeira pessoa" no modo
+- O mapa novo (Barrier Bay) é baixado assim que a temporada vira, já calibrado
+- Itens da temporada nova reconhecidos: Thunder Shotgun, Veiled Precision SMG, Granada de Onda de Choque, Barril de Escudo e as poções de escudo; o **Baú trancado** novo entra como tipo de baú; elementais Nox, Burdie e Ghost com nome
+- "Abates da temporada" pela aba Carreira passa a valer para a temporada nova: digite o número novo no lápis
+- A caça ao tesouro acabou: as chances saem do relatório e o "Tesouros" sai do overlay; a sua coleção e os tesouros encontrados ficam como lembrança
+
 **Novidades da 1.23.0**
 - **Esconder meu nome na página do OBS** (aba Abates → Live), opcional: quem assiste vê só o ranking dos espectadores e o total do squad, sem a sua linha, sem os seus abates e com o MVP escolhido entre eles. Para que ninguém deixe de jogar por se comparar com você. Na janela do contador, você continua vendo tudo
 

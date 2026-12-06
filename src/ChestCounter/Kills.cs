@@ -22,8 +22,8 @@ public static class Kills
 
     // ---- The Career tab's figure (typed by the player) ---------------------------------------------------------
 
-    /// <summary>Start of the current season: the treasure hunt's first week (content.json).</summary>
-    public static DateTime SeasonStart => TreasureCatalog.HuntStart;
+    /// <summary>Start of the current season (<see cref="GameModes.Seasons"/>).</summary>
+    public static DateTime SeasonStart => GameModes.SeasonStart;
 
     private static bool InSeason(MatchRecord m) => (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= SeasonStart;
 

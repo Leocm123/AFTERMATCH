@@ -11,19 +11,44 @@ namespace ChestCounter;
 /// </summary>
 public static class GameModes
 {
-    /// <summary>Maps of the season. Chapter 7 season 3 ("Delilah", the pirate season): /Delilah/Maps/Delilah_Terrain.</summary>
-    public static readonly string[] SeasonMaps = { "/Delilah/Maps/Delilah_Terrain" };
+    /// <summary>
+    /// Battle Royale maps already seen (Chapter 7 Treasure Hunters: "Delilah"). A new season brings a new map: any map
+    /// that is not known to belong to another mode counts too (<see cref="IsSeasonMap"/>), so that the matches of a
+    /// season that just started are never lost.
+    /// </summary>
+    public static readonly string[] SeasonMaps = { "/Delilah/Maps/Delilah_Terrain", "/Vega_Map/Maps/Vega_Terrain" };
+
+    /// <summary>
+    /// The seasons, with when they started (UTC): what "this season" means (the Career tab's eliminations, the map to
+    /// download again). Fortnite Infinite season 1 (chapter 8, v44.00): back online on December 5, 2026 at about 21:00
+    /// Brasília time.
+    /// </summary>
+    public static readonly (string Name, DateTime StartUtc)[] Seasons =
+    {
+        ("Treasure Hunters", new DateTime(2026, 11, 1, 14, 0, 0, DateTimeKind.Utc)),
+        ("Fortnite Infinite S1", new DateTime(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc)),
+    };
+
+    /// <summary>Start of the current season (the latest one already started).</summary>
+    public static DateTime SeasonStart => Seasons.Where(s => s.StartUtc <= DateTime.UtcNow).Select(s => s.StartUtc).DefaultIfEmpty(DateTime.MinValue).Max();
+
+    /// <summary>Maps of other modes, recognized by their path: Creative / UEFN islands, LEGO, Festival, Rocket Racing, OG, Reload, Blitz.</summary>
+    private static readonly Regex OtherModeMap = new(
+        @"Creative|Playground|PlaygroundV2|Juno|Lego|Pilgrim|Festival|DelMar|RocketRacing|Figment|Punchberry|Reload|Blitz|Sunflower|Habanero|Valkyrie|/Plugins/|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     /// <summary>
     /// Battle Royale playlists: Playlist_DefaultSolo / Duo / Trio / Squad (build), Playlist_Trios, Playlist_NoBuildBR_*
-    /// (zero build). Anything else is left out, even on the season map: ranked ("Habanero", Epic's code name), OG
-    /// ("Figment"), Reload, Blitz, LTMs...
+    /// (zero build), Playlist_BrotherBouquet_* (Fortnite Infinite's first-person Battle Royale, same map, also its
+    /// "Infinite Run" matches). Anything else is left out, even on the season map: ranked ("Habanero", Epic's code
+    /// name), OG ("Figment"), Reload, Blitz, LTMs...
     /// </summary>
     private static readonly Regex BattleRoyalePlaylist = new(
-        @"^Playlist_(Default(Solo|Duo|Duos|Trio|Trios|Squad|Squads)|Trios|NoBuildBR_(Solo|Duo|Duos|Trio|Trios|Squad|Squads))$",
+        @"^Playlist_(Default(Solo|Duo|Duos|Trio|Trios|Squad|Squads)|Trios|NoBuildBR_(Solo|Duo|Duos|Trio|Trios|Squad|Squads)|BrotherBouquet_(NoBuild_)?(Solo|Duo|Duos|Trio|Trios|Squad|Squads))$",
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-    public static bool IsSeasonMap(string? map) => map != null && SeasonMaps.Any(m => map.Equals(m, StringComparison.OrdinalIgnoreCase));
+    /// <summary>A Battle Royale map: one already seen, or any other that is not known to belong to another mode.</summary>
+    public static bool IsSeasonMap(string? map) => map != null && (SeasonMaps.Any(m => map.Equals(m, StringComparison.OrdinalIgnoreCase)) || !OtherModeMap.IsMatch(map));
 
     public static bool IsBattleRoyalePlaylist(string? playlist) => playlist != null && BattleRoyalePlaylist.IsMatch(playlist);
 

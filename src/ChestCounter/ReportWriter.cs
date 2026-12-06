@@ -16,6 +16,8 @@ public static class Pretty
         var p = playlist.ToLowerInvariant();
         var parts = new List<string>();
         if (p.Contains("habanero") || p.Contains("ranked")) parts.Add(L.T("Classée", "Ranked", "Clasificatoria", "Ranqueada"));
+        // Fortnite Infinite's first-person Battle Royale ("BrotherBouquet").
+        if (p.Contains("brotherbouquet")) parts.Add(L.T("Première personne", "First person", "Primera persona", "Primeira pessoa"));
         if (p.Contains("nobuild")) parts.Add(L.T("Zéro construction", "Zero Build", "Cero construcción", "Trocação")); // pt-BR: Epic's v39.00 notes ("Apenas Trocação" = "Zero Build only")
         if (p.Contains("solo")) parts.Add(L.T("Solo", "Solo", "Solitario", "Solo"));
         else if (p.Contains("duo")) parts.Add(L.T("Duo", "Duos", "Dúos", "Duplas"));
@@ -396,6 +398,7 @@ public static class ReportWriter
         [ChestKinds.Buried] = "#8a5a2b",
         [ChestKinds.Extraction] = "#1f7f7a",
         [ChestKinds.PosterChest] = "#7a4fc2",
+        [ChestKinds.Locked] = "#b8432f",
         [ChestKinds.Other] = "#9a8f7a",
     };
 
@@ -766,7 +769,7 @@ public static class ReportWriter
     private static string ChancesSection(int chests, IReadOnlyList<MatchRecord> matches, IReadOnlyList<ManualEntry> manualEntries, IReadOnlyCollection<string> obtained)
     {
         var now = DateTime.UtcNow;
-        if (now >= TreasureCatalog.Weeks[^1].To.AddDays(14))
+        if (TreasureCatalog.HuntOver)
         {
             return ""; // the hunt is over: odds and prizes no longer apply
         }
@@ -1152,11 +1155,8 @@ public static class ReportWriter
     /// <summary>The collection of this season's treasures, to tick what was obtained (folded by default).</summary>
     private static string CollectionSection(IReadOnlyList<MatchRecord> matches, IReadOnlyList<string> obtained)
     {
+        // Kept once the hunt is over: what the player got stays as a souvenir.
         var now = DateTime.UtcNow;
-        if (now >= TreasureCatalog.Weeks[^1].To.AddDays(14))
-        {
-            return ""; // the hunt is over
-        }
         var sb = new StringBuilder();
         // Golden chests seen in the replays tick their prize by themselves.
         var ticked = obtained.ToHashSet();
@@ -1512,7 +1512,10 @@ public static class ReportWriter
         {
             facts.Add((OverlayModel.SquadLabel, v.Squad, false));
         }
-        facts.Add((L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), v.Treasures, true));
+        if (!TreasureCatalog.HuntOver) // no treasures to find once the hunt is over
+        {
+            facts.Add((L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), v.Treasures, true));
+        }
         return facts;
     }
 
