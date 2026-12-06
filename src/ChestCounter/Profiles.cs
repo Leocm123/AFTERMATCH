@@ -36,46 +36,48 @@ public static class Profiles
         return all.FirstOrDefault(p => p.Key == c.Profile) ?? all.FirstOrDefault();
     }
 
-    /// <summary>The data of one profile only (same objects, filtered list), as seen by the overlay and the report.</summary>
-    public static TrackerData View(TrackerData d, Config c)
+    /// <summary>The season ids a view can hold: "current" is resolved to the current season's id, unknown ids too.</summary>
+    public static string ResolveSeason(string? season) => season switch
+    {
+        "all" => "all",
+        null or "" or "current" => GameModes.Current.Id,
+        _ => GameModes.SeasonById(season)?.Id ?? GameModes.Current.Id,
+    };
+
+    /// <summary>
+    /// The data of one profile and one season (same objects, filtered list). <paramref name="season"/>: null = the
+    /// season chosen in the window (<see cref="Config.SeasonView"/>), "current" (the overlay, the live, the goals),
+    /// a season's id, or "all" (achievements, missions' history). The chests added by hand (before the counter) only
+    /// belong to "all"; the Career tab's eliminations only to the current season.
+    /// </summary>
+    public static TrackerData View(TrackerData d, Config c, string? season = null)
     {
         var current = Current(d, c);
-        if (current == null)
-        {
-            return new TrackerData
-            {
-                Version = d.Version,
-                AnalyzerVersion = d.AnalyzerVersion,
-                CreatedUtc = d.CreatedUtc,
-                Matches = Counted(d).ToList(),
-                ProcessedFiles = d.ProcessedFiles,
-                ManualChests = d.ManualChests,
-                ManualAdjust = Manual(d, null),
-                ManualEntries = ManualHistory(d, c),
-                Obtained = d.Obtained,
-                ObtainedIds = d.Obtained.GetValueOrDefault("") ?? new(),
-                SeasonKills = d.SeasonKills,
-                SeasonKillsShown = Kills.ThisSeason(d.SeasonKills.GetValueOrDefault("")),
-                MissionPlans = d.MissionPlans,
-                ProfileKey = "",
-            };
-        }
+        var seasonId = ResolveSeason(season ?? c.SeasonView);
+        var all = seasonId == "all";
+        var key = current?.Key ?? "";
+        var matches = Counted(d).Where(m => current == null || Key(m) == current.Key)
+            .Where(m => all || GameModes.SeasonOf(m).Id == seasonId).ToList();
         return new TrackerData
         {
             Version = d.Version,
             AnalyzerVersion = d.AnalyzerVersion,
             CreatedUtc = d.CreatedUtc,
-            Matches = Counted(d).Where(m => Key(m) == current.Key).ToList(),
+            Matches = matches,
             ProcessedFiles = d.ProcessedFiles,
             ManualChests = d.ManualChests,
-            ManualAdjust = Manual(d, current.Key),
-            ManualEntries = ManualHistory(d, c),
+            ManualAdjust = all ? Manual(d, current?.Key) : 0,
+            ManualEntries = all ? ManualHistory(d, c) : new(),
             Obtained = d.Obtained,
-            ObtainedIds = (d.Obtained.GetValueOrDefault(current.Key) ?? new()).Concat(d.Obtained.GetValueOrDefault("") ?? new()).Distinct().ToList(),
+            ObtainedIds = current == null ? d.Obtained.GetValueOrDefault("") ?? new()
+                : (d.Obtained.GetValueOrDefault(current.Key) ?? new()).Concat(d.Obtained.GetValueOrDefault("") ?? new()).Distinct().ToList(),
             SeasonKills = d.SeasonKills,
-            SeasonKillsShown = Kills.ThisSeason(d.SeasonKills.GetValueOrDefault(current.Key) ?? d.SeasonKills.GetValueOrDefault("")),
+            SeasonKillsShown = seasonId == GameModes.Current.Id
+                ? Kills.ThisSeason((current != null ? d.SeasonKills.GetValueOrDefault(current.Key) : null) ?? d.SeasonKills.GetValueOrDefault(""))
+                : null,
             MissionPlans = d.MissionPlans,
-            ProfileKey = current.Key,
+            ProfileKey = key,
+            SeasonId = seasonId,
         };
     }
 
@@ -95,7 +97,7 @@ public static class Profiles
         d.SeasonKills[key] = new SeasonKills
         {
             Game = n,
-            CountedThen = Kills.CountedThisSeason(View(d, c).Matches),
+            CountedThen = Kills.CountedThisSeason(View(d, c, "current").Matches),
             SetUtc = DateTime.UtcNow,
             SeasonStartUtc = Kills.SeasonStart,
         };

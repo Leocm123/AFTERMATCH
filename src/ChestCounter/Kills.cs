@@ -45,7 +45,7 @@ public static class Kills
     public static int Shown(TrackerData d, int live = 0) => GameSeason(d, live) ?? Total(d.Matches) + live;
 
     /// <summary>The player was eliminated in this match (null when the replay does not tell).</summary>
-    private static bool? Died(MatchRecord m) => m.Events != null ? m.Events.Any(e => e.Kind == "death") : m.Placement is int p ? p > 1 : null;
+    public static bool? Died(MatchRecord m) => m.Events != null ? m.Events.Any(e => e.Kind == "death") : m.Placement is int p ? p > 1 : null;
 
     /// <summary>Minutes alive: until the player's elimination, else the whole match.</summary>
     private static double MinutesAlive(MatchRecord m)

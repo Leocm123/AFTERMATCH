@@ -15,7 +15,7 @@ public sealed class MissionPlan
 /// Missions: three a week (from Monday) and two a day, drawn from what the player usually does (buried chests, storm,
 /// destroyed, rare, sprite chests, treasures, eliminations...), each target a little above their average of the
 /// periods before. Once drawn, a period's missions are kept (<see cref="MissionPlan"/>): they do not change during the
-/// period, done or not. With eliminations in the history, one of them is an eliminations challenge.
+/// period, done or not. With eliminations in the history, the eliminations challenges come first (two a week, one a day).
 /// </summary>
 public static class Missions
 {
@@ -147,9 +147,11 @@ public static class Missions
     }
 
     /// <summary>
-    /// Draws a period's missions from the periods before (the 4 weeks, or the 14 days): weekly three (two chests + one
-    /// eliminations challenge when the player has eliminations), daily two (one + one). Targets: the average per period
-    /// played plus 20 %, at least a minimum.
+    /// Draws a period's missions from the periods before (the 4 weeks, or the 14 days): weekly three (two eliminations
+    /// challenges + one chests when the player has eliminations), daily two (one + one). Targets: the average per period
+    /// played plus 20 %, at least a minimum. The chests targets only come from the current season (a new season changes
+    /// the loot: the minimums until it has matches), the eliminations ones too once it has some. The missions tied to a
+    /// season (buried, rare, sprite chests, sprites, treasures) are only drawn when the current season has them.
     /// </summary>
     private static List<MissionPlan> Draw(IReadOnlyList<MatchRecord> matches, DateTime start, bool daily)
     {
@@ -160,13 +162,19 @@ public static class Missions
         {
             history = matches.Where(m => Goals.When(m).Date < start).ToList();
         }
+        bool ThisSeason(MatchRecord m) => GameModes.SeasonOf(m).Id == GameModes.Current.Id;
+        // Eliminations: this season's when it has some (they change less from one season to the next).
+        var killHistory = (history.Any(ThisSeason) ? history.Where(ThisSeason) : history).Where(m => m.Events != null).ToList();
+        history = history.Where(ThisSeason).ToList();
+        // What the current season has (all its matches): the missions that only exist in some seasons.
+        var season = matches.Where(ThisSeason).ToList();
+        bool Seen(string id) => Metric(id, season, null) > 0;
         DateTime PeriodOf(MatchRecord m) => daily ? Goals.When(m).Date : Goals.WeekStart(Goals.When(m).Date);
         var periods = Math.Max(1, history.Select(PeriodOf).Distinct().Count());
-        var killHistory = history.Where(m => m.Events != null).ToList();
         var killPeriods = Math.Max(1, killHistory.Select(PeriodOf).Distinct().Count());
         var favorite = history.SelectMany(m => m.Chests).Where(c => c.Sprite != null)
             .GroupBy(c => Sprites.Parse(c.Sprite!).Kind).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault();
-        var favoriteKill = Elims(killHistory).Where(e => e.Sprite != null)
+        var favoriteKill = Elims(killHistory.Where(ThisSeason)).Where(e => e.Sprite != null)
             .GroupBy(e => Sprites.Parse(e.Sprite!).Kind).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault();
 
         int Target(string id, int weeklyMin, int dailyMin, string? sprite = null)
@@ -177,7 +185,6 @@ public static class Missions
         }
         var chests = new List<MissionPlan>
         {
-            new() { Id = "buried", Target = Target("buried", 3, 1) },
             new() { Id = "storm", Target = Target("storm", 3, 1) },
             new() { Id = "destroyed", Target = Target("destroyed", 10, 3) },
             new() { Id = "best", Target = Math.Max(daily ? 6 : 8, (int)Math.Ceiling((history.Count > 0 ? history.Average(m => m.ChestsOpened) : 6) * 1.5)) },
@@ -186,9 +193,10 @@ public static class Missions
         {
             chests.Add(new() { Id = "chests", Target = Target("chests", 30, 15) });
         }
-        if (Metric("rare", history, null) > 0) chests.Add(new() { Id = "rare", Target = Target("rare", 3, 1) });
-        if (Metric("spirit", history, null) > 0) chests.Add(new() { Id = "spirit", Target = Target("spirit", 2, 1) });
-        if (!daily && !TreasureCatalog.HuntOver && Metric("treasure", history, null) > 0) chests.Add(new() { Id = "treasure", Target = Target("treasure", 1, 1) });
+        if (Seen("buried")) chests.Add(new() { Id = "buried", Target = Target("buried", 3, 1) });
+        if (Seen("rare")) chests.Add(new() { Id = "rare", Target = Target("rare", 3, 1) });
+        if (Seen("spirit")) chests.Add(new() { Id = "spirit", Target = Target("spirit", 2, 1) });
+        if (!daily && !TreasureCatalog.HuntOver && Seen("treasure")) chests.Add(new() { Id = "treasure", Target = Target("treasure", 1, 1) });
         if (favorite != null) chests.Add(new() { Id = "sprite", Target = Target("sprite", 10, 4, favorite), Sprite = favorite });
 
         var kills = new List<MissionPlan>();
@@ -205,8 +213,9 @@ public static class Missions
 
         // Shuffled with the period's date as the seed (the same draw if it ever had to be made again).
         var rng = new Random(start.Year * 1000 + start.DayOfYear + (daily ? 500_000 : 0));
+        // Eliminations first: the week has two of them (one a day), the chests fill the rest.
         var total = daily ? 2 : 3;
-        var killCount = kills.Count > 0 ? 1 : 0;
-        return chests.OrderBy(_ => rng.Next()).Take(total - killCount).Concat(kills.OrderBy(_ => rng.Next()).Take(killCount)).ToList();
+        var killCount = Math.Min(kills.Count, daily ? 1 : 2);
+        return kills.OrderBy(_ => rng.Next()).Take(killCount).Concat(chests.OrderBy(_ => rng.Next()).Take(total - killCount)).ToList();
     }
 }

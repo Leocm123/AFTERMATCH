@@ -11,26 +11,49 @@ namespace ChestCounter;
 /// </summary>
 public static class GameModes
 {
-    /// <summary>
-    /// Battle Royale maps already seen (Chapter 7 Treasure Hunters: "Delilah"). A new season brings a new map: any map
-    /// that is not known to belong to another mode counts too (<see cref="IsSeasonMap"/>), so that the matches of a
-    /// season that just started are never lost.
-    /// </summary>
-    public static readonly string[] SeasonMaps = { "/Delilah/Maps/Delilah_Terrain", "/Vega_Map/Maps/Vega_Terrain" };
+    /// <summary>A season: its id (saved in config.json), when it started (UTC), its Battle Royale map and whether it had
+    /// the chest treasure hunt (its collection and treasures are only shown for it).</summary>
+    public sealed record Season(string Id, string Fr, string En, string Es, string Pt, DateTime StartUtc, string? Map, bool Hunt = false)
+    {
+        public string Name => L.T(Fr, En, Es, Pt);
+    }
 
     /// <summary>
-    /// The seasons, with when they started (UTC): what "this season" means (the Career tab's eliminations, the map to
-    /// download again). Fortnite Infinite season 1 (chapter 8, v44.00): back online on December 5, 2026 at about 21:00
-    /// Brasília time.
+    /// The seasons, oldest first: what "this season" means everywhere (what the window shows, the Career tab's
+    /// eliminations, the map to download again). Fortnite Infinite season 1 (chapter 8, v44.00): back online on
+    /// December 5, 2026 at about 21:00 Brasília time.
     /// </summary>
-    public static readonly (string Name, DateTime StartUtc)[] Seasons =
+    public static readonly Season[] Seasons =
     {
-        ("Treasure Hunters", new DateTime(2026, 11, 1, 14, 0, 0, DateTimeKind.Utc)),
-        ("Fortnite Infinite S1", new DateTime(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc)),
+        new("th", "Chasseurs de trésors", "Treasure Hunters", "Cazadores de tesoros", "Caçadores de Tesouro", new DateTime(2026, 11, 1, 14, 0, 0, DateTimeKind.Utc), "/Delilah/Maps/Delilah_Terrain", Hunt: true),
+        new("inf1", "Fortnite Infini S1", "Fortnite Infinite S1", "Fortnite Infinito T1", "Fortnite Infinito T1", new DateTime(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc), "/Vega_Map/Maps/Vega_Terrain"),
     };
 
-    /// <summary>Start of the current season (the latest one already started).</summary>
-    public static DateTime SeasonStart => Seasons.Where(s => s.StartUtc <= DateTime.UtcNow).Select(s => s.StartUtc).DefaultIfEmpty(DateTime.MinValue).Max();
+    /// <summary>Matches played before the first season listed.</summary>
+    public static readonly Season Before = new("before", "Saisons précédentes", "Earlier seasons", "Temporadas anteriores", "Temporadas anteriores", DateTime.MinValue, null);
+
+    /// <summary>The current season (the latest one already started).</summary>
+    public static Season Current => Seasons.LastOrDefault(s => s.StartUtc <= DateTime.UtcNow) ?? Before;
+
+    /// <summary>Start of the current season.</summary>
+    public static DateTime SeasonStart => Current.StartUtc;
+
+    /// <summary>The season a match was played in (by when it started).</summary>
+    public static Season SeasonOf(MatchRecord m)
+    {
+        var start = m.MatchStartUtc ?? m.AnalyzedAtUtc;
+        return Seasons.LastOrDefault(s => s.StartUtc <= start) ?? Before;
+    }
+
+    /// <summary>A season by its id (null when unknown).</summary>
+    public static Season? SeasonById(string? id) => id == Before.Id ? Before : Seasons.FirstOrDefault(s => s.Id == id);
+
+    /// <summary>
+    /// Battle Royale maps already seen (the seasons' maps). A new season brings a new map: any map that is not known
+    /// to belong to another mode counts too (<see cref="IsSeasonMap"/>), so that the matches of a season that just
+    /// started are never lost.
+    /// </summary>
+    public static IEnumerable<string> SeasonMaps => Seasons.Where(s => s.Map != null).Select(s => s.Map!);
 
     /// <summary>Maps of other modes, recognized by their path: Creative / UEFN islands, LEGO, Festival, Rocket Racing, OG, Reload, Blitz.</summary>
     private static readonly Regex OtherModeMap = new(

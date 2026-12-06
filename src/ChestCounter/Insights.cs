@@ -106,7 +106,7 @@ public static class Insights
         {
             return new();
         }
-        return matches
+        return matches.Where(MapView.OnMap) // the places are the current map's
             .Select(m => (m, first: m.Chests.Where(c => c.X != null && c.Y != null).OrderBy(c => c.TimeSeconds).FirstOrDefault()))
             .Where(x => x.first != null)
             .GroupBy(x => MapData.Nearest(pois, x.first!.X!.Value, x.first.Y!.Value)?.Name ?? MapView.Between)
@@ -166,17 +166,13 @@ public static class Insights
 
     // ---- The season's recap (shareable picture) ----------------------------------------------------------------------
 
-    /// <summary>"++Fortnite+Release-43.11" -> 43: the game's major version, which changes with each season.</summary>
-    private static int? Season(MatchRecord m) =>
-        m.GameVersion is { } v && System.Text.RegularExpressions.Regex.Match(v, @"Release-(\d+)\.") is { Success: true } x ? int.Parse(x.Groups[1].Value) : null;
-
-    /// <param name="season">Only the current season: the matches played on the same major version of the game as the latest one.</param>
+    /// <param name="season">Only the current season (<see cref="GameModes.Current"/>).</param>
     public static object Recap(TrackerData view, bool season = false)
     {
         var matches = view.Matches;
-        if (season && matches.OrderByDescending(Goals.When).Select(Season).FirstOrDefault(s => s != null) is int current)
+        if (season)
         {
-            matches = matches.Where(m => Season(m) == current).ToList();
+            matches = matches.Where(m => GameModes.SeasonOf(m).Id == GameModes.Current.Id).ToList();
         }
         var stats = ProgressStats.From(matches, season ? 0 : view.ManualAdjust);
         // The sprite the most chests were opened with.

@@ -240,6 +240,9 @@ public sealed class Config
     public int LiveKillGoal { get; set; }
     public int LiveSquadKillGoal { get; set; }
 
+    /// <summary>The season the window shows: "current" (default), a season's id (<see cref="GameModes.Seasons"/>) or "all".</summary>
+    public string SeasonView { get; set; } = "current";
+
     /// <summary>When the live (stream) started; null = no live going on (see <see cref="StreamLive"/>).</summary>
     public DateTime? LiveSinceUtc { get; set; }
 
@@ -391,6 +394,12 @@ public sealed class TrackerData
 
     /// <summary>Key of the profile shown ("" before the first match), set by <see cref="Profiles.View"/>.</summary>
     [JsonIgnore] public string? ProfileKey { get; set; }
+
+    /// <summary>The season this view holds ("all" = every season), set by <see cref="Profiles.View"/>.</summary>
+    [JsonIgnore] public string SeasonId { get; set; } = "all";
+
+    /// <summary>The view holds the current season only.</summary>
+    [JsonIgnore] public bool IsCurrentSeason => SeasonId == GameModes.Current.Id;
 
     /// <summary>Treasures ticked for the profile shown (filled by <see cref="Profiles.View"/>, not saved).</summary>
     [JsonIgnore] public List<string> ObtainedIds { get; set; } = new();

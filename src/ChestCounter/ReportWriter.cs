@@ -97,13 +97,14 @@ public static class ReportWriter
         try
         {
             var view = Profiles.View(data, config);
-            WriteAtomic(store.ReportPath, Report(config, view, Profiles.List(data)));
+            WriteAtomic(store.ReportPath, Report(config, view, Profiles.List(data), Profiles.View(data, config, "all")));
             // The OBS page keeps what the overlay shows (a match in progress stays "live"), in the chosen style.
             OverlayStyle = config.OverlayStyle;
             OverlayModel.Content = config.OverlayContent;
             if (!Performance.On) // performance mode: no OBS page
             {
-                WriteAtomic(store.OverlayPath, Overlay(LastOverlay ?? OverlayModel.Build(view, null, false, config.ShowSquadTotal)));
+                // Always the current season, whatever the window shows.
+                WriteAtomic(store.OverlayPath, Overlay(LastOverlay ?? OverlayModel.Build(view.IsCurrentSeason ? view : Profiles.View(data, config, "current"), null, false, config.ShowSquadTotal)));
             }
             WriteAtomic(store.CsvPath, Csv(data));
         }
@@ -402,7 +403,8 @@ public static class ReportWriter
         [ChestKinds.Other] = "#9a8f7a",
     };
 
-    public static string Report(Config config, TrackerData data, IReadOnlyList<Profile> profiles)
+    /// <param name="career">All seasons (the achievements are the whole career's).</param>
+    public static string Report(Config config, TrackerData data, IReadOnlyList<Profile> profiles, TrackerData? career = null)
     {
         var progress = Progress;
         var matches = data.Matches.OrderByDescending(When).ToList();
@@ -420,6 +422,13 @@ public static class ReportWriter
         var player = matches.Select(m => m.PlayerName).FirstOrDefault(n => !string.IsNullOrEmpty(n)) ?? "";
         // Own treasures only: the team's are found with chests that are not counted here.
         var every = treasures > 0 ? (int)Math.Round((double)totalChests / treasures) : 0;
+        // The season shown (1.25): the treasure hunt's parts only for a season that had it (or found treasures); the
+        // chests added by hand only belong to "All seasons".
+        var seasonName = data.SeasonId == "all" ? L.T("Toutes les saisons", "All seasons", "Todas las temporadas", "Todas as temporadas") : GameModes.SeasonById(data.SeasonId)?.Name ?? "";
+        var hunt = treasures + teamTreasures > 0 || (data.SeasonId == "all" ? matches.Any(m => GameModes.SeasonOf(m).Hunt) : GameModes.SeasonById(data.SeasonId)?.Hunt == true);
+        var editable = data.SeasonId == "all";
+        var kills = Kills.Total(matches);
+        var killMatches = matches.Count(m => Kills.Of(m) != null);
 
         var sb = new StringBuilder();
         var title = L.T("Compteur de coffres", "Chest Counter", "Contador de cofres", "Contador de Baús");
@@ -435,19 +444,20 @@ public static class ReportWriter
             <meta name="viewport" content="width=device-width,initial-scale=1">
             <meta http-equiv="refresh" content="{(progress != null ? 2 : Performance.On ? 60 : 15)}">
             <title>{title}</title><style>{FontFace}{Style}{ReportStats.Css}{Themes.Css}</style></head><body data-showsquad="{(config.ShowSquadInReport ? 1 : 0)}" data-showteam="{(config.ShowTeamTreasuresInReport ? 1 : 0)}"><main>
-            <header><div class="brand">{ChestIcon}<div><h1 class="pirate">{title}</h1>{(player.Length > 0 ? $"<div class=\"who\"><b>{H(player)}</b></div>" : "")}</div></div>
+            <header><div class="brand">{ChestIcon}<div><h1 class="pirate">{title}</h1><div class="who">{(player.Length > 0 ? $"<b>{H(player)}</b> · " : "")}{H(seasonName)}</div></div></div>
             <span class="muted" style="font-size:13px">{updated}</span></header>
             {LoadingCard(progress)}{NoticeCards()}{ProfilesLine(profiles, player)}
             {TabBar()}{TabStart("summary")}
             <section class="tiles{(teamChests > 0 ? " hassquad" : "")}">
-              <div class="tile hero"><button type="button" class="editbtn" id="editchests" title="{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres", "Editar meu número de baús"))}" aria-label="{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres", "Editar meu número de baús"))}">{PencilIcon}</button><div class="k">{L.T("Coffres au total", "Chests in total", "Cofres en total", "Baús no total")}</div><div class="v num">{grandTotal.ToString("N0", Fr)}</div><div class="l">{L.T($"ouverts ou détruits par toi · {session.ToString("N0", Fr)} depuis le lancement", $"opened or destroyed by you · {session.ToString("N0", Fr)} since the tool started", $"abiertos o destruidos por ti · {session.ToString("N0", Fr)} desde que se abrió", $"abertos ou destruídos por você · {session.ToString("N0", Fr)} desde que a ferramenta abriu")}{(data.ManualAdjust != 0 ? "<br>" + L.T($"dont {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} ajoutés à la main", $"{data.ManualAdjust.ToString("+#,0;-#,0", Fr)} of them added by hand", $"de ellos, {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} añadidos a mano", $"{data.ManualAdjust.ToString("+#,0;-#,0", Fr)} deles adicionados manualmente") : "")}</div></div>
+              <div class="tile hero">{(editable ? $"<button type=\"button\" class=\"editbtn\" id=\"editchests\" title=\"{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres", "Editar meu número de baús"))}\" aria-label=\"{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres", "Editar meu número de baús"))}\">{PencilIcon}</button>" : "")}<div class="k">{L.T("Coffres au total", "Chests in total", "Cofres en total", "Baús no total")}</div><div class="v num">{grandTotal.ToString("N0", Fr)}</div><div class="l">{L.T($"ouverts ou détruits par toi · {session.ToString("N0", Fr)} depuis le lancement", $"opened or destroyed by you · {session.ToString("N0", Fr)} since the tool started", $"abiertos o destruidos por ti · {session.ToString("N0", Fr)} desde que se abrió", $"abertos ou destruídos por você · {session.ToString("N0", Fr)} desde que a ferramenta abriu")}{(data.ManualAdjust != 0 ? "<br>" + L.T($"dont {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} ajoutés à la main", $"{data.ManualAdjust.ToString("+#,0;-#,0", Fr)} of them added by hand", $"de ellos, {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} añadidos a mano", $"{data.ManualAdjust.ToString("+#,0;-#,0", Fr)} deles adicionados manualmente") : "")}</div></div>
               {(teamChests > 0 ? Tile((grandTotal + teamChests).ToString("N0", Fr), L.T("total de l'équipe", "squad total", "total del equipo", "total do esquadrão") + SquadInfo, L.T($"toi + {teamChests.ToString("N0", Fr)} par tes coéquipiers", $"you + {teamChests.ToString("N0", Fr)} by your teammates", $"tú + {teamChests.ToString("N0", Fr)} de tus compañeros", $"você + {teamChests.ToString("N0", Fr)} dos seus colegas de equipe")).Replace("<div class=\"tile\">", "<div class=\"tile squadtile\">") : "")}
               {Tile(matches.Count.ToString("N0", Fr), L.T("parties analysées", "matches analyzed", "partidas analizadas", "partidas analisadas"))}
               {Tile(avg.ToString("0.0", Fr), L.T("coffres par partie", "chests per match", "cofres por partida", "baús por partida"))}
               {Tile(best.ToString("N0", Fr), L.T("record en une partie", "best match", "récord en una partida", "melhor partida"))}
-              {Tile(treasures.ToString("N0", Fr), L.T("trésors trouvés", "treasures found", "tesoros encontrados", "tesouros encontrados"),
+              {(!hunt ? Tile(kills.ToString("N0", Fr), L.T("éliminations", "eliminations", "eliminaciones", "abates"), killMatches > 0 ? L.T($"{((double)kills / killMatches).ToString("0.0", Fr)} par partie", $"{((double)kills / killMatches).ToString("0.0", Fr)} per match", $"{((double)kills / killMatches).ToString("0.0", Fr)} por partida", $"{((double)kills / killMatches).ToString("0.0", Fr)} por partida") : null) : "")}
+              {(!hunt ? "" : Tile(treasures.ToString("N0", Fr), L.T("trésors trouvés", "treasures found", "tesoros encontrados", "tesouros encontrados"),
                   (every > 0 ? L.T($"1 tous les {every.ToString("N0", Fr)} coffres", $"1 every {every.ToString("N0", Fr)} chests", $"1 cada {every.ToString("N0", Fr)} cofres", $"1 a cada {every.ToString("N0", Fr)} baús") : null)
-                  + (teamTreasures > 0 ? (every > 0 ? "<br>" : "") + L.T($"+{teamTreasures} par l'équipe (estimation)", $"+{teamTreasures} by the team (estimate)", $"+{teamTreasures} del equipo (estimación)", $"+{teamTreasures} pela equipe (estimativa)") : ""))}
+                  + (teamTreasures > 0 ? (every > 0 ? "<br>" : "") + L.T($"+{teamTreasures} par l'équipe (estimation)", $"+{teamTreasures} by the team (estimate)", $"+{teamTreasures} del equipo (estimación)", $"+{teamTreasures} pela equipe (estimativa)") : "")))}
             </section>
             {(teamChests > 0 ? $"<div class=\"statsbar\">{Switch("showsquad", L.T("Afficher le total d'équipe", "Show the squad total", "Mostrar el total del equipo", "Mostrar o total do esquadrão") + $" <span class=\"badge\">{L.T("imprécis", "inaccurate", "impreciso", "impreciso")}</span>")}</div>" : "")}
             """);
@@ -477,7 +487,7 @@ public static class ReportWriter
             sb.Append($"</div><div class=\"axis\"><span>{days[0].ToString(L.T("dd/MM", "d MMM", "dd/MM", "dd/MM"), Fr)}</span>"
                 + (bestDay > 0 ? $"<span>{L.T("meilleur jour", "best day", "mejor día", "melhor dia")}{L.T(" : ", ": ", ": ", ": ")}{bestDate.ToString(L.T("dd/MM", "d MMM", "dd/MM", "dd/MM"), Fr)} · {L.Count(bestDay, "coffre", "chest", "cofre", "baú")}</span>" : "")
                 + $"<span>{L.T("aujourd'hui", "today", "hoy", "hoje")}</span></div></div></section>");
-            sb.Append(ReportStats.Summary(matches, data.ManualAdjust));
+            sb.Append(ReportStats.Summary(matches, (career ?? data).Matches, (career ?? data).ManualAdjust));
         }
         sb.Append(TabEnd);
 
@@ -549,12 +559,16 @@ public static class ReportWriter
                     $"<b>{count} de otra forma que con un cofre.</b> Fiabilidad baja: muy probablemente un error en la forma de analizar las repeticiones.", $"<b>{count} de outra forma que não um baú.</b> Confiabilidade baixa: muito provavelmente um erro na forma como os replays são analisados.") + "</span></div>");
             }
             sources.Append("</section>");
+            if (!hunt)
+            {
+                sources.Clear(); // no treasure hunt this season
+            }
         }
 
         // The treasure hunt: chances, collection, treasures found, where they come from, who else got one.
         sb.Append(TabStart("hunt"));
         sb.Append(ChancesSection(grandTotal, matches, data.ManualEntries, data.ObtainedIds.ToHashSet()));
-        if (!Performance.On)
+        if (!Performance.On && hunt)
         {
             sb.Append(SeenSection(matches));
             sb.Append(CollectionSection(matches, data.ObtainedIds));

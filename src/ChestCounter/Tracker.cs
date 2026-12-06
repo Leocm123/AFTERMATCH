@@ -583,7 +583,11 @@ public sealed class Tracker
 
     private void PrintMatch(MatchRecord m, bool updated)
     {
-        var total = Math.Max(0, Profiles.Counted(_data).Where(x => Profiles.Key(x) == Profiles.Key(m)).Sum(x => x.ChestsOpened) + Profiles.Manual(_data, Profiles.Key(m)));
+        // The totals of the match's season (the chests added by hand belong to the whole career, not to a season).
+        var season = GameModes.SeasonOf(m).Id;
+        var seasonMatches = Profiles.Counted(_data).Where(x => Profiles.Key(x) == Profiles.Key(m) && GameModes.SeasonOf(x).Id == season).ToList();
+        var total = seasonMatches.Sum(x => x.ChestsOpened);
+        var kills = Kills.Of(m);
         var when = L.Shown(m.MatchStartUtc ?? m.AnalyzedAtUtc);
 
         Console.ForegroundColor = ConsoleColor.Green;
@@ -596,6 +600,12 @@ public sealed class Tracker
             + (destroyed > 0 ? L.T($" (dont {L.Count(destroyed, "détruit", "", "", "")})", $" ({destroyed} destroyed)", $" ({L.Count(destroyed, "", "", "destruido", "")})", $" ({L.Count(destroyed, "", "", "", "destruído")})") : ""));
         Console.ResetColor();
         Console.WriteLine($"  →  total{L.T(" : ", ": ", ": ", ": ")}{L.N(total)}");
+        if (kills != null)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine($"   ⚔ {L.Count(kills.Value, "élimination", "elimination", "eliminación", "abate")}  →  {L.T("saison", "season", "temporada", "temporada")}{L.T(" : ", ": ", ": ", ": ")}{L.N(Kills.Total(seasonMatches))}");
+            Console.ResetColor();
+        }
 
         if (m.TeamChestsOpened > 0)
         {
@@ -636,11 +646,11 @@ public sealed class Tracker
         }
     }
 
-    /// <summary>Totals of the profile shown.</summary>
+    /// <summary>Totals of the profile shown, this season.</summary>
     public void PrintSummary()
     {
         var profile = Profiles.Current(_data, _config);
-        var view = Profiles.View(_data, _config);
+        var view = Profiles.View(_data, _config, "current");
         var matches = view.Matches;
         var chests = view.CountedChests;
         var treasures = matches.Sum(m => m.TreasureFinds.Count);
@@ -649,9 +659,15 @@ public sealed class Tracker
         {
             sb.Append($"{profile.Name}   |   ");
         }
-        sb.Append(L.T($"Parties : {L.N(matches.Count)}   |   Coffres : {L.N(view.TotalChests)}   |   Trésors : {L.N(treasures)}",
-            $"Matches: {L.N(matches.Count)}   |   Chests: {L.N(view.TotalChests)}   |   Treasures: {L.N(treasures)}",
-            $"Partidas: {L.N(matches.Count)}   |   Cofres: {L.N(view.TotalChests)}   |   Tesoros: {L.N(treasures)}", $"Partidas: {L.N(matches.Count)}   |   Baús: {L.N(view.TotalChests)}   |   Tesouros: {L.N(treasures)}"));
+        sb.Append($"{GameModes.Current.Name}   |   ");
+        var kills = L.N(Kills.Shown(view));
+        sb.Append(L.T($"Parties : {L.N(matches.Count)}   |   Éliminations : {kills}   |   Coffres : {L.N(view.TotalChests)}",
+            $"Matches: {L.N(matches.Count)}   |   Eliminations: {kills}   |   Chests: {L.N(view.TotalChests)}",
+            $"Partidas: {L.N(matches.Count)}   |   Eliminaciones: {kills}   |   Cofres: {L.N(view.TotalChests)}", $"Partidas: {L.N(matches.Count)}   |   Abates: {kills}   |   Baús: {L.N(view.TotalChests)}"));
+        if (treasures > 0)
+        {
+            sb.Append($"   |   {L.T("Trésors", "Treasures", "Tesoros", "Tesouros")}{L.T(" : ", ": ", ": ", ": ")}{L.N(treasures)}");
+        }
         if (view.TeamChests > 0)
         {
             sb.Append($"   |   {L.T("Équipe", "Squad", "Equipo", "Esquadrão")}{L.T(" : ", ": ", ": ", ": ")}{L.N(view.SquadChests)}");

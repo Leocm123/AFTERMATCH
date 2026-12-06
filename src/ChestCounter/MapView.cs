@@ -32,6 +32,12 @@ public static class MapView
 
     public static string Between => L.T("Entre deux lieux", "Between places", "Entre lugares", "Entre locais");
 
+    /// <summary>
+    /// A match played on the current season's map: the only ones the map can show (the picture and the named places
+    /// downloaded are always the current map's; an older season's chests would land on the wrong island).
+    /// </summary>
+    public static bool OnMap(MatchRecord m) => m.Map != null && string.Equals(m.Map, GameModes.Current.Map, StringComparison.OrdinalIgnoreCase);
+
     /// <summary>The named places with the most chests (the closest place within 300 m of each chest).</summary>
     public static List<(string Name, int Count, int Matches)> Places(IReadOnlyList<Point> points, IReadOnlyList<MapData.Poi> pois, int top = 10) =>
         points.GroupBy(p => MapData.Nearest(pois, p.Chest.X!.Value, p.Chest.Y!.Value)?.Name ?? Between)
@@ -45,7 +51,10 @@ public static class MapView
     /// </summary>
     public static object Data(TrackerData view)
     {
-        var matches = view.Matches;
+        // An older season: its map is no longer the one downloaded, nothing to draw. "All seasons": the current map's matches.
+        var gone = view.SeasonId != "all" && !view.IsCurrentSeason;
+        var matches = gone ? new List<MatchRecord>() : view.Matches.Where(OnMap).ToList();
+        var left = gone ? 0 : view.Matches.Count - matches.Count;
         var points = Points(matches);
         var pois = MapData.Pois(L.Code);
         var crop = Crop(points, pois);
@@ -66,6 +75,11 @@ public static class MapView
             : null;
         return new
         {
+            mapGone = gone,
+            note = left > 0 ? L.T($"Seulement la carte de la saison actuelle ({GameModes.Current.Name}) : {L.Count(left, "partie", "parties", "", "", "", "", "", "")} d'autres saisons ne sont pas affichées.",
+                $"Only the current season's map ({GameModes.Current.Name}): {L.Count(left, "", "", "match", "matches", "", "", "", "")} from other seasons are not shown.",
+                $"Solo el mapa de la temporada actual ({GameModes.Current.Name}): {L.Count(left, "", "", "", "", "partida", "partidas", "", "")} de otras temporadas no se muestran.",
+                $"Só o mapa da temporada atual ({GameModes.Current.Name}): {L.Count(left, "", "", "", "", "", "", "partida", "partidas")} de outras temporadas não aparecem.") : null,
             image,
             crop = new[] { crop.U * 1000, crop.V * 1000, crop.Size * 1000 },
             kinds = kinds.Select(k => new { name = L.Name(k), color = ReportWriter.KindColor.GetValueOrDefault(k, "#9a8f7a"), count = points.Count(p => ChestKinds.Canonical(p.Chest.Kind) == k) }).ToList(),

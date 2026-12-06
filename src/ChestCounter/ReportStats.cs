@@ -109,8 +109,9 @@ public static class ReportStats
     }
 
     /// <summary>The Summary tab: your stats (with the goals), your records, the achievements.</summary>
-    public static string Summary(IReadOnlyList<MatchRecord> matches, int manual) => matches.Count == 0 ? ""
-        : YourStats(matches) + RecordsSection(matches) + AchievementsSection(matches, manual);
+    /// <param name="career">The matches of all seasons and the chests added by hand: the achievements are the whole career's.</param>
+    public static string Summary(IReadOnlyList<MatchRecord> matches, IReadOnlyList<MatchRecord> career, int manual) => matches.Count == 0 ? ""
+        : YourStats(matches) + RecordsSection(matches) + AchievementsSection(career, manual);
 
     /// <summary>The Statistics tab: week by week, by mode and placement, rhythm, landing, chests and result, loot.</summary>
     public static string Stats(IReadOnlyList<MatchRecord> matches) => matches.Count == 0 ? ""

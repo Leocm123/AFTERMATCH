@@ -172,7 +172,7 @@ if (string.IsNullOrWhiteSpace(config.DemosFolder))
 if (previewPath != null)
 {
     // Development: draws the overlay off-screen and saves it as PNG (idle + match in progress), then quits.
-    var previewData = Profiles.View(store.LoadData(), config);
+    var previewData = Profiles.View(store.LoadData(), config, "current");
     // In memory only: the 3 latest matches count as "this session", to show a realistic session line.
     foreach (var m in previewData.Matches.OrderByDescending(m => m.MatchStartUtc ?? m.AnalyzedAtUtc).Take(3))
     {
@@ -882,20 +882,23 @@ void ApplyOverlayAppearance()
 // Matches just counted: the achievements they unlock and the goals they reach (activity log), and the Discord summary.
 void AfterNewMatches(HashSet<string> known)
 {
-    var view = Profiles.View(data, config);
-    var fresh = view.Matches.Where(m => !known.Contains(m.SessionId)).OrderBy(Goals.When).ToList();
+    // Records and goals: this season; achievements and missions: the whole career (whatever the window shows).
+    var view = Profiles.View(data, config, "current");
+    var career = Profiles.View(data, config, "all");
+    var fresh = career.Matches.Where(m => !known.Contains(m.SessionId)).OrderBy(Goals.When).ToList();
     if (fresh.Count == 0)
     {
         return;
     }
     var before = view.Matches.Where(m => known.Contains(m.SessionId)).ToList();
-    var statsBefore = ProgressStats.From(before, view.ManualAdjust);
-    var statsAfter = ProgressStats.From(view.Matches, view.ManualAdjust);
+    var careerBefore = career.Matches.Where(m => known.Contains(m.SessionId)).ToList();
+    var statsBefore = ProgressStats.From(careerBefore, career.ManualAdjust);
+    var statsAfter = ProgressStats.From(career.Matches, career.ManualAdjust);
     var unlocked = Achievements.All.Where(a => a.Unlocked(statsAfter) && !a.Unlocked(statsBefore)).ToList();
     var goalsBefore = Goals.Of(before);
     var reached = Goals.Of(view.Matches).Where(g => g.Done && !goalsBefore.Any(b => b.Label == g.Label && b.Done)).ToList();
-    var missionsBefore = Missions.All(view, before);
-    var missionsDone = Missions.All(view, view.Matches).Where(x => x.Done && !missionsBefore.Any(b => b.Id == x.Id && b.Done)).ToList();
+    var missionsBefore = Missions.All(career, careerBefore);
+    var missionsDone = Missions.All(career, career.Matches).Where(x => x.Done && !missionsBefore.Any(b => b.Id == x.Id && b.Done)).ToList();
 
     Console.ForegroundColor = ConsoleColor.DarkGreen;
     foreach (var a in unlocked)
@@ -966,7 +969,7 @@ void CheckGameSession()
     }
     gameSince = null;
     gameGoneSince = null;
-    var view = Profiles.View(data, config);
+    var view = Profiles.View(data, config, "current");
     if (Insights.SessionOf(view.Matches, since, DateTime.UtcNow) is not { } summary)
     {
         return;
@@ -1000,7 +1003,11 @@ object GuiState()
 
 object BuildGuiState()
 {
+    // What the window shows: the season chosen (view); the live and the goals: this season (now); the achievements
+    // and the missions: the whole career.
     var view = Profiles.View(data, config);
+    var now = view.IsCurrentSeason ? view : Profiles.View(data, config, "current");
+    var career = Profiles.View(data, config, "all");
     var matches = view.Matches;
     var profile = Profiles.Current(data, config);
     string kind, text;
@@ -1047,9 +1054,33 @@ object BuildGuiState()
     };
     var progress = ReportWriter.Progress;
     // Achievements (not computed in performance mode, where the window does not show them).
-    var unlockedNow = Performance.On ? new List<Achievement>() : Achievements.Unlocked(ProgressStats.From(matches, view.ManualAdjust));
+    var unlockedNow = Performance.On ? new List<Achievement>() : Achievements.Unlocked(ProgressStats.From(career.Matches, career.ManualAdjust));
+    var lastKills = last != null ? Kills.Of(last) : null;
     return new
     {
+        // The seasons (the window's selector): the current one, the earlier ones (newest first), everything.
+        seasonView = view.SeasonId,
+        seasonName = view.SeasonId == "all" ? L.T("Toutes les saisons", "All seasons", "Todas las temporadas", "Todas as temporadas") : GameModes.SeasonById(view.SeasonId)?.Name,
+        seasonCurrent = view.IsCurrentSeason,
+        seasons = GameModes.Seasons.Where(s => s.StartUtc <= DateTime.UtcNow).Reverse()
+            .Concat(data.Matches.Any(m => GameModes.SeasonOf(m) == GameModes.Before) ? new[] { GameModes.Before } : Array.Empty<GameModes.Season>())
+            .Select(s => new { id = s.Id, name = s.Name, current = s.Id == GameModes.Current.Id })
+            .Append(new { id = "all", name = L.T("Toutes les saisons", "All seasons", "Todas las temporadas", "Todas as temporadas"), current = false }).ToList(),
+        // The eliminations, first on the home tab: the season's (the Career tab's figure when typed), today, the last
+        // 14 days, the last match, per match.
+        kills = new
+        {
+            total = L.N(view.IsCurrentSeason ? Kills.Shown(view) : Kills.Total(matches)),
+            game = view.IsCurrentSeason && Kills.GameSeason(view) != null,
+            gameValue = view.IsCurrentSeason ? Kills.GameSeason(view) : null,
+            counted = L.N(Kills.Total(matches)),
+            today = L.N(Kills.Total(matches.Where(m => Goals.When(m).Date == Goals.Today))),
+            spark = Enumerable.Range(0, 14).Select(i => Goals.Today.AddDays(i - 13)).Select(d => Kills.Total(matches.Where(m => Goals.When(m).Date == d))).ToList(),
+            last = lastKills is int lk ? L.N(lk) : "—",
+            avg = matches.Count(m => Kills.Of(m) != null) is int km && km > 0 ? ((double)Kills.Total(matches) / km).ToString("0.0", L.Culture) : "0",
+        },
+        hasTreasures = matches.Any(m => m.TreasureFinds.Count > 0),
+        chestsEditable = view.SeasonId == "all",
         txt = GuiPage.Texts(),
         lang = L.Code,
         appName,
@@ -1060,7 +1091,7 @@ object BuildGuiState()
         status = new { kind, text },
         total = L.N(view.TotalChests),
         // The live mode (Kills tab): refreshed with the state, so that the ranking follows the match in progress.
-        streamLive = StreamLive.BoardOf(view, tracker.LiveMatch) is not { } board ? null : new
+        streamLive = StreamLive.BoardOf(now, tracker.LiveMatch) is not { } board ? null : new
         {
             since = L.Shown(board.Since).Date == Goals.Today ? L.Clock(L.Shown(board.Since)) : L.DateTimeShort(L.Shown(board.Since)),
             matches = board.Matches,
@@ -1112,9 +1143,9 @@ object BuildGuiState()
         treasures = L.N(matches.Sum(m => m.TreasureFinds.Count)),
         matches = L.N(matches.Count),
         average = matches.Count > 0 ? ((double)view.CountedChests / matches.Count).ToString("F1", L.Culture) : "0",
-        goals = Goals.Of(matches, tracker.LiveMatch?.ChestsOpened ?? 0).Select(g => new { label = g.Label, text = g.Text, pct = g.Percent, done = g.Done, left = L.N(Math.Max(0, g.Target - g.Value)) }).ToList(),
-        missions = Missions.Weekly(view).Select(x => new { icon = x.Icon, title = x.Title, value = L.N(x.Value), target = L.N(x.Target), pct = x.Percent, done = x.Done, img = x.Image }).ToList(),
-        dailyMissions = Missions.Daily(view).Select(x => new { icon = x.Icon, title = x.Title, value = L.N(x.Value), target = L.N(x.Target), pct = x.Percent, done = x.Done, img = x.Image }).ToList(),
+        goals = Goals.Of(now.Matches, tracker.LiveMatch?.ChestsOpened ?? 0).Select(g => new { label = g.Label, text = g.Text, pct = g.Percent, done = g.Done, left = L.N(Math.Max(0, g.Target - g.Value)) }).ToList(),
+        missions = Missions.Weekly(career).Select(x => new { icon = x.Icon, title = x.Title, value = L.N(x.Value), target = L.N(x.Target), pct = x.Percent, done = x.Done, img = x.Image }).ToList(),
+        dailyMissions = Missions.Daily(career).Select(x => new { icon = x.Icon, title = x.Title, value = L.N(x.Value), target = L.N(x.Target), pct = x.Percent, done = x.Done, img = x.Image }).ToList(),
         achievements = Performance.On ? null : $"{unlockedNow.Count} / {Achievements.All.Length}",
         perf = Performance.On,
         progress = progress == null ? null : new { done = progress.Done, total = progress.Total },
@@ -1296,6 +1327,11 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             result = DiscordNotify.TestAsync(Str()).GetAwaiter().GetResult() is { } failed ? new { error = failed } : new { ok = true };
             break;
         case "profile": if (Profiles.List(data).Any(p => p.Key == Str())) config.Profile = Str(); break;
+        // The season the window and the report show ("current", a past season's id or "all").
+        case "seasonView":
+            config.SeasonView = Str() is "current" or "all" ? Str()
+                : GameModes.SeasonById(Str()) is { } seen && seen.Id != GameModes.Current.Id ? seen.Id : "current";
+            break;
         case "minimizeToTray":
             config.MinimizeToTray = Bool();
             if (OperatingSystem.IsWindows()) GuiWindow.MinimizeToTray = config.MinimizeToTray;
@@ -1314,7 +1350,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             break;
         case "manualChests":
         {
-            var view = Profiles.View(data, config);
+            var view = Profiles.View(data, config, "all");
             Profiles.SetManual(data, config, Math.Clamp(Int(), -view.CountedChests, 10_000_000));
             store.SaveData(data);
             break;
@@ -1323,7 +1359,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "manualEstimate":
         {
             // Added to what was already added. The total never goes below 0 chests nor above 10 million.
-            var view = Profiles.View(data, config);
+            var view = Profiles.View(data, config, "all");
             int chests, career = 0;
             var thisWeek = false;
             var isObject = value.ValueKind == System.Text.Json.JsonValueKind.Object;
@@ -1357,7 +1393,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             break;
         case "estimate":
         {
-            var view = Profiles.View(data, config);
+            var view = Profiles.View(data, config, "all");
             settingsChanged = false;
             if (view.Matches.Count < ChestEstimate.MinCountedMatches)
             {
@@ -1404,7 +1440,11 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "killData": result = Kills.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "vehicleData": result = Vehicles.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "mapData": result = MapView.Data(Profiles.View(data, config)); settingsChanged = false; break;
-        case "recap": result = Insights.Recap(Profiles.View(data, config), Str() == "season"); settingsChanged = false; break;
+        case "seasonData":
+            result = SeasonHistory.Summary(Profiles.View(data, config, "all"), Kills.Shown(Profiles.View(data, config, "current")), Profiles.ResolveSeason(config.SeasonView));
+            settingsChanged = false;
+            break;
+        case "recap": result = Insights.Recap(Profiles.View(data, config, "all"), Str() == "season"); settingsChanged = false; break;
         case "dismissSession": sessionSummary = null; settingsChanged = false; break;
         case "windowsNotifications": config.WindowsNotifications = Bool(); break;
         case "openReportFile": if (File.Exists(store.ReportPath)) Open(store.ReportPath); settingsChanged = false; break;
@@ -1440,7 +1480,7 @@ static void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord
 {
     ReportWriter.OverlayStyle = config.OverlayStyle;
     OverlayModel.Content = config.OverlayContent;
-    var profileView = Profiles.View(d, config);
+    var profileView = Profiles.View(d, config, "current"); // the overlay and the live: always this season
     var view = OverlayModel.Build(profileView, live, inProgress, config.ShowSquadTotal);
     ReportWriter.WriteOverlay(store, view);
     // The OBS page of the live: without the streamer when they chose so (the window keeps everything).

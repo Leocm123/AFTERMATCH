@@ -2,6 +2,17 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.25.0**
+- **Cada temporada separada**: o contador passa a mostrar só a temporada atual (Fortnite Infinito T1). Nada é apagado: as temporadas anteriores ficam no histórico
+- **Seletor de temporada** na barra lateral: escolha a atual, uma temporada passada ou "Todas as temporadas" e o app inteiro (Início, Abates, Relatório, Mapa, Elementais, Veículos) mostra esse período. O overlay, a página do OBS, o modo live e as metas continuam sempre na temporada atual
+- **Aba Temporadas**: um cartão por temporada com abates, K/D, vitórias, recordes, baús e o elemental favorito. Clique num cartão para ver o app nessa temporada
+- **Abates em destaque**: o bloco grande do Início passa a ser os abates da temporada (com os de hoje e o gráfico dos últimos 14 dias), e a aba Abates vem logo depois do Início
+- **Missões**: na semana, duas de abates e uma de baús; no dia, uma de cada. As missões que só existiam na temporada passada (tesouros, baús de Elemental, baús enterrados) só aparecem se a temporada atual tiver isso. As missões desta semana que já foram sorteadas não mudam
+- **Mapa corrigido**: mostra só as partidas do mapa atual (antes, os pontos da temporada passada caíam no mapa novo). Numa temporada passada, avisa que aquele mapa não está mais disponível
+- Recordes e médias são da temporada vista; as **conquistas** continuam sendo da carreira toda
+- Os baús adicionados à mão (lápis) ficam em "Todas as temporadas", porque não têm temporada
+- No relatório, a coleção e os tesouros só aparecem na temporada da caça ao tesouro (ou em "Todas as temporadas"); na temporada atual, o bloco de tesouros dá lugar aos abates
+
 **Novidades da 1.24.0**
 - **Temporada nova (Fortnite Infinito)**: as partidas no mapa novo voltam a ser contadas. As partidas da temporada nova que ficaram de fora são analisadas de novo ao abrir o contador (se o replay ainda estiver no PC)
 - O modo **Primeira pessoa** também conta (inclusive as partidas que você invade numa Infinite Run), com o nome "Primeira pessoa" no modo

@@ -319,6 +319,41 @@ public static class GuiPage
         ["kiOf"] = L.T("{0} sur {1} éliminations", "{0} of {1} eliminations", "{0} de {1} eliminaciones", "{0} de {1} abates"),
         ["kiChestsN"] = L.T("{0} coffres", "{0} chests", "{0} cofres", "{0} baús"),
         ["vehicles"] = L.T("Véhicules", "Vehicles", "Vehículos", "Veículos"),
+        // Seasons (1.25): the selector, the banner of an older season, the Seasons tab.
+        ["seasons"] = L.T("Saisons", "Seasons", "Temporadas", "Temporadas"),
+        ["season"] = L.T("Saison", "Season", "Temporada", "Temporada"),
+        ["seasonNow"] = L.T("actuelle", "current", "actual", "atual"),
+        ["seasonViewing"] = L.T("Tu regardes : {0}", "Viewing: {0}", "Viendo: {0}", "Vendo: {0}"),
+        ["seasonViewingSub"] = L.T("Les chiffres, le rapport et la carte montrent cette période. L'overlay, le live, les objectifs et les missions restent sur la saison actuelle.",
+            "The figures, the report and the map show this period. The overlay, the live mode, the goals and the missions stay on the current season.",
+            "Las cifras, el informe y el mapa muestran este período. El overlay, el modo directo, los objetivos y las misiones siguen en la temporada actual.",
+            "Os números, o relatório e o mapa mostram esse período. O overlay, o modo live, as metas e as missões continuam na temporada atual."),
+        ["seasonBack"] = L.T("Revenir à la saison actuelle", "Back to the current season", "Volver a la temporada actual", "Voltar para a temporada atual"),
+        ["snIntro"] = L.T("Chaque saison à part, rien n'est effacé. Clique sur une saison pour voir toute l'appli sur elle.",
+            "Each season on its own, nothing is deleted. Click a season to see the whole app for it.",
+            "Cada temporada por separado, no se borra nada. Haz clic en una temporada para ver toda la app en ella.",
+            "Cada temporada separada, nada é apagado. Clique numa temporada para ver o app inteiro nela."),
+        ["snViewing"] = L.T("affichée", "shown", "mostrada", "em exibição"),
+        ["snSee"] = L.T("Voir cette saison", "See this season", "Ver esta temporada", "Ver esta temporada"),
+        ["snSeeAll"] = L.T("Voir toutes les saisons ensemble", "See all seasons together", "Ver todas las temporadas juntas", "Ver todas as temporadas juntas"),
+        ["snWins"] = L.T("victoires", "wins", "victorias", "vitórias"),
+        ["snKillsPer"] = L.T("élim. / partie", "elims / match", "elim. / partida", "abates / partida"),
+        ["snBestKills"] = L.T("record d'élim.", "best elims", "récord de elim.", "recorde de abates"),
+        ["snChestsPer"] = L.T("coffres / partie", "chests / match", "cofres / partida", "baús / partida"),
+        ["snBestChests"] = L.T("record de coffres", "best chests", "récord de cofres", "recorde de baús"),
+        ["snSprite"] = L.T("esprit préféré", "top sprite", "espíritu favorito", "elemental favorito"),
+        ["snGame"] = L.T("onglet Carrière", "Career tab", "pestaña Carrera", "aba Carreira"),
+        ["snEmpty"] = L.T("Aucune partie cette saison pour l'instant.", "No match this season yet.", "Ninguna partida esta temporada todavía.", "Nenhuma partida nesta temporada ainda."),
+        ["heroKillsSub"] = L.T("comptées dans tes replays", "counted in your replays", "contadas en tus repeticiones", "contados nos seus replays"),
+        ["heroKillsGame"] = L.T("onglet Carrière · {0} comptées dans les replays", "Career tab · {0} counted in the replays", "pestaña Carrera · {0} contadas en las repeticiones", "aba Carreira · {0} contados nos replays"),
+        ["heroKillsLast14"] = L.T("éliminations, 14 derniers jours", "eliminations, last 14 days", "eliminaciones, últimos 14 días", "abates, últimos 14 dias"),
+        ["killsShort"] = L.T("élim.", "elims", "elim.", "abates"),
+        ["chestsTile"] = L.T("Coffres", "Chests", "Cofres", "Baús"),
+        ["chestsAllOnly"] = L.T("Ajouter des coffres à la main : dans « Toutes les saisons »", "Add chests by hand: in \"All seasons\"", "Añadir cofres a mano: en «Todas las temporadas»", "Adicionar baús à mão: em \"Todas as temporadas\""),
+        ["mapGone"] = L.T("La carte de cette saison n'est plus disponible : Fortnite a changé d'île. Ses parties restent dans le rapport et dans l'onglet Saisons.",
+            "This season's map is no longer available: Fortnite changed islands. Its matches stay in the report and in the Seasons tab.",
+            "El mapa de esta temporada ya no está disponible: Fortnite cambió de isla. Sus partidas siguen en el informe y en la pestaña Temporadas.",
+            "O mapa desta temporada não está mais disponível: o Fortnite mudou de ilha. As partidas dela continuam no relatório e na aba Temporadas."),
         ["veEmptyT"] = L.T("Aucun véhicule pour l'instant", "No vehicles yet", "Aún no hay vehículos", "Nenhum veículo ainda"),
         ["veEmpty"] = L.T("Monte dans un véhicule et fonce dans les coffres : chaque coffre détruit est associé au véhicule où tu étais.",
             "Get in a vehicle and drive into chests: each chest destroyed is tied to the vehicle you were in.",
@@ -584,6 +619,10 @@ public static class GuiPage
         .spn{display:flex;align-items:baseline;gap:8px;margin-top:10px}.spn .v{margin:0}
         .spf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.spf div{display:flex;flex-direction:column}.spf b{font-size:17px}.spf span{font-size:11.5px;color:var(--smuted)}
         .spm{margin-top:8px}
+        .sncard{cursor:pointer;transition:transform .12s}.sncard:hover{transform:translateY(-2px)}.sncard.on{outline:2px solid var(--accent);outline-offset:-2px}
+        .sncard .snp{font-size:12px;color:var(--smuted);margin-top:2px}.sncard .tag{display:inline-block;vertical-align:2px;margin-left:4px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}.sncard .tag.snon{background:var(--accent);color:#14161f}.sncard .spf+.spf{margin-top:8px;padding-top:8px;border-top:1px solid var(--sline)}
+        .sncard .snspr{margin-top:12px;align-items:center}.sncard .snspr img{width:26px;height:26px}.sncard .snspr .ic{width:18px;height:18px;color:var(--accent)}
+        .snbar{align-items:center;gap:14px}.snbar .nb{flex:1}.snbar .b{flex:none}
         .spkl{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--sline);display:grid;gap:5px;font-size:12.5px}
         .spkl li{display:grid;grid-template-columns:1fr 80px 28px;gap:8px;align-items:center}.spkl b{text-align:right}
         .spk{height:6px;background:var(--strack);border-radius:3px;overflow:hidden}.spk i{display:block;height:100%;background:var(--accent)}
@@ -780,7 +819,7 @@ public static class GuiPage
         <div id="shell"><aside id="side"></aside><div id="scroll"><main id="main"><div id="app"><p class="note">…</p></div><aside id="activityPane" class="panel hidden"><h3 class="ttl"></h3><div class="log"></div></aside><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><section id="mapPane" class="hidden"></section></main></div></div>
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="ttl" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
         <script>
-        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','report','map','kills','sprites','vehicles','overlay','settings','help'];
+        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','kills','report','map','sprites','vehicles','seasons','overlay','settings','help'];
         let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{const t=localStorage.getItem('cc-gui-tab');return TABS.includes(t)?t:'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
@@ -800,15 +839,50 @@ public static class GuiPage
         function row(title,help,control){return `<div class="row"><div><div class="t">${title}</div>${help?`<div class="h">${help}</div>`:''}</div><div>${control}</div></div>`}
         function sel(act,value,opts){return `<select onchange="api('${act}',this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`}
         function setTab(t){const was=tab;tab=t;try{localStorage.setItem('cc-gui-tab',t)}catch(e){}render(true);if(t!==was)scroller().scrollTop=0}
-        const NAV={home:'home',report:'report',map:'map',kills:'crosshair',sprites:'spirit',vehicles:'car',overlay:'overlay',settings:'gear',help:'help'};
+        const NAV={home:'home',report:'report',map:'map',kills:'crosshair',sprites:'spirit',vehicles:'car',seasons:'calendar',overlay:'overlay',settings:'gear',help:'help'};
         // The side bar: the app, its tabs, and what the counter is doing (with the account and, in a browser, quit).
         function side(T){
           const tabs=TABS.filter(t=>t!=='map'||!S.perf);
           const acct=S.profiles.length>1?`<div class="acct">${esc(T.profile)}<select aria-label="${esc(T.profile)}" onchange="api('profile',this.value)">${S.profiles.map(p=>`<option value="${esc(p.key)}" ${p.key===S.profileKey?'selected':''}>${esc(p.name)} (${esc(p.matches)})</option>`).join('')}</select></div>`:(S.player?`<div class="acct">${esc(T.account)}: ${esc(S.player)}</div>`:'');
           return `<div class="brand"><span class="logo">${IC.chest}</span><div><b class="ttl">${esc(T.brand)}</b><small>Fortnite · v${esc(S.version)}</small></div></div>
             ${tabs.map(t=>`<button class="navi ${t===tab?'on':''}" onclick="setTab('${t}')" title="${esc(T[t])}">${IC[NAV[t]]}<span>${esc(T[t])}</span></button>`).join('')}
-            <div class="sfoot"><div class="status ${S.status.kind}" title="${esc(S.status.text)}"><i></i><span>${esc(S.status.text)}</span></div>${acct}
+            <div class="sfoot"><div class="status ${S.status.kind}" title="${esc(S.status.text)}"><i></i><span>${esc(S.status.text)}</span></div>${seasonSel(T)}${acct}
             ${S.settings.windowed?'':`<button class="sbtn" onclick="quit()" title="${esc(T.quit)}">${IC.power}<span>${esc(T.quit)}</span></button>`}</div>`;
+        }
+        // The season shown everywhere (the current one by default, an older one, or all of them).
+        function seasonSel(T){
+          if(!S.seasons||S.seasons.length<2)return '';
+          return `<div class="acct">${esc(T.season)}<select aria-label="${esc(T.season)}" onchange="api('seasonView',this.value)">${S.seasons.map(s=>`<option value="${esc(s.current?'current':s.id)}" ${s.id===S.seasonView?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>`;
+        }
+        // Above the tabs, while an older season (or all of them) is shown.
+        function seasonBar(T){
+          if(S.seasonCurrent)return '';
+          return `<div class="card notice snbar" role="status"><span class="ni" aria-hidden="true">${IC.calendar}</span><div class="nb"><div class="nt">${esc(fmt(T.seasonViewing,S.seasonName||''))}</div><div class="nx">${esc(T.seasonViewingSub)}</div></div><button class="b main" onclick="api('seasonView','current')">${esc(T.seasonBack)}</button></div>`;
+        }
+        // ---- The Seasons tab: one card per season, asked for when the tab opens and again when the figures change.
+        let SN=null,snKey=null,snLoading=false;
+        async function loadSeasons(key){
+          snLoading=true;
+          try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'seasonData'})});SN=(await r.json()).result;snKey=key}catch(e){}
+          snLoading=false;if(tab==='seasons')render(true);
+        }
+        function seasons(T){
+          const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
+          if(snKey!==key&&!snLoading)loadSeasons(key);
+          let h=header(T,S.seasonView!=='all'?`<button class="b" onclick="api('seasonView','all')">${IC.layers}${esc(T.snSeeAll)}</button>`:'');
+          if(!SN)return h+`<div class="card">${esc(T.spLoading)}</div>`;
+          h+=`<p class="spintro">${esc(T.snIntro)}</p><div class="spgrid sngrid">`;
+          h+=SN.map(s=>{
+            const f=(v,l)=>`<div><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`;
+            const go=s.current?'current':s.id;
+            return `<div class="card kpi spc sncard${s.viewing?' on':''}" role="button" tabindex="0" title="${esc(T.snSee)}" onclick="api('seasonView','${esc(go)}')" onkeydown="if(event.key==='Enter')api('seasonView','${esc(go)}')">
+              <div class="sph"><span class="spi">${IC.calendar}</span><div><b>${esc(s.name)}</b>${s.current?` <span class="tag">${esc(T.seasonNow)}</span>`:''}${s.viewing?` <span class="tag snon">${esc(T.snViewing)}</span>`:''}<div class="snp">${esc(s.period)}</div></div></div>
+              ${s.n?`<div class="spn"><span class="v num">${esc(s.kills)}</span><span class="s">${esc(T.kiTotal).toLowerCase()}${s.game?' · '+esc(T.snGame):''} · ${esc(s.matches)} ${esc(T.matches)}</span></div>
+              <div class="spf">${f(s.wins,T.snWins)}${f(s.kd,T.kiKd)}${f(s.killsPer,T.snKillsPer)}${f(s.bestKills,T.snBestKills)}</div>
+              <div class="spf">${f(s.chests,T.chestsCap)}${f(s.chestsPer,T.snChestsPer)}${f(s.bestChests,T.snBestChests)}${s.treasures?f(s.treasures,T.treasures.toLowerCase()):''}</div>
+              ${s.sprite?`<div class="spv snspr">${s.spriteImg?`<img src="${s.spriteImg}" alt="">`:IC.spirit}<span>${esc(T.snSprite)}: <b>${esc(s.sprite)}</b></span></div>`:''}`
+              :`<p class="note">${esc(T.snEmpty)}</p>`}</div>`}).join('');
+          return h+'</div>';
         }
         function header(T,buttons){
           const day=new Date().toLocaleDateString(S.locale,{weekday:'long',day:'numeric',month:'long'});
@@ -824,9 +898,9 @@ public static class GuiPage
           if(!force&&pressedAt&&Date.now()-pressedAt<3000)return;
           $('#main').classList.toggle('home',tab==='home');
           let v='';
-          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='kills')v=kills(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
+          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='kills')v=kills(T);else if(tab==='seasons')v=seasons(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
           // Rebuilt only when something changed: the buttons stay the same elements between two refreshes.
-          const app=notices(T)+v;
+          const app=notices(T)+(['overlay','settings','help'].includes(tab)?'':seasonBar(T))+v;
           if(force||app!==appHtml){$('#app').innerHTML=app;appHtml=app}
           showActivity(T);showReport();showMap(T);winTitles();
         }
@@ -895,7 +969,7 @@ public static class GuiPage
           sdLoading=false;if(tab==='sprites')render(true);
         }
         function sprites(T){
-          const key=S.reportStamp+'|'+S.lang;
+          const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
           if(sdKey!==key&&!sdLoading)loadSprites(key);
           let h=header(T,'');
           if(!SD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
@@ -923,7 +997,7 @@ public static class GuiPage
           vdLoading=false;if(tab==='vehicles')render(true);
         }
         function vehicles(T){
-          const key=S.reportStamp+'|'+S.lang;
+          const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
           if(vdKey!==key&&!vdLoading)loadVehicles(key);
           let h=header(T,'');
           if(!VD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
@@ -959,7 +1033,7 @@ public static class GuiPage
         let kTab=(()=>{const q=new URLSearchParams(location.search).get('ktab');if(q)return q;try{return localStorage.getItem('cc-ktab')||'summary'}catch(e){return 'summary'}})();
         function setKTab(t){kTab=t;try{localStorage.setItem('cc-ktab',t)}catch(e){}render(true);scroller().scrollTop=0}
         function kills(T){
-          const key=S.reportStamp+'|'+S.lang;
+          const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
           if(kdKey!==key&&!kdLoading)loadKills(key);
           let h=header(T,'');
           const tabs=[['summary',T.ktSummary],['live',T.ktLive],['sprites',T.sprites],['squad',T.ktSquad],['details',T.kiMore],['matches',T.ktMatches]];
@@ -975,7 +1049,7 @@ public static class GuiPage
             const P=KD.periods;
             // This week against the week before: ▲ / ▼ and the difference in percent.
             const trend=P.lastWeek>0?(P.week>=P.lastWeek?`<span class="kup">▲ +${Math.round(100*(P.week-P.lastWeek)/P.lastWeek)}%</span>`:`<span class="kdown">▼ −${Math.round(100*(P.lastWeek-P.week)/P.lastWeek)}%</span>`):'';
-            const totalTile=`<div class="kpi kitot"><button type="button" class="kiedit" onclick="openSeasonKills()" title="${esc(T.kiGameEdit)}" aria-label="${esc(T.kiGameEdit)}">__PENCIL__</button><div class="k">${IC.crosshair}<span>${esc(KD.game!=null?T.kiGameT:T.kiTotal)}</span></div><div class="v num">${n(KD.game!=null?KD.game:KD.total)}</div><div class="s">${esc(KD.game!=null?fmt(T.kiGameSub,n(KD.seasonCounted)):fmt(T.kiInMatches,n(KD.matches)))}</div></div>`;
+            const totalTile=`<div class="kpi kitot">${S.seasonCurrent?`<button type="button" class="kiedit" onclick="openSeasonKills()" title="${esc(T.kiGameEdit)}" aria-label="${esc(T.kiGameEdit)}">__PENCIL__</button>`:''}<div class="k">${IC.crosshair}<span>${esc(KD.game!=null?T.kiGameT:T.kiTotal)}</span></div><div class="v num">${n(KD.game!=null?KD.game:KD.total)}</div><div class="s">${esc(KD.game!=null?fmt(T.kiGameSub,n(KD.seasonCounted)):fmt(T.kiInMatches,n(KD.matches)))}</div></div>`;
             h+=`<p class="spintro">${esc(fmt(T.kiIntro,n(KD.total),n(KD.matches)))}${KD.detailed<KD.matches?' '+esc(fmt(T.kiDetailed,n(KD.detailed))):''}</p>`;
             h+=`<section class="kpis kikpis k4">${totalTile}${kpi('calendar',T.ktToday,n(P.today),esc(fmt(T.kiInMatches,n(P.todayMatches))))}${kpi('calendar-check',T.ktWeek,n(P.week),esc(fmt(T.ktLastWeek,n(P.lastWeek)))+' '+trend)}${kpi('avg',T.kiAvg,d(KD.avg),'')}`
               +`${kpi('skull',T.kiKd,d(KD.kd),esc(fmt(T.kiKdSub,n(KD.deaths))))}${kpi('stopwatch',T.kiPerMin,d(KD.perMin),'')}${kpi('burst',T.kiKnocks,n(KD.knocks),'')}${kpi('repeat',T.ktStreak,n(P.streak),esc(fmt(T.ktStreakBest,n(P.bestStreak))))}`
@@ -1033,9 +1107,9 @@ public static class GuiPage
         }
         // The Career tab's season eliminations: typed in a dialog, removed by saving it empty.
         function openSeasonKills(){
-          const T=S.txt,d=$('#dlg');$('#dlgT').textContent=T.kiGameEdit;$('#dlgX').setAttribute('aria-label',T.close);
+          const T=S.txt,d=$('#dlg'),game=KD&&KD.game!=null?KD.game:S.kills.gameValue;$('#dlgT').textContent=T.kiGameEdit;$('#dlgX').setAttribute('aria-label',T.close);
           $('#dlgB').innerHTML=`<p class="note" style="margin-top:0">${esc(T.kiGameHelp)}</p>
-            <div class="actions" style="align-items:center"><input type="number" id="dsk" min="0" step="1" value="${KD&&KD.game!=null?KD.game:''}" placeholder="0" style="width:140px"><button class="b main" onclick="saveSeasonKills($('#dsk').value)">${esc(T.save)}</button>${KD&&KD.game!=null?`<button class="b" onclick="saveSeasonKills('')">${esc(T.kiGameRemove)}</button>`:''}</div>
+            <div class="actions" style="align-items:center"><input type="number" id="dsk" min="0" step="1" value="${game!=null?game:''}" placeholder="0" style="width:140px"><button class="b main" onclick="saveSeasonKills($('#dsk').value)">${esc(T.save)}</button>${game!=null?`<button class="b" onclick="saveSeasonKills('')">${esc(T.kiGameRemove)}</button>`:''}</div>
             ${KD&&KD.gameSet?`<p class="note">${esc(fmt(T.kiGameWhen,KD.gameSet))}</p>`:''}`;
           if(!d.open)d.showModal();const i=$('#dsk');if(i){i.focus();i.select()}
         }
@@ -1071,7 +1145,7 @@ public static class GuiPage
           const pane=$('#mapPane'),on=tab==='map';pane.classList.toggle('hidden',!on);
           if(!on)return;
           if(mapLang!==S.lang||!pane.firstChild){mapLang=S.lang;buildMap(T)}
-          if(S.reportStamp!==mapStamp&&!mapLoading)loadMap();else drawMap();
+          if(S.reportStamp+'|'+S.seasonView!==mapStamp&&!mapLoading)loadMap();else drawMap();
         }
         function buildMap(T){
           $('#mapPane').innerHTML=`<div class="card mapbox"><div class="mapbar"><div class="seg" id="mapL">${[['chests',IC.chest,T.mapChests],['kills',IC.crosshair,T.kills]].map(([k,i,t])=>`<button type="button" data-l="${k}" class="${k===mapLayer?'on':''}">${i}${esc(t)}</button>`).join('')}</div><div class="seg" id="mapF">${[['all',T.mapAll],['week',T.mapWeek],['last',T.mapLast],['storm',T.mapStorm]].map(([k,t])=>`<button type="button" data-f="${k}" class="${k===mapF?'on':''}">${esc(t)}</button>`).join('')}</div>
@@ -1100,7 +1174,7 @@ public static class GuiPage
           mapLoading=true;
           try{
             const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'mapData'})});
-            MD=(await r.json()).result;mapStamp=S.reportStamp;
+            MD=(await r.json()).result;mapStamp=S.reportStamp+'|'+S.seasonView;
             if(MD.image&&(!mapImg||mapImg.dataset.src!==MD.image)){mapImg=new Image();mapImg.dataset.src=MD.image;mapImg.onload=()=>drawMap();mapImg.src=MD.image}
             mapMatch=mapMatchId?MD.matches.findIndex(m=>m.id===mapMatchId):-1;
             if(!mapView)resetView();
@@ -1161,8 +1235,10 @@ public static class GuiPage
             :MD.kinds.length?MD.kinds.map(k=>`<span><i style="background:${esc(k.color)}"></i>${esc(k.name)} · ${k.count}</span>`).join(''):`<span>—</span>`;
           const top=Math.max(1,...places.map(p=>p.n));
           $('#mapPlaces').innerHTML=places.length?places.map(p=>`<li><span>${esc(p.name)}</span><b class="num">${esc(p.count)}</b><span class="mb"><i style="width:${Math.max(3,Math.round(100*p.n/top))}%"></i></span><small>${esc(p.matches)}</small></li>`).join(''):`<li><small>—</small></li>`;
-          $('#mapSrc').textContent=MD.source?T.mapSource+': '+MD.source:'';
-          $('#mapEmpty').style.display=(kl?kills.length:MD.points.length)?'none':'flex';
+          $('#mapSrc').textContent=(MD.note?MD.note+' · ':'')+(MD.source?T.mapSource+': '+MD.source:'');
+          // An older season: its island is gone (the picture is the current map's), a message over it instead.
+          const me=$('#mapEmpty');me.querySelector('span').textContent=MD.mapGone?T.mapGone:T.mapEmpty;me.style.background=MD.mapGone?'rgba(8,12,20,.88)':'';
+          me.style.display=MD.mapGone||!(kl?kills.length:MD.points.length)?'flex':'none';
           drawMap();
           $('#mapSel').innerHTML=`<option value="-1">${esc(T.mapAllMatches)}</option>`+MD.matches.map((m,i)=>`<option value="${i}" ${i===mapMatch?'selected':''}>${esc(m.label)}</option>`).join('');
           fillMatchCard();
@@ -1179,6 +1255,7 @@ public static class GuiPage
           mapView.a=H/W;
           const g=c.getContext('2d'),s=mapView.s,k=W/s,x0=mapView.cx-s/2,y0=mapView.cy-s*mapView.a/2;
           g.setTransform(1,0,0,1,0,0);g.fillStyle='#0d3a5c';g.fillRect(0,0,W,H);
+          if(MD.mapGone)return; // an older season: not this island, only the message
           if(mapImg&&mapImg.complete&&mapImg.naturalWidth){g.setTransform(k,0,0,k,-x0*k,-y0*k);g.imageSmoothingQuality='high';g.drawImage(mapImg,0,0,1000,1000);g.setTransform(1,0,0,1,0,0)}
           const kl=mapLayer==='kills'&&mapMatch<0,KILL='#ff4d4d',BOT='#a7b0c0';
           const pts=mapMatch>=0?MD.points.filter(p=>p[4]===mapMatch).sort((a,b)=>a[5]-b[5])
@@ -1233,16 +1310,20 @@ public static class GuiPage
           if(S.sessionSummary){const x=S.sessionSummary;h+=`<div class="card sess"><div class="sh"><span class="si">${IC.flag}</span><div style="flex:1"><h2 class="in ttl">${esc(T.sessionOver)}</h2><div class="note">${esc(fmt(T.sessionMinutes,x.minutes))}</div></div><button class="nclose" title="${esc(T.close)}" onclick="api('dismissSession')">×</button></div>
             <div class="sgrid">${[[x.matches,T.matches],[x.chests,T.chestsCap],[x.best,T.bestCap],[x.placement,T.placeCap],[x.treasures,T.treasures],[x.storm,T.stormCap]].map(([v,l])=>`<div><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
             ${x.records.length?`<div class="srec">${IC.trophy}<span><b>${esc(T.newRecords)}</b> ${x.records.map(esc).join(' · ')}</span></div>`:''}</div>`}
-          // The total, with the chests of the last 14 days (today stands out).
-          const sp=S.spark||[],max=Math.max(1,...sp);
-          h+=`<section class="hero"><button type="button" class="editbtn" onclick="openManual()" title="${esc(T.editChests)}" aria-label="${esc(T.editChests)}">__PENCIL__</button>
-            <div><div class="k">${IC.chest}${esc(T.total)}</div><div class="v num">${esc(S.total)}</div><div class="d"><b>+${esc(S.todayChests)} ${esc(T.today)}</b> · ${esc(T.totalSub)}${S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''}</div></div>
-            <div><div class="spark" role="img" aria-label="${esc(T.last14)}">${sp.map((d,i)=>`<i class="${i===sp.length-1?'hi':''}" style="height:${Math.max(3,Math.round(d/max*100))}%" title="${d}"></i>`).join('')}</div><div class="spark-l"><span>${esc(S.sparkFrom)}</span><span>${esc(T.last14)}</span><span>${esc(T.today)}</span></div></div></section>`;
-          const kpi=(icon,label,value,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${label}</span></div><div class="v num">${value}</div><div class="s">${sub||'&nbsp;'}</div></div>`;
-          h+=`<section class="kpis">${kpi('calendar',esc(T.todayTile),esc(S.todayChests),esc(S.todayMatches)+' '+esc(T.matches)+' · '+esc(T.session).toLowerCase()+' '+esc(S.session))}
-            ${kpi('last',esc(T.lastShort),esc(S.last?S.last.chests:'—'),S.last?esc(S.last.mode)+' · '+esc(S.last.place):'')}
-            ${kpi('avg',esc(T.avgShort),esc(S.average),esc(fmt(T.inMatches,S.matches)))}
-            ${kpi('star',esc(T.treasures),esc(S.treasures),S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):'')}
+          // The eliminations of the season shown, with those of the last 14 days (today stands out). The pencil: the
+          // Career tab's figure, this season only.
+          const K=S.kills,sp=K.spark||[],max=Math.max(1,...sp);
+          h+=`<section class="hero">${S.seasonCurrent?`<button type="button" class="editbtn" onclick="openSeasonKills()" title="${esc(T.kiGameEdit)}" aria-label="${esc(T.kiGameEdit)}">__PENCIL__</button>`:''}
+            <div><div class="k">${IC.crosshair}${esc(S.seasonCurrent?T.kiGameT:T.kiTotal+' · '+(S.seasonName||''))}</div><div class="v num">${esc(K.total)}</div><div class="d"><b>+${esc(K.today)} ${esc(T.today)}</b> · ${esc(K.game?fmt(T.heroKillsGame,K.counted):T.heroKillsSub)}</div></div>
+            <div><div class="spark" role="img" aria-label="${esc(T.heroKillsLast14)}">${sp.map((d,i)=>`<i class="${i===sp.length-1?'hi':''}" style="height:${Math.max(3,Math.round(d/max*100))}%" title="${d}"></i>`).join('')}</div><div class="spark-l"><span>${esc(S.sparkFrom)}</span><span>${esc(T.last14)}</span><span>${esc(T.today)}</span></div></div></section>`;
+          const kpi=(icon,label,value,sub,edit)=>`<div class="kpi${edit?' kitot':''}">${edit||''}<div class="k">${IC[icon]}<span>${label}</span></div><div class="v num">${value}</div><div class="s">${sub||'&nbsp;'}</div></div>`;
+          // The chests: added by hand only in "All seasons" (what was opened before the counter has no season).
+          const chestEdit=S.chestsEditable?`<button type="button" class="kiedit" onclick="openManual()" title="${esc(T.editChests)}" aria-label="${esc(T.editChests)}">__PENCIL__</button>`:'';
+          h+=`<section class="kpis">${kpi('calendar',esc(T.todayTile),esc(K.today),esc(S.todayChests)+' '+esc(T.chestsCap)+' · '+esc(S.todayMatches)+' '+esc(T.matches))}
+            ${kpi('last',esc(T.lastShort),esc(S.last?K.last:'—'),S.last?esc(S.last.chests)+' '+esc(T.chestsCap)+' · '+esc(S.last.place):'')}
+            ${kpi('avg',esc(T.kiAvg),esc(K.avg),esc(fmt(T.inMatches,S.matches)))}
+            ${kpi('chest',esc(T.chestsTile),esc(S.total),'+'+esc(S.todayChests)+' '+esc(T.today)+' · '+esc(T.avgShort).toLowerCase()+' '+esc(S.average)+(S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''),chestEdit)}
+            ${S.hasTreasures?kpi('star',esc(T.treasures),esc(S.treasures),S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):''):''}
             ${S.squad?kpi('team',esc(T.squad)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(S.squad.total),esc(fmt(T.squadSub,S.squad.team))):''}</section>`;
           const goals=(S.goals||[]).map(g=>`<div class="goal${g.done?' done':''}">${ring(g.pct/100,g.done?IC.check:g.pct+'%')}<div><div class="t">${esc(g.label)}</div><div class="v num">${esc(g.text.replace(' ✓','').replace('/',' / '))}</div><div class="s">${g.done?esc(T.goalDone):esc(fmt(T.goalLeft,g.left))}</div></div></div>`);
           if(S.achievements)goals.push(`<div class="goal">${ring(S.achPct,esc(S.achievements.split(' ')[0]))}<div><div class="t">${esc(T.achievements)}</div><div class="v num">${esc(S.achievements)}</div><div class="ach">${(S.achIcons||[]).map(i=>`<i>${IC[i]||''}</i>`).join('')}</div></div></div>`);
