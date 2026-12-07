@@ -139,6 +139,7 @@ public static class L
         ["Coffre d'esprit (rare)"] = ("Sprite chest (rare)", "Cofre de espíritu (raro)", "Baú de Elemental (raro)"),
         ["Coffre des affiches d'esprit"] = ("Sprite poster chest", "Cofre de los carteles de espíritu", "Baú dos cartazes de Elemental"),
         ["Coffre verrouillé"] = ("Locked chest", "Cofre cerrado", "Baú trancado"),
+        ["Coffre du Coffre de l'infinité"] = ("Infinity Vault chest", "Cofre de la Bóveda infinita", "Baú do Cofre Infinito"),
         ["Autre coffre"] = ("Other chest", "Otro cofre", "Outro baú"),
         ["Canon à butin"] = ("Loot cannon", "Cañón de botín", "Canhão de saque"),
         ["Caisse de munitions"] = ("Ammo box", "Caja de munición", "Caixa de munição"),

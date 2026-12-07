@@ -572,6 +572,16 @@ public sealed class Tracker
         }
 
         var hadData = _data.Matches.Count > 0;
+        // Chests that got a kind of their own since they were counted (1.28.0: the Infinity Vault chests, were "other
+        // chest"): renamed from their blueprint, so the matches whose replay is gone get it too.
+        foreach (var chest in _data.Matches.SelectMany(m => m.Chests))
+        {
+            if (chest.Kind == ChestKinds.Other && chest.Blueprint.Length > 0 && ChestKinds.Classify(chest.Blueprint) is var kind
+                && kind != ChestKinds.Other && ChestKinds.IsChest(kind))
+            {
+                chest.Kind = kind;
+            }
+        }
         foreach (var key in _data.ProcessedFiles.Where(kv => kv.Value != "skipped").Select(kv => kv.Key).ToList())
         {
             _data.ProcessedFiles.Remove(key);

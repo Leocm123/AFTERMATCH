@@ -449,6 +449,9 @@ public static class GuiPage
         ["colCarried"] = L.T("{0} parties · {1} min", "{0} matches · {1} min", "{0} partidas · {1} min", "{0} partidas · {1} min"),
         ["colCarried1"] = L.T("1 partie · {1} min", "1 match · {1} min", "1 partida · {1} min", "1 partida · {1} min"),
         ["colWishTip"] = L.T("Liste de souhaits", "Wishlist", "Lista de deseos", "Lista de desejos"),
+        ["colInfo"] = L.T("Pouvoir et parties", "Ability and matches", "Habilidad y partidas", "Habilidade e partidas"),
+        ["colAbility"] = L.T("Pouvoir", "Ability", "Habilidad", "Habilidade"),
+        ["colInReplays"] = L.T("Dans tes replays", "In your replays", "En tus repeticiones", "Nos seus replays"),
         ["colCalendar"] = L.T("Calendrier des esprits", "Sprite calendar", "Calendario de espíritus", "Calendário de Elementais"),
         ["colLaunch"] = L.T("Lancement", "Launch", "Lanzamiento", "Lançamento"),
         ["colArrived"] = L.T("Arrivés", "Arrived", "Llegaron", "Chegaram"),
@@ -623,6 +626,18 @@ public static class GuiPage
         :root[data-accent="lava"]{--bg:#1c0b07;--ink:#fbe6dc;--muted:#c9a596;--side:#140704;--sideline:#3a160c;--sideink:#f3d2c4;--sidemuted:#c09584;--navon:#ff8a3d;--navonink:#1c0b07;--navicon:#6e1a0a;--logo:#6e1a0a;--logoink:#ffd166;--logoline:#ff8a3d;
           --surface:#fdf1ea;--sink:#2d120a;--smuted:#7a4f40;--sline:#f0d3c4;--strack:#f7e2d6;--kicon:#e8541e;--accent:#e8541e;--ring:#e8541e;--btn:#6e1a0a;--btnink:#ffe9dc;--btnline:#ff8a3d;--ghostink:#fbe6dc;--ghostline:#ff8a3d;
           --herobg:linear-gradient(135deg,#8a2410,#6e1a0a);--heroline:#ff8a3d;--heroink:#ffd166;--herotext:#ffe9dc;--herokey:#ffb184;--herobar:rgba(255,209,102,.28);--herobarhi:#ffd166;--title:#ff7a2f;--ptitle:#6e1a0a;--field:#ffffff;--fieldink:#2d120a;--fieldline:#f0d3c4}
+        /* Infinito (default): near-black blue background, dark cards with a thin light border, Anton titles in capitals,
+           pill buttons, amber accent, rarity gradients. Its own rules are at the end of this sheet. */
+        :root[data-accent="infinito"]{--bg:#080b10;--bgimg:radial-gradient(60% 38% at 50% -8%,rgba(58,160,255,.12) 0,transparent 70%),radial-gradient(45% 35% at 100% 0,rgba(245,166,35,.07) 0,transparent 70%);--ink:#ffffff;--muted:rgba(255,255,255,.6);
+          --side:#0a0e14;--sideline:rgba(255,255,255,.07);--sideink:rgba(255,255,255,.78);--sidemuted:rgba(255,255,255,.5);--navon:rgba(245,166,35,.14);--navonink:#ffffff;--navicon:#f5a623;--logo:linear-gradient(135deg,#f5a623,#ff8a1f);--logoink:#1a0f00;--logoline:transparent;
+          --surface:#0f141c;--sink:#ffffff;--smuted:rgba(255,255,255,.6);--sline:rgba(255,255,255,.08);--strack:rgba(255,255,255,.08);--sdash:solid;--kicon:#f5a623;--accent:#f5a623;--ring:#f5a623;
+          --btn:linear-gradient(90deg,#f5a623,#ff8a1f);--btnink:#1a0f00;--btnline:transparent;--ghost:rgba(255,255,255,.05);--ghostink:#ffffff;--ghostline:rgba(255,255,255,.12);
+          --herobg:radial-gradient(90% 120% at 100% 0,rgba(245,166,35,.2) 0,transparent 60%),linear-gradient(180deg,#121926,#0c1118);--heroline:rgba(255,255,255,.1);--heroink:#ffffff;--herotext:rgba(255,255,255,.7);--herokey:#f5a623;--herobar:rgba(255,255,255,.13);--herobarhi:#f5a623;--herostrong:#ffd070;
+          --title:#ffffff;--ptitle:#ffffff;--tfont:Anton,Impact,"Segoe UI",sans-serif;--tweight:400;--tstyle:normal;--ttrans:uppercase;--tsize:40px;--psize:20px;--nstyle:normal;
+          --field:rgba(255,255,255,.05);--fieldink:#ffffff;--fieldline:rgba(255,255,255,.14);--optbg:#121926;--optink:#ffffff;
+          --ok:#3ddc84;--warnc:#f5a623;--err:#ff5d5d;--tre:#c27bff;--info:#3aa0ff;--team:#2fd08a;--warn:#ff5d5d;--glass:none;--shadow:0 20px 60px rgba(0,0,0,.45);
+          --r-rare:#3aa0ff;--r-rare-f:#7cc4ff;--r-rare-t:#1c63b8;--r-epic:#b34dff;--r-epic-f:#d49bff;--r-epic-t:#7a1fc4;
+          --r-legendary:#f5a623;--r-legendary-f:#ffd070;--r-legendary-t:#c47a10;--r-mythic:#ff4d4d;--r-mythic-f:#ff8f8f;--r-mythic-t:#c41f1f}
         *{box-sizing:border-box}
         html,body{height:100%}
         body{margin:0;background:var(--bg);background-image:var(--bgimg);background-attachment:fixed;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
@@ -748,26 +763,47 @@ public static class GuiPage
         .colact .b .ic{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
         .colgrp{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--rc)}
         .colgrp::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--rc) 40%,transparent)}.colgrp span{color:var(--smuted);font-weight:600;letter-spacing:0}
-        .spgrid.colgrid{align-items:start}.colc{border-top:3px solid var(--rc)}.colct{display:flex;gap:10px;align-items:center}.colcn{flex:1;min-width:0}.colcn b{font-size:15.5px}
+        /* Every card of the book has the same size: same row height (grid-auto-rows), a header of fixed height, a tile
+           area of fixed height (4 × 2 square cells) and the buttons at the bottom; the ability is behind the (i). */
+        .spgrid.colgrid{grid-auto-rows:1fr;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+        .colc{position:relative;border-top:3px solid var(--rc)}
+        .colct{display:flex;gap:10px;align-items:center;min-height:64px}.colcn{flex:1;min-width:0}.colcn b{font-size:15.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .colside{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}.colbtns{display:flex;gap:2px}
+        .colinfo{border:0;background:transparent;color:var(--smuted);cursor:pointer;padding:5px;border-radius:8px;display:grid;place-items:center}.colinfo .ic{width:18px;height:18px}.colinfo:hover,.colinfo:focus-visible{background:var(--strack);color:var(--sink)}
+        .colpop{display:none;position:absolute;z-index:5;top:74px;left:12px;right:12px;padding:12px 14px;border-radius:12px;background:var(--optbg);color:var(--optink);border:1px solid var(--sline);box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:13px;line-height:1.45}
+        .colpop b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--rc);margin-bottom:2px}.colpop p{margin:0}.colpop p+b{margin-top:8px}
+        .colinfo:hover~.colpop,.colinfo:focus~.colpop,.colpop:hover{display:block}
         .coltags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.coltags span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}.coltags span.r{background:var(--rc);color:#fff}
         .colcount{font-size:13px;color:var(--smuted);white-space:nowrap}.colcount b{font-size:20px;color:var(--sink)}
         .colwish{border:0;background:transparent;color:var(--smuted);cursor:pointer;padding:5px;border-radius:8px;display:grid;place-items:center}.colwish .ic{width:18px;height:18px}.colwish.on{color:#e0a800}.colwish.on .ic{fill:currentColor}.colwish:hover{background:var(--strack)}
-        .colab{font-size:12.5px;color:var(--smuted);margin:8px 0 2px}.colstat{font-size:12px;color:var(--smuted)}
-        .colvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:12px 0 4px}.colvt{position:relative}
-        .colvb{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 7px;border-radius:10px;border:1.5px dashed var(--sline);background:transparent;color:var(--smuted);cursor:pointer;font:600 12px "Segoe UI",system-ui,sans-serif}
-        .colvb img{width:52px;height:52px;object-fit:contain;opacity:.38;transition:opacity .15s}.colvb:hover img{opacity:.7}.colvb .n{color:var(--sink);text-align:center;line-height:1.2}
-        .colvb .st{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:3px;align-items:center}.colvb .st .ic{width:12px;height:12px}
-        .colvt.got .colvb{border:1.5px solid var(--rc);background:color-mix(in srgb,var(--rc) 11%,transparent)}.colvt.got .colvb img{opacity:1}.colvt.got .colvb .st{color:var(--rc)}
-        .colvt.mst .colvb{border-color:#d8a520;background:color-mix(in srgb,#f2c14e 30%,transparent)}.colvt.mst .colvb .st{color:#a8780a}.colvb[aria-disabled=true]{cursor:default}
-        .colcr{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:7px;border:0;display:grid;place-items:center;background:transparent;color:var(--smuted);opacity:.5;cursor:pointer}
-        .colcr .ic{width:15px;height:15px}.colcr:hover{opacity:1;background:var(--strack)}.colvt.mst .colcr{opacity:1;color:#c48a00}.colvt.mst .colcr .ic{fill:#f2c14e}
-        .colcar{position:absolute;top:6px;left:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;background:var(--strack);color:var(--smuted);cursor:help}
-        .colvt.soon .colvb{border-style:dotted;cursor:default}.colvt.soon .colvb img{filter:grayscale(1) blur(1px);opacity:.3}.colc.soon .spi img{filter:grayscale(1) blur(1px);opacity:.35}
+        /* The looks, like items in the game's locker: rarity gradient, picture in the middle, name on a dark band. The
+           area is always 4 × 2 cells: 1–2 looks take 2 × 2 cells each, 3–4 looks 1 × 2 (portrait), 5–8 looks 1 cell. */
+        .colvs{display:grid;gap:8px;margin:12px 0 10px;aspect-ratio:2/1;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+        .colvs.n2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}.colvs.n4{grid-template-rows:minmax(0,1fr)}
+        .colvt{position:relative;min-width:0;min-height:0}
+        .colvb{position:relative;width:100%;height:100%;display:block;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;color:#fff;font:700 11px "Segoe UI",system-ui,sans-serif;
+          border:1.5px dashed color-mix(in srgb,var(--rc) 45%,transparent);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--rc) 16%,transparent),color-mix(in srgb,var(--rc) 5%,transparent))}
+        .colvb img{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:74%;height:74%;object-fit:contain;opacity:.4;transition:opacity .15s,transform .15s}
+        .colvs.n8 .colvb img{width:80%;height:80%;top:42%}.colvb:hover img{opacity:.75}
+        .colvb .n{position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;align-items:center;justify-content:center;padding:14px 4px 5px;background:linear-gradient(180deg,transparent,rgba(5,8,12,.78) 55%);text-transform:uppercase;letter-spacing:.03em;line-height:1.15;text-align:center}
+        .colvb .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.colvb .n .ic{width:11px;height:11px;flex:none}.colvs.n8 .colvb .n{font-size:9.5px;letter-spacing:.01em;padding:12px 3px 4px}
+        .colvs.n2 .colvb .n{font-size:12.5px;padding:18px 6px 7px}
+        .colvt.got .colvb{border:1.5px solid var(--rc);background:radial-gradient(circle at 50% 35%,var(--rf),var(--rt) 78%)}.colvt.got .colvb img{opacity:1}
+        .colvt.got .colvb:hover img{transform:translate(-50%,-50%) scale(1.05)}
+        .colvt.mst .colvb{border:2px solid #ffd070;box-shadow:0 0 0 1px rgba(255,208,112,.35),0 0 18px rgba(255,190,60,.35)}
+        .colvb[aria-disabled=true]{cursor:default}.colvb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+        .colcr{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:7px;border:0;display:grid;place-items:center;background:rgba(5,8,12,.35);color:#fff;opacity:.55;cursor:pointer;z-index:1}
+        .colcr .ic{width:13px;height:13px}.colcr:hover{opacity:1;background:rgba(5,8,12,.6)}.colvt.mst .colcr{opacity:1;color:#ffd070;background:rgba(5,8,12,.5)}.colvt.mst .colcr .ic{fill:#ffd070}
+        .colcar{position:absolute;top:4px;left:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;background:rgba(5,8,12,.55);color:#fff;cursor:help;z-index:1}
+        .colvt.soon .colvb{border-style:dotted;cursor:default}.colvt.soon .colvb img{filter:grayscale(1) blur(1px);opacity:.28}.colc.soon .spi img{filter:grayscale(1) blur(1px);opacity:.35}
+        .colvt.soon .colvb .lk{position:absolute;top:5px;right:5px;color:rgba(255,255,255,.7)}.colvt.soon .colvb .lk .ic{width:13px;height:13px}
+        /* One segment per look: collected (rarity), mastered (gold), missing (track). */
+        .colseg{display:flex;gap:3px;margin-top:auto}.colhseg{margin:0;gap:3px}.colhseg i{height:10px;border-radius:2px}.colhseg i.got{background:linear-gradient(180deg,var(--rf),var(--rc))}.colseg i{flex:1;height:6px;border-radius:3px;background:var(--strack)}.colseg i.got{background:var(--rc)}.colseg i.mst{background:linear-gradient(90deg,#ffd070,#f5a623)}
         .colcal{margin-top:20px}.colcalr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}.colcalr div{padding:10px 12px;border-radius:10px;background:var(--strack)}.colcalr b{display:block;font-size:13px;margin-bottom:2px}.colcalr span{font-size:12.5px;color:var(--smuted)}
-        .colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+        .colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
         .colmk button{font:600 12.5px "Segoe UI",system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid var(--sline);background:transparent;color:var(--smuted);cursor:pointer}
         .colmk button.on{background:var(--accent);border-color:var(--accent);color:#fff}.homeinf{cursor:pointer}.homeinf:hover{outline:1px solid var(--accent)}.colmk button .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
-        .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:stretch}.spc{display:flex;flex-direction:column}.spc .spkl{margin-top:auto}.spc .spm{margin-bottom:12px}.spkl li.z{opacity:.5}
+        .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));grid-auto-rows:1fr;gap:14px;align-items:stretch}.spc{display:flex;flex-direction:column}.spc .spkl{margin-top:auto}.spc .spm{margin-bottom:12px}.spkl li.z{opacity:.5}
         .spc .sph{display:flex;gap:10px;align-items:center}.spc .sph b{font-size:15.5px}
         .spi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);flex:none}.spi .ic{width:20px;height:20px}
         .spi.pic{width:64px;height:64px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,transparent)}.spi img{width:60px;height:60px;object-fit:contain}
@@ -964,6 +1000,43 @@ public static class GuiPage
         .wctl button:hover{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
         .wctl button.x:hover{background:#b3261e;color:#fff}
         .wctl svg{display:block}
+        /* Rarity gradients (locker tiles, rarity counters): from the rarity's color, or the theme's own pair. */
+        [data-r]{--rf:color-mix(in srgb,var(--rc) 55%,#fff);--rt:color-mix(in srgb,var(--rc) 68%,#000)}
+        :root[data-accent="infinito"] [data-r="rare"]{--rf:var(--r-rare-f);--rt:var(--r-rare-t)}:root[data-accent="infinito"] [data-r="epic"]{--rf:var(--r-epic-f);--rt:var(--r-epic-t)}
+        :root[data-accent="infinito"] [data-r="legendary"]{--rf:var(--r-legendary-f);--rt:var(--r-legendary-t)}:root[data-accent="infinito"] [data-r="mythic"]{--rf:var(--r-mythic-f);--rt:var(--r-mythic-t)}
+        /* The page's kicker (season above the title): Infinito only. */
+        .top .kick{display:none}
+        /* ---- Infinito: dark glass cards, Anton display type in capitals, pills, amber accent ---- */
+        :root[data-accent="infinito"] .top .kick{display:block;font:800 11.5px "Segoe UI",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+        :root[data-accent="infinito"] .top h1{letter-spacing:.01em;line-height:1}
+        :root[data-accent="infinito"] .ttl{letter-spacing:.015em}
+        :root[data-accent="infinito"] .card,:root[data-accent="infinito"] .panel,:root[data-accent="infinito"] .kpi,:root[data-accent="infinito"] .goal{border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .15s,transform .15s,box-shadow .15s}
+        :root[data-accent="infinito"] .kpi:hover,:root[data-accent="infinito"] .goal:hover,:root[data-accent="infinito"] .card.homeinf:hover{border-color:rgba(255,255,255,.16)}
+        :root[data-accent="infinito"] .hero{border-width:1px;border-radius:18px}
+        :root[data-accent="infinito"] :is(.hero .v,.kpi .v,.colpct b,.colnums b,.infbig,.infn b,.infw,.lvnums b,.mstats b,.sgrid b,.spn .v,.goal .v,.colcount b,.spf b){font-family:Anton,Impact,"Segoe UI",sans-serif;font-weight:400;font-stretch:normal;letter-spacing:.01em}
+        :root[data-accent="infinito"] .hero .v{font-size:86px}:root[data-accent="infinito"] .kpi .v{font-size:38px}
+        :root[data-accent="infinito"] .colgrp,:root[data-accent="infinito"] .colkick{letter-spacing:.1em}
+        :root[data-accent="infinito"] .kpi .k{text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
+        :root[data-accent="infinito"] .navi{border-radius:999px}:root[data-accent="infinito"] .navi.on{box-shadow:inset 0 0 0 1px rgba(245,166,35,.35)}
+        :root[data-accent="infinito"] .status,:root[data-accent="infinito"] .sbtn{border-radius:999px}
+        :root[data-accent="infinito"] button.b{border-radius:999px;padding:8px 18px}
+        :root[data-accent="infinito"] button.b.main{box-shadow:0 6px 20px rgba(245,140,30,.25)}
+        :root[data-accent="infinito"] .seg,:root[data-accent="infinito"] .ktabs{border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--sline)}
+        :root[data-accent="infinito"] .seg button{border-radius:999px}:root[data-accent="infinito"] .seg button.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+        :root[data-accent="infinito"] select,:root[data-accent="infinito"] input[type=text],:root[data-accent="infinito"] input[type=number]{border-radius:10px}
+        :root[data-accent="infinito"] .bar{border-radius:999px}:root[data-accent="infinito"] .bar i{border-radius:999px;background:linear-gradient(90deg,#f5a623,#ff8a1f)}
+        :root[data-accent="infinito"] dialog{border-radius:18px;background:#0f141c;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+        :root[data-accent="infinito"] :is(.colfil button.on,.colmk button.on,.infrun .infm span.w,.sncard .tag.snon){color:#1a0f00}
+        :root[data-accent="infinito"] .notice .ni{color:#1a0f00}
+        :root[data-accent="infinito"] .colfil button,:root[data-accent="infinito"] .colmk button{border-radius:999px}
+        /* The book's cards: a rarity bar on the left and a soft rarity glow instead of the top border; names in Anton. */
+        :root[data-accent="infinito"] .colc{border-top-width:1px;border-top-color:var(--sline);box-shadow:inset 3px 0 0 var(--rc),inset 0 1px 0 rgba(255,255,255,.04);background:radial-gradient(110% 55% at 0 0,color-mix(in srgb,var(--rc) 13%,transparent),transparent 62%),var(--surface)}
+        :root[data-accent="infinito"] .colc:not(.soon):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--rc) 40%,transparent)}
+        :root[data-accent="infinito"] .colname,:root[data-accent="infinito"] .spc .sph b{font-family:Anton,Impact,"Segoe UI",sans-serif;font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
+        :root[data-accent="infinito"] .colc .spi.pic{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 35%,transparent),color-mix(in srgb,var(--rc) 8%,transparent))}
+        :root[data-accent="infinito"] .colrar button{background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 24%,transparent),color-mix(in srgb,var(--rc) 6%,transparent))}
+        :root[data-accent="infinito"] .colrar button.on{background:linear-gradient(135deg,var(--rf),var(--rt));border-color:transparent}
+        :root[data-accent="infinito"] .coltags span{background:rgba(255,255,255,.07);color:rgba(255,255,255,.8)}:root[data-accent="infinito"] .coltags span.r{background:linear-gradient(135deg,var(--rf),var(--rt));color:#fff}
         /* Scrollbars in the colors of the theme. */
         #scroll::-webkit-scrollbar,html::-webkit-scrollbar{width:12px}
         #scroll::-webkit-scrollbar-track,html::-webkit-scrollbar-track{background:transparent}
@@ -1044,10 +1117,10 @@ public static class GuiPage
         }
         function header(T,buttons){
           const day=new Date().toLocaleDateString(S.locale,{weekday:'long',day:'numeric',month:'long'});
-          return `<div class="top"><div><h1 class="ttl">${esc(T[tab])}</h1><div class="sub">${esc(day.charAt(0).toUpperCase()+day.slice(1))}</div></div>${buttons?`<div class="btnrow">${buttons}</div>`:''}</div>`;
+          return `<div class="top"><div>${S.seasonName?`<div class="kick">${esc(S.seasonName)}</div>`:''}<h1 class="ttl">${esc(T[tab])}</h1><div class="sub">${esc(day.charAt(0).toUpperCase()+day.slice(1))}</div></div>${buttons?`<div class="btnrow">${buttons}</div>`:''}</div>`;
         }
         function render(force){
-          const T=S.txt;document.documentElement.lang=S.lang;if(document.title!==T.brand)document.title=T.brand;document.documentElement.dataset.accent=S.settings.theme||'pirate';document.body.classList.toggle('perf',!!S.perf);
+          const T=S.txt;document.documentElement.lang=S.lang;if(document.title!==T.brand)document.title=T.brand;document.documentElement.dataset.accent=S.settings.theme||'infinito';document.body.classList.toggle('perf',!!S.perf);
           if(tab==='map'&&S.perf)tab='report';
           if(!(busySide()&&!force)){const sd=side(T);if(force||sd!==sideHtml){$('#side').innerHTML=sd;sideHtml=sd}}
           if(!force&&busy())return;
@@ -1142,30 +1215,37 @@ public static class GuiPage
           $('#dlgB').innerHTML=`<p style="margin-top:0">${esc(q)}</p><div class="actions"><button class="b main" onclick="$('#dlg').close();spriteMark('*','${mark}',${on})">${esc(T.colConfirm)}</button><button class="b" onclick="$('#dlg').close()">${esc(T.colCancel)}</button></div>`;
           if(!d.open)d.showModal();
         }
+        // A rarity's color: the theme's own (--r-rare...) when it has one, else the catalog's.
+        const rcol=(id,c)=>`var(--r-${id},${c})`;
         function colCard(T,c,color){
-          const n=v=>Number(v).toLocaleString(S.locale),k=esc(c.kind),allGot=c.collected>=c.looks.length,allMst=c.mastered>=c.looks.length;
+          const n=v=>Number(v).toLocaleString(S.locale),k=esc(c.kind),L=c.looks.length,allGot=c.collected>=L,allMst=c.mastered>=L;
           const tags=`<span class="r">${esc(c.rarityName)}</span><span>${esc(c.available?c.originName:T.colSoonTag)}</span>${c.originSeason?`<span>${esc(c.originSeason)}</span>`:''}`;
-          // A look: click it to tick it collected (one collected by a Victory Royale stays ticked), the crown masters it.
+          // A look, as a locker tile: click it to tick it collected (one collected by a Victory Royale stays ticked), the
+          // crown masters it, the small number is how many matches it was carried in.
           const tiles=c.looks.map(l=>{
             const img=l.img?`<img src="${l.img}" alt="">`:'';
-            if(!c.available)return `<div class="colvt soon"><div class="colvb" title="${esc(fmt(T.colAvailableOn,c.fromLong))}">${img}<span class="n">${esc(l.name)}</span><span class="st">${esc(c.from)}</span></div></div>`;
-            const tip=l.auto?fmt(T.colAuto,l.autoDate):l.collected?T.colTapUnmark:T.colTapMark,crown=l.mastered?T.colCrownOff:T.colCrownOn;
-            return `<div class="colvt${l.collected?' got':''}${l.mastered?' mst':''}"><button type="button" class="colvb" aria-pressed="${l.collected}"${l.auto?' aria-disabled="true"':''} title="${esc(tip)}" onclick="${l.auto?'':`spriteMark('${k}','collected',${!l.collected},'${esc(l.key)}')`}">${img}<span class="n">${esc(l.name)}</span><span class="st">${l.mastered?IC.crown:l.collected?IC.check:''}${esc(l.mastered?T.colMasteredLook:l.collected?T.colGot:T.colMissingLook)}</span></button>`
+            if(!c.available)return `<div class="colvt soon"><div class="colvb" title="${esc(l.name+' · '+fmt(T.colAvailableOn,c.fromLong))}">${img}<span class="lk">${IC.lock}</span><span class="n"><span>${esc(l.name)}</span></span></div></div>`;
+            const state=l.mastered?T.colMasteredLook:l.collected?T.colGot:T.colMissingLook,crown=l.mastered?T.colCrownOff:T.colCrownOn;
+            const tip=`${l.name} · ${state}\n${l.auto?fmt(T.colAuto,l.autoDate):l.collected?T.colTapUnmark:T.colTapMark}`;
+            return `<div class="colvt${l.collected?' got':''}${l.mastered?' mst':''}"><button type="button" class="colvb" aria-pressed="${l.collected}"${l.auto?' aria-disabled="true"':''} aria-label="${esc(l.name+' · '+state)}" title="${esc(tip)}" onclick="${l.auto?'':`spriteMark('${k}','collected',${!l.collected},'${esc(l.key)}')`}">${img}<span class="n">${l.collected?IC.check:''}<span>${esc(l.name)}</span></span></button>`
               +`<button type="button" class="colcr" aria-pressed="${l.mastered}" title="${esc(crown)}" aria-label="${esc(crown)}" onclick="spriteMark('${k}','mastered',${!l.mastered},'${esc(l.key)}')">${IC.crown}</button>`
               +`${l.carried?`<span class="colcar" title="${esc(l.carried===1?T.colCarriedLook1:fmt(T.colCarriedLook,n(l.carried)))}">${n(l.carried)}</span>`:''}</div>`}).join('');
-          return `<div class="kpi spc colc${c.available?'':' soon'}" style="--rc:${color}"><div class="colct"><span class="spi pic">${c.img?`<img src="${c.img}" alt="">`:IC.spirit}</span><div class="colcn"><b>${esc(c.name)}</b><div class="coltags">${tags}</div></div>`
-            +`${c.available?`<div class="colcount"><b class="num">${n(c.collected)}</b>/${n(c.looks.length)}</div>`:''}<button type="button" class="colwish${c.wish?' on':''}" aria-pressed="${c.wish}" title="${esc(T.colWishTip)}" aria-label="${esc(T.colWishTip)}" onclick="spriteMark('${k}','wish',${!c.wish})">${IC.star}</button></div>`
-            +`<div class="colab">${esc(c.ability)}</div>${c.matches?`<div class="colstat">${esc(fmt(c.matches===1?T.colCarried1:T.colCarried,n(c.matches),c.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})))}</div>`:''}`
-            +`<div class="colvs">${tiles}</div>${c.available?`<div class="colmk"><button type="button" class="${allGot?'on':''}" onclick="spriteMark('${k}','collected',${!allGot},'*')">${allGot?IC.check:''}${esc(allGot?T.colUnmarkSprite:T.colMarkSprite)}</button><button type="button" class="${allMst?'on':''}" onclick="spriteMark('${k}','mastered',${!allMst},'*')">${IC.crown}${esc(allMst?T.colUnmasterSprite:T.colMasterSprite)}</button></div>`:''}</div>`;
+          const seg=c.looks.map(l=>`<i class="${l.mastered?'mst':l.collected?'got':''}"></i>`).join('');
+          const stat=c.matches?fmt(c.matches===1?T.colCarried1:T.colCarried,n(c.matches),c.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})):'';
+          const info=`<button type="button" class="colinfo" title="${esc(T.colInfo)}" aria-label="${esc(T.colInfo)}">${IC.info}</button><div class="colpop" role="tooltip"><b>${esc(T.colAbility)}</b><p>${esc(c.ability)}</p>${stat?`<b>${esc(T.colInReplays)}</b><p>${esc(stat)}</p>`:''}</div>`;
+          return `<div class="kpi spc colc${c.available?'':' soon'}" data-r="${esc(c.rarity)}" style="--rc:${rcol(c.rarity,color)}"><div class="colct"><span class="spi pic">${c.img?`<img src="${c.img}" alt="">`:IC.spirit}</span><div class="colcn"><b class="colname" title="${esc(c.name)}">${esc(c.name)}</b><div class="coltags">${tags}</div></div>`
+            +`<div class="colside">${c.available?`<div class="colcount"><b class="num">${n(c.collected)}</b>/${n(L)}</div>`:''}<div class="colbtns"><button type="button" class="colwish${c.wish?' on':''}" aria-pressed="${c.wish}" title="${esc(T.colWishTip)}" aria-label="${esc(T.colWishTip)}" onclick="spriteMark('${k}','wish',${!c.wish})">${IC.star}</button>${info}</div></div></div>`
+            +`<div class="colvs ${L<=2?'n2':L<=4?'n4':'n8'}">${tiles}</div><div class="colseg">${seg}</div>`
+            +`${c.available?`<div class="colmk"><button type="button" class="${allGot?'on':''}" onclick="spriteMark('${k}','collected',${!allGot},'*')">${allGot?IC.check:''}${esc(allGot?T.colUnmarkSprite:T.colMarkSprite)}</button><button type="button" class="${allMst?'on':''}" onclick="spriteMark('${k}','mastered',${!allMst},'*')">${IC.crown}${esc(allMst?T.colUnmasterSprite:T.colMasterSprite)}</button></div>`:''}</div>`;
         }
         function collection(T,C){
           const n=v=>Number(v).toLocaleString(S.locale),st=colF.st||'all',rar=colF.rar||'',org=colF.org||'';
           const allGot=C.forms>0&&C.collected>=C.forms,allMst=C.forms>0&&C.mastered>=C.forms,color=id=>(C.rarities.find(r=>r.id===id)||{}).color||'var(--accent)';
           // The header: progress, collected and mastered forms out now, per rarity (a rarity filters the cards), all at once.
           let h=`<div class="card colhead"><div class="colh1"><div><div class="colkick">${esc(T.colBook)}${S.seasonName?' · '+esc(S.seasonName):''}</div><p>${esc(T.colIntro)}</p></div><div class="colpct"><b class="num">${n(C.percent)}%</b><span>${esc(T.colProgress)}</span></div></div>`
-            +`<div class="bar"><i style="width:${C.percent}%"></i></div>`
+            +`<div class="colseg colhseg" title="${esc(n(C.collected)+" / "+n(C.forms))}">${C.cards.filter(c=>c.available).map(c=>c.looks.map(l=>`<i data-r="${esc(c.rarity)}" style="--rc:${rcol(c.rarity,color(c.rarity))}" class="${l.mastered?"mst":l.collected?"got":""}"></i>`).join("")).join("")}</div>`
             +`<div class="colnums"><div><b class="num">${n(C.collected)}</b><span>/ ${n(C.forms)} · ${esc(T.colCollected)}</span></div><div><b class="num">${n(C.mastered)}</b><span>${esc(T.colMastered)}</span></div>${C.wishes?`<div><b class="num">${n(C.wishes)}</b><span>${esc(T.colWishes)}</span></div>`:''}</div>`
-            +`<div class="colrar">${C.rarities.map(r=>`<button type="button" style="--rc:${r.color}" class="${rar===r.id?'on':''}" aria-pressed="${rar===r.id}" onclick="setColF('rar','${r.id}')">${esc(r.name)} <b class="num">${n(r.collected)}/${n(r.forms)}</b></button>`).join('')}</div>`
+            +`<div class="colrar">${C.rarities.map(r=>`<button type="button" data-r="${r.id}" style="--rc:${rcol(r.id,r.color)}" class="${rar===r.id?'on':''}" aria-pressed="${rar===r.id}" onclick="setColF('rar','${r.id}')">${esc(r.name)} <b class="num">${n(r.collected)}/${n(r.forms)}</b></button>`).join('')}</div>`
             +`<div class="colact"><button type="button" class="b" onclick="colAsk('collected',${!allGot})">${IC.check}${esc(allGot?T.colUnmarkAll:T.colMarkAll)}</button><button type="button" class="b" onclick="colAsk('mastered',${!allMst})">${IC.crown}${esc(allMst?T.colUnmasterAll:T.colMasterAll)}</button></div></div>`;
           const oname=o=>(C.cards.find(c=>(c.origin==='infinite')===(o==='infinite'))||{}).originName||'';
           const chip=(key,v,label,cur)=>`<button type="button" class="${cur===v?'on':''}" aria-pressed="${cur===v}" onclick="setColF('${key}','${v}')">${esc(label)}</button>`;
@@ -1178,7 +1258,7 @@ public static class GuiPage
           // The cards out now by rarity, then the ones coming back later.
           for(const r of C.rarities){
             const cs=show.filter(c=>c.available&&c.rarity===r.id);
-            if(cs.length)h+=`<div class="colgrp" style="--rc:${r.color}">${esc(r.name)} <span>${n(r.collected)}/${n(r.forms)}</span></div><div class="spgrid colgrid">${cs.map(c=>colCard(T,c,r.color)).join('')}</div>`;
+            if(cs.length)h+=`<div class="colgrp" style="--rc:${rcol(r.id,r.color)}">${esc(r.name)} <span>${n(r.collected)}/${n(r.forms)}</span></div><div class="spgrid colgrid">${cs.map(c=>colCard(T,c,r.color)).join('')}</div>`;
           }
           const soon=show.filter(c=>!c.available);
           if(soon.length)h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)} <span>${esc(soon[0].fromLong)}</span></div><div class="spgrid colgrid">${soon.map(c=>colCard(T,c,color(c.rarity))).join('')}</div>`;
@@ -1519,6 +1599,7 @@ public static class GuiPage
         }
         // The heat colors: from transparent blue to red.
         const HEAT=(()=>{const c=document.createElement('canvas');c.width=256;c.height=1;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,256,0);[[0,'rgba(43,107,255,0)'],[.2,'#2b6bff'],[.45,'#3ff0a0'],[.7,'#ffe14d'],[1,'#ff3b30']].forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,256,1);return g.getImageData(0,0,256,1).data})();
+        let mapFontAsked=false;
         function drawMap(){if(!mapRaf)mapRaf=requestAnimationFrame(()=>{mapRaf=0;paintMap()})}
         function paintMap(){
           const cv=$('#mapCv');if(!cv||!MD||!mapView||tab!=='map')return;
@@ -1558,8 +1639,26 @@ public static class GuiPage
             const r=Math.min(7*dpr,Math.max(3*dpr,1.7*k));g.lineWidth=1.3*dpr;g.strokeStyle='rgba(8,12,20,.85)';
             MD.kinds.forEach((kd,i)=>{g.beginPath();for(const p of pts){if(p[2]!==i)continue;const x=X(p),y=Y(p);if(x<-r||y<-r||x>W+r||y>H+r)continue;g.moveTo(x+r,y);g.arc(x,y,r,0,6.2832)}g.fillStyle=kd.color;g.fill();g.stroke()});
           }
-          g.font=`700 ${Math.round(12.5*dpr)}px "Segoe UI",system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
-          for(const p of MD.pois){const x=(p.u-x0)*k,y=(p.v-y0)*k;if(x<-80||y<-20||x>W+80||y>H+20)continue;g.lineWidth=4*dpr;g.strokeStyle='rgba(8,12,20,.85)';g.strokeText(p.name,x,y);g.fillStyle='#fff';g.fillText(p.name,x,y)}
+          // The names. The big places (POI): big, Anton, capitals, drawn last so they sit on top. The landmarks (ruins,
+          // vaults, a lighthouse...): a dot and a small name under it, only where the name touches neither a big place's
+          // name nor another landmark's (else only the dot).
+          if(!mapFontAsked){mapFontAsked=true;document.fonts.load('16px Anton').then(()=>drawMap()).catch(()=>{})}
+          g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+          const boxes=[],pad=3*dpr,hit=b=>boxes.some(o=>b.x<o.x+o.w&&o.x<b.x+b.w&&b.y<o.y+o.h&&o.y<b.y+b.h);
+          const shown=MD.pois.map(p=>({p,x:(p.u-x0)*k,y:(p.v-y0)*k})).filter(o=>o.x>-140&&o.y>-30&&o.x<W+140&&o.y<H+30);
+          const big=shown.filter(o=>o.p.major!==false),small=shown.filter(o=>o.p.major===false);
+          const bigFont=`${Math.round(17*dpr)}px Anton,Impact,"Segoe UI",sans-serif`,smallFont=`600 ${Math.round(11*dpr)}px "Segoe UI",system-ui,sans-serif`;
+          g.font=bigFont;
+          for(const o of big){o.t=o.p.name.toUpperCase();const w=g.measureText(o.t).width;boxes.push({x:o.x-w/2-pad,y:o.y-12*dpr,w:w+2*pad,h:24*dpr})}
+          g.font=smallFont;
+          for(const o of small){
+            g.beginPath();g.arc(o.x,o.y,2.8*dpr,0,6.2832);g.fillStyle='rgba(255,255,255,.9)';g.fill();g.lineWidth=1.3*dpr;g.strokeStyle='rgba(8,12,20,.85)';g.stroke();
+            const w=g.measureText(o.p.name).width,b={x:o.x-w/2-pad,y:o.y+4*dpr,w:w+2*pad,h:15*dpr};
+            if(hit(b))continue;boxes.push(b);
+            g.lineWidth=3*dpr;g.strokeStyle='rgba(8,12,20,.8)';g.strokeText(o.p.name,o.x,o.y+11.5*dpr);g.fillStyle='rgba(255,255,255,.8)';g.fillText(o.p.name,o.x,o.y+11.5*dpr);
+          }
+          g.font=bigFont;
+          for(const o of big){g.lineWidth=5*dpr;g.strokeStyle='rgba(8,12,20,.9)';g.strokeText(o.t,o.x,o.y);g.fillStyle='#fff';g.fillText(o.t,o.x,o.y)}
         }
         // Messages of content.json (a known problem, a fix to install...): above every tab.
         function notices(T){return (S.notices||[]).map(n=>`<div class="card notice ${n.level==='warning'?'warning':''}" role="${n.level==='warning'?'alert':'status'}"><span class="ni" aria-hidden="true">${n.level==='warning'?IC.warning:IC.info}</span><div class="nb">${n.title?`<div class="nt">${esc(n.title)}</div>`:''}<div class="nx">${esc(n.text)}</div>${n.link?`<div class="actions"><button class="b ${n.level==='warning'?'main':''}" onclick="window.open('${esc(n.link)}','_blank')">${esc(T.moreInfo)}</button></div>`:''}</div>${n.level==='info'?`<button class="nclose" title="${esc(T.close)}" aria-label="${esc(T.close)}" onclick="api('dismissNotice','${esc(n.id)}')">×</button>`:''}</div>`).join('')}
@@ -1612,7 +1711,7 @@ public static class GuiPage
         // A card of grouped settings: its icon, title and one line about it, then its rows.
         function scard(icon,title,desc,body,cls){return `<section class="card scard ${cls||''}"><div class="ch">${IC[icon]}<div><h3>${title}</h3>${desc?`<p>${desc}</p>`:''}</div></div>${body}</section>`}
         // The themes as small previews (background, panel, accent) instead of a list.
-        const SWATCH={pirate:['#101a22','#7a4a1e','#ffd36a'],noite:['#0b1016','#121a24','#f2b84b'],arena:['#0d0b2b','#7a3cff','#ffe14d'],brasil:['#062b1b','#002776','#ffdf00'],neon:['#0e0a1c','#2b0f52','#ff5fd8'],gelo:['#0b1a2b','#0f3c66','#7fd3ff'],lava:['#1c0b07','#6e1a0a','#ff8a3d']};
+        const SWATCH={infinito:['#080b10','#16202c','#f5a623'],pirate:['#101a22','#7a4a1e','#ffd36a'],noite:['#0b1016','#121a24','#f2b84b'],arena:['#0d0b2b','#7a3cff','#ffe14d'],brasil:['#062b1b','#002776','#ffdf00'],neon:['#0e0a1c','#2b0f52','#ff5fd8'],gelo:['#0b1a2b','#0f3c66','#7fd3ff'],lava:['#1c0b07','#6e1a0a','#ff8a3d']};
         function themePicker(s){return `<div class="themes">${s.themes.map(([id,name])=>{const c=SWATCH[id]||['#222','#444','#999'];return `<button type="button" class="theme ${id===s.theme?'on':''}" onclick="api('theme','${esc(id)}')"><i style="background:linear-gradient(135deg,${c[0]} 0 55%,${c[1]} 55%);--b:${c[2]}"></i>${esc(name)}</button>`}).join('')}</div>`}
         function overlay(T){
           const o=S.overlay;
@@ -1698,7 +1797,7 @@ public static class GuiPage
           $('#dlgB').innerHTML=`<div class="seg" style="margin-bottom:12px">${[['all',T.mapAll],['season',T.rcSeason]].map(([k,t])=>`<button type="button" class="${k===mode?'on':''}" onclick="openRecap('${k}')">${esc(t)}</button>`).join('')}</div><canvas id="recapCv" width="1080" height="1350" style="width:100%;border-radius:12px;display:block"></canvas><div class="actions" style="margin-top:12px"><button class="b main" id="recapSave">${esc(T.recapSave)}</button><button class="b" id="recapCopy">${esc(T.recapCopy)}</button></div>`;
           d.style.width='min(520px,calc(100% - 32px))';
           if(!d.open)d.showModal();
-          try{await document.fonts.load('60px "Pirata One"')}catch(e){}
+          try{await Promise.all([document.fonts.load('60px "Pirata One"'),document.fonts.load('60px Anton')])}catch(e){}
           await drawRecap($('#recapCv'),R,T);
           $('#recapSave').onclick=()=>{const a=document.createElement('a');a.href=$('#recapCv').toDataURL('image/png');a.download='retrospectiva-baus.png';a.click()};
           $('#recapCopy').onclick=()=>$('#recapCv').toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#recapCopy').textContent=T.copied}catch(e){$('#recapCopy').textContent='—'}});
@@ -1706,14 +1805,14 @@ public static class GuiPage
         }
         async function drawRecap(c,R,T){
           const g=c.getContext('2d'),W=c.width,H=c.height,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-          const bg=css('--bg')||'#101a22',accent=css('--title')||'#f0c057',ring=css('--ring')||accent,pirate=(S.settings.theme||'pirate')==='pirate';
-          const titleFont=pirate?'"Pirata One",serif':'Bahnschrift,"Segoe UI",sans-serif',num='Bahnschrift,"Segoe UI",sans-serif';
+          const theme=S.settings.theme||'infinito',pirate=theme==='pirate',inf=theme==='infinito',bg=css('--bg')||'#101a22',accent=css(inf?'--accent':'--title')||'#f0c057',ring=css('--ring')||accent;
+          const titleFont=pirate?'"Pirata One",serif':inf?'Anton,Impact,sans-serif':'Bahnschrift,"Segoe UI",sans-serif',num='Bahnschrift,"Segoe UI",sans-serif';
           g.fillStyle=bg;g.fillRect(0,0,W,H);
           const glow=g.createRadialGradient(W*.85,0,0,W*.85,0,W);glow.addColorStop(0,accent+'55');glow.addColorStop(1,'transparent');g.fillStyle=glow;g.fillRect(0,0,W,H);
           const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
           g.textBaseline='alphabetic';
           g.fillStyle=accent;g.font=`700 26px ${num}`;g.letterSpacing='6px';g.fillText(T.brand.toUpperCase(),80,110);g.letterSpacing='0px';
-          g.fillStyle='#ffffff';g.font=`${pirate?400:700} ${pirate?96:84}px ${titleFont}`;g.fillText(R.season?T.rcSeasonTitle:T.rcTitle,80,210);
+          g.fillStyle='#ffffff';g.font=`${pirate||inf?400:700} ${pirate?96:84}px ${titleFont}`;{const t=R.season?T.rcSeasonTitle:T.rcTitle;g.fillText(inf?t.toUpperCase():t,80,210)}
           g.fillStyle='rgba(255,255,255,.65)';g.font=`500 30px "Segoe UI",sans-serif`;g.fillText((R.player?R.player+' · ':'')+R.period,80,262);
           // The total, big.
           rr(80,310,W-160,250,28,'rgba(255,255,255,.07)');

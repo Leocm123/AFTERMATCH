@@ -110,7 +110,7 @@ public static class MapView
             }).ToList(),
             sprites = recentMatches.SelectMany(m => m.Sprites ?? []).Select(s => s.Id).Distinct()
                 .ToDictionary(id => id, id => { var (k, v) = Sprites.Parse(id); return new { name = Sprites.Name(id), img = Sprites.Image(k, v) }; }),
-            pois = pois.Select(p => { var (u, v) = MapData.Project(p.X, p.Y); return new { name = p.Name, u = Math.Round(u * 1000, 1), v = Math.Round(v * 1000, 1) }; }).ToList(),
+            pois = pois.Select(p => { var (u, v) = MapData.Project(p.X, p.Y); return new { name = p.Name, u = Math.Round(u * 1000, 1), v = Math.Round(v * 1000, 1), major = p.Major != false }; }).ToList(),
             places = Places(points, pois).Select(p => new { name = p.Name, count = L.N(p.Count), matches = L.Count(p.Matches, "partie", "parties", "match", "matches", "partida", "partidas", "partida", "partidas"), n = p.Count }).ToList(),
             // The "Eliminations" layer: each elimination as [u, v, flags, match, time] (flags: 1 = this week, 2 = last
             // match, 8 = a bot), where the player stood when it happened.

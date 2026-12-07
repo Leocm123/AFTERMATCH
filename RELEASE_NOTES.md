@@ -2,6 +2,23 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.28.0**
+- **Visual novo: tema Infinito**, inspirado no fortniteking.com, agora o padrão:
+  - fundo azul quase preto, cartões escuros com borda fina e o destaque em âmbar;
+  - títulos e números grandes na fonte Anton (OFL, embutida no app), em maiúsculas;
+  - botões, abas e filtros em pílula.
+  - Quem usava o Pirata (o padrão antigo) passa para o Infinito uma vez. Os outros temas continuam em Configurações → Tema, e o Pirata também.
+- **Cartões dos elementais todos do mesmo tamanho**, no estilo do armário do jogo:
+  - cada variante vira um bloco com o degradê da raridade, a imagem no meio e o nome embaixo;
+  - 2 variantes ficam em blocos grandes, 3 ou 4 em blocos altos, e 5 a 8 em blocos pequenos;
+  - a habilidade e as partidas ficam no botão (i);
+  - uma barra em segmentos mostra o progresso, uma por variante. No cabeçalho, um segmento por forma, na cor da raridade.
+- **Mapa: os locais principais mandam**:
+  - os 14 locais principais aparecem em letras grandes e por cima;
+  - os pontos menores (Ruínas Infinitas, Cofre Infinito, Farol Final...) aparecem com um pontinho e o nome pequeno;
+  - quando o nome de um ponto menor encosta num principal, só o pontinho aparece.
+- **Baú do Cofre Infinito**: os baús dos Cofres Infinitos agora têm tipo e cor próprios. Antes contavam como "outro baú". As partidas são analisadas de novo ao abrir o contador, se o replay ainda estiver no PC.
+
 **Novidades da 1.27.0**
 - **Livro de coleção dos elementais** (aba Elementais → Coleção), no estilo do fortniteking.com:
   - progresso em %, formas coletadas (38 disponíveis hoje) e dominadas, contadores por raridade (Raro, Épico, Lendário, Mítico) e os botões Marcar todos / Dominar todos;

@@ -33,14 +33,30 @@ public static class MapData
     private static string ApiLang(string code) => code switch { "pt" => "pt-BR", "es" => "es-419", "fr" => "fr", _ => "en" };
     private static string? PoisPath(string code) => Folder == null ? null : Path.Combine(Folder, $"map-pois-{code}.json");
 
-    public sealed record Poi(string Name, double X, double Y);
+    /// <summary>A named place. <see cref="Major"/>: one of the island's big named places (Athena.Location.POI.*, written big on
+    /// the map), else a landmark (Athena.Location.UnNamedPOI.*: ruins, vaults, a lighthouse...); null in copies saved
+    /// before 1.28.0, which are downloaded again.</summary>
+    public sealed record Poi(string Name, double X, double Y, bool? Major = null);
 
     public static bool HasImage => ImagePath is { } p && File.Exists(p);
 
     /// <summary>True when the picture or the places of this language are missing, older than a week, or from before the current season (a new map).</summary>
     public static bool Stale(string code) =>
         ImagePath is { } img && PoisPath(code) is { } pois
-        && (!File.Exists(img) || !File.Exists(pois) || Old(img));
+        && (!File.Exists(img) || !File.Exists(pois) || Old(img) || NoKinds(pois));
+
+    /// <summary>A copy of the places saved before the big places and the landmarks were told apart.</summary>
+    private static bool NoKinds(string path)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<List<Poi>>(File.ReadAllText(path)) is { } list && list.Any(p => p.Major == null);
+        }
+        catch
+        {
+            return true;
+        }
+    }
 
     private static bool Old(string path) =>
         DateTime.UtcNow - File.GetLastWriteTimeUtc(path) > TimeSpan.FromDays(7) || File.GetLastWriteTimeUtc(path) < GameModes.SeasonStart;
@@ -62,7 +78,8 @@ public static class MapData
             using (var doc = JsonDocument.Parse(await http.GetStringAsync(PoisUrl(ApiLang(code)))))
             {
                 var pois = doc.RootElement.GetProperty("data").GetProperty("pois").EnumerateArray()
-                    .Select(p => new Poi(p.GetProperty("name").GetString() ?? "", p.GetProperty("location").GetProperty("x").GetDouble(), p.GetProperty("location").GetProperty("y").GetDouble()))
+                    .Select(p => new Poi(p.GetProperty("name").GetString() ?? "", p.GetProperty("location").GetProperty("x").GetDouble(), p.GetProperty("location").GetProperty("y").GetDouble(),
+                        !(p.TryGetProperty("id", out var id) && (id.GetString() ?? "").Contains("UnNamedPOI", StringComparison.OrdinalIgnoreCase))))
                     .Where(p => p.Name.Length > 0)
                     .ToList();
                 if (pois.Count > 0)

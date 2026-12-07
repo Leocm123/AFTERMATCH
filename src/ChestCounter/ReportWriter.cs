@@ -369,18 +369,21 @@ public static class ReportWriter
     /// <summary>The headings font, for the pages of the graphical interface too.</summary>
     public static string FontFaceCss => FontFace;
 
-    private static string LoadFontFace()
+    private static string LoadFontFace() => Face("Pirata One", "PirataOne.woff2") + Face("Anton", "Anton.woff2");
+
+    /// <summary>@font-face of one embedded woff2 font (empty if the resource is missing).</summary>
+    private static string Face(string family, string resource)
     {
         try
         {
-            using var s = typeof(ReportWriter).Assembly.GetManifestResourceStream("PirataOne.woff2");
+            using var s = typeof(ReportWriter).Assembly.GetManifestResourceStream(resource);
             if (s == null)
             {
                 return "";
             }
             using var ms = new MemoryStream();
             s.CopyTo(ms);
-            return "@font-face{font-family:'Pirata One';src:url(data:font/woff2;base64," + Convert.ToBase64String(ms.ToArray()) + ") format('woff2');font-display:swap}";
+            return "@font-face{font-family:'" + family + "';src:url(data:font/woff2;base64," + Convert.ToBase64String(ms.ToArray()) + ") format('woff2');font-display:swap}";
         }
         catch
         {
@@ -400,6 +403,7 @@ public static class ReportWriter
         [ChestKinds.Extraction] = "#1f7f7a",
         [ChestKinds.PosterChest] = "#7a4fc2",
         [ChestKinds.Locked] = "#b8432f",
+        [ChestKinds.InfinityVault] = "#ff5fa2",
         [ChestKinds.Other] = "#9a8f7a",
     };
 

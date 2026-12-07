@@ -22,6 +22,12 @@ public static class ReportStats
         .tile .storm{color:#7b4fc9}.tile .storm .ici{width:.8em;height:.8em;vertical-align:-.05em}
         :root[data-accent="noite"] .pirate{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:.85em}
         :root[data-accent="arena"] .pirate{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:700;font-style:italic;text-transform:uppercase;font-size:.85em}
+        :root[data-accent="infinito"] .pirate{font-family:Anton,Impact,"Segoe UI",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.015em;font-size:.9em}
+        :root[data-accent="infinito"] .tile,:root[data-accent="infinito"] .card,:root[data-accent="infinito"] .hcard,:root[data-accent="infinito"] .rec{border-radius:16px}
+        :root[data-accent="infinito"] .tile.hero{border-width:1px;background:radial-gradient(90% 120% at 100% 0,rgba(245,166,35,.2) 0,transparent 60%),linear-gradient(180deg,#121926,#0c1118)}
+        :root[data-accent="infinito"] .tile .v{font-family:Anton,Impact,"Segoe UI",sans-serif;font-weight:400;letter-spacing:.01em}
+        :root[data-accent="infinito"] header{border-bottom-color:rgba(255,255,255,.1)}
+        :root[data-accent="infinito"] h2.pirate{font-size:23px;margin-top:12px}:root[data-accent="infinito"] .head h2.pirate{margin-top:12px}
         #mapa{scroll-margin-top:16px}
         .recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
         .rec{display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--cink);border:1px solid var(--line);border-radius:8px;padding:12px 14px}

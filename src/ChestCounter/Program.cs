@@ -157,6 +157,16 @@ if (L.Normalize(config.Language) == null)
 }
 L.Set(config.Language);
 config.ApplyTimeSettings();
+// 1.28.0: Infinito became the default theme. Who still had the old default (Pirate) moves to it once; a theme chosen
+// afterwards, Pirate included, is kept.
+if (!config.ThemeMigrated)
+{
+    if (config.Theme == "pirate")
+    {
+        config.Theme = Themes.All[0].Id;
+    }
+    config.ThemeMigrated = true;
+}
 Themes.Set(config.Theme);
 config.ApplyGoals();
 Performance.Apply(config);

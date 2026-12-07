@@ -2,9 +2,8 @@ namespace ChestCounter;
 
 /// <summary>
 /// A color theme (Settings → Theme): colors of the window, the report and the in-game overlay.
-/// <see cref="Css"/> overrides the CSS variables of the pages (empty: the original "logbook" look). The cards stay
-/// light in every theme, so every text written on them keeps its contrast; only the background, the titles, the
-/// accent lines and the big "Chests in total" tile change.
+/// <see cref="Css"/> overrides the CSS variables of the pages (empty: the original "logbook" look). Most themes keep
+/// light cards; Infinito and Noite use dark cards with light text. The first theme is the default.
 /// </summary>
 public sealed record Theme(string Id, string Fr, string En, string Es, string Pt, string Css,
     (byte R, byte G, byte B) Accent, (byte R, byte G, byte B) AccentDeep, (byte R, byte G, byte B) Label, (byte R, byte G, byte B) ClassicTotal)
@@ -16,6 +15,10 @@ public static class Themes
 {
     public static readonly Theme[] All =
     {
+        // The default since 1.28.0: near-black blue, dark cards, amber accent, Anton titles (fortniteking-like).
+        new("infinito", "Infini", "Infinite", "Infinito", "Infinito",
+            "--bg:#080b10;--ink:#ffffff;--ink2:#ffffff;--muted:rgba(255,255,255,.6);--title:#ffffff;--gold:#f5a623;--card:#0f141c;--cink:#ffffff;--cmuted:rgba(255,255,255,.6);--line:rgba(255,255,255,.08);--track:rgba(255,255,255,.08);--team:#2fd08a;--hero:#121926;--heroline:rgba(255,255,255,.12);--heroink:#ffffff;--herotext:rgba(255,255,255,.72);--herokey:#f5a623",
+            (245, 166, 35), (196, 122, 16), (236, 240, 246), (245, 166, 35)),
         new("pirate", "Pirate (original)", "Pirate (original)", "Pirata (original)", "Pirata (original)", "",
             (255, 210, 63), (224, 165, 38), (255, 233, 166), (242, 184, 75)),
         new("noite", "Nuit", "Night", "Noche", "Noite",

@@ -235,7 +235,10 @@ public sealed class Config
     public string? Language { get; set; }
 
     /// <summary>Color theme of the window, the report and the overlay (<see cref="Themes"/>).</summary>
-    public string Theme { get; set; } = "pirate";
+    public string Theme { get; set; } = "infinito";
+
+    /// <summary>The move from the old default theme (Pirate) to Infinito was done (1.28.0): done once only.</summary>
+    public bool ThemeMigrated { get; set; }
 
     /// <summary>World area of the map picture, to adjust it if a new season moves the island (null = built-in, see <see cref="MapData"/>).</summary>
     public double? MapMinX { get; set; }
