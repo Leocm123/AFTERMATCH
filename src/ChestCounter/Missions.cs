@@ -48,16 +48,20 @@ public static class Missions
         "vehiclekill" => Elims(matches).Count(e => e.Vehicle != null),
         "earlykill" => matches.Sum(m => (m.Events ?? []).Count(e => e.Kind == "elim" && (m.Chests.Count == 0 || e.T < m.Chests.Min(c => c.TimeSeconds)))),
         "squadall" => matches.Count(m => (Kills.Of(m) ?? 0) > 0 && m.TeamChests.Any(t => !t.IsBot && t.Kills != null) && m.TeamChests.Where(t => !t.IsBot).All(t => t.Kills > 0)),
+        // Fortnite Infinite: a Victory Royale, an Infinite eliminated, eliminations while an Infinite.
+        "win" => matches.Count(m => m.Placement == 1),
+        "infkill" => Elims(matches).Count(e => e.Infinite == true),
+        "killsinf" => Kills.Total(matches.Where(m => m.Infinite == true)),
         _ => 0,
     };
 
-    private static readonly HashSet<string> KillIds = new() { "kills", "bestkills", "killsprite", "longkill", "vehiclekill", "earlykill", "squadall" };
+    private static readonly HashSet<string> KillIds = new() { "kills", "bestkills", "killsprite", "longkill", "vehiclekill", "earlykill", "squadall", "infkill", "killsinf" };
 
     private static string Icon(string id) => id switch
     {
         "buried" => "anchor", "storm" => "storm", "destroyed" => "hammer", "rare" => "gem", "spirit" or "sprite" or "killsprite" => "spirit",
         "treasure" => "star", "chests" => "chest", "best" => "bolt", "kills" => "crosshair", "bestkills" => "trophy", "longkill" => "target",
-        "vehiclekill" => "car", "earlykill" => "flame", "squadall" => "team", _ => "flag",
+        "vehiclekill" => "car", "earlykill" => "flame", "squadall" => "team", "win" => "crown", "infkill" or "killsinf" => "infinity", _ => "flag",
     };
 
     private static string Title(string id, int n, string? sprite)
@@ -81,6 +85,11 @@ public static class Missions
             "vehiclekill" => L.T($"Fais {n} élimination depuis un véhicule", $"Get {n} elimination from a vehicle", $"Consigue {n} eliminación desde un vehículo", $"Faça {n} abate de dentro de um veículo"),
             "squadall" => L.T($"Joue {n} partie où toute l'équipe élimine quelqu'un", $"Play {n} match where the whole squad gets an elimination", $"Juega {n} partida en la que todo el equipo elimine a alguien", $"Jogue {n} partida em que o squad todo faz abate"),
             "killsprite" => L.T($"Fais {n} éliminations avec {s}", $"Get {n} eliminations with {s}", $"Consigue {n} eliminaciones con {s}", $"Faça {n} abates com {s}"),
+            "win" => n == 1 ? L.T("Gagne une partie", "Win a match", "Gana una partida", "Vença uma partida")
+                : L.T($"Gagne {n} parties", $"Win {n} matches", $"Gana {n} partidas", $"Vença {n} partidas"),
+            "infkill" => n == 1 ? L.T("Élimine un Infini", "Eliminate an Infinite", "Elimina a un Infinito", "Elimine um Infinito")
+                : L.T($"Élimine {n} Infinis", $"Eliminate {n} Infinites", $"Elimina a {n} Infinitos", $"Elimine {n} Infinitos"),
+            "killsinf" => L.T($"Fais {n} éliminations en Infini", $"Get {n} eliminations as an Infinite", $"Consigue {n} eliminaciones como Infinito", $"Faça {n} abates como Infinito"),
             _ => id,
         };
     }
@@ -209,6 +218,11 @@ public static class Missions
             if (Metric("vehiclekill", killHistory, null) > 0) kills.Add(new() { Id = "vehiclekill", Target = 1 });
             if (killHistory.Any(m => m.TeamChests.Any(t => !t.IsBot && t.Kills != null))) kills.Add(new() { Id = "squadall", Target = 1 });
             if (favoriteKill != null) kills.Add(new() { Id = "killsprite", Target = Target("killsprite", 3, 1, favoriteKill), Sprite = favoriteKill });
+            // Fortnite Infinite: a win for the week once the season has one; an Infinite to eliminate for the week once
+            // Infinites came into the player's matches; eliminations as an Infinite once the player was one.
+            if (!daily && Metric("win", season, null) > 0) kills.Add(new() { Id = "win", Target = 1 });
+            if (!daily && season.Any(m => m.InfinitesInMatch > 0)) kills.Add(new() { Id = "infkill", Target = 1 });
+            if (season.Any(m => m.Infinite == true)) kills.Add(new() { Id = "killsinf", Target = Target("killsinf", 3, 2) });
         }
 
         // Shuffled with the period's date as the seed (the same draw if it ever had to be made again).

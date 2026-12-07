@@ -9,7 +9,8 @@ namespace ChestCounter;
 /// </summary>
 public static class Sprites
 {
-    private static readonly Regex Id = new(@"^ESD_(?<kind>.+?)Sprite(?:_Variant_(?<variant>.+))?$", RegexOptions.Compiled);
+    // "ESD_NoxSprite_Variant_Base", and the older ones without "Sprite" ("ESD_Water_Variant_Gem").
+    private static readonly Regex Id = new(@"^ESD_(?<kind>.+?)(?:Sprite)?(?:_Variant_(?<variant>.+))?$", RegexOptions.Compiled);
 
     // Codename -> (English, Portuguese): the names in the game (Treasure Hunters, November 2026). The codename to sprite
     // link comes from the replays and the abilities (CoinPile = Plundarrgh / Moedonho, confirmed in game); the
@@ -33,11 +34,25 @@ public static class Sprites
         ["DaffodilChurn"] = ("Mini Miku", "Mini Miku"),
         ["YortMelee"] = ("Zee", "Ponto Zé"),
         ["StarLight"] = ("Sweet Dreams", "Doces Sonhos"),
-        // Fortnite Infinite season 1 (December 2026): names from the season's sprite lists (English; the pt-BR client's
-        // names are not known yet). Bookwyrm and Knight are not in those lists under these codenames: shown as is.
+        // Fortnite Infinite season 1 (December 2026): the game's English names (the pt-BR client's are not known yet).
+        // Codename to sprite: from the abilities in the replays (Burdee_HealShare, Knight_Shield = Maddival's shield
+        // bubble, Bookwyrm_XPShare = Specks, Nox_CooldownReduction) and from the codename matching the sprite's look and
+        // ability (Triage = Stitchup the medic, Motorhead = Fixem for vehicles, Commando = Cammo, Forageable = Durrry
+        // the food one). Fin and Dirk: codenames not seen yet.
         ["Nox"] = ("Nox", null),
         ["Burdee"] = ("Burdie", null),
-        ["Ghost"] = ("Ghost", null),
+        ["Knight"] = ("Maddival", null),
+        ["Bookwyrm"] = ("Specks", null),
+        ["Triage"] = ("Stitchup", null),
+        ["Motorhead"] = ("Fixem", null),
+        ["Commando"] = ("Cammo", null),
+        ["Forageable"] = ("Durrry", null),
+        // Sprites of earlier seasons back this season: the names they already had in the pt-BR client.
+        ["Ghost"] = ("Ghost Sprite", "Elemental Fantasma"),
+        ["Water"] = ("Water Sprite", "Elemental de Água"),
+        ["Peely"] = ("Peeky Peely Sprite", "Elemental Embananado Bisbilhoteiro"),
+        ["Air"] = ("Air Sprite", "Elemental de Ar"),
+        ["Seven"] = ("Seven Sprite", "Elemental Sete"),
     };
 
     private static readonly Dictionary<string, string?> Images = new();
@@ -84,6 +99,8 @@ public static class Sprites
         "Cursed" => L.T("Maudit", "Cursed", "Maldito", "Amaldiçoado"),
         "Jeweled" => L.T("Fortune", "Fortune", "Fortuna", "Valioso"),
         "LiquidGold" => L.T("Doré", "Gold", "Dorado", "Dourado"),
+        // Fortnite Infinite: the Infinite look (same word as the season's name in each language).
+        "Infinite" => L.T("Infini", "Infinite", "Infinito", "Infinito"),
         _ => Regex.Replace(variant, "(?<=[a-z])(?=[A-Z])", " "),
     };
 
@@ -170,7 +187,7 @@ public static class Sprites
                 variants = g.Value.Variants.OrderByDescending(v => v.Value).Select(v => new { name = VariantName(v.Key) is { Length: > 0 } n ? n : L.T("Normal", "Normal", "Normal", "Normal"), n = v.Value, img = Image(g.Key, v.Key) }),
             })
             .ToList();
-        return new { matches = matches.Count, skipped = view.Count - matches.Count, total, rows };
+        return new { matches = matches.Count, skipped = view.Count - matches.Count, total, rows, collection = SpriteCatalog.Collection(data) };
     }
 
     private sealed class Acc

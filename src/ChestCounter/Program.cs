@@ -185,7 +185,7 @@ if (previewPath != null)
     NativeOverlay.SetAppearance(config.OverlaySize, config.OverlayOpacity);
     // Locked, as in game. Each style in its three states: idle, match in progress, live count.
     NativeOverlay.Start(-20000, -20000, true, (_, _) => { }, _ => { });
-    OverlayModel.Content = config.OverlayContent;
+    OverlayModel.Content = config.OverlayContent; OverlayModel.ShowRun = config.OverlayInfinite;
     var fakeLive = new MatchRecord { ChestsOpened = 12, TreasureFinds = { new TreasureFind { Item = "Trésor" } }, Events = [new MatchEvent { T = 120, Kind = "elim" }, new MatchEvent { T = 300, Kind = "elim" }] };
     foreach (var style in NativeOverlay.Styles)
     {
@@ -1079,6 +1079,14 @@ object BuildGuiState()
             last = lastKills is int lk ? L.N(lk) : "—",
             avg = matches.Count(m => Kills.Of(m) != null) is int km && km > 0 ? ((double)Kills.Total(matches) / km).ToString("0.0", L.Culture) : "0",
         },
+        // Fortnite Infinite: the run going on (home tab), always this season's.
+        infinite = Infinite.HasData(now.Matches) ? new
+        {
+            level = Infinite.Level(now.Matches),
+            partial = Infinite.ActiveRun(now.Matches)?.Partial == true,
+            best = Infinite.Best(now.Matches),
+            track = Infinite.TrackShown(now),
+        } : null,
         hasTreasures = matches.Any(m => m.TreasureFinds.Count > 0),
         chestsEditable = view.SeasonId == "all",
         txt = GuiPage.Texts(),
@@ -1162,6 +1170,7 @@ object BuildGuiState()
             locked = OperatingSystem.IsWindows() && NativeOverlay.IsLocked,
             style = config.OverlayStyle,
             content = config.OverlayContent,
+            infinite = config.OverlayInfinite,
             size = config.OverlaySize,
             opacity = config.OverlayOpacity,
             sizes = OverlayAppearance.Sizes,
@@ -1265,11 +1274,12 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
                 if (OperatingSystem.IsWindows()) NativeOverlay.SetStyle(config.OverlayStyle);
             }
             break;
+        case "overlayInfinite": config.OverlayInfinite = Bool(); OverlayModel.ShowRun = config.OverlayInfinite; if (OperatingSystem.IsWindows()) NativeOverlay.SetStyle(config.OverlayStyle); break;
         case "overlayContent":
             if (Array.IndexOf(OverlayModel.Contents, Str()) >= 0)
             {
                 config.OverlayContent = Str();
-                OverlayModel.Content = config.OverlayContent;
+                OverlayModel.Content = config.OverlayContent; OverlayModel.ShowRun = config.OverlayInfinite;
                 // Another icon and other facts: measured again from scratch.
                 if (OperatingSystem.IsWindows()) NativeOverlay.SetStyle(config.OverlayStyle);
             }
@@ -1437,6 +1447,24 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
                 : value.ValueKind == System.Text.Json.JsonValueKind.String && int.TryParse(value.GetString(), out var sk) && sk > 0 ? sk : null);
             store.SaveData(data);
             break;
+        case "infiniteKills":
+            // The Infinites eliminated as the game's reward track shows them (empty removes the figure).
+            Profiles.SetInfiniteKills(data, config, value.ValueKind == System.Text.Json.JsonValueKind.Number && value.GetInt32() >= 0 ? value.GetInt32()
+                : value.ValueKind == System.Text.Json.JsonValueKind.String && int.TryParse(value.GetString(), out var ik) && ik >= 0 ? ik : null);
+            store.SaveData(data);
+            break;
+        case "infiniteData": result = Infinite.Stats(Profiles.View(data, config)); settingsChanged = false; break;
+        case "spriteMark":
+            // A sprite of the collection marked by hand: { kind, mark: extracted | mastered | wish, on }.
+            if (value.ValueKind == System.Text.Json.JsonValueKind.Object && value.TryGetProperty("kind", out var markKind)
+                && SpriteCatalog.Season.Any(e => e.Kind == markKind.GetString())
+                && value.TryGetProperty("mark", out var markName) && markName.GetString() is "extracted" or "mastered" or "wish")
+            {
+                Profiles.SetSpriteMark(data, config, markKind.GetString()!, markName.GetString()!, value.TryGetProperty("on", out var markOn) && markOn.ValueKind == System.Text.Json.JsonValueKind.True);
+                store.SaveData(data);
+            }
+            settingsChanged = false;
+            break;
         case "killData": result = Kills.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "vehicleData": result = Vehicles.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "mapData": result = MapView.Data(Profiles.View(data, config)); settingsChanged = false; break;
@@ -1479,7 +1507,7 @@ static bool AcquireInstance(Mutex m, TimeSpan wait)
 static void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord? live, bool inProgress)
 {
     ReportWriter.OverlayStyle = config.OverlayStyle;
-    OverlayModel.Content = config.OverlayContent;
+    OverlayModel.Content = config.OverlayContent; OverlayModel.ShowRun = config.OverlayInfinite;
     var profileView = Profiles.View(d, config, "current"); // the overlay and the live: always this season
     var view = OverlayModel.Build(profileView, live, inProgress, config.ShowSquadTotal);
     ReportWriter.WriteOverlay(store, view);

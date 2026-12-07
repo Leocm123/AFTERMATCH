@@ -26,11 +26,23 @@ public static class OverlayModel
 
     public static readonly string[] Contents = { "chests", "kills", "both" };
 
+    /// <summary>Fortnite Infinite: the run's level as the last fact (Overlay tab, off by default).</summary>
+    public static volatile bool ShowRun;
+
+    /// <summary>Label of the run's level (wins in a row as an Infinite).</summary>
+    public static string RunLabel => L.T("Série", "Run", "Racha", "Jornada");
+
     private static string Elims(int n) => L.Count(n, "élimination", "elimination", "eliminación", "abate");
 
     /// <param name="live">Figures of the match in progress, when the replay could be read (null otherwise).</param>
     /// <param name="inProgress">A match is being recorded (even if its figures are not readable yet).</param>
     public static OverlayView Build(TrackerData d, MatchRecord? live, bool inProgress, bool showSquad = true)
+    {
+        var view = BuildContent(d, live, inProgress, showSquad);
+        return ShowRun && Infinite.HasData(d.Matches) ? view with { Run = L.N(Infinite.Level(d.Matches)) } : view;
+    }
+
+    private static OverlayView BuildContent(TrackerData d, MatchRecord? live, bool inProgress, bool showSquad)
     {
         if (Content == "kills")
         {

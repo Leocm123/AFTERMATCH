@@ -48,6 +48,7 @@ public static class Loot
     {
         // Fortnite Infinite season 1 ("TurtlePecan" items, December 2026): ids checked on the wiki's pages.
         new(R(@"Shotgun_TurtlePecan_ThunderPump"), "Thunder Shotgun", "shotgun"),
+        new(R(@"TurtlePecan_LastGaspPistol"), "Last Gasp Pistol", "pistol"), // Infinite rarity (seen in the replays)
         new(R(@"SMG_FirePetal_Quirky"), "Surgefire SMG", "smg"),
         new(R(@"SMG_FirePetal_Athena"), "Veiled Precision SMG", "smg"),
         new(R(@"TurtlePecan_ShieldSmall"), "Small Shield Potion", "heal"),

@@ -73,6 +73,8 @@ public static class Icons
         ["window"] = "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"15\" rx=\"2\"/><path d=\"M3 9h18M6.5 6.8h.01M9 6.8h.01\"/>",
         ["dots"] = "<circle cx=\"7\" cy=\"8\" r=\"1.6\"/><circle cx=\"15\" cy=\"7\" r=\"1.6\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\"/><circle cx=\"17\" cy=\"15\" r=\"1.6\"/><circle cx=\"7\" cy=\"17\" r=\"1.6\"/>",
         ["refresh"] ="<path d=\"M20 11a8 8 0 0 0-14.6-4.5L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.6 4.5L20 16\"/><path d=\"M20 20v-4h-4\"/>",
+        // Fortnite Infinite: the infinity sign.
+        ["infinity"] = "<path d=\"M12 12c-2-2.7-3.6-4-5.4-4a4 4 0 0 0 0 8c1.8 0 3.4-1.3 5.4-4zm0 0c2 2.7 3.6 4 5.4 4a4 4 0 0 0 0-8c-1.8 0-3.4 1.3-5.4 4z\"/>",
     };
 
     /// <summary>An icon as inline SVG ("chest", "trophy"...). <paramref name="fill"/>: filled shape (the star of a treasure).</summary>

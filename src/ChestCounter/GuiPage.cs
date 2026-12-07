@@ -344,6 +344,93 @@ public static class GuiPage
         ["snSprite"] = L.T("esprit préféré", "top sprite", "espíritu favorito", "elemental favorito"),
         ["snGame"] = L.T("onglet Carrière", "Career tab", "pestaña Carrera", "aba Carreira"),
         ["snEmpty"] = L.T("Aucune partie cette saison pour l'instant.", "No match this season yet.", "Ninguna partida esta temporada todavía.", "Nenhuma partida nesta temporada ainda."),
+        // ---- Fortnite Infinite: the Infinite tab (runs, wins in a row, the "Eliminate Infinites" track).
+        ["infinite"] = L.T("Infini", "Infinite", "Infinito", "Infinito"),
+        ["infIntro"] = L.T("Gagne une partie pour devenir Infini : tu tombes dans la suivante déjà commencée, avec le même équipement. Chaque victoire d'affilée monte le niveau de la série ; être éliminé y met fin.",
+            "Win a match to become an Infinite: you drop into the next one already going, with the same loadout. Each win in a row raises the run's level; being eliminated ends it.",
+            "Gana una partida para volverte Infinito: caes en la siguiente ya empezada, con el mismo equipo. Cada victoria seguida sube el nivel de la racha; ser eliminado la termina.",
+            "Vença uma partida para virar Infinito: você cai na próxima já em andamento, com o mesmo equipamento. Cada vitória seguida sobe o nível da jornada; ser eliminado a encerra."),
+        ["infLevel"] = L.T("Série en cours", "Current run", "Racha actual", "Jornada atual"),
+        ["infLevelOn"] = L.T("victoires d'affilée · depuis {0}", "wins in a row · since {0}", "victorias seguidas · desde {0}", "vitórias seguidas · desde {0}"),
+        ["infLevelPartial"] = L.T("commencée avant tes replays : au moins {0}", "started before your replays: at least {0}", "empezó antes de tus repeticiones: al menos {0}", "começou antes dos seus replays: pelo menos {0}"),
+        ["infLevelOff"] = L.T("Aucune série : gagne une partie pour devenir Infini", "No run: win a match to become an Infinite", "Sin racha: gana una partida para volverte Infinito", "Sem jornada: vença uma partida para virar Infinito"),
+        ["infBest"] = L.T("Record de la saison", "Season best", "Récord de la temporada", "Recorde da temporada"),
+        ["infBestGame"] = L.T("victoires d'affilée · record du jeu : {0}", "wins in a row · the game's record: {0}", "victorias seguidas · récord del juego: {0}", "vitórias seguidas · recorde do jogo: {0}"),
+        ["infBestOwn"] = L.T("victoires d'affilée, dans tes replays", "wins in a row, in your replays", "victorias seguidas, en tus repeticiones", "vitórias seguidas, nos seus replays"),
+        ["infWins"] = L.T("Victoires", "Wins", "Victorias", "Vitórias"),
+        ["infAs"] = L.T("Parties en Infini", "Matches as an Infinite", "Partidas como Infinito", "Partidas como Infinito"),
+        ["infAsSub"] = L.T("{0} victoires · {1} élim.", "{0} wins · {1} elims", "{0} victorias · {1} elim.", "{0} vitórias · {1} abates"),
+        ["infKillsAs"] = L.T("Élim. en Infini", "Elims as an Infinite", "Elim. como Infinito", "Abates como Infinito"),
+        ["infKillsAsSub"] = L.T("{0} par partie · place moy. {1}", "{0} per match · avg place {1}", "{0} por partida · puesto medio {1}", "{0} por partida · colocação média {1}"),
+        ["infInvaded"] = L.T("Parties envahies", "Matches invaded", "Partidas invadidas", "Partidas invadidas"),
+        ["infInvadedSub"] = L.T("{0} Infinis sont arrivés", "{0} Infinites dropped in", "llegaron {0} Infinitos", "{0} Infinitos chegaram"),
+        ["infCrowns"] = L.T("Couronnes de la victoire", "Victory Crowns", "Coronas de la victoria", "Coroas da Vitória"),
+        ["infCrownsSub"] = L.T("comme le jeu les affiche", "as the game shows them", "como las muestra el juego", "como o jogo mostra"),
+        ["infTrack"] = L.T("Parcours : éliminer des Infinis", "Track: eliminate Infinites", "Recorrido: eliminar Infinitos", "Trilha: elimine Infinitos"),
+        ["infTrackSub"] = L.T("une récompense tous les 10 Infinis éliminés", "a reward every 10 Infinites eliminated", "una recompensa cada 10 Infinitos eliminados", "uma recompensa a cada 10 Infinitos eliminados"),
+        ["infTrackNext"] = L.T("Prochaine : {0} à {1} (encore {2})", "Next: {0} at {1} ({2} to go)", "Siguiente: {0} en {1} (faltan {2})", "Próxima: {0} em {1} (faltam {2})"),
+        ["infTrackDone"] = L.T("Parcours terminé !", "Track complete!", "¡Recorrido completo!", "Trilha completa!"),
+        ["infTrackGame"] = L.T("chiffre du jeu · {0} comptés dans les replays", "the game's figure · {0} counted in the replays", "cifra del juego · {0} contados en las repeticiones", "número do jogo · {0} contados nos replays"),
+        ["infTrackCounted"] = L.T("comptés dans tes replays", "counted in your replays", "contados en tus repeticiones", "contados nos seus replays"),
+        ["infTrackEdit"] = L.T("Ajuster selon le parcours du jeu", "Set from the game's track", "Ajustar según el recorrido del juego", "Acertar pela trilha do jogo"),
+        ["infTrackHelp"] = L.T("Tape combien d'Infinis tu as éliminés, comme l'affiche le parcours de récompenses du jeu. Le compteur y ajoute ceux qu'il compte ensuite.",
+            "Type how many Infinites you have eliminated, as the game's reward track shows. The counter adds the ones it counts afterwards.",
+            "Escribe cuántos Infinitos has eliminado, como muestra el recorrido de recompensas del juego. El contador suma los que cuente después.",
+            "Digite quantos Infinitos você já eliminou, como mostra a trilha de recompensas do jogo. O contador soma os que contar depois."),
+        ["infTrackWhen"] = L.T("Chiffre tapé le {0}.", "Figure typed on {0}.", "Cifra escrita el {0}.", "Número digitado em {0}."),
+        ["infTrackRemove"] = L.T("Retirer le chiffre", "Remove the figure", "Quitar la cifra", "Remover o número"),
+        ["infRuns"] = L.T("Séries", "Runs", "Rachas", "Jornadas"),
+        ["infRunsSub"] = L.T("les plus récentes d'abord", "newest first", "las más recientes primero", "as mais recentes primeiro"),
+        ["infRunActive"] = L.T("en cours", "going on", "en curso", "em andamento"),
+        ["infRunEnded"] = L.T("finie à la {0}", "ended in {0}", "terminó en {0}", "terminou em {0}"),
+        ["infRunLost"] = L.T("finie dans une partie sans replay", "ended in a match without replay", "terminó en una partida sin repetición", "terminou numa partida sem replay"),
+        ["infRunWins"] = L.T("{0} victoires", "{0} wins", "{0} victorias", "{0} vitórias"),
+        ["infRunWin1"] = L.T("1 victoire", "1 win", "1 victoria", "1 vitória"),
+        ["infRunPartial"] = L.T("commencée avant les replays", "started before the replays", "empezó antes de las repeticiones", "começou antes dos replays"),
+        ["infRunAnchor"] = L.T("Ancre utilisée", "Anchor used", "Ancla usada", "Âncora usada"),
+        ["infRunFacts"] = L.T("{0} parties · {1} élim. · {2} coffres", "{0} matches · {1} elims · {2} chests", "{0} partidas · {1} elim. · {2} cofres", "{0} partidas · {1} abates · {2} baús"),
+        ["infRunInf"] = L.T("{0} Infinis éliminés", "{0} Infinites eliminated", "{0} Infinitos eliminados", "{0} Infinitos eliminados"),
+        ["infAsTag"] = L.T("en Infini", "as an Infinite", "como Infinito", "como Infinito"),
+        ["infNoData"] = L.T("Les parties de cette saison n'ont pas encore été lues avec la nouvelle version : elles sont analysées à nouveau à l'ouverture du compteur (si les replays sont encore sur le PC).",
+            "This season's matches have not been read with the new version yet: they are analyzed again when the counter opens (if the replays are still on the PC).",
+            "Las partidas de esta temporada aún no se leyeron con la versión nueva: se analizan de nuevo al abrir el contador (si las repeticiones siguen en el PC).",
+            "As partidas desta temporada ainda não foram lidas com a versão nova: elas são analisadas de novo ao abrir o contador (se os replays ainda estiverem no PC)."),
+        ["infNoSeason"] = L.T("Cette saison n'avait pas d'Infinis.", "This season had no Infinites.", "Esta temporada no tenía Infinitos.", "Esta temporada não tinha Infinitos."),
+        ["infNoRuns"] = L.T("Aucune série pour l'instant. Gagne une partie pour devenir Infini.", "No run yet. Win a match to become an Infinite.", "Ninguna racha todavía. Gana una partida para volverte Infinito.", "Nenhuma jornada ainda. Vença uma partida para virar Infinito."),
+        ["infHome"] = L.T("Série Infini", "Infinite run", "Racha", "Jornada"),
+        ["infHomeSub"] = L.T("record {0} · parcours {1}", "best {0} · track {1}", "récord {0} · recorrido {1}", "recorde {0} · trilha {1}"),
+        ["ovInfinite"] = L.T("Afficher la série Infini", "Show the Infinite run", "Mostrar la racha Infinito", "Mostrar a jornada do Infinito"),
+        ["ovInfiniteHelp"] = L.T("Le niveau de la série (victoires d'affilée), à la fin des chiffres de l'overlay et de la page OBS.",
+            "The run's level (wins in a row), last among the overlay's and the OBS page's figures.",
+            "El nivel de la racha (victorias seguidas), al final de las cifras del overlay y de la página de OBS.",
+            "O nível da jornada (vitórias seguidas), no fim dos números do overlay e da página do OBS."),
+        // ---- The sprite collection (Elementals tab).
+        ["spTabCollection"] = L.T("Collection", "Collection", "Colección", "Coleção"),
+        ["spTabChests"] = L.T("Coffres par esprit", "Chests per sprite", "Cofres por espíritu", "Baús por elemental"),
+        ["colIntro"] = L.T("Les esprits de la saison. Trouvé et extrait (en gagnant avec lui) viennent des replays ; maîtrisé, les extractions sans replay et ta liste de souhaits, tu les coches ici.",
+            "The season's sprites. Found and extracted (by winning with it) come from the replays; mastered, extractions without a replay and your wishlist, you tick here.",
+            "Los espíritus de la temporada. Encontrado y extraído (ganando con él) salen de las repeticiones; dominado, las extracciones sin repetición y tu lista de deseos, los marcas aquí.",
+            "Os elementais da temporada. Encontrado e extraído (vencendo com ele) saem dos replays; dominado, extrações sem replay e a lista de desejos você marca aqui."),
+        ["colFound"] = L.T("Trouvés", "Found", "Encontrados", "Encontrados"),
+        ["colExtracted"] = L.T("Extraits", "Extracted", "Extraídos", "Extraídos"),
+        ["colMastered"] = L.T("Maîtrisés", "Mastered", "Dominados", "Dominados"),
+        ["colMasteredSub"] = L.T("niveau 5 puis extrait", "level 5, then extracted", "nivel 5 y luego extraído", "nível 5 e depois extraído"),
+        ["colWishes"] = L.T("Souhaités", "Wished", "Deseados", "Na lista de desejos"),
+        ["colOf"] = L.T("sur {0}", "of {0}", "de {0}", "de {0}"),
+        ["colStMissing"] = L.T("Pas encore trouvé", "Not found yet", "Aún no encontrado", "Ainda não encontrado"),
+        ["colStFound"] = L.T("Trouvé", "Found", "Encontrado", "Encontrado"),
+        ["colStExtracted"] = L.T("Extrait", "Extracted", "Extraído", "Extraído"),
+        ["colStMastered"] = L.T("Maîtrisé", "Mastered", "Dominado", "Dominado"),
+        ["colStSoon"] = L.T("Arrive le {0}", "Arrives on {0}", "Llega el {0}", "Chega em {0}"),
+        ["colNew"] = L.T("Nouveau", "New", "Nuevo", "Novo"),
+        ["colBack"] = L.T("De retour", "Back", "De vuelta", "De volta"),
+        ["colCarried"] = L.T("{0} parties · {1} min", "{0} matches · {1} min", "{0} partidas · {1} min", "{0} partidas · {1} min"),
+        ["colCarried1"] = L.T("1 partie · {1} min", "1 match · {1} min", "1 partida · {1} min", "1 partida · {1} min"),
+        ["colWon"] = L.T("extrait en gagnant ({0}×)", "extracted by winning ({0}×)", "extraído al ganar ({0}×)", "extraído vencendo ({0}×)"),
+        ["colMarkExtracted"] = L.T("Extrait", "Extracted", "Extraído", "Extraído"),
+        ["colMarkMastered"] = L.T("Maîtrisé", "Mastered", "Dominado", "Dominado"),
+        ["colMarkWish"] = L.T("Souhait", "Wish", "Deseo", "Desejo"),
+        ["colSoon"] = L.T("Arrivent le {0} : {1}", "Arriving on {0}: {1}", "Llegan el {0}: {1}", "Chegam em {0}: {1}"),
         ["heroKillsSub"] = L.T("comptées dans tes replays", "counted in your replays", "contadas en tus repeticiones", "contados nos seus replays"),
         ["heroKillsGame"] = L.T("onglet Carrière · {0} comptées dans les replays", "Career tab · {0} counted in the replays", "pestaña Carrera · {0} contadas en las repeticiones", "aba Carreira · {0} contados nos replays"),
         ["heroKillsLast14"] = L.T("éliminations, 14 derniers jours", "eliminations, last 14 days", "eliminaciones, últimos 14 días", "abates, últimos 14 dias"),
@@ -609,6 +696,24 @@ public static class GuiPage
         .kirank table{width:100%;border-collapse:collapse;font-size:13.5px}.kirank th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--smuted);padding:6px 8px;white-space:nowrap}
         .kirank td{padding:8px;border-top:1px solid var(--sline)}.kirank .r{text-align:right}.kirank th.on,.kirank td.on{color:var(--sink);font-weight:700}.kirank td.on{font-size:16px}
         .kirank tr.me td{background:color-mix(in srgb,var(--accent) 10%,transparent)}.kirank .kim{width:140px}.kirank .rank svg{width:22px;height:22px;vertical-align:middle}
+        /* Fortnite Infinite: the run, the track, the runs; the sprite collection. */
+        .infnow{display:flex;align-items:center;gap:18px}.infnow .infbig{font-size:64px;line-height:1;font-weight:700}.infnow .infbig.off{opacity:.35}
+        .kikpis.infk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+        .infn{display:flex;align-items:baseline;gap:8px;padding-right:34px}.infn b{font-size:36px;font-weight:700;line-height:1.1}.infn span,.infnext{font-size:12.5px;color:var(--smuted)}
+        .inftrack .bar{height:10px;margin:10px 0 8px}
+        .infrun .tag,.colc .tag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}
+        .infrun .s{font-size:12.5px;color:var(--smuted);margin-top:4px}.infrun .note{margin-left:4px}
+        .inftrack ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:13px}
+        .inftrack li{display:flex;gap:6px;align-items:baseline;color:var(--smuted)}.inftrack li b{min-width:30px;text-align:right}.inftrack li.ok{color:var(--sink)}.inftrack li.ok b{color:var(--team)}
+        .infruns{display:flex;flex-direction:column;gap:10px}.infrun{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+        .infrun .infw{font-size:30px;font-weight:700;text-align:center;min-width:60px}.infrun .infm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+        .infrun .infm span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--strack);color:var(--sink)}.infrun .infm span.w{background:var(--accent);color:#fff}
+        .colc .spi img{transition:filter .2s}.colc.missing .spi img{filter:grayscale(1) brightness(.75);opacity:.55}.colc.soon .spi img{filter:grayscale(1) blur(1px);opacity:.35}
+        .colst{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--strack);color:var(--smuted);margin-top:4px}
+        .colst.found{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--sink)}.colst.extracted{background:color-mix(in srgb,var(--team) 22%,transparent);color:var(--sink)}.colst.mastered{background:#f2c14e;color:#3a2a00}
+        .colab{font-size:13px;color:var(--smuted);margin:8px 0}.colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+        .colmk button{font:600 12.5px "Segoe UI",system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid var(--sline);background:transparent;color:var(--smuted);cursor:pointer}
+        .colmk button.on{background:var(--accent);border-color:var(--accent);color:#fff}.colmk button:disabled{opacity:.6;cursor:default}.homeinf{cursor:pointer}.homeinf:hover{outline:1px solid var(--accent)}.colmk button .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
         .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:stretch}.spc{display:flex;flex-direction:column}.spc .spkl{margin-top:auto}.spc .spm{margin-bottom:12px}.spkl li.z{opacity:.5}
         .spc .sph{display:flex;gap:10px;align-items:center}.spc .sph b{font-size:15.5px}
         .spi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);flex:none}.spi .ic{width:20px;height:20px}
@@ -819,7 +924,7 @@ public static class GuiPage
         <div id="shell"><aside id="side"></aside><div id="scroll"><main id="main"><div id="app"><p class="note">…</p></div><aside id="activityPane" class="panel hidden"><h3 class="ttl"></h3><div class="log"></div></aside><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><section id="mapPane" class="hidden"></section></main></div></div>
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="ttl" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
         <script>
-        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','kills','report','map','sprites','vehicles','seasons','overlay','settings','help'];
+        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','kills','infinite','report','map','sprites','vehicles','seasons','overlay','settings','help'];
         let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{const t=localStorage.getItem('cc-gui-tab');return TABS.includes(t)?t:'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
@@ -839,7 +944,7 @@ public static class GuiPage
         function row(title,help,control){return `<div class="row"><div><div class="t">${title}</div>${help?`<div class="h">${help}</div>`:''}</div><div>${control}</div></div>`}
         function sel(act,value,opts){return `<select onchange="api('${act}',this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`}
         function setTab(t){const was=tab;tab=t;try{localStorage.setItem('cc-gui-tab',t)}catch(e){}render(true);if(t!==was)scroller().scrollTop=0}
-        const NAV={home:'home',report:'report',map:'map',kills:'crosshair',sprites:'spirit',vehicles:'car',seasons:'calendar',overlay:'overlay',settings:'gear',help:'help'};
+        const NAV={home:'home',report:'report',map:'map',kills:'crosshair',infinite:'infinity',sprites:'spirit',vehicles:'car',seasons:'calendar',overlay:'overlay',settings:'gear',help:'help'};
         // The side bar: the app, its tabs, and what the counter is doing (with the account and, in a browser, quit).
         function side(T){
           const tabs=TABS.filter(t=>t!=='map'||!S.perf);
@@ -898,7 +1003,7 @@ public static class GuiPage
           if(!force&&pressedAt&&Date.now()-pressedAt<3000)return;
           $('#main').classList.toggle('home',tab==='home');
           let v='';
-          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='kills')v=kills(T);else if(tab==='seasons')v=seasons(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
+          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='kills')v=kills(T);else if(tab==='infinite')v=infinite(T);else if(tab==='seasons')v=seasons(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
           // Rebuilt only when something changed: the buttons stay the same elements between two refreshes.
           const app=notices(T)+(['overlay','settings','help'].includes(tab)?'':seasonBar(T))+v;
           if(force||app!==appHtml){$('#app').innerHTML=app;appHtml=app}
@@ -968,11 +1073,39 @@ public static class GuiPage
           try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'spriteData'})});SD=(await r.json()).result;sdKey=key}catch(e){}
           sdLoading=false;if(tab==='sprites')render(true);
         }
+        // Its own tabs (kept in this browser): the season's collection, and the chests per sprite. An earlier season has
+        // no collection: the chests only.
+        let spTab=(()=>{try{return localStorage.getItem('cc-sptab')||'collection'}catch(e){return 'collection'}})();
+        function setSpTab(t){spTab=t;try{localStorage.setItem('cc-sptab',t)}catch(e){}render(true);scroller().scrollTop=0}
+        async function spriteMark(kind,mark,on){sdKey=null;await api('spriteMark',{kind,mark,on});render(true)}
+        function collection(T,C){
+          const n=v=>Number(v).toLocaleString(S.locale),st={missing:T.colStMissing,found:T.colStFound,extracted:T.colStExtracted,mastered:T.colStMastered};
+          const tile=(icon,label,v,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${n(v)}</div><div class="s">${esc(sub)}</div></div>`;
+          let h=`<p class="spintro">${esc(T.colIntro)}</p><section class="kpis kikpis k4" style="margin-bottom:14px">${tile('spirit',T.colFound,C.found,fmt(T.colOf,n(C.total)))}${tile('check-circle',T.colExtracted,C.extracted,fmt(T.colOf,n(C.total)))}${tile('crown',T.colMastered,C.mastered,fmt(T.colOf,n(C.total))+' · '+T.colMasteredSub)}${tile('star',T.colWishes,C.wishes,'')}</section>`;
+          if(C.soon)h+=`<div class="card notice" style="margin-bottom:14px"><span class="ni" aria-hidden="true">${IC.calendar}</span><div class="nb"><div class="nt">${esc(fmt(T.colSoon,C.soon.date,C.soon.names.join(', ')))}</div></div></div>`;
+          h+='<div class="spgrid">';
+          for(const c of C.cards){
+            const chip=c.status==='soon'?fmt(T.colStSoon,c.from):st[c.status];
+            // Extracted: proved by a Victory Royale with it (or implied by mastered), then not to be unticked here.
+            const b=(mark,on,label,locked)=>`<button type="button" class="${on?'on':''}" ${locked?'disabled':''} aria-pressed="${on}" onclick="spriteMark('${esc(c.kind)}','${mark}',${!on})">${on?IC.check:''}${esc(label)}</button>`;
+            h+=`<div class="kpi spc colc ${c.status}"><div class="sph"><span class="spi pic">${c.img?`<img src="${c.img}" alt="">`:IC.spirit}</span><div><b>${esc(c.name)}</b><span class="tag">${esc(c.isNew?T.colNew:T.colBack)}</span><div><span class="colst ${c.status}">${esc(chip)}</span></div></div></div>
+              <div class="colab">${esc(c.ability)}</div>
+              ${c.matches?`<div class="s spm">${esc(fmt(c.matches===1?T.colCarried1:T.colCarried,n(c.matches),c.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})))}${c.wonWith?' · '+esc(fmt(T.colWon,n(c.wonWith))):''}</div>`:''}
+              ${c.looks.length?`<div class="spv">${c.looks.map(l=>`<span>${esc(l)}</span>`).join(' · ')}</div>`:''}
+              ${c.available?`<div class="colmk">${b('extracted',c.markExtracted||c.autoExtracted||c.mastered,T.colMarkExtracted,c.autoExtracted||c.mastered)}${b('mastered',c.mastered,T.colMarkMastered,false)}${b('wish',c.wish,T.colMarkWish,false)}</div>`:''}</div>`;
+          }
+          return h+'</div>';
+        }
         function sprites(T){
           const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
           if(sdKey!==key&&!sdLoading)loadSprites(key);
           let h=header(T,'');
           if(!SD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
+          if(SD.collection){
+            if(spTab!=='chests')spTab='collection';
+            h+=`<div class="seg ktabs">${[['collection',T.spTabCollection],['chests',T.spTabChests]].map(([k,t])=>`<button type="button" class="${k===spTab?'on':''}" onclick="setSpTab('${k}')">${esc(t)}</button>`).join('')}</div>`;
+            if(spTab==='collection')return h+collection(T,SD.collection);
+          }
           if(!SD.rows.length)return h+`<div class="card spempty">${IC.spirit}<div><b>${esc(T.spEmptyT)}</b><p>${esc(SD.skipped?T.spOld:T.spEmpty)}</p></div></div>`;
           const max=Math.max(1,...SD.rows.map(r=>r.chests)),n=v=>Number(v).toLocaleString(S.locale);
           h+=`<p class="spintro">${esc(fmt(T.spIntro,n(SD.total),n(SD.matches)))}${SD.skipped?' '+esc(fmt(T.spSkipped,n(SD.skipped))):''}</p><div class="spgrid">`;
@@ -1114,6 +1247,58 @@ public static class GuiPage
           if(!d.open)d.showModal();const i=$('#dsk');if(i){i.focus();i.select()}
         }
         async function saveSeasonKills(v){kdKey=null;await api('seasonKills',String(v||''));$('#dlg').close();render(true)}
+        // ---- The Infinite tab (Fortnite Infinite): the run of wins in a row, the season best, the matches as an
+        // Infinite, the reward track for Infinites eliminated, and the runs one by one.
+        let ID=null,idKey=null,idLoading=false;
+        async function loadInfinite(key){
+          idLoading=true;
+          try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'infiniteData'})});ID=(await r.json()).result;idKey=key}catch(e){}
+          idLoading=false;if(tab==='infinite')render(true);
+        }
+        function infinite(T){
+          const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
+          if(idKey!==key&&!idLoading)loadInfinite(key);
+          let h=header(T,'');
+          if(!ID)return h+`<div class="card">${esc(T.spLoading)}</div>`;
+          if(!ID.hasData)return h+`<div class="card spempty">${IC.infinity}<div><b>${esc(T.infinite)}</b><p>${esc(S.seasonCurrent||S.seasonView==='all'?T.infNoData:T.infNoSeason)}</p></div></div>`;
+          const n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':Number(v).toLocaleString(S.locale,{maximumFractionDigits:2});
+          const kpi=(icon,label,value,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${value}</div><div class="s" title="${esc(sub||'')}">${sub?esc(sub):'&nbsp;'}</div></div>`;
+          const sect=(icon,title,sub)=>`<h2 class="kisec">${IC[icon]}<span>${esc(title)}</span>${sub?`<small>${esc(sub)}</small>`:''}</h2>`;
+          const A=ID.asInfinite,t=ID.track;
+          h+=`<p class="spintro">${esc(T.infIntro)}</p>`;
+          // The run going on: its level in big, or how to start one.
+          h+=`<div class="card infnow"><div class="infbig num${ID.active?'':' off'}">${n(ID.level)}</div><div><b class="ttl" style="font-size:18px">${esc(T.infLevel)}</b><div class="note" style="margin-top:4px">${esc(ID.active?fmt(T.infLevelOn,ID.activeSince)+(ID.levelPartial?' · '+fmt(T.infLevelPartial,n(ID.level)):''):T.infLevelOff)}</div></div></div>`;
+          h+=`<section class="kpis kikpis infk" style="margin-top:14px">${kpi('trophy',T.infBest,n(ID.best),ID.gameBest!=null?fmt(T.infBestGame,n(ID.gameBest)):T.infBestOwn)}${kpi('crown',T.infWins,n(ID.wins),fmt(T.kiInMatches,n(ID.matches)))}`
+            +`${kpi('infinity',T.infAs,n(A.matches),fmt(T.infAsSub,n(A.wins),n(A.kills)))}${kpi('crosshair',T.infKillsAs,n(A.kills),fmt(T.infKillsAsSub,d(A.avgKills),d(A.avgPlace)))}`
+            +`${kpi('flame',T.infInvaded,n(ID.invaded),fmt(T.infInvadedSub,n(ID.invaders)))}${ID.crowns!=null?kpi('crown',T.infCrowns,n(ID.crowns),T.infCrownsSub):''}</section>`;
+          // The reward track: Infinites eliminated (the game's figure when typed), the next reward, all of them.
+          const pct=Math.min(100,Math.round(100*t.n/Math.max(1,t.max)));
+          const next=t.next?fmt(T.infTrackNext,t.next.type+(t.next.name?' “'+t.next.name+'”':''),n(t.next.at),n(t.next.left)):T.infTrackDone;
+          h+=sect('target',T.infTrack,T.infTrackSub)+`<div class="card kitot inftrack">${t.editable?`<button type="button" class="kiedit" onclick="openInfiniteKills()" title="${esc(T.infTrackEdit)}" aria-label="${esc(T.infTrackEdit)}">__PENCIL__</button>`:''}
+            <div class="infn"><b class="num">${n(t.n)}</b><span>/ ${n(t.max)} · ${esc(t.game!=null?fmt(T.infTrackGame,n(t.counted)):T.infTrackCounted)}</span></div>
+            <div class="bar"><i style="width:${pct}%"></i></div><div class="infnext">${esc(next)}</div>
+            <ol>${t.rewards.map(r=>`<li class="${r.done?'ok':''}"><b class="num">${n(r.at)}</b><span>${esc(r.type)}${r.name?' · '+esc(r.name):''}</span></li>`).join('')}</ol></div>`;
+          // The runs, newest first: their wins, how they ended, and their matches (a win stands out).
+          h+=sect('repeat',T.infRuns,T.infRunsSub);
+          if(!ID.runs.length)return h+`<div class="card"><p class="note" style="margin:0">${esc(T.infNoRuns)}</p></div>`;
+          const kl=esc(T.kiTotal).toLowerCase();
+          h+=`<div class="infruns">${ID.runs.map(r=>{
+            const end=r.active?T.infRunActive:r.end?fmt(T.infRunEnded,r.end):T.infRunLost;
+            const tags=`<span class="tag">${esc(end)}</span>${r.partial?`<span class="tag">${esc(T.infRunPartial)}</span>`:''}${r.anchors?`<span class="tag">${esc(T.infRunAnchor)}${r.anchors>1?' ×'+r.anchors:''}</span>`:''}`;
+            return `<div class="card infrun"><div class="infw num">${n(r.wins)}</div><div><b>${esc(r.wins===1?T.infRunWin1:fmt(T.infRunWins,n(r.wins)))}</b> <span class="note">${esc(r.from===r.to?r.from:r.from+' – '+r.to)}</span> ${tags}
+              <div class="s">${esc(fmt(T.infRunFacts,n(r.matches),n(r.kills),n(r.chests)))}${r.infinites?' · '+esc(fmt(T.infRunInf,n(r.infinites))):''}</div>
+              <div class="infm">${r.games.map(g=>`<span class="${g.win?'w':''}" title="${esc(g.when)}${g.infinite?' · '+esc(T.infAsTag):''}">${esc(g.place)} · ${n(g.kills)} ${kl}</span>`).join('')}</div></div></div>`}).join('')}</div>`;
+          return h;
+        }
+        // The reward track's figure, typed from the game (removed by saving it empty).
+        function openInfiniteKills(){
+          const T=S.txt,dl=$('#dlg'),t=ID&&ID.track,game=t?t.game:null;$('#dlgT').textContent=T.infTrackEdit;$('#dlgX').setAttribute('aria-label',T.close);
+          $('#dlgB').innerHTML=`<p class="note" style="margin-top:0">${esc(T.infTrackHelp)}</p>
+            <div class="actions" style="align-items:center"><input type="number" id="dik" min="0" step="1" value="${game!=null?game:''}" placeholder="0" style="width:140px"><button class="b main" onclick="saveInfiniteKills($('#dik').value)">${esc(T.save)}</button>${game!=null?`<button class="b" onclick="saveInfiniteKills('')">${esc(T.infTrackRemove)}</button>`:''}</div>
+            ${t&&t.gameSet?`<p class="note">${esc(fmt(T.infTrackWhen,t.gameSet))}</p>`:''}`;
+          if(!dl.open)dl.showModal();const i=$('#dik');if(i){i.focus();i.select()}
+        }
+        async function saveInfiniteKills(v){idKey=null;await api('infiniteKills',String(v??''));$('#dlg').close();render(true)}
         // The squad's eliminations ranking: period and sort kept in this browser. Rows: [name, you, matches together,
         // eliminations, per match, best match, knocks].
         let kRS=(()=>{try{return localStorage.getItem('cc-krank-sort')||'avg'}catch(e){return 'avg'}})(),kRP=(()=>{try{return localStorage.getItem('cc-krank-per')||'all'}catch(e){return 'all'}})(),kRN=5;
@@ -1324,7 +1509,8 @@ public static class GuiPage
             ${kpi('avg',esc(T.kiAvg),esc(K.avg),esc(fmt(T.inMatches,S.matches)))}
             ${kpi('chest',esc(T.chestsTile),esc(S.total),'+'+esc(S.todayChests)+' '+esc(T.today)+' · '+esc(T.avgShort).toLowerCase()+' '+esc(S.average)+(S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''),chestEdit)}
             ${S.hasTreasures?kpi('star',esc(T.treasures),esc(S.treasures),S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):''):''}
-            ${S.squad?kpi('team',esc(T.squad)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(S.squad.total),esc(fmt(T.squadSub,S.squad.team))):''}</section>`;
+            ${S.squad?kpi('team',esc(T.squad)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(S.squad.total),esc(fmt(T.squadSub,S.squad.team))):''}
+            ${S.infinite?`<div class="kpi homeinf" role="button" tabindex="0" onclick="setTab('infinite')" onkeydown="if(event.key==='Enter')setTab('infinite')"><div class="k">${IC.infinity}<span>${esc(T.infHome)}</span></div><div class="v num">${S.infinite.partial?'≥ ':''}${esc(S.infinite.level)}</div><div class="s">${esc(fmt(T.infHomeSub,S.infinite.best,S.infinite.track))}</div></div>`:''}</section>`;
           const goals=(S.goals||[]).map(g=>`<div class="goal${g.done?' done':''}">${ring(g.pct/100,g.done?IC.check:g.pct+'%')}<div><div class="t">${esc(g.label)}</div><div class="v num">${esc(g.text.replace(' ✓','').replace('/',' / '))}</div><div class="s">${g.done?esc(T.goalDone):esc(fmt(T.goalLeft,g.left))}</div></div></div>`);
           if(S.achievements)goals.push(`<div class="goal">${ring(S.achPct,esc(S.achievements.split(' ')[0]))}<div><div class="t">${esc(T.achievements)}</div><div class="v num">${esc(S.achievements)}</div><div class="ach">${(S.achIcons||[]).map(i=>`<i>${IC[i]||''}</i>`).join('')}</div></div></div>`);
           if(goals.length)h+=`<section class="goals">${goals.join('')}</section>`;
@@ -1347,6 +1533,7 @@ public static class GuiPage
             +(o.style==='clean'||o.style==='stack'?row(esc(T.stacked),esc(T.stackedHelp),`<label class="switch"><input type="checkbox" ${o.style==='stack'?'checked':''} onchange="api('overlayStyle',this.checked?'stack':'clean')"><span></span></label>`):'')
             +(o.show?row(esc(T.size),'',sel('overlaySize',o.size,o.sizes.map(x=>[x,x+' %'])))+row(esc(T.opacity),'',sel('overlayOpacity',o.opacity,o.opacities.map(x=>[x,x+' %']))):'')
             +row(esc(T.squadToggle)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(T.squadHelp),sw('sq',o.squad,'showSquadTotal'))
+            +row(esc(T.ovInfinite),esc(T.ovInfiniteHelp),sw('ovinf',o.infinite,'overlayInfinite'))
             +(o.running?`<div class="actions" style="margin-top:12px"><button class="b" onclick="api('toggleOverlayVisible')">${IC.eye}${esc(o.visible?T.hideOverlay:T.showOverlay)}</button><button class="b" onclick="api('toggleOverlayLock')">${IC.lock}${esc(o.locked?T.unlock:T.lock)}</button></div>`:''));
           const keys=scard('keyboard',esc(T.shortcuts),esc(T.shortcutsHelp),`<div class="keys"><div class="key"><span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd></span><span>${esc(T.scShow)}</span></div><div class="key"><span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></span><span>${esc(T.scLock)}</span></div></div>`);
           const preview=scard('eye',esc(T.preview),esc(T.previewHelp),S.perf?`<p class="note">${esc(T.obsPerf)}</p>`:`<div class="stage"><iframe src="/overlay?t=${TOKEN}" title="${esc(T.preview)}" scrolling="no"></iframe></div>`);

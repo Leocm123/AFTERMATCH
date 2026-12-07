@@ -100,7 +100,7 @@ public static class ReportWriter
             WriteAtomic(store.ReportPath, Report(config, view, Profiles.List(data), Profiles.View(data, config, "all")));
             // The OBS page keeps what the overlay shows (a match in progress stays "live"), in the chosen style.
             OverlayStyle = config.OverlayStyle;
-            OverlayModel.Content = config.OverlayContent;
+            OverlayModel.Content = config.OverlayContent; OverlayModel.ShowRun = config.OverlayInfinite;
             if (!Performance.On) // performance mode: no OBS page
             {
                 // Always the current season, whatever the window shows.
@@ -1517,18 +1517,20 @@ public static class ReportWriter
     /// <summary>"Last 6  Session 31  ★ 1": the facts under the total.</summary>
     private static List<(string Label, string Value, bool Treasure)> OverlayFacts(OverlayView v)
     {
-        if (v.Facts != null)
-        {
-            return v.Facts.Select(f => (f.Label, f.Value, f.Treasure)).ToList();
-        }
-        var facts = new List<(string, string, bool)> { (L.T("Dernière", "Last", "Última", "Última"), v.Last ?? "—", false), (L.T("Session", "Session", "Sesión", "Sessão"), v.Session, false) };
-        if (v.Squad != null)
+        var facts = v.Facts != null
+            ? v.Facts.Select(f => (f.Label, f.Value, f.Treasure)).ToList()
+            : new List<(string Label, string Value, bool Treasure)> { (L.T("Dernière", "Last", "Última", "Última"), v.Last ?? "—", false), (L.T("Session", "Session", "Sesión", "Sessão"), v.Session, false) };
+        if (v.Facts == null && v.Squad != null)
         {
             facts.Add((OverlayModel.SquadLabel, v.Squad, false));
         }
-        if (!TreasureCatalog.HuntOver) // no treasures to find once the hunt is over
+        if (v.Facts == null && !TreasureCatalog.HuntOver) // no treasures to find once the hunt is over
         {
             facts.Add((L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), v.Treasures, true));
+        }
+        if (v.Run != null)
+        {
+            facts.Add((OverlayModel.RunLabel, v.Run, false));
         }
         return facts;
     }

@@ -90,6 +90,8 @@ public static class Goals
 public sealed class ProgressStats
 {
     public int Total, Matches, BestMatch, BestDay, MostMatchesDay, BestStreak, Wins, LootedWins, Treasures, Golden, Rare, Destroyed, Fastest, Storm;
+    /// <summary>Fortnite Infinite: matches won or played as an Infinite, the longest run, the Infinites eliminated.</summary>
+    public int Infinite, BestRun, InfiniteKills;
 
     public static ProgressStats From(IReadOnlyList<MatchRecord> matches, int manual)
     {
@@ -106,6 +108,9 @@ public sealed class ProgressStats
             Destroyed = matches.Sum(m => m.Chests.Count(c => c.Destroyed)),
             Fastest = matches.Count > 0 ? matches.Max(m => MostInWindow(m, 60)) : 0,
             Storm = matches.Sum(m => m.Chests.Count(c => c.InStorm == true)),
+            Infinite = matches.Count(m => m.Infinite == true || (m.Infinite != null && m.Placement == 1)),
+            BestRun = ChestCounter.Infinite.Best(matches),
+            InfiniteKills = ChestCounter.Infinite.Eliminated(matches),
         };
         var byDay = matches.GroupBy(m => Goals.When(m).Date).ToList();
         s.BestDay = byDay.Count > 0 ? byDay.Max(g => g.Sum(m => m.ChestsOpened)) : 0;
@@ -213,6 +218,21 @@ public static class Achievements
             "Ouvre 10 coffres dans la tempête.", "Open 10 chests in the storm.", "Abre 10 cofres en la tormenta.", "Abra 10 baús dentro da tempestade.", s => s.Storm, 10),
         new("veteran", "controller", "Vétéran", "Veteran", "Veterano", "Veterano",
             "100 parties comptées.", "100 counted matches.", "100 partidas contadas.", "100 partidas contadas.", s => s.Matches, 100),
+        // Fortnite Infinite: becoming one, runs of wins in a row, Infinites eliminated (the game's track goes up to 100).
+        new("infinite", "infinity", "Devenu Infini", "Gone Infinite", "Volverse Infinito", "Virou Infinito",
+            "Gagne une partie et deviens Infini.", "Win a match and become an Infinite.", "Gana una partida y vuélvete Infinito.", "Vença uma partida e vire Infinito.", s => s.Infinite, 1),
+        new("run3", "repeat", "En série", "On a run", "En racha", "Em sequência",
+            "Gagne 3 parties d'affilée.", "Win 3 matches in a row.", "Gana 3 partidas seguidas.", "Vença 3 partidas seguidas.", s => s.BestRun, 3),
+        new("run5", "flame", "Inarrêtable", "Unstoppable", "Imparable", "Imparável",
+            "Gagne 5 parties d'affilée.", "Win 5 matches in a row.", "Gana 5 partidas seguidas.", "Vença 5 partidas seguidas.", s => s.BestRun, 5),
+        new("run10", "crown", "Infini pour de vrai", "Truly Infinite", "Infinito de verdad", "Infinito de verdade",
+            "Gagne 10 parties d'affilée.", "Win 10 matches in a row.", "Gana 10 partidas seguidas.", "Vença 10 partidas seguidas.", s => s.BestRun, 10),
+        new("inf10", "crosshair", "Chasseur d'Infinis", "Infinite hunter", "Cazador de Infinitos", "Caçador de Infinitos",
+            "Élimine 10 Infinis.", "Eliminate 10 Infinites.", "Elimina a 10 Infinitos.", "Elimine 10 Infinitos.", s => s.InfiniteKills, 10),
+        new("inf50", "target", "Fléau des Infinis", "Bane of Infinites", "Azote de los Infinitos", "Pesadelo dos Infinitos",
+            "Élimine 50 Infinis.", "Eliminate 50 Infinites.", "Elimina a 50 Infinitos.", "Elimine 50 Infinitos.", s => s.InfiniteKills, 50),
+        new("inf100", "trophy", "La fin de l'Infini", "End of the Infinite", "El fin del Infinito", "O fim do Infinito",
+            "Élimine 100 Infinis.", "Eliminate 100 Infinites.", "Elimina a 100 Infinitos.", "Elimine 100 Infinitos.", s => s.InfiniteKills, 100),
     };
 
     public static List<Achievement> Unlocked(ProgressStats s) => All.Where(a => a.Unlocked(s)).ToList();

@@ -17,8 +17,9 @@ public sealed record OverlayRow(string Label, string Value, bool Treasure = fals
 /// <param name="Badge">Header badge ("● EN DIRECT" / "● LIVE", "● PARTIE EN COURS" / "● MATCH IN PROGRESS") or null.</param>
 /// <param name="Kills">The overlay counts eliminations: a crosshair instead of the chest, "eliminations in total".</param>
 /// <param name="Facts">The small facts under the total, when they are not the chest ones (last, session, squad, treasures).</param>
+/// <param name="Run">Fortnite Infinite: the level of the run going on (wins in a row), shown last among the facts when chosen.</param>
 public sealed record OverlayView(string Total, string? Current, string CurrentCaption, bool CurrentLive, string? Badge, IReadOnlyList<OverlayRow> Rows, string Treasures = "0", string Session = "0", string? Last = null, string? Squad = null, IReadOnlyList<Goals.Progress>? Goals = null,
-    bool Kills = false, IReadOnlyList<OverlayRow>? Facts = null, string? KillsTotal = null);
+    bool Kills = false, IReadOnlyList<OverlayRow>? Facts = null, string? KillsTotal = null, string? Run = null);
 
 [SupportedOSPlatform("windows")]
 public static class NativeOverlay
@@ -453,22 +454,24 @@ public static class NativeOverlay
 
     private static List<Fact> Facts(OverlayView v)
     {
-        if (v.Facts != null)
-        {
-            return v.Facts.Select(f => new Fact(f.Label, f.Value, f.Treasure)).ToList();
-        }
-        var facts = new List<Fact>
-        {
-            new(L.T("Dernière", "Last", "Última", "Última"), v.Last ?? "—"),
-            new(L.T("Session", "Session", "Sesión", "Sessão"), v.Session),
-        };
-        if (v.Squad != null)
+        var facts = v.Facts != null
+            ? v.Facts.Select(f => new Fact(f.Label, f.Value, f.Treasure)).ToList()
+            : new List<Fact>
+            {
+                new(L.T("Dernière", "Last", "Última", "Última"), v.Last ?? "—"),
+                new(L.T("Session", "Session", "Sesión", "Sessão"), v.Session),
+            };
+        if (v.Facts == null && v.Squad != null)
         {
             facts.Add(new(OverlayModel.SquadLabel, v.Squad));
         }
-        if (!TreasureCatalog.HuntOver) // no treasures to find once the hunt is over
+        if (v.Facts == null && !TreasureCatalog.HuntOver) // no treasures to find once the hunt is over
         {
             facts.Add(new(L.T("Trésors", "Treasures", "Tesoros", "Tesouros"), v.Treasures, Treasure: true));
+        }
+        if (v.Run != null)
+        {
+            facts.Add(new(OverlayModel.RunLabel, v.Run));
         }
         return facts;
     }

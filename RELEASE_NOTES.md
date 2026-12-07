@@ -2,6 +2,17 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.26.0**
+- **Aba Infinito** (logo depois de Abates): a sua jornada atual (vitórias seguidas como Infinito), o recorde da temporada (o do jogo, lido do replay, ou a maior jornada que o contador viu), vitórias, partidas e abates como Infinito, partidas em que Infinitos invadiram, Coroas da Vitória e o histórico de jornadas, com como cada uma terminou e se uma Âncora foi usada
+- **Trilha "Elimine Infinitos"**: os Infinitos que você eliminou, com a próxima recompensa e a lista até 100. O lápis acerta o número pelo da trilha do jogo, igual aos abates da temporada
+- **Coleção de elementais** (aba Elementais → Coleção): os 15 elementais da temporada com imagem e habilidade. Encontrado e extraído (vencendo com ele) vêm dos replays; dominado, extrações sem replay e a lista de desejos você marca no cartão. Os que chegam em 12/12 (Ar e Sete) aparecem com a data
+- **Início**: um bloco "Jornada do Infinito" com o nível atual, o recorde e os Infinitos eliminados; clique para abrir a aba
+- **Overlay e página do OBS**: opção "Mostrar a jornada do Infinito" (aba Overlay), desligada por padrão
+- **Missões novas**: vencer uma partida, eliminar um Infinito e fazer abates como Infinito. **Conquistas novas**: Virou Infinito, jornadas de 3, 5 e 10 vitórias e Caçador de Infinitos (10, 50 e 100). **Recordes novos**: maior jornada e mais abates numa partida como Infinito
+- Elementais novos reconhecidos com imagem (Fin, Nox, Dirk, Cammo, Maddival, Burdie, Durrry, Stitchup, Fixem, Specks) e os que voltam (Água, Fantasma, Embananado Bisbilhoteiro, Ar, Sete); variantes novas como a Gema. Os nomes dos novos ficam em inglês por enquanto. Imagens do Fortnite Wiki
+- Last Gasp Pistol reconhecida
+- As partidas da temporada são analisadas de novo ao abrir o contador (se o replay ainda estiver no PC), para ler o Infinito
+
 **Novidades da 1.25.0**
 - **Cada temporada separada**: o contador passa a mostrar só a temporada atual (Fortnite Infinito T1). Nada é apagado: as temporadas anteriores ficam no histórico
 - **Seletor de temporada** na barra lateral: escolha a atual, uma temporada passada ou "Todas as temporadas" e o app inteiro (Início, Abates, Relatório, Mapa, Elementais, Veículos) mostra esse período. O overlay, a página do OBS, o modo live e as metas continuam sempre na temporada atual

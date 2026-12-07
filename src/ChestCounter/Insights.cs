@@ -65,6 +65,23 @@ public static class Insights
                 L.Count(elims.Eliminations.Value, "élimination", "elimination", "eliminación", "abate"), MatchDetail(elims), Goals.When(elims)));
         }
 
+        // Fortnite Infinite: the longest run of wins in a row, and the most eliminations in a match as an Infinite.
+        var run = Infinite.Runs(matches).OrderByDescending(r => r.Wins).ThenBy(r => Goals.When(r.Matches[^1])).FirstOrDefault();
+        if (run is { Wins: > 0 })
+        {
+            var from = Goals.When(run.Matches[0]);
+            var to = Goals.When(run.Matches[^1]);
+            list.Add(new("infrun", "infinity", T("Plus longue série Infini", "Longest Infinite run", "Racha Infinito más larga", "Maior jornada do Infinito"), run.Wins,
+                L.Count(run.Wins, "victoire", "win", "victoria", "vitória"), from.Date == to.Date ? Day(from) : $"{Day(from)} – {Day(to)}", to));
+        }
+        var asInfinite = matches.Where(m => m.Infinite == true && Kills.Of(m) > 0).OrderByDescending(m => Kills.Of(m)).ThenBy(Goals.When).FirstOrDefault();
+        if (asInfinite != null)
+        {
+            var n = Kills.Of(asInfinite)!.Value;
+            list.Add(new("infkills", "crosshair", T("Le plus d'élim. en Infini", "Most elims as an Infinite", "Más elim. como Infinito", "Mais abates como Infinito"), n,
+                L.Count(n, "élimination", "elimination", "eliminación", "abate"), MatchDetail(asInfinite), Goals.When(asInfinite)));
+        }
+
         var first = matches.Where(m => m.Chests.Count > 0).Select(m => (m, t: m.Chests.Min(c => c.TimeSeconds))).OrderBy(x => x.t).ThenBy(x => Goals.When(x.m)).FirstOrDefault();
         if (first.m != null)
         {

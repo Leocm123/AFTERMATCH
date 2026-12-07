@@ -45,6 +45,8 @@ public sealed class MatchEvent
     public int? Dist { get; set; }
     /// <summary>The other player was a bot (the victim for "elim"/"knock", the one who got the player for "downed"/"death").</summary>
     public bool? Bot { get; set; }
+    /// <summary>The other player was an Infinite then (Fortnite Infinite); null before version 1.26 or in a season without them.</summary>
+    public bool? Infinite { get; set; }
     /// <summary>The sprite the player carried at that moment ("ESD_..."), if any.</summary>
     public string? Sprite { get; set; }
     /// <summary>The vehicle the player sat in at that moment (<see cref="Vehicles"/> kind), if any.</summary>
@@ -207,6 +209,24 @@ public sealed class MatchRecord
 
     /// <summary>From this many unexplained piles on, the match is flagged (one or two can be somebody else's loot).</summary>
     [JsonIgnore] public bool VehicleChestsMissing => UnrecordedVehicleLoot >= 3;
+
+    /// <summary>
+    /// Fortnite Infinite: the player was an Infinite from the start, on a run (dropped into a match already going).
+    /// Null before version 1.26 or in a season without Infinites.
+    /// </summary>
+    public bool? Infinite { get; set; }
+
+    /// <summary>
+    /// The game's best win streak of the season ("Personal Best" of the Infinite runs), as the game sent it during the
+    /// match (after a win it is sent again, already counting it).
+    /// </summary>
+    public int? GameBestStreak { get; set; }
+
+    /// <summary>The player's Victory Crowns, as the game shows them.</summary>
+    public int? Crowns { get; set; }
+
+    /// <summary>Other players who were Infinites in the match (who invaded it); null before version 1.26.</summary>
+    public int? InfinitesInMatch { get; set; }
 }
 
 public sealed class Config
@@ -315,6 +335,8 @@ public sealed class Config
     public string OverlayStyle { get; set; } = "hud";
     /// <summary>What the overlay counts: "chests", "kills" (eliminations) or "both" (chests, with the eliminations as facts).</summary>
     public string OverlayContent { get; set; } = "chests";
+    /// <summary>Fortnite Infinite: the run's level (wins in a row) as the overlay's last fact. Off by default.</summary>
+    public bool OverlayInfinite { get; set; }
     public int? OverlayX { get; set; }
     public int? OverlayY { get; set; }
     /// <summary>Locked overlay = click-through, cannot be moved (Ctrl+Shift+L to toggle).</summary>
@@ -358,6 +380,14 @@ public sealed class SeasonKills
     public DateTime SeasonStartUtc { get; set; }
 }
 
+/// <summary>What the player marked by hand for one sprite of the collection (the replays do not show the levels).</summary>
+public sealed class SpriteMark
+{
+    public bool Extracted { get; set; }
+    public bool Mastered { get; set; }
+    public bool Wish { get; set; }
+}
+
 public sealed class TrackerData
 {
     public int Version { get; set; } = 1;
@@ -388,6 +418,21 @@ public sealed class TrackerData
 
     /// <summary>The Career figure of the profile shown, when typed this season (set by <see cref="Profiles.View"/>).</summary>
     [JsonIgnore] public SeasonKills? SeasonKillsShown { get; set; }
+
+    /// <summary>
+    /// Fortnite Infinite: the Infinites eliminated this season as the game's reward track shows them, typed by the
+    /// player, per profile key (same bookkeeping as <see cref="SeasonKills"/>: what the counter had counted then).
+    /// </summary>
+    public Dictionary<string, SeasonKills> InfiniteKills { get; set; } = new();
+
+    /// <summary>The track figure of the profile shown, when typed this season (set by <see cref="Profiles.View"/>).</summary>
+    [JsonIgnore] public SeasonKills? InfiniteKillsShown { get; set; }
+
+    /// <summary>The sprite collection marked by hand (extracted, mastered, wished), per profile key, then per sprite kind.</summary>
+    public Dictionary<string, Dictionary<string, SpriteMark>> SpriteDeck { get; set; } = new();
+
+    /// <summary>The marks of the profile shown (set by <see cref="Profiles.View"/>).</summary>
+    [JsonIgnore] public Dictionary<string, SpriteMark> SpriteMarks { get; set; } = new();
 
     /// <summary>The missions drawn for this week and today, per profile key: kept so that they never change during their period.</summary>
     public Dictionary<string, List<MissionPlan>> MissionPlans { get; set; } = new();

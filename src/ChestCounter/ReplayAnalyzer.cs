@@ -275,6 +275,24 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly Dictionary<uint, uint> _pawnToPlayerState = new();
     private readonly Dictionary<uint, int> _playerStateToPlayerId = new();
 
+    // ---- Fortnite Infinite ("BrightCalm", Epic's code name) --------------------------------------------------------
+    /// <summary>
+    /// A player became an Infinite or stopped being one: BP_PSC_BrightCalm_C.bIsChampion on the player state. Set at
+    /// the end of a won match; already set when the player invades a match (the replay then starts with it).
+    /// </summary>
+    private sealed record ChampionEvent(float Time, uint PlayerState, bool Champion);
+    private readonly List<ChampionEvent> _champions = new();
+    /// <summary>The match has the Infinite components at all (a season with Infinites).</summary>
+    private bool _infiniteSeason;
+
+    /// <summary>
+    /// The stats a pawn shows to whoever watches it (ClientObservedStats): its player's season best win streak as an
+    /// Infinite ("BrightCalmSeasonalMaxWinStreak"), Victory Crowns, kills in the match...
+    /// </summary>
+    private sealed record ObservedStats(float Time, uint Pawn, Dictionary<string, int> Values);
+    private readonly List<ObservedStats> _observedStats = new();
+    private static readonly string[] ObservedStatNames = { "BrightCalmSeasonalMaxWinStreak", "TotalVictoryCrowns", "TotalRoyalRoyales", "HasCrown", "AthenaKills" };
+
     // Treasure prize handler abilities ("GA_TreasureHandler_*"): class netguid -> name.
     private readonly Dictionary<uint, string> _treasureHandlerGuids = new();
 
@@ -283,7 +301,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly List<GrantEvent> _grants = new();
 
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
-    public const int CurrentVersion = 29; // 29 (1.24.0): Battle Royale on any map, not only the last season's (the new season's matches, refused, are read again); 28 (1.20.0): the player's eliminations from their server score when the end stats are missing; 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
+    public const int CurrentVersion = 30; // 30 (1.26.0): Fortnite Infinite (an Infinite from the start, the game's best win streak, Victory Crowns, Infinites in the match, victims who were Infinites); 29 (1.24.0): Battle Royale on any map, not only the last season's (the new season's matches, refused, are read again); 28 (1.20.0): the player's eliminations from their server score when the end stats are missing; 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
 
@@ -300,6 +318,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             NetGuidCache.KeepOnCleanup = true;
         }
         RawProbe.Filter = path => path.Contains("FortAbilitySystemComponent", StringComparison.Ordinal) || path.Contains("ExtractionBackpack_Sprite", StringComparison.Ordinal)
+            || path.Contains("BP_PSC_BrightCalm", StringComparison.Ordinal) || path.EndsWith(".ClientObservedStats", StringComparison.Ordinal)
             || debugFilter?.IsMatch(path) == true;
         RawProbe.Sink = (channel, group, field, data, bits) =>
         {
@@ -313,6 +332,18 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             if (group.Contains("ExtractionBackpack_Sprite", StringComparison.Ordinal) && field is "OwningPawn" or "ExtractableItemDefinition" && bits is > 0 and <= 40)
             {
                 ReadSprite(channel, field, data);
+            }
+            if (group.Contains("BP_PSC_BrightCalm", StringComparison.Ordinal))
+            {
+                _infiniteSeason = true;
+                if (field == "bIsChampion" && bits >= 1 && Channels[channel]?.ActorId is uint ps)
+                {
+                    _champions.Add(new ChampionEvent(Now, ps, (data[0] & 1) == 1));
+                }
+            }
+            if (field == "ClientObservedStats" && bits > 129 && Channels[channel]?.ActorId is uint pawn && ReadObservedStats(data, bits) is { Count: > 0 } stats)
+            {
+                _observedStats.Add(new ObservedStats(Now, pawn, stats));
             }
             if (debugFilter?.IsMatch(group + "." + field) == true)
             {
@@ -394,6 +425,51 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             // Not a FastArray delta (or another layout): ignore.
             if (ProbeDebug) Console.Error.WriteLine($"GRANTFAIL {Now,7:F1}s ch{channel} bits={bits} pos={pos} {e.GetType().Name}");
         }
+    }
+
+    /// <summary>
+    /// The stats of a ClientObservedStats FastArray: each element is the stat's name (a string, then 32 bits), then its
+    /// value as a property (packed handle, packed size 32, int32). The names are looked for at any bit offset rather
+    /// than walking the FastArray, whose element header is not fully known. Only the names in
+    /// <see cref="ObservedStatNames"/> are kept.
+    /// </summary>
+    private static Dictionary<string, int> ReadObservedStats(byte[] data, int bits)
+    {
+        var result = new Dictionary<string, int>();
+        int Bit(int p) => p < bits ? (data[p >> 3] >> (p & 7)) & 1 : 0;
+        uint Read(int p, int n) { uint v = 0; for (var k = 0; k < n; k++) v |= (uint)Bit(p + k) << k; return v; }
+        (uint Value, int End) Packed(int p)
+        {
+            uint v = 0;
+            for (var shift = 0; shift < 35; shift += 7, p += 8)
+            {
+                var b = Read(p, 8);
+                v |= (b >> 1) << shift;
+                if ((b & 1) == 0) return (v, p + 8);
+            }
+            return (uint.MaxValue, p);
+        }
+        for (var pos = 0; pos + 64 <= bits; pos++)
+        {
+            var len = Read(pos, 32);
+            if (len is < 4 or > 40 || !ObservedStatNames.Any(n => n.Length + 1 == len)) continue;
+            foreach (var candidate in ObservedStatNames.Where(n => n.Length + 1 == len))
+            {
+                var ok = pos + 32 + (int)len * 8 <= bits;
+                for (var c = 0; ok && c < candidate.Length; c++) ok = Read(pos + 32 + c * 8, 8) == candidate[c];
+                if (!ok || Read(pos + 32 + candidate.Length * 8, 8) != 0) continue;
+                var end = pos + 32 + (int)len * 8 + 32;
+                var (_, afterHandle) = Packed(end);
+                var (size, afterSize) = Packed(afterHandle);
+                if (size == 32 && afterSize + 32 <= bits)
+                {
+                    result[candidate] = (int)Read(afterSize, 32);
+                }
+                pos = end - 1;
+                break;
+            }
+        }
+        return result;
     }
 
     /// <summary>A sprite backpack property: the pawn carrying it, or the sprite it holds (packed object references).</summary>
@@ -1293,6 +1369,15 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             bool? IsBot(string? epicId) => string.IsNullOrEmpty(epicId) ? null
                 : epicId == "Bot" ? true
                 : players.FirstOrDefault(p => string.Equals(p.EpicId, epicId, StringComparison.OrdinalIgnoreCase))?.IsBot;
+            // Whether the other player was an Infinite at that moment (their player state's last bIsChampion).
+            bool? WasInfinite(string? epicId, float t)
+            {
+                if (!_infiniteSeason || string.IsNullOrEmpty(epicId) || epicId == "Bot") return _infiniteSeason ? false : null;
+                var player = players.FirstOrDefault(p => string.Equals(p.EpicId, epicId, StringComparison.OrdinalIgnoreCase));
+                if (player == null) return null;
+                var states = _playerStateToPlayerId.Where(kv => kv.Value == player.Id).Select(kv => kv.Key).ToHashSet();
+                return _champions.LastOrDefault(c => states.Contains(c.PlayerState) && c.Time <= t + 0.5f)?.Champion ?? false;
+            }
             MatchEvent Event(PlayerElimination e, float t, string kind, bool mine)
             {
                 var me = targetPawns.Select(p => PositionOf(p, t)).FirstOrDefault(p => p != null);
@@ -1306,6 +1391,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                     Y = at is { } b ? (int)MathF.Round(b.Y) : null,
                     Dist = me is { } m && other is { } o ? (int)MathF.Round(Distance(m, o) / 100) : null,
                     Bot = IsBot(mine ? e.Eliminated : e.Eliminator),
+                    Infinite = WasInfinite(mine ? e.Eliminated : e.Eliminator, t),
                     Sprite = spriteSpans.FirstOrDefault(s => s.From <= t && t < s.To).Item,
                     Vehicle = vehicleSpans.Where(s => t >= s.From - 0.25f && t <= s.To).Select(s => s.Id).FirstOrDefault(),
                 };
@@ -1323,6 +1409,34 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                 }
             }
             events.Sort((a, b) => a.T.CompareTo(b.T));
+        }
+
+        // Fortnite Infinite: an Infinite from the start (the replay of an invaded match begins with the flag set; a won
+        // match only sets it at the end), and the stats the player's pawn shows (the game's season best win streak).
+        var myChampion = _champions.Where(c => targetPlayerStates.Contains(c.PlayerState)).OrderBy(c => c.Time).ToList();
+        bool? infinite = _infiniteSeason ? myChampion.FirstOrDefault() is { Champion: true, Time: < 60 } : null;
+        var myStats = _observedStats.Where(s => targetPawns.Contains(s.Pawn)).OrderBy(s => s.Time).ToList();
+        int? FirstStat(string name) => myStats.Select(s => s.Values.TryGetValue(name, out var v) ? v : (int?)null).FirstOrDefault(v => v != null);
+        int? MaxStat(string name) => myStats.Select(s => s.Values.TryGetValue(name, out var v) ? v : (int?)null).Max();
+        // Players of other teams who were Infinites in the match: they invaded it (the squad mates on the run are left out).
+        var squadIds = target?.TeamIndex is int myTeam ? players.Where(p => p.TeamIndex == myTeam && p.Id != null).Select(p => p.Id!.Value).ToHashSet() : new HashSet<int>();
+        int? infinitesInMatch = _infiniteSeason
+            ? _champions.Where(c => c.Champion && !targetPlayerStates.Contains(c.PlayerState))
+                .Select(c => _playerStateToPlayerId.TryGetValue(c.PlayerState, out var id) ? id : -(int)c.PlayerState)
+                .Where(id => !squadIds.Contains(id)).Distinct().Count()
+            : null;
+        if (ProbeDebug)
+        {
+            string Who(uint ps) => _playerStateToPlayerId.TryGetValue(ps, out var id) ? players.FirstOrDefault(p => p.Id == id)?.PlayerName ?? $"id{id}" : $"ps{ps}";
+            string WhoPawn(uint pawn) => _pawnToPlayerState.TryGetValue(pawn, out var ps) ? Who(ps) : $"pawn{pawn}";
+            foreach (var c in _champions) Console.Error.WriteLine($"INF {c.Time,7:F1}s champion={c.Champion} {Who(c.PlayerState)}{(targetPlayerStates.Contains(c.PlayerState) ? " (target)" : "")}");
+            foreach (var s in _observedStats) Console.Error.WriteLine($"INF {s.Time,7:F1}s stats {WhoPawn(s.Pawn)}{(targetPawns.Contains(s.Pawn) ? " (target)" : "")}: {string.Join(", ", s.Values.Select(kv => $"{kv.Key}={kv.Value}"))}");
+            Console.Error.WriteLine($"INF infiniteSeason={_infiniteSeason} infinite={infinite} best={MaxStat("BrightCalmSeasonalMaxWinStreak")} crowns={MaxStat("TotalVictoryCrowns")} others={infinitesInMatch}");
+            if (Environment.GetEnvironmentVariable("CHESTCOUNTER_PROBE_PATHS") is { Length: > 0 } pathFilter)
+            {
+                var re = new Regex(pathFilter, RegexOptions.IgnoreCase);
+                foreach (var p in _netGuidCache.NetGuidToPathName.Values.Where(p => re.IsMatch(p)).Distinct().Order()) Console.Error.WriteLine($"PATH {p}");
+            }
         }
 
         return new MatchRecord
@@ -1364,6 +1478,10 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             VehicleSeconds = vehicleSeconds,
             VehicleMeters = vehicleMeters,
             UnrecordedVehicleLoot = unrecordedLoot,
+            Infinite = infinite,
+            GameBestStreak = MaxStat("BrightCalmSeasonalMaxWinStreak"),
+            Crowns = MaxStat("TotalVictoryCrowns"),
+            InfinitesInMatch = infinitesInMatch,
         };
     }
 

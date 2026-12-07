@@ -75,10 +75,63 @@ public static class Profiles
             SeasonKillsShown = seasonId == GameModes.Current.Id
                 ? Kills.ThisSeason((current != null ? d.SeasonKills.GetValueOrDefault(current.Key) : null) ?? d.SeasonKills.GetValueOrDefault(""))
                 : null,
+            InfiniteKills = d.InfiniteKills,
+            InfiniteKillsShown = seasonId == GameModes.Current.Id
+                ? Kills.ThisSeason((current != null ? d.InfiniteKills.GetValueOrDefault(current.Key) : null) ?? d.InfiniteKills.GetValueOrDefault(""))
+                : null,
+            SpriteDeck = d.SpriteDeck,
+            SpriteMarks = (current != null ? d.SpriteDeck.GetValueOrDefault(current.Key) : null) ?? d.SpriteDeck.GetValueOrDefault("") ?? new(),
             MissionPlans = d.MissionPlans,
             ProfileKey = key,
             SeasonId = seasonId,
         };
+    }
+
+    /// <summary>
+    /// Sets the Infinites eliminated this season as the game's reward track shows them (null or negative removes it).
+    /// What the counter has counted this season is kept with it, like <see cref="SetSeasonKills"/>.
+    /// </summary>
+    public static void SetInfiniteKills(TrackerData d, Config c, int? game)
+    {
+        var key = Current(d, c)?.Key ?? "";
+        d.InfiniteKills.Remove("");
+        if (game is not int n || n < 0)
+        {
+            d.InfiniteKills.Remove(key);
+            return;
+        }
+        d.InfiniteKills[key] = new SeasonKills
+        {
+            Game = n,
+            CountedThen = Infinite.EliminatedThisSeason(View(d, c, "current").Matches),
+            SetUtc = DateTime.UtcNow,
+            SeasonStartUtc = Kills.SeasonStart,
+        };
+    }
+
+    /// <summary>Marks (or unmarks) a sprite of the collection for the profile shown: "extracted", "mastered" or "wish".</summary>
+    public static void SetSpriteMark(TrackerData d, Config c, string kind, string mark, bool on)
+    {
+        var key = Current(d, c)?.Key ?? "";
+        if (!d.SpriteDeck.TryGetValue(key, out var marks))
+        {
+            d.SpriteDeck[key] = marks = d.SpriteDeck.GetValueOrDefault("") ?? new Dictionary<string, SpriteMark>(StringComparer.OrdinalIgnoreCase);
+            if (key.Length > 0) d.SpriteDeck.Remove("");
+        }
+        if (!marks.TryGetValue(kind, out var m))
+        {
+            marks[kind] = m = new SpriteMark();
+        }
+        switch (mark)
+        {
+            case "extracted": m.Extracted = on; break;
+            case "mastered": m.Mastered = on; if (on) m.Extracted = true; break;
+            case "wish": m.Wish = on; break;
+        }
+        if (!m.Extracted && !m.Mastered && !m.Wish)
+        {
+            marks.Remove(kind);
+        }
     }
 
     /// <summary>

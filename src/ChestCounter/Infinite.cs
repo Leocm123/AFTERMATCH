@@ -1,0 +1,216 @@
+namespace ChestCounter;
+
+/// <summary>
+/// Fortnite Infinite (season 1, December 2026): winning a match makes the player an Infinite and starts a run (an
+/// "Infinite Run"): the next match is one already going, dropped into with the winning loadout. Each win in a row
+/// raises the run's level; being eliminated ends it, unless an Infinite Anchor was used (the next match still starts
+/// as an Infinite). Eliminating Infinites moves a reward track on (one reward every 10, up to 100).
+/// Read from the replays: whether the player was an Infinite from the start (<see cref="MatchRecord.Infinite"/>), the
+/// game's season best win streak, the Infinites who invaded the match, the victims who were Infinites.
+/// </summary>
+public static class Infinite
+{
+    /// <summary>A run: the matches from the win that started it to the match that ended it.</summary>
+    public sealed class Run
+    {
+        public List<MatchRecord> Matches { get; } = new();
+        public int Wins { get; set; }
+        /// <summary>It started before the replays the counter has: the first match seen already was as an Infinite.</summary>
+        public bool Partial { get; set; }
+        /// <summary>Still going: the last match was won (the next one will be as an Infinite).</summary>
+        public bool Active { get; set; }
+        /// <summary>Matches lost without losing the run (an Infinite Anchor: the next match still as an Infinite).</summary>
+        public int Anchors { get; set; }
+        /// <summary>The match the run ended in (null when still going, or when it ended in a match without replay).</summary>
+        public MatchRecord? EndedIn { get; set; }
+    }
+
+    /// <summary>The runs of these matches, oldest first.</summary>
+    public static List<Run> Runs(IEnumerable<MatchRecord> matches)
+    {
+        var runs = new List<Run>();
+        Run? current = null;
+        MatchRecord? lostIn = null; // the run's last match was lost: over, unless the next one still starts as an Infinite
+        foreach (var m in matches.OrderBy(Goals.When))
+        {
+            var won = m.Placement == 1;
+            if (current != null && lostIn != null)
+            {
+                if (m.Infinite == true)
+                {
+                    current.Anchors++;
+                }
+                else
+                {
+                    current.EndedIn = lostIn;
+                    current = null;
+                }
+                lostIn = null;
+            }
+            else if (current != null && m.Infinite == false)
+            {
+                current = null; // lost in a match the counter did not see (no replay), or left
+            }
+            if (current == null && (m.Infinite == true || won))
+            {
+                current = new Run { Partial = m.Infinite == true };
+                runs.Add(current);
+            }
+            if (current == null)
+            {
+                continue;
+            }
+            current.Matches.Add(m);
+            if (won)
+            {
+                current.Wins++;
+            }
+            else
+            {
+                lostIn = m;
+            }
+        }
+        if (current != null)
+        {
+            if (lostIn != null) current.EndedIn = lostIn; else current.Active = true;
+        }
+        return runs;
+    }
+
+    /// <summary>The run going on now (the last match was won), or null.</summary>
+    public static Run? ActiveRun(IEnumerable<MatchRecord> matches) => Runs(matches).LastOrDefault(r => r.Active);
+
+    /// <summary>The level of the run going on now (wins in a row), 0 when none.</summary>
+    public static int Level(IEnumerable<MatchRecord> matches) => ActiveRun(matches)?.Wins ?? 0;
+
+    /// <summary>The season's best win streak: the game's figure (read from the replays) or the counter's longest run.</summary>
+    public static int Best(IEnumerable<MatchRecord> matches)
+    {
+        var list = matches.ToList();
+        return Math.Max(list.Select(m => m.GameBestStreak ?? 0).DefaultIfEmpty(0).Max(), Runs(list).Select(r => r.Wins).DefaultIfEmpty(0).Max());
+    }
+
+    /// <summary>The player's eliminations of Infinites in these matches.</summary>
+    public static int Eliminated(IEnumerable<MatchRecord> matches) =>
+        matches.Sum(m => m.Events?.Count(e => e.Kind == "elim" && e.Infinite == true) ?? 0);
+
+    public static int EliminatedThisSeason(IEnumerable<MatchRecord> matches) =>
+        Eliminated(matches.Where(m => (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= Kills.SeasonStart));
+
+    /// <summary>
+    /// The Infinites eliminated this season as the game's track counts them: the figure typed, plus what the counter
+    /// counted since. Null when no figure was typed this season.
+    /// </summary>
+    public static int? GameEliminated(TrackerData d) => d.InfiniteKillsShown is { } s
+        ? Math.Max(0, s.Game + EliminatedThisSeason(d.Matches) - s.CountedThen)
+        : null;
+
+    /// <summary>The track's figure: the game's when typed, else what the counter counted.</summary>
+    public static int TrackShown(TrackerData d) => GameEliminated(d) ?? Eliminated(d.Matches);
+
+    /// <summary>The matches of these that the replays tell about (analyzed with version 1.26 on, in a season with Infinites).</summary>
+    public static bool HasData(IEnumerable<MatchRecord> matches) => matches.Any(m => m.Infinite != null);
+
+    /// <summary>The rewards of the "Eliminate Infinites" track: every 10 eliminations, up to 100.</summary>
+    public static readonly (int At, string Type, string? Name)[] Rewards =
+    {
+        (10, "anchor", null),
+        (20, "loading", null),
+        (30, "anchor", null),
+        (40, "outfit", "Rebloomed Night Rose"),
+        (50, "anchor", null),
+        (60, "backbling", "Broken Demon's Chains"),
+        (70, "anchor", null),
+        (80, "style", "Night Rose"),
+        (90, "anchor", null),
+        (100, "pickaxe", "Radiant Thorns"),
+    };
+
+    public static string RewardType(string type) => type switch
+    {
+        "anchor" => L.T("Ancre de l'Infini", "Infinite Anchor", "Ancla del Infinito", "Âncora do Infinito"),
+        "loading" => L.T("Écran de chargement", "Loading Screen", "Pantalla de carga", "Tela de Carregamento"),
+        "outfit" => L.T("Tenue", "Outfit", "Traje", "Traje"),
+        "backbling" => L.T("Accessoire de dos", "Back Bling", "Mochila", "Acessório para as Costas"),
+        "style" => L.T("Style", "Style", "Estilo", "Estilo"),
+        "pickaxe" => L.T("Pioche", "Pickaxe", "Pico", "Picareta"),
+        _ => type,
+    };
+
+    /// <summary>Everything the Infinite tab shows, for a view (a season).</summary>
+    public static object Stats(TrackerData data)
+    {
+        var all = Profiles.Counted(data).OrderBy(Goals.When).ToList();
+        var runs = Runs(all);
+        var active = runs.LastOrDefault(r => r.Active);
+        var asInfinite = all.Where(m => m.Infinite == true).ToList();
+        var computedBest = runs.Select(r => r.Wins).DefaultIfEmpty(0).Max();
+        var gameBest = all.Select(m => m.GameBestStreak).Where(v => v != null).Select(v => v!.Value).DefaultIfEmpty(-1).Max();
+        var counted = Eliminated(all);
+        var game = data.IsCurrentSeason ? GameEliminated(data) : null;
+        var track = game ?? counted;
+        var next = Rewards.FirstOrDefault(r => r.At > track);
+        string Place(MatchRecord m) => Pretty.Placement(m);
+        return new
+        {
+            hasData = HasData(all),
+            matches = all.Count,
+            wins = all.Count(m => m.Placement == 1),
+            level = active?.Wins ?? 0,
+            levelPartial = active?.Partial == true,
+            active = active != null,
+            activeSince = active == null ? null : L.DateTimeShort(Goals.When(active.Matches[0])),
+            best = Math.Max(computedBest, Math.Max(0, gameBest)),
+            gameBest = gameBest >= 0 ? gameBest : (int?)null,
+            computedBest,
+            runs = runs.AsEnumerable().Reverse().Take(30).Select(r => new
+            {
+                from = L.DateTimeShort(Goals.When(r.Matches[0])),
+                to = L.DateTimeShort(Goals.When(r.Matches[^1])),
+                wins = r.Wins,
+                partial = r.Partial,
+                active = r.Active,
+                anchors = r.Anchors,
+                matches = r.Matches.Count,
+                kills = Kills.Total(r.Matches),
+                chests = r.Matches.Sum(m => m.ChestsOpened),
+                infinites = Eliminated(r.Matches),
+                end = r.EndedIn is { } e ? Place(e) : null,
+                games = r.Matches.Select(m => new
+                {
+                    id = m.SessionId,
+                    when = L.DateTimeShort(Goals.When(m)),
+                    place = Place(m),
+                    win = m.Placement == 1,
+                    kills = Kills.Of(m) ?? 0,
+                    infinite = m.Infinite == true,
+                }).ToList(),
+            }).ToList(),
+            asInfinite = new
+            {
+                matches = asInfinite.Count,
+                wins = asInfinite.Count(m => m.Placement == 1),
+                kills = Kills.Total(asInfinite),
+                avgKills = asInfinite.Count == 0 ? 0 : Math.Round((double)Kills.Total(asInfinite) / asInfinite.Count, 2),
+                avgPlace = asInfinite.Any(m => m.Placement != null) ? Math.Round(asInfinite.Where(m => m.Placement != null).Average(m => m.Placement!.Value), 1) : (double?)null,
+                chests = asInfinite.Sum(m => m.ChestsOpened),
+            },
+            invaded = all.Count(m => m.InfinitesInMatch > 0),
+            invaders = all.Sum(m => m.InfinitesInMatch ?? 0),
+            track = new
+            {
+                n = track,
+                counted,
+                game,
+                gameSet = data.IsCurrentSeason && data.InfiniteKillsShown is { } s ? L.DateTimeShort(L.Shown(s.SetUtc)) : null,
+                editable = data.IsCurrentSeason,
+                max = Rewards[^1].At,
+                next = next.At == 0 ? null : new { at = next.At, type = RewardType(next.Type), name = next.Name, left = next.At - track },
+                rewards = Rewards.Select(r => new { at = r.At, type = RewardType(r.Type), name = r.Name, done = track >= r.At }).ToList(),
+            },
+            // In the December replays every player's crowns read 0, even right after a win: shown only once a match
+            // tells more than 0.
+            crowns = all.Any(m => m.Crowns > 0) ? all.Where(m => m.Crowns != null).Select(m => m.Crowns).LastOrDefault() : null,
+        };
+    }
+}
