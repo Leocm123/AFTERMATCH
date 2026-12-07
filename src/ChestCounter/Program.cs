@@ -1455,13 +1455,23 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             break;
         case "infiniteData": result = Infinite.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "spriteMark":
-            // A sprite of the collection marked by hand: { kind, mark: extracted | mastered | wish, on }.
+            // The collection book marked by hand: { kind, mark: collected | mastered | wish, on, look } (look "*" = the
+            // sprite's every look out now), or { kind: "*", mark: collected | mastered, on } for every sprite.
             if (value.ValueKind == System.Text.Json.JsonValueKind.Object && value.TryGetProperty("kind", out var markKind)
-                && SpriteCatalog.Season.Any(e => e.Kind == markKind.GetString())
-                && value.TryGetProperty("mark", out var markName) && markName.GetString() is "extracted" or "mastered" or "wish")
+                && value.TryGetProperty("mark", out var markName) && markName.GetString() is "collected" or "mastered" or "wish")
             {
-                Profiles.SetSpriteMark(data, config, markKind.GetString()!, markName.GetString()!, value.TryGetProperty("on", out var markOn) && markOn.ValueKind == System.Text.Json.JsonValueKind.True);
-                store.SaveData(data);
+                var markOn = value.TryGetProperty("on", out var markOnValue) && markOnValue.ValueKind == System.Text.Json.JsonValueKind.True;
+                var markLook = value.TryGetProperty("look", out var markLookValue) && markLookValue.ValueKind == System.Text.Json.JsonValueKind.String ? markLookValue.GetString() : null;
+                if (markKind.GetString() == "*" && markName.GetString() != "wish")
+                {
+                    Profiles.SetSpriteMarkAll(data, config, markName.GetString()!, markOn);
+                    store.SaveData(data);
+                }
+                else if (SpriteCatalog.Season.Any(e => e.Kind == markKind.GetString()))
+                {
+                    Profiles.SetSpriteMark(data, config, markKind.GetString()!, markName.GetString()!, markOn, markLook);
+                    store.SaveData(data);
+                }
             }
             settingsChanged = false;
             break;

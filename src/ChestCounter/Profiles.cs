@@ -56,8 +56,8 @@ public static class Profiles
         var seasonId = ResolveSeason(season ?? c.SeasonView);
         var all = seasonId == "all";
         var key = current?.Key ?? "";
-        var matches = Counted(d).Where(m => current == null || Key(m) == current.Key)
-            .Where(m => all || GameModes.SeasonOf(m).Id == seasonId).ToList();
+        var mine = Counted(d).Where(m => current == null || Key(m) == current.Key).ToList();
+        var matches = mine.Where(m => all || GameModes.SeasonOf(m).Id == seasonId).ToList();
         return new TrackerData
         {
             Version = d.Version,
@@ -81,6 +81,7 @@ public static class Profiles
                 : null,
             SpriteDeck = d.SpriteDeck,
             SpriteMarks = (current != null ? d.SpriteDeck.GetValueOrDefault(current.Key) : null) ?? d.SpriteDeck.GetValueOrDefault("") ?? new(),
+            ProfileMatches = mine,
             MissionPlans = d.MissionPlans,
             ProfileKey = key,
             SeasonId = seasonId,
@@ -109,8 +110,11 @@ public static class Profiles
         };
     }
 
-    /// <summary>Marks (or unmarks) a sprite of the collection for the profile shown: "extracted", "mastered" or "wish".</summary>
-    public static void SetSpriteMark(TrackerData d, Config c, string kind, string mark, bool on)
+    /// <summary>
+    /// Marks (or unmarks) the collection of the profile shown: a look of a sprite "collected" or "mastered" (look "*" =
+    /// every look of the sprite out now), or the sprite "wish". Mastering collects too; uncollecting unmasters.
+    /// </summary>
+    public static void SetSpriteMark(TrackerData d, Config c, string kind, string mark, bool on, string? look = null)
     {
         var key = Current(d, c)?.Key ?? "";
         if (!d.SpriteDeck.TryGetValue(key, out var marks))
@@ -124,15 +128,30 @@ public static class Profiles
             if (SpriteCatalog.OldKind(kind) is { } old && marks.Remove(old, out var before)) m = before;
             marks[kind] = m ??= new SpriteMark();
         }
-        switch (mark)
+        var looks = look == "*" ? SpriteCatalog.LooksOutNow(kind) : look is { Length: > 0 } ? new[] { Sprites.Canon(look) } : Array.Empty<string>();
+        foreach (var l in looks)
         {
-            case "extracted": m.Extracted = on; break;
-            case "mastered": m.Mastered = on; if (on) m.Extracted = true; break;
-            case "wish": m.Wish = on; break;
+            switch (mark, on)
+            {
+                case ("collected", true): m.Collected.Add(l); break;
+                case ("collected", false): m.Collected.Remove(l); m.Masters.Remove(l); break;
+                case ("mastered", true): m.Masters.Add(l); m.Collected.Add(l); break;
+                case ("mastered", false): m.Masters.Remove(l); break;
+            }
         }
-        if (!m.Extracted && !m.Mastered && !m.Wish)
+        if (mark == "wish") m.Wish = on;
+        if (m.Empty)
         {
             marks.Remove(kind);
+        }
+    }
+
+    /// <summary>"Mark all" / "Master all": every look out now of every sprite of the season.</summary>
+    public static void SetSpriteMarkAll(TrackerData d, Config c, string mark, bool on)
+    {
+        foreach (var e in SpriteCatalog.Season.Where(e => e.FromUtc <= DateTime.UtcNow))
+        {
+            SetSpriteMark(d, c, e.Kind, mark, on, "*");
         }
     }
 

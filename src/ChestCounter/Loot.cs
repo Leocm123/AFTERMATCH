@@ -57,7 +57,10 @@ public static class Loot
         new(R(@"DMR_TurtlePecan_Thermal"), "Wall Warden DMR", "sniper"),
         new(R(@"Shotgun_TurtlePecan_ThunderPump"), "Thunder Shotgun", "shotgun"),
         new(R(@"TurtlePecan_Fang_Pistol"), "Lancehead Pistol", "pistol"),
-        new(R(@"Assault_Paprika_DPS"), "Striker AR", "rifle"),
+        new(R(@"Assault_Paprika_DPS|FeralCorgi_Striker"), "Striker AR", "rifle"),
+        // Thor's axe (Avengers: Doomsday), found in chests from Rare to Legendary: its icon on blitz.gg is
+        // "T_Icon_Weapons_Sharp_BloomingPledge_Rumor_Axe". No pt-BR name published yet: the game's English one.
+        new(R(@"Blooming_Pledge_Rumor"), "Stormbreaker", "melee"),
         new(R(@"SMG_FirePetal_Quirky"), "Surgefire SMG", "smg"),
         new(R(@"SMG_FirePetal_Athena"), "Veiled Precision SMG", "smg"),
         new(R(@"TurtlePecan_ShieldSmall"), "Small Shield Potion", "heal"),

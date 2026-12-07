@@ -497,6 +497,10 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     protected override void OnChannelClosing(uint channelIndex, UChannel channel, ChannelCloseReason reason)
     {
         base.OnChannelClosing(channelIndex, channel, reason);
+        if (Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "1" && _spriteChannels.Contains(channelIndex))
+        {
+            Console.Error.WriteLine($"DBG sprite-close {Now,7:F1}s ch{channelIndex} {reason}");
+        }
         if (_spriteChannels.Remove(channelIndex) && reason is ChannelCloseReason.Destroyed or ChannelCloseReason.TearOff)
         {
             _spriteEvents.Add(new SpriteEvent(Now, channelIndex, null, null, Closed: true));

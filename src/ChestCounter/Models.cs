@@ -380,12 +380,28 @@ public sealed class SeasonKills
     public DateTime SeasonStartUtc { get; set; }
 }
 
-/// <summary>What the player marked by hand for one sprite of the collection (the replays do not show the levels).</summary>
+/// <summary>
+/// What the player marked by hand for one sprite of the collection, look by look as the game's Spritedeck keeps them
+/// (the replays do not show the levels, nor what was extracted before the counter).
+/// </summary>
 public sealed class SpriteMark
 {
-    public bool Extracted { get; set; }
-    public bool Mastered { get; set; }
+    /// <summary>The looks collected (extracted at least once, in any season), by key of <see cref="Sprites.Canon"/>.</summary>
+    public HashSet<string> Collected { get; set; } = new();
+
+    /// <summary>The looks mastered (level 5, then extracted).</summary>
+    public HashSet<string> Masters { get; set; } = new();
+
     public bool Wish { get; set; }
+
+    /// <summary>1.26 marked the whole sprite: read as its plain look, never written again.</summary>
+    [JsonPropertyName("Extracted")]
+    public bool? OldExtracted { get => null; set { if (value == true) Collected.Add("A"); } }
+
+    [JsonPropertyName("Mastered")]
+    public bool? OldMastered { get => null; set { if (value == true) { Collected.Add("A"); Masters.Add("A"); } } }
+
+    [JsonIgnore] public bool Empty => Collected.Count == 0 && Masters.Count == 0 && !Wish;
 }
 
 public sealed class TrackerData
@@ -433,6 +449,12 @@ public sealed class TrackerData
 
     /// <summary>The marks of the profile shown (set by <see cref="Profiles.View"/>).</summary>
     [JsonIgnore] public Dictionary<string, SpriteMark> SpriteMarks { get; set; } = new();
+
+    /// <summary>
+    /// The counted matches of the profile shown, every season (set by <see cref="Profiles.View"/>): the sprites that
+    /// come back keep what was extracted in earlier seasons.
+    /// </summary>
+    [JsonIgnore] public List<MatchRecord> ProfileMatches { get; set; } = new();
 
     /// <summary>The missions drawn for this week and today, per profile key: kept so that they never change during their period.</summary>
     public Dictionary<string, List<MissionPlan>> MissionPlans { get; set; } = new();

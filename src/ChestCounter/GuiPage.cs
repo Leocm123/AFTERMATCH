@@ -407,31 +407,57 @@ public static class GuiPage
         // ---- The sprite collection (Elementals tab).
         ["spTabCollection"] = L.T("Collection", "Collection", "Colección", "Coleção"),
         ["spTabChests"] = L.T("Coffres par esprit", "Chests per sprite", "Cofres por espíritu", "Baús por elemental"),
-        ["colIntro"] = L.T("Les esprits de la saison. Trouvé et extrait (en gagnant avec lui) viennent des replays ; maîtrisé, les extractions sans replay et ta liste de souhaits, tu les coches ici.",
-            "The season's sprites. Found and extracted (by winning with it) come from the replays; mastered, extractions without a replay and your wishlist, you tick here.",
-            "Los espíritus de la temporada. Encontrado y extraído (ganando con él) salen de las repeticiones; dominado, las extracciones sin repetición y tu lista de deseos, los marcas aquí.",
-            "Os elementais da temporada. Encontrado e extraído (vencendo com ele) saem dos replays; dominado, extrações sem replay e a lista de desejos você marca aqui."),
-        ["colFound"] = L.T("Trouvés", "Found", "Encontrados", "Encontrados"),
-        ["colExtracted"] = L.T("Extraits", "Extracted", "Extraídos", "Extraídos"),
+        ["colBook"] = L.T("Livre de collection", "Collection book", "Libro de colección", "Livro de coleção"),
+        ["colIntro"] = L.T("Coche ce que tu as déjà collecté, couronne les variantes maîtrisées et vois ce qui manque. Une victoire avec un esprit coche sa variante toute seule ; le reste, vérifie-le dans le Spritedeck du jeu.",
+            "Tick what you have collected, crown the variants you mastered and see what is left. A Victory Royale with a sprite ticks its variant by itself; check the rest in the game's Spritedeck.",
+            "Marca lo que ya coleccionaste, corona las variantes dominadas y mira lo que falta. Una victoria con un espíritu marca su variante sola; lo demás, compruébalo en el Spritedeck del juego.",
+            "Marque o que você já coletou, coroe as variantes dominadas e veja quanto falta. Uma vitória com o elemental marca a variante sozinha; o resto, confira no Elementário do jogo."),
+        ["colProgress"] = L.T("Progression", "Progress", "Progreso", "Progresso"),
+        ["colCollected"] = L.T("Collectés", "Collected", "Coleccionados", "Coletados"),
         ["colMastered"] = L.T("Maîtrisés", "Mastered", "Dominados", "Dominados"),
-        ["colMasteredSub"] = L.T("niveau 5 puis extrait", "level 5, then extracted", "nivel 5 y luego extraído", "nível 5 e depois extraído"),
         ["colWishes"] = L.T("Souhaités", "Wished", "Deseados", "Na lista de desejos"),
-        ["colOf"] = L.T("sur {0}", "of {0}", "de {0}", "de {0}"),
-        ["colStMissing"] = L.T("Pas encore trouvé", "Not found yet", "Aún no encontrado", "Ainda não encontrado"),
-        ["colStFound"] = L.T("Trouvé", "Found", "Encontrado", "Encontrado"),
-        ["colStExtracted"] = L.T("Extrait", "Extracted", "Extraído", "Extraído"),
-        ["colStMastered"] = L.T("Maîtrisé", "Mastered", "Dominado", "Dominado"),
-        ["colStSoon"] = L.T("Arrive le {0}", "Arrives on {0}", "Llega el {0}", "Chega em {0}"),
-        ["colNew"] = L.T("Nouveau", "New", "Nuevo", "Novo"),
-        ["colBack"] = L.T("De retour", "Back", "De vuelta", "De volta"),
+        ["colMarkAll"] = L.T("Tout cocher", "Mark all", "Marcar todos", "Marcar todos"),
+        ["colMasterAll"] = L.T("Tout maîtriser", "Master all", "Dominar todos", "Dominar todos"),
+        ["colUnmarkAll"] = L.T("Tout décocher", "Unmark all", "Desmarcar todos", "Desmarcar todos"),
+        ["colUnmasterAll"] = L.T("Retirer les maîtrises", "Unmaster all", "Quitar dominios", "Tirar os domínios"),
+        ["colMarkSprite"] = L.T("Tout cocher", "Mark all", "Marcar todos", "Marcar tudo"),
+        ["colUnmarkSprite"] = L.T("Décocher", "Unmark", "Desmarcar", "Desmarcar"),
+        ["colMasterSprite"] = L.T("Maîtriser", "Master", "Dominar", "Dominar"),
+        ["colUnmasterSprite"] = L.T("Retirer", "Unmaster", "Quitar", "Tirar domínio"),
+        ["colAskMark"] = L.T("Cocher les {0} formes déjà sorties comme collectées ?", "Mark the {0} forms out now as collected?", "¿Marcar las {0} formas disponibles como coleccionadas?", "Marcar as {0} formas disponíveis como coletadas?"),
+        ["colAskMaster"] = L.T("Marquer les {0} formes déjà sorties comme maîtrisées (et collectées) ?", "Mark the {0} forms out now as mastered (and collected)?", "¿Marcar las {0} formas disponibles como dominadas (y coleccionadas)?", "Marcar as {0} formas disponíveis como dominadas (e coletadas)?"),
+        ["colAskUnmark"] = L.T("Décocher toutes les formes ? Celles d'une victoire avec l'esprit restent cochées.", "Unmark every form? The ones from a Victory Royale with the sprite stay ticked.", "¿Desmarcar todas las formas? Las de una victoria con el espíritu siguen marcadas.", "Desmarcar todas as formas? As de uma vitória com o elemental continuam marcadas."),
+        ["colAskUnmaster"] = L.T("Retirer la maîtrise de toutes les formes ?", "Remove the mastery of every form?", "¿Quitar el dominio de todas las formas?", "Tirar o domínio de todas as formas?"),
+        ["colConfirm"] = L.T("Confirmer", "Confirm", "Confirmar", "Confirmar"),
+        ["colCancel"] = L.T("Annuler", "Cancel", "Cancelar", "Cancelar"),
+        ["colFAll"] = L.T("Tous", "All", "Todos", "Todos"),
+        ["colFAllOrigins"] = L.T("Toutes origines", "All origins", "Todos los orígenes", "Todas as origens"),
+        ["colFMissing"] = L.T("Manquants", "Missing", "Faltan", "Faltando"),
+        ["colFWish"] = L.T("Souhaits", "Wishlist", "Deseos", "Desejos"),
+        ["colSoonTag"] = L.T("Bientôt", "Coming soon", "Próximamente", "Em breve"),
+        ["colAvailableOn"] = L.T("Disponible le {0}", "Available on {0}", "Disponible el {0}", "Disponível em {0}"),
+        ["colGot"] = L.T("Collecté", "Collected", "Coleccionado", "Coletado"),
+        ["colMissingLook"] = L.T("Manque", "Missing", "Falta", "Falta"),
+        ["colMasteredLook"] = L.T("Maîtrisé", "Mastered", "Dominado", "Dominado"),
+        ["colAuto"] = L.T("Collecté tout seul : victoire avec lui le {0}", "Collected by itself: Victory Royale with it on {0}", "Coleccionado solo: victoria con él el {0}", "Coletado sozinho: vitória com ele em {0}"),
+        ["colTapMark"] = L.T("Cliquer pour cocher comme collecté", "Click to mark as collected", "Haz clic para marcarlo como coleccionado", "Clique para marcar como coletado"),
+        ["colTapUnmark"] = L.T("Cliquer pour décocher", "Click to unmark", "Haz clic para desmarcarlo", "Clique para desmarcar"),
+        ["colCrownOn"] = L.T("Maîtriser cette variante", "Master this variant", "Dominar esta variante", "Dominar esta variante"),
+        ["colCrownOff"] = L.T("Retirer la maîtrise", "Remove the mastery", "Quitar el dominio", "Tirar o domínio"),
+        ["colCarriedLook"] = L.T("Portée dans {0} parties (replays)", "Carried in {0} matches (replays)", "Llevada en {0} partidas (repeticiones)", "Carregada em {0} partidas (replays)"),
+        ["colCarriedLook1"] = L.T("Portée dans 1 partie (replays)", "Carried in 1 match (replays)", "Llevada en 1 partida (repeticiones)", "Carregada em 1 partida (replays)"),
         ["colCarried"] = L.T("{0} parties · {1} min", "{0} matches · {1} min", "{0} partidas · {1} min", "{0} partidas · {1} min"),
         ["colCarried1"] = L.T("1 partie · {1} min", "1 match · {1} min", "1 partida · {1} min", "1 partida · {1} min"),
-        ["colLooks"] = L.T("Variantes portées : {0} sur {1}", "Variants carried: {0} of {1}", "Variantes llevadas: {0} de {1}", "Variantes carregadas: {0} de {1}"),
-        ["colWon"] = L.T("extrait en gagnant ({0}×)", "extracted by winning ({0}×)", "extraído al ganar ({0}×)", "extraído vencendo ({0}×)"),
-        ["colMarkExtracted"] = L.T("Extrait", "Extracted", "Extraído", "Extraído"),
-        ["colMarkMastered"] = L.T("Maîtrisé", "Mastered", "Dominado", "Dominado"),
-        ["colMarkWish"] = L.T("Souhait", "Wish", "Deseo", "Desejo"),
-        ["colSoon"] = L.T("Arrivent le {0} : {1}", "Arriving on {0}: {1}", "Llegan el {0}: {1}", "Chegam em {0}: {1}"),
+        ["colWishTip"] = L.T("Liste de souhaits", "Wishlist", "Lista de deseos", "Lista de desejos"),
+        ["colCalendar"] = L.T("Calendrier des esprits", "Sprite calendar", "Calendario de espíritus", "Calendário de Elementais"),
+        ["colLaunch"] = L.T("Lancement", "Launch", "Lanzamiento", "Lançamento"),
+        ["colArrived"] = L.T("Arrivés", "Arrived", "Llegaron", "Chegaram"),
+        ["colForms"] = L.T("{0} formes", "{0} forms", "{0} formas", "{0} formas"),
+        ["colCalNote"] = L.T("Les formes revenues du coffre gardent la collecte et la maîtrise des saisons précédentes : coche ici ce que tu avais déjà.",
+            "Forms back from the vault keep what you collected and mastered in earlier seasons: tick here what you already had.",
+            "Las formas que regresan conservan lo coleccionado y dominado en temporadas anteriores: marca aquí lo que ya tenías.",
+            "As formas que voltaram do cofre mantêm a coleta e o domínio das temporadas anteriores: marque aqui o que você já tinha."),
+        ["colEmpty"] = L.T("Aucun esprit avec ce filtre.", "No sprite with this filter.", "Ningún espíritu con este filtro.", "Nenhum elemental com esse filtro."),
         ["heroKillsSub"] = L.T("comptées dans tes replays", "counted in your replays", "contadas en tus repeticiones", "contados nos seus replays"),
         ["heroKillsGame"] = L.T("onglet Carrière · {0} comptées dans les replays", "Career tab · {0} counted in the replays", "pestaña Carrera · {0} contadas en las repeticiones", "aba Carreira · {0} contados nos replays"),
         ["heroKillsLast14"] = L.T("éliminations, 14 derniers jours", "eliminations, last 14 days", "eliminaciones, últimos 14 días", "abates, últimos 14 dias"),
@@ -701,7 +727,7 @@ public static class GuiPage
         .infnow{display:flex;align-items:center;gap:18px}.infnow .infbig{font-size:64px;line-height:1;font-weight:700}.infnow .infbig.off{opacity:.35}
         .kikpis.infk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
         .infn{display:flex;align-items:baseline;gap:8px;padding-right:34px}.infn b{font-size:36px;font-weight:700;line-height:1.1}.infn span,.infnext{font-size:12.5px;color:var(--smuted)}
-        .inftrack .bar{height:10px;margin:10px 0 8px}
+        .inftrack .bar{height:10px;margin:10px 0 8px}.infedit{margin-top:10px}.infedit .b svg{width:15px;height:15px;vertical-align:-3px;margin-right:6px}
         .infrun .tag,.colc .tag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}
         .infrun .s{font-size:12.5px;color:var(--smuted);margin-top:4px}.infrun .note{margin-left:4px}
         .inftrack ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:13px}
@@ -709,13 +735,38 @@ public static class GuiPage
         .infruns{display:flex;flex-direction:column;gap:10px}.infrun{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
         .infrun .infw{font-size:30px;font-weight:700;text-align:center;min-width:60px}.infrun .infm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
         .infrun .infm span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--strack);color:var(--sink)}.infrun .infm span.w{background:var(--accent);color:#fff}
-        .colc .spi img{transition:filter .2s}.colc.missing .spi img{filter:grayscale(1) brightness(.75);opacity:.55}.colc.soon .spi img{filter:grayscale(1) blur(1px);opacity:.35}
-        .colst{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--strack);color:var(--smuted);margin-top:4px}
-        .colst.found{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--sink)}.colst.extracted{background:color-mix(in srgb,var(--team) 22%,transparent);color:var(--sink)}.colst.mastered{background:#f2c14e;color:#3a2a00}
-        .colab{font-size:13px;color:var(--smuted);margin:8px 0}.colvt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--smuted);margin-top:8px}
-        .colv{gap:6px 12px}.colv span{opacity:.5}.colv span img{width:28px;height:28px;filter:grayscale(1)}.colv span.seen{opacity:1;color:var(--sink)}.colv span.seen img{filter:none}.colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+        /* The collection book (Elementals tab): its header, filters, cards by rarity (--rc) and the variant tiles. */
+        .colhead{display:grid;gap:14px;margin-bottom:12px}.colkick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+        .colhead p{margin:4px 0 0;color:var(--smuted);font-size:13px;max-width:760px}.colh1{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+        .colpct{text-align:right;flex:none}.colpct b{display:block;font-size:44px;line-height:1;font-weight:700}.colpct span{font-size:12px;color:var(--smuted)}.colhead .bar{height:10px}
+        .colnums{display:flex;flex-wrap:wrap;gap:8px 28px}.colnums div{display:flex;align-items:baseline;gap:6px}.colnums b{font-size:26px;line-height:1}.colnums span{font-size:12.5px;color:var(--smuted)}
+        .colrar,.colact,.colfil{display:flex;flex-wrap:wrap;gap:8px}.colfil{gap:6px;margin:0 0 6px;align-items:center}.colfil .sep{width:1px;height:20px;background:var(--sline);margin:0 4px}
+        .colrar button,.colfil button{font:600 12.5px "Segoe UI",system-ui,sans-serif;display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border-radius:999px;cursor:pointer}
+        .colrar button{font-weight:700;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);background:color-mix(in srgb,var(--rc) 12%,transparent);color:var(--sink)}.colrar button b{color:var(--rc)}
+        .colrar button.on{background:var(--rc);border-color:var(--rc);color:#fff}.colrar button.on b{color:#fff}
+        .colfil button{border:1px solid var(--sline);background:transparent;color:var(--smuted)}.colfil button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+        .colact .b .ic{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+        .colgrp{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--rc)}
+        .colgrp::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--rc) 40%,transparent)}.colgrp span{color:var(--smuted);font-weight:600;letter-spacing:0}
+        .spgrid.colgrid{align-items:start}.colc{border-top:3px solid var(--rc)}.colct{display:flex;gap:10px;align-items:center}.colcn{flex:1;min-width:0}.colcn b{font-size:15.5px}
+        .coltags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.coltags span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}.coltags span.r{background:var(--rc);color:#fff}
+        .colcount{font-size:13px;color:var(--smuted);white-space:nowrap}.colcount b{font-size:20px;color:var(--sink)}
+        .colwish{border:0;background:transparent;color:var(--smuted);cursor:pointer;padding:5px;border-radius:8px;display:grid;place-items:center}.colwish .ic{width:18px;height:18px}.colwish.on{color:#e0a800}.colwish.on .ic{fill:currentColor}.colwish:hover{background:var(--strack)}
+        .colab{font-size:12.5px;color:var(--smuted);margin:8px 0 2px}.colstat{font-size:12px;color:var(--smuted)}
+        .colvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:12px 0 4px}.colvt{position:relative}
+        .colvb{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 7px;border-radius:10px;border:1.5px dashed var(--sline);background:transparent;color:var(--smuted);cursor:pointer;font:600 12px "Segoe UI",system-ui,sans-serif}
+        .colvb img{width:52px;height:52px;object-fit:contain;opacity:.38;transition:opacity .15s}.colvb:hover img{opacity:.7}.colvb .n{color:var(--sink);text-align:center;line-height:1.2}
+        .colvb .st{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:3px;align-items:center}.colvb .st .ic{width:12px;height:12px}
+        .colvt.got .colvb{border:1.5px solid var(--rc);background:color-mix(in srgb,var(--rc) 11%,transparent)}.colvt.got .colvb img{opacity:1}.colvt.got .colvb .st{color:var(--rc)}
+        .colvt.mst .colvb{border-color:#d8a520;background:color-mix(in srgb,#f2c14e 30%,transparent)}.colvt.mst .colvb .st{color:#a8780a}.colvb[aria-disabled=true]{cursor:default}
+        .colcr{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:7px;border:0;display:grid;place-items:center;background:transparent;color:var(--smuted);opacity:.5;cursor:pointer}
+        .colcr .ic{width:15px;height:15px}.colcr:hover{opacity:1;background:var(--strack)}.colvt.mst .colcr{opacity:1;color:#c48a00}.colvt.mst .colcr .ic{fill:#f2c14e}
+        .colcar{position:absolute;top:6px;left:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;font-size:10px;font-weight:800;line-height:16px;text-align:center;background:var(--strack);color:var(--smuted);cursor:help}
+        .colvt.soon .colvb{border-style:dotted;cursor:default}.colvt.soon .colvb img{filter:grayscale(1) blur(1px);opacity:.3}.colc.soon .spi img{filter:grayscale(1) blur(1px);opacity:.35}
+        .colcal{margin-top:20px}.colcalr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}.colcalr div{padding:10px 12px;border-radius:10px;background:var(--strack)}.colcalr b{display:block;font-size:13px;margin-bottom:2px}.colcalr span{font-size:12.5px;color:var(--smuted)}
+        .colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
         .colmk button{font:600 12.5px "Segoe UI",system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid var(--sline);background:transparent;color:var(--smuted);cursor:pointer}
-        .colmk button.on{background:var(--accent);border-color:var(--accent);color:#fff}.colmk button:disabled{opacity:.6;cursor:default}.homeinf{cursor:pointer}.homeinf:hover{outline:1px solid var(--accent)}.colmk button .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
+        .colmk button.on{background:var(--accent);border-color:var(--accent);color:#fff}.homeinf{cursor:pointer}.homeinf:hover{outline:1px solid var(--accent)}.colmk button .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
         .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:stretch}.spc{display:flex;flex-direction:column}.spc .spkl{margin-top:auto}.spc .spm{margin-bottom:12px}.spkl li.z{opacity:.5}
         .spc .sph{display:flex;gap:10px;align-items:center}.spc .sph b{font-size:15.5px}
         .spi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);flex:none}.spi .ic{width:20px;height:20px}
@@ -1079,24 +1130,60 @@ public static class GuiPage
         // no collection: the chests only.
         let spTab=(()=>{try{return localStorage.getItem('cc-sptab')||'collection'}catch(e){return 'collection'}})();
         function setSpTab(t){spTab=t;try{localStorage.setItem('cc-sptab',t)}catch(e){}render(true);scroller().scrollTop=0}
-        async function spriteMark(kind,mark,on){sdKey=null;await api('spriteMark',{kind,mark,on});render(true)}
+        // The collection book: its filters (kept in this browser), the marks (a look, "*" = the sprite's every look, kind
+        // "*" = every sprite, confirmed first).
+        let colF=(()=>{try{return JSON.parse(localStorage.getItem('cc-colf')||'{}')||{}}catch(e){return {}}})();
+        function setColF(k,v){colF[k]=k==='rar'&&colF[k]===v?'':v;try{localStorage.setItem('cc-colf',JSON.stringify(colF))}catch(e){}render(true)}
+        async function spriteMark(kind,mark,on,look){sdKey=null;await api('spriteMark',{kind,mark,on,look:look||null});render(true)}
+        function colAsk(mark,on){
+          const T=S.txt,C=SD&&SD.collection,d=$('#dlg');if(!C)return;
+          const q=mark==='collected'?(on?fmt(T.colAskMark,Number(C.forms).toLocaleString(S.locale)):T.colAskUnmark):(on?fmt(T.colAskMaster,Number(C.forms).toLocaleString(S.locale)):T.colAskUnmaster);
+          $('#dlgT').textContent=T.colBook;$('#dlgX').setAttribute('aria-label',T.close);
+          $('#dlgB').innerHTML=`<p style="margin-top:0">${esc(q)}</p><div class="actions"><button class="b main" onclick="$('#dlg').close();spriteMark('*','${mark}',${on})">${esc(T.colConfirm)}</button><button class="b" onclick="$('#dlg').close()">${esc(T.colCancel)}</button></div>`;
+          if(!d.open)d.showModal();
+        }
+        function colCard(T,c,color){
+          const n=v=>Number(v).toLocaleString(S.locale),k=esc(c.kind),allGot=c.collected>=c.looks.length,allMst=c.mastered>=c.looks.length;
+          const tags=`<span class="r">${esc(c.rarityName)}</span><span>${esc(c.available?c.originName:T.colSoonTag)}</span>${c.originSeason?`<span>${esc(c.originSeason)}</span>`:''}`;
+          // A look: click it to tick it collected (one collected by a Victory Royale stays ticked), the crown masters it.
+          const tiles=c.looks.map(l=>{
+            const img=l.img?`<img src="${l.img}" alt="">`:'';
+            if(!c.available)return `<div class="colvt soon"><div class="colvb" title="${esc(fmt(T.colAvailableOn,c.fromLong))}">${img}<span class="n">${esc(l.name)}</span><span class="st">${esc(c.from)}</span></div></div>`;
+            const tip=l.auto?fmt(T.colAuto,l.autoDate):l.collected?T.colTapUnmark:T.colTapMark,crown=l.mastered?T.colCrownOff:T.colCrownOn;
+            return `<div class="colvt${l.collected?' got':''}${l.mastered?' mst':''}"><button type="button" class="colvb" aria-pressed="${l.collected}"${l.auto?' aria-disabled="true"':''} title="${esc(tip)}" onclick="${l.auto?'':`spriteMark('${k}','collected',${!l.collected},'${esc(l.key)}')`}">${img}<span class="n">${esc(l.name)}</span><span class="st">${l.mastered?IC.crown:l.collected?IC.check:''}${esc(l.mastered?T.colMasteredLook:l.collected?T.colGot:T.colMissingLook)}</span></button>`
+              +`<button type="button" class="colcr" aria-pressed="${l.mastered}" title="${esc(crown)}" aria-label="${esc(crown)}" onclick="spriteMark('${k}','mastered',${!l.mastered},'${esc(l.key)}')">${IC.crown}</button>`
+              +`${l.carried?`<span class="colcar" title="${esc(l.carried===1?T.colCarriedLook1:fmt(T.colCarriedLook,n(l.carried)))}">${n(l.carried)}</span>`:''}</div>`}).join('');
+          return `<div class="kpi spc colc${c.available?'':' soon'}" style="--rc:${color}"><div class="colct"><span class="spi pic">${c.img?`<img src="${c.img}" alt="">`:IC.spirit}</span><div class="colcn"><b>${esc(c.name)}</b><div class="coltags">${tags}</div></div>`
+            +`${c.available?`<div class="colcount"><b class="num">${n(c.collected)}</b>/${n(c.looks.length)}</div>`:''}<button type="button" class="colwish${c.wish?' on':''}" aria-pressed="${c.wish}" title="${esc(T.colWishTip)}" aria-label="${esc(T.colWishTip)}" onclick="spriteMark('${k}','wish',${!c.wish})">${IC.star}</button></div>`
+            +`<div class="colab">${esc(c.ability)}</div>${c.matches?`<div class="colstat">${esc(fmt(c.matches===1?T.colCarried1:T.colCarried,n(c.matches),c.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})))}</div>`:''}`
+            +`<div class="colvs">${tiles}</div>${c.available?`<div class="colmk"><button type="button" class="${allGot?'on':''}" onclick="spriteMark('${k}','collected',${!allGot},'*')">${allGot?IC.check:''}${esc(allGot?T.colUnmarkSprite:T.colMarkSprite)}</button><button type="button" class="${allMst?'on':''}" onclick="spriteMark('${k}','mastered',${!allMst},'*')">${IC.crown}${esc(allMst?T.colUnmasterSprite:T.colMasterSprite)}</button></div>`:''}</div>`;
+        }
         function collection(T,C){
-          const n=v=>Number(v).toLocaleString(S.locale),st={missing:T.colStMissing,found:T.colStFound,extracted:T.colStExtracted,mastered:T.colStMastered};
-          const tile=(icon,label,v,sub)=>`<div class="kpi"><div class="k">${IC[icon]}<span>${esc(label)}</span></div><div class="v num">${n(v)}</div><div class="s">${esc(sub)}</div></div>`;
-          let h=`<p class="spintro">${esc(T.colIntro)}</p><section class="kpis kikpis k4" style="margin-bottom:14px">${tile('spirit',T.colFound,C.found,fmt(T.colOf,n(C.total)))}${tile('check-circle',T.colExtracted,C.extracted,fmt(T.colOf,n(C.total)))}${tile('crown',T.colMastered,C.mastered,fmt(T.colOf,n(C.total))+' · '+T.colMasteredSub)}${tile('star',T.colWishes,C.wishes,'')}</section>`;
-          if(C.soon)h+=`<div class="card notice" style="margin-bottom:14px"><span class="ni" aria-hidden="true">${IC.calendar}</span><div class="nb"><div class="nt">${esc(fmt(T.colSoon,C.soon.date,C.soon.names.join(', ')))}</div></div></div>`;
-          h+='<div class="spgrid">';
-          for(const c of C.cards){
-            const chip=c.status==='soon'?fmt(T.colStSoon,c.from):st[c.status];
-            // Extracted: proved by a Victory Royale with it (or implied by mastered), then not to be unticked here.
-            const b=(mark,on,label,locked)=>`<button type="button" class="${on?'on':''}" ${locked?'disabled':''} aria-pressed="${on}" onclick="spriteMark('${esc(c.kind)}','${mark}',${!on})">${on?IC.check:''}${esc(label)}</button>`;
-            h+=`<div class="kpi spc colc ${c.status}"><div class="sph"><span class="spi pic">${c.img?`<img src="${c.img}" alt="">`:IC.spirit}</span><div><b>${esc(c.name)}</b><span class="tag">${esc(c.isNew?T.colNew:T.colBack)}</span><div><span class="colst ${c.status}">${esc(chip)}</span></div></div></div>
-              <div class="colab">${esc(c.ability)}</div>
-              ${c.matches?`<div class="s spm">${esc(fmt(c.matches===1?T.colCarried1:T.colCarried,n(c.matches),c.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})))}${c.wonWith?' · '+esc(fmt(T.colWon,n(c.wonWith))):''}</div>`:''}
-              ${c.looks.length>1?`<div class="colvt">${esc(fmt(T.colLooks,n(c.looks.filter(l=>l.seen).length),n(c.looks.length)))}</div><div class="spv colv">${c.looks.map(l=>`<span class="${l.seen?'seen':''}" title="${esc(l.name)}">${l.img?`<img src="${l.img}" alt="">`:''}${esc(l.name)}</span>`).join('')}</div>`:''}
-              ${c.available?`<div class="colmk">${b('extracted',c.markExtracted||c.autoExtracted||c.mastered,T.colMarkExtracted,c.autoExtracted||c.mastered)}${b('mastered',c.mastered,T.colMarkMastered,false)}${b('wish',c.wish,T.colMarkWish,false)}</div>`:''}</div>`;
+          const n=v=>Number(v).toLocaleString(S.locale),st=colF.st||'all',rar=colF.rar||'',org=colF.org||'';
+          const allGot=C.forms>0&&C.collected>=C.forms,allMst=C.forms>0&&C.mastered>=C.forms,color=id=>(C.rarities.find(r=>r.id===id)||{}).color||'var(--accent)';
+          // The header: progress, collected and mastered forms out now, per rarity (a rarity filters the cards), all at once.
+          let h=`<div class="card colhead"><div class="colh1"><div><div class="colkick">${esc(T.colBook)}${S.seasonName?' · '+esc(S.seasonName):''}</div><p>${esc(T.colIntro)}</p></div><div class="colpct"><b class="num">${n(C.percent)}%</b><span>${esc(T.colProgress)}</span></div></div>`
+            +`<div class="bar"><i style="width:${C.percent}%"></i></div>`
+            +`<div class="colnums"><div><b class="num">${n(C.collected)}</b><span>/ ${n(C.forms)} · ${esc(T.colCollected)}</span></div><div><b class="num">${n(C.mastered)}</b><span>${esc(T.colMastered)}</span></div>${C.wishes?`<div><b class="num">${n(C.wishes)}</b><span>${esc(T.colWishes)}</span></div>`:''}</div>`
+            +`<div class="colrar">${C.rarities.map(r=>`<button type="button" style="--rc:${r.color}" class="${rar===r.id?'on':''}" aria-pressed="${rar===r.id}" onclick="setColF('rar','${r.id}')">${esc(r.name)} <b class="num">${n(r.collected)}/${n(r.forms)}</b></button>`).join('')}</div>`
+            +`<div class="colact"><button type="button" class="b" onclick="colAsk('collected',${!allGot})">${IC.check}${esc(allGot?T.colUnmarkAll:T.colMarkAll)}</button><button type="button" class="b" onclick="colAsk('mastered',${!allMst})">${IC.crown}${esc(allMst?T.colUnmasterAll:T.colMasterAll)}</button></div></div>`;
+          const oname=o=>(C.cards.find(c=>(c.origin==='infinite')===(o==='infinite'))||{}).originName||'';
+          const chip=(key,v,label,cur)=>`<button type="button" class="${cur===v?'on':''}" aria-pressed="${cur===v}" onclick="setColF('${key}','${v}')">${esc(label)}</button>`;
+          h+=`<div class="colfil">${[['all',T.colFAll],['missing',T.colFMissing],['collected',T.colCollected],['mastered',T.colMastered],['wish',T.colFWish]].map(([v,l])=>chip('st',v,l,st)).join('')}<span class="sep"></span>`
+            +`${[['',T.colFAllOrigins],['infinite',oname('infinite')],['vault',oname('vault')],['soon',T.colSoonTag]].map(([v,l])=>chip('org',v,l,org)).join('')}</div>`;
+          const show=C.cards.filter(c=>(!rar||c.rarity===rar)
+            &&(org===''||(org==='soon'?!c.available:c.available&&(org==='infinite')===(c.origin==='infinite')))
+            &&(st==='all'||(st==='missing'?c.available&&c.collected<c.looks.length:st==='collected'?c.collected>0:st==='mastered'?c.mastered>0:c.wish)));
+          if(!show.length)h+=`<div class="card" style="margin-top:12px"><p class="note" style="margin:0">${esc(T.colEmpty)}</p></div>`;
+          // The cards out now by rarity, then the ones coming back later.
+          for(const r of C.rarities){
+            const cs=show.filter(c=>c.available&&c.rarity===r.id);
+            if(cs.length)h+=`<div class="colgrp" style="--rc:${r.color}">${esc(r.name)} <span>${n(r.collected)}/${n(r.forms)}</span></div><div class="spgrid colgrid">${cs.map(c=>colCard(T,c,r.color)).join('')}</div>`;
           }
-          return h+'</div>';
+          const soon=show.filter(c=>!c.available);
+          if(soon.length)h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)} <span>${esc(soon[0].fromLong)}</span></div><div class="spgrid colgrid">${soon.map(c=>colCard(T,c,color(c.rarity))).join('')}</div>`;
+          if(C.calendar&&C.calendar.length)h+=`<div class="card colcal"><div class="colkick">${esc(T.colCalendar)}</div><div class="colcalr">${C.calendar.map(g=>`<div><b>${esc(g.date)} · ${esc(g.launch?T.colLaunch:g.soon?T.colSoonTag:T.colArrived)}</b><span>${esc(g.names.join(', '))} · ${esc(fmt(T.colForms,n(g.forms)))}</span></div>`).join('')}</div><p class="note" style="margin:10px 0 0">${esc(T.colCalNote)}</p></div>`;
+          return h;
         }
         function sprites(T){
           const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
@@ -1276,9 +1363,9 @@ public static class GuiPage
           // The reward track: Infinites eliminated (the game's figure when typed), the next reward, all of them.
           const pct=Math.min(100,Math.round(100*t.n/Math.max(1,t.max)));
           const next=t.next?fmt(T.infTrackNext,t.next.type+(t.next.name?' “'+t.next.name+'”':''),n(t.next.at),n(t.next.left)):T.infTrackDone;
-          h+=sect('target',T.infTrack,T.infTrackSub)+`<div class="card kitot inftrack">${t.editable?`<button type="button" class="kiedit" onclick="openInfiniteKills()" title="${esc(T.infTrackEdit)}" aria-label="${esc(T.infTrackEdit)}">__PENCIL__</button>`:''}
+          h+=sect('target',T.infTrack,T.infTrackSub)+`<div class="card kitot inftrack">
             <div class="infn"><b class="num">${n(t.n)}</b><span>/ ${n(t.max)} · ${esc(t.game!=null?fmt(T.infTrackGame,n(t.counted)):T.infTrackCounted)}</span></div>
-            <div class="bar"><i style="width:${pct}%"></i></div><div class="infnext">${esc(next)}</div>
+            <div class="bar"><i style="width:${pct}%"></i></div><div class="infnext">${esc(next)}</div>${t.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteKills()">__PENCIL__${esc(T.infTrackEdit)}</button></div>`:''}
             <ol>${t.rewards.map(r=>`<li class="${r.done?'ok':''}"><b class="num">${n(r.at)}</b><span>${esc(r.type)}${r.name?' · '+esc(r.name):''}</span></li>`).join('')}</ol></div>`;
           // The runs, newest first: their wins, how they ended, and their matches (a win stands out).
           h+=sect('repeat',T.infRuns,T.infRunsSub);

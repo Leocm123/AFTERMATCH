@@ -2,6 +2,20 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.27.0**
+- **Livro de coleção dos elementais** (aba Elementais → Coleção), no estilo do fortniteking.com:
+  - progresso em %, formas coletadas (38 disponíveis hoje) e dominadas, contadores por raridade (Raro, Épico, Lendário, Mítico) e os botões Marcar todos / Dominar todos;
+  - cartões agrupados por raridade, com as etiquetas Fortnite Infinito, Direto do cofre, Elementais originais e No Corre;
+  - filtros: Faltando, Coletados, Dominados, Desejos, e por origem ou Em breve;
+  - o calendário dos elementais que voltam: 5/12 e 12/12.
+- **Cada variante marcada separadamente, como no Elementário do jogo**: clique na variante para marcar como coletada e na coroa para dominar.
+  - "Marcar tudo" e "Dominar" valem para o elemental inteiro.
+  - A variante fica marcada sozinha quando você vence carregando ela. O número no canto mostra em quantas partidas ela foi carregada.
+- **Correção**: a coleção mostrava as variantes *carregadas* (pegas no mapa) como se fossem as que você tem.
+  - Agora o que vale é o que você *coletou*, inclusive em temporadas anteriores: as formas que voltaram do cofre mantêm a coleta.
+  - As marcações da 1.26 passam para a variante Normal.
+- **Trilha "Elimine Infinitos"**: o botão "Acertar pela trilha do jogo" fica à vista, para pôr o número da aba Temporada → Royale Infinito.
+- **Armas**: Stormbreaker (o machado do Thor) e o RA Atacante desta temporada reconhecidos.
 **Novidades da 1.26.2**
 - **Nomes dos elementais como no Elementário do jogo em português** (lista do fortniteking.com): Sabichinho (Specks), Médico (Stitchup), Mecânico (Fixem), Piupiu (Burdie), Cavaleiro (Maddival), Durrr (Durrry), Guerrilheiro (Cammo) e Sombrio (Dirk). Fin e Nox continuam com o mesmo nome
 - Os que voltam em 12/12 com os nomes da coleção: Elemental do Ar, Elemental dos Sete, Sprite de Aura e Elemental do Ponto Zero
