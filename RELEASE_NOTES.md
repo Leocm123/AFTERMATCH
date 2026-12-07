@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 1.26.1**
+- **Variantes dos elementais na Coleção**: cada cartão mostra todas as variantes do elemental com imagem. As que você já carregou aparecem coloridas e as outras apagadas. São elas: Infinito nos 10 novos, Out of Time no Nox, e Dourado, Gelatinoso, Galáctico, Metalizado, Gema, Pato e Cubo nos que voltam
+- **Fin e Dirk reconhecidos**: nos replays o Fin se chama Infinity e o Dirk se chama Assassin. As marcações que você fez neles na 1.26.0 continuam valendo
+- **Caçadora de Tesouros e Ponto Zero** entram na coleção, chegando em 12/12 junto com Ar e Sete. O Elemental Embananado Bisbilhoteiro e as suas variantes também passam a ser reconhecidos (o id dele é diferente do dos outros)
+- **Nomes em português** como aparecem nos textos da Epic em pt-BR: os 10 elementais novos mantêm o nome do jogo (Fin, Nox, Dirk...), os que voltam usam o nome em português (Elemental de Água, Elemental Fantasma...), e as recompensas da trilha "Elimine Infinitos" também (Rosa da Noite Renascida, Correntes Demoníacas Quebradas, estilo Desabrochar Infinito, Espinhos Radiantes)
+- **Armas da temporada** reconhecidas com o nome em português das notas v44.00: SMG Atropelo, Escopeta Conta-quedas, Espingarda Ponto de Ruptura, Pistola Último Suspiro, Rifle de Assalto Quebra Escudo, Rifle de Assalto da Realeza, Rifle A.E. da Guarda do Muro, RA Atacante, Pistola Ponta de Lança, Escopeta Raiz, Granada Pegajosa, Miniplataforma de Amortecimento, Suco Glup, Cura Cura, Cura Cura Apimentado, Granada de Névoa de FlutuaFruta e outras
+- **Infinitos eliminados**: a vítima conta como Infinito quando foi marcada assim em qualquer momento da partida antes da eliminação, e não só pela última marcação. As partidas são analisadas de novo ao abrir o contador (se o replay ainda estiver no PC)
+
 **Novidades da 1.26.0**
 - **Aba Infinito** (logo depois de Abates): a sua jornada atual (vitórias seguidas como Infinito), o recorde da temporada (o do jogo, lido do replay, ou a maior jornada que o contador viu), vitórias, partidas e abates como Infinito, partidas em que Infinitos invadiram, Coroas da Vitória e o histórico de jornadas, com como cada uma terminou e se uma Âncora foi usada
 - **Trilha "Elimine Infinitos"**: os Infinitos que você eliminou, com a próxima recompensa e a lista até 100. O lápis acerta o número pelo da trilha do jogo, igual aos abates da temporada

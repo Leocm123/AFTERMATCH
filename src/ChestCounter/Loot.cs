@@ -46,15 +46,30 @@ public static class Loot
     // comes before a shorter one ("Apple_X" before "Apple", "PurpleDrool_..._M" before "PurpleDrool").
     private static readonly Item[] Known =
     {
-        // Fortnite Infinite season 1 ("TurtlePecan" items, December 2026): ids checked on the wiki's pages.
+        // Fortnite Infinite season 1 ("TurtlePecan" items, December 2026): ids from the "Weapon ID" sections of the
+        // wiki's pages. The Wall Warden DMR has no page yet: its id is the season's only DMR, the one with a thermal scope.
+        new(R(@"TurtlePecan_HammerDownSMG"), "Stampede SMG", "smg"),
+        new(R(@"Shotgun_LoopSiphon"), "Knock Tally Shotgun", "shotgun"),
+        new(R(@"TurtlePecan_RicochetSlugShotgun"), "Shatterpoint Shotgun", "shotgun"),
+        new(R(@"TurtlePecan_LastGaspPistol"), "Last Gasp Pistol", "pistol"),
+        new(R(@"TurtlePecan_FastAR"), "Shield Breaker AR", "rifle"),
+        new(R(@"TurtlePecan_Crownholder"), "Crown Holder AR", "rifle"),
+        new(R(@"DMR_TurtlePecan_Thermal"), "Wall Warden DMR", "sniper"),
         new(R(@"Shotgun_TurtlePecan_ThunderPump"), "Thunder Shotgun", "shotgun"),
-        new(R(@"TurtlePecan_LastGaspPistol"), "Last Gasp Pistol", "pistol"), // Infinite rarity (seen in the replays)
+        new(R(@"TurtlePecan_Fang_Pistol"), "Lancehead Pistol", "pistol"),
+        new(R(@"Assault_Paprika_DPS"), "Striker AR", "rifle"),
         new(R(@"SMG_FirePetal_Quirky"), "Surgefire SMG", "smg"),
         new(R(@"SMG_FirePetal_Athena"), "Veiled Precision SMG", "smg"),
         new(R(@"TurtlePecan_ShieldSmall"), "Small Shield Potion", "heal"),
         new(R(@"TurtlePecan_ShieldPot"), "Shield Potion", "heal"),
         new(R(@"Athena_ShieldGenerator"), "Shield Keg", "heal"),
+        new(R(@"SpicySoda"), "Chili Chug Splash", "heal"),
         new(R(@"Athena_ShockGrenade"), "Shockwave Grenade", "utility"),
+        new(R(@"StickyGrenade"), "Clinger", "explosive"),
+        new(R(@"AppleSunSmall"), "Crash Pad Jr.", "utility"),
+        new(R(@"FizzyCloud"), "FlowBerry Mist Grenade", "utility"),
+        new(R(@"Hook_Gun"), "Grappler", "utility"),
+        new(R(@"RelicFinder"), "Sprite Locator", "utility"),
         // Weapons
         new(R(@"Pistol_Scavenger"), "Tactical Submachine Gun", "smg"),
         new(R(@"Pistol_Machine"), "Machine SMG", "smg"),
@@ -160,8 +175,10 @@ public static class Loot
     }
 
     /// <summary>
-    /// The pt-BR game's names, only those read in an official Epic text: the v39.00 update notes in Portuguese and in
-    /// English side by side (fortnite.com, archived by the Wayback Machine). The others keep the game's English name.
+    /// The pt-BR game's names, from Epic's update notes in Portuguese: the v39.00 ones side by side with the English
+    /// ones (fortnite.com, archived by the Wayback Machine), and the v44.00 ones ("Notas da atualização v44.00",
+    /// Fortnite Communities) as copied by endgametools.com/pt-BR, whose list of returning items is word for word the
+    /// one of Epic's page. The others keep the game's English name.
     /// </summary>
     private static readonly Dictionary<string, string> Portuguese = new()
     {
@@ -173,6 +190,25 @@ public static class Loot
         ["Shield Bubble Jr."] = "Minibolha de Proteção",
         ["Shockwave Grenade"] = "Granada de Onda de Choque",
         ["Shield Keg"] = "Barril de Escudo",
+        // v44.00 (Fortnite Infinite): the new weapons...
+        ["Stampede SMG"] = "SMG Atropelo",
+        ["Knock Tally Shotgun"] = "Escopeta Conta-quedas",
+        ["Shatterpoint Shotgun"] = "Espingarda Ponto de Ruptura",
+        ["Last Gasp Pistol"] = "Pistola Último Suspiro",
+        ["Shield Breaker AR"] = "Rifle de Assalto Quebra Escudo",
+        ["Crown Holder AR"] = "Rifle de Assalto da Realeza",
+        ["Wall Warden DMR"] = "Rifle A.E. da Guarda do Muro",
+        // ...and the ones back from the vault.
+        ["Striker AR"] = "RA Atacante",
+        ["Lancehead Pistol"] = "Pistola Ponta de Lança",
+        ["Thunder Shotgun"] = "Escopeta Raiz",
+        ["Veiled Precision SMG"] = "SMG de Precisão Velada",
+        ["Clinger"] = "Granada Pegajosa",
+        ["Crash Pad Jr."] = "Miniplataforma de Amortecimento",
+        ["Slurp Juice"] = "Suco Glup",
+        ["Chug Splash"] = "Cura Cura",
+        ["Chili Chug Splash"] = "Cura Cura Apimentado",
+        ["FlowBerry Mist Grenade"] = "Granada de Névoa de FlutuaFruta",
     };
 
     /// <summary>The name in the game, or null when the id is not in the table.</summary>

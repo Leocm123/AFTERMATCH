@@ -426,6 +426,7 @@ public static class GuiPage
         ["colBack"] = L.T("De retour", "Back", "De vuelta", "De volta"),
         ["colCarried"] = L.T("{0} parties · {1} min", "{0} matches · {1} min", "{0} partidas · {1} min", "{0} partidas · {1} min"),
         ["colCarried1"] = L.T("1 partie · {1} min", "1 match · {1} min", "1 partida · {1} min", "1 partida · {1} min"),
+        ["colLooks"] = L.T("Variantes portées : {0} sur {1}", "Variants carried: {0} of {1}", "Variantes llevadas: {0} de {1}", "Variantes carregadas: {0} de {1}"),
         ["colWon"] = L.T("extrait en gagnant ({0}×)", "extracted by winning ({0}×)", "extraído al ganar ({0}×)", "extraído vencendo ({0}×)"),
         ["colMarkExtracted"] = L.T("Extrait", "Extracted", "Extraído", "Extraído"),
         ["colMarkMastered"] = L.T("Maîtrisé", "Mastered", "Dominado", "Dominado"),
@@ -711,7 +712,8 @@ public static class GuiPage
         .colc .spi img{transition:filter .2s}.colc.missing .spi img{filter:grayscale(1) brightness(.75);opacity:.55}.colc.soon .spi img{filter:grayscale(1) blur(1px);opacity:.35}
         .colst{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--strack);color:var(--smuted);margin-top:4px}
         .colst.found{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--sink)}.colst.extracted{background:color-mix(in srgb,var(--team) 22%,transparent);color:var(--sink)}.colst.mastered{background:#f2c14e;color:#3a2a00}
-        .colab{font-size:13px;color:var(--smuted);margin:8px 0}.colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+        .colab{font-size:13px;color:var(--smuted);margin:8px 0}.colvt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--smuted);margin-top:8px}
+        .colv{gap:6px 12px}.colv span{opacity:.5}.colv span img{width:28px;height:28px;filter:grayscale(1)}.colv span.seen{opacity:1;color:var(--sink)}.colv span.seen img{filter:none}.colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
         .colmk button{font:600 12.5px "Segoe UI",system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid var(--sline);background:transparent;color:var(--smuted);cursor:pointer}
         .colmk button.on{background:var(--accent);border-color:var(--accent);color:#fff}.colmk button:disabled{opacity:.6;cursor:default}.homeinf{cursor:pointer}.homeinf:hover{outline:1px solid var(--accent)}.colmk button .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
         .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:stretch}.spc{display:flex;flex-direction:column}.spc .spkl{margin-top:auto}.spc .spm{margin-bottom:12px}.spkl li.z{opacity:.5}
@@ -1091,7 +1093,7 @@ public static class GuiPage
             h+=`<div class="kpi spc colc ${c.status}"><div class="sph"><span class="spi pic">${c.img?`<img src="${c.img}" alt="">`:IC.spirit}</span><div><b>${esc(c.name)}</b><span class="tag">${esc(c.isNew?T.colNew:T.colBack)}</span><div><span class="colst ${c.status}">${esc(chip)}</span></div></div></div>
               <div class="colab">${esc(c.ability)}</div>
               ${c.matches?`<div class="s spm">${esc(fmt(c.matches===1?T.colCarried1:T.colCarried,n(c.matches),c.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})))}${c.wonWith?' · '+esc(fmt(T.colWon,n(c.wonWith))):''}</div>`:''}
-              ${c.looks.length?`<div class="spv">${c.looks.map(l=>`<span>${esc(l)}</span>`).join(' · ')}</div>`:''}
+              ${c.looks.length>1?`<div class="colvt">${esc(fmt(T.colLooks,n(c.looks.filter(l=>l.seen).length),n(c.looks.length)))}</div><div class="spv colv">${c.looks.map(l=>`<span class="${l.seen?'seen':''}" title="${esc(l.name)}">${l.img?`<img src="${l.img}" alt="">`:''}${esc(l.name)}</span>`).join('')}</div>`:''}
               ${c.available?`<div class="colmk">${b('extracted',c.markExtracted||c.autoExtracted||c.mastered,T.colMarkExtracted,c.autoExtracted||c.mastered)}${b('mastered',c.mastered,T.colMarkMastered,false)}${b('wish',c.wish,T.colMarkWish,false)}</div>`:''}</div>`;
           }
           return h+'</div>';

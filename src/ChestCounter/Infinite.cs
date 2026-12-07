@@ -111,20 +111,26 @@ public static class Infinite
     /// <summary>The matches of these that the replays tell about (analyzed with version 1.26 on, in a season with Infinites).</summary>
     public static bool HasData(IEnumerable<MatchRecord> matches) => matches.Any(m => m.Infinite != null);
 
-    /// <summary>The rewards of the "Eliminate Infinites" track: every 10 eliminations, up to 100.</summary>
-    public static readonly (int At, string Type, string? Name)[] Rewards =
+    /// <summary>
+    /// The rewards of the "Eliminate Infinites" track: every 10 eliminations, up to 100. The cosmetics' names: the
+    /// game's, in English and in Portuguese (Fortnite-API: Character_RoseScour and its "Infinite Bloom" style,
+    /// Backpack_RoseScour, Pickaxe_RoseScour).
+    /// </summary>
+    public static readonly (int At, string Type, string? En, string? Pt)[] Rewards =
     {
-        (10, "anchor", null),
-        (20, "loading", null),
-        (30, "anchor", null),
-        (40, "outfit", "Rebloomed Night Rose"),
-        (50, "anchor", null),
-        (60, "backbling", "Broken Demon's Chains"),
-        (70, "anchor", null),
-        (80, "style", "Night Rose"),
-        (90, "anchor", null),
-        (100, "pickaxe", "Radiant Thorns"),
+        (10, "anchor", null, null),
+        (20, "loading", null, null),
+        (30, "anchor", null, null),
+        (40, "outfit", "Rebloomed Night Rose", "Rosa da Noite Renascida"),
+        (50, "anchor", null, null),
+        (60, "backbling", "Broken Demon's Chains", "Correntes Demoníacas Quebradas"),
+        (70, "anchor", null, null),
+        (80, "style", "Infinite Bloom", "Desabrochar Infinito"),
+        (90, "anchor", null, null),
+        (100, "pickaxe", "Radiant Thorns", "Espinhos Radiantes"),
     };
+
+    private static string? RewardName((int At, string Type, string? En, string? Pt) r) => L.Pt ? r.Pt ?? r.En : r.En;
 
     public static string RewardType(string type) => type switch
     {
@@ -205,8 +211,8 @@ public static class Infinite
                 gameSet = data.IsCurrentSeason && data.InfiniteKillsShown is { } s ? L.DateTimeShort(L.Shown(s.SetUtc)) : null,
                 editable = data.IsCurrentSeason,
                 max = Rewards[^1].At,
-                next = next.At == 0 ? null : new { at = next.At, type = RewardType(next.Type), name = next.Name, left = next.At - track },
-                rewards = Rewards.Select(r => new { at = r.At, type = RewardType(r.Type), name = r.Name, done = track >= r.At }).ToList(),
+                next = next.At == 0 ? null : new { at = next.At, type = RewardType(next.Type), name = RewardName(next), left = next.At - track },
+                rewards = Rewards.Select(r => new { at = r.At, type = RewardType(r.Type), name = RewardName(r), done = track >= r.At }).ToList(),
             },
             // In the December replays every player's crowns read 0, even right after a win: shown only once a match
             // tells more than 0.

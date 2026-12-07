@@ -301,7 +301,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly List<GrantEvent> _grants = new();
 
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
-    public const int CurrentVersion = 30; // 30 (1.26.0): Fortnite Infinite (an Infinite from the start, the game's best win streak, Victory Crowns, Infinites in the match, victims who were Infinites); 29 (1.24.0): Battle Royale on any map, not only the last season's (the new season's matches, refused, are read again); 28 (1.20.0): the player's eliminations from their server score when the end stats are missing; 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
+    public const int CurrentVersion = 31; // 31 (1.26.1): a victim was an Infinite if flagged one at any point before; 30 (1.26.0): Fortnite Infinite (an Infinite from the start, the game's best win streak, Victory Crowns, Infinites in the match, victims who were Infinites); 29 (1.24.0): Battle Royale on any map, not only the last season's (the new season's matches, refused, are read again); 28 (1.20.0): the player's eliminations from their server score when the end stats are missing; 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
 
@@ -1369,14 +1369,16 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             bool? IsBot(string? epicId) => string.IsNullOrEmpty(epicId) ? null
                 : epicId == "Bot" ? true
                 : players.FirstOrDefault(p => string.Equals(p.EpicId, epicId, StringComparison.OrdinalIgnoreCase))?.IsBot;
-            // Whether the other player was an Infinite at that moment (their player state's last bIsChampion).
+            // Whether the other player was an Infinite then: their player state's bIsChampion set at some point up to
+            // that moment. An Infinite stays one until eliminated, so a flag cleared by the elimination itself (sent
+            // just before the event) still counts.
             bool? WasInfinite(string? epicId, float t)
             {
                 if (!_infiniteSeason || string.IsNullOrEmpty(epicId) || epicId == "Bot") return _infiniteSeason ? false : null;
                 var player = players.FirstOrDefault(p => string.Equals(p.EpicId, epicId, StringComparison.OrdinalIgnoreCase));
                 if (player == null) return null;
                 var states = _playerStateToPlayerId.Where(kv => kv.Value == player.Id).Select(kv => kv.Key).ToHashSet();
-                return _champions.LastOrDefault(c => states.Contains(c.PlayerState) && c.Time <= t + 0.5f)?.Champion ?? false;
+                return _champions.Any(c => states.Contains(c.PlayerState) && c.Time <= t + 0.5f && c.Champion);
             }
             MatchEvent Event(PlayerElimination e, float t, string kind, bool mine)
             {
@@ -1399,6 +1401,11 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             foreach (var e in replay.Eliminations ?? [])
             {
                 var t = MathF.Round((e.Info?.StartTime ?? 0) / 1000f, 1);
+                if (ProbeDebug)
+                {
+                    string Name(string? id) => players.FirstOrDefault(p => string.Equals(p.EpicId, id, StringComparison.OrdinalIgnoreCase)) is { } p ? $"{p.PlayerName}[{p.Id}{(p.IsBot ? ",bot" : "")}]" : $"?{id}";
+                    Console.Error.WriteLine($"ELIM {t,7:F1}s {Name(e.Eliminator)} -> {Name(e.Eliminated)}{(e.Knocked ? " (knock)" : "")} inf={WasInfinite(e.Eliminated, t)}");
+                }
                 if (Me(e.Eliminator) && !e.IsSelfElimination)
                 {
                     events.Add(Event(e, t, e.Knocked ? "knock" : "elim", mine: true));

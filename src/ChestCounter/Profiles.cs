@@ -120,7 +120,9 @@ public static class Profiles
         }
         if (!marks.TryGetValue(kind, out var m))
         {
-            marks[kind] = m = new SpriteMark();
+            // Marked with 1.26.0, under the sprite's name (Fin, Dirk) before its codename was known: moved to it.
+            if (SpriteCatalog.OldKind(kind) is { } old && marks.Remove(old, out var before)) m = before;
+            marks[kind] = m ??= new SpriteMark();
         }
         switch (mark)
         {

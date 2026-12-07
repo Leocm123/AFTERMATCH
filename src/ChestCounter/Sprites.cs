@@ -9,8 +9,9 @@ namespace ChestCounter;
 /// </summary>
 public static class Sprites
 {
-    // "ESD_NoxSprite_Variant_Base", and the older ones without "Sprite" ("ESD_Water_Variant_Gem").
-    private static readonly Regex Id = new(@"^ESD_(?<kind>.+?)(?:Sprite)?(?:_Variant_(?<variant>.+))?$", RegexOptions.Compiled);
+    // "ESD_NoxSprite_Variant_Base", the older ones without "Sprite" ("ESD_Water_Variant_Gem") and the Peeky Peely
+    // Sprite's "EID_PeelySprite_Variant_Gold".
+    private static readonly Regex Id = new(@"^E[SI]D_(?<kind>.+?)(?:Sprite)?(?:_Variant_(?<variant>.+))?$", RegexOptions.Compiled);
 
     // Codename -> (English, Portuguese): the names in the game (Treasure Hunters, November 2026). The codename to sprite
     // link comes from the replays and the abilities (CoinPile = Plundarrgh / Moedonho, confirmed in game); the
@@ -34,25 +35,29 @@ public static class Sprites
         ["DaffodilChurn"] = ("Mini Miku", "Mini Miku"),
         ["YortMelee"] = ("Zee", "Ponto Zé"),
         ["StarLight"] = ("Sweet Dreams", "Doces Sonhos"),
-        // Fortnite Infinite season 1 (December 2026): the game's English names (the pt-BR client's are not known yet).
-        // Codename to sprite: from the abilities in the replays (Burdee_HealShare, Knight_Shield = Maddival's shield
-        // bubble, Bookwyrm_XPShare = Specks, Nox_CooldownReduction) and from the codename matching the sprite's look and
-        // ability (Triage = Stitchup the medic, Motorhead = Fixem for vehicles, Commando = Cammo, Forageable = Durrry
-        // the food one). Fin and Dirk: codenames not seen yet.
-        ["Nox"] = ("Nox", null),
-        ["Burdee"] = ("Burdie", null),
-        ["Knight"] = ("Maddival", null),
-        ["Bookwyrm"] = ("Specks", null),
-        ["Triage"] = ("Stitchup", null),
-        ["Motorhead"] = ("Fixem", null),
-        ["Commando"] = ("Cammo", null),
-        ["Forageable"] = ("Durrry", null),
-        // Sprites of earlier seasons back this season: the names they already had in the pt-BR client.
+        // Fortnite Infinite season 1 (December 2026). Codenames: the "Item ID" of each sprite on the Fortnite wiki
+        // (ESD_InfinitySprite = Fin, ESD_AssassinSprite = Dirk...), matching the abilities seen in the replays
+        // (Burdee_HealShare, Knight_Shield, Bookwyrm_XPShare, Nox_CooldownReduction). Epic's own pt-BR text of the season
+        // ("Elementais novos: Fin, Nox, Stitchup...") keeps the new sprites' names as they are: the same in Portuguese.
+        ["Infinity"] = ("Fin", "Fin"),
+        ["Nox"] = ("Nox", "Nox"),
+        ["Assassin"] = ("Dirk", "Dirk"),
+        ["Commando"] = ("Cammo", "Cammo"),
+        ["Knight"] = ("Maddival", "Maddival"),
+        ["Burdee"] = ("Burdie", "Burdie"),
+        ["Forageable"] = ("Durrry", "Durrry"),
+        ["Triage"] = ("Stitchup", "Stitchup"),
+        ["Motorhead"] = ("Fixem", "Fixem"),
+        ["Bookwyrm"] = ("Specks", "Specks"),
+        // Sprites of earlier seasons back this season: the names of Epic's pt-BR text of the season. The Aura Sprite
+        // (ESD_DrifterSprite: a Shock Rock charge after enough damage) is "Elemental Caçadora de Tesouros" there.
         ["Ghost"] = ("Ghost Sprite", "Elemental Fantasma"),
         ["Water"] = ("Water Sprite", "Elemental de Água"),
         ["Peely"] = ("Peeky Peely Sprite", "Elemental Embananado Bisbilhoteiro"),
         ["Air"] = ("Air Sprite", "Elemental de Ar"),
         ["Seven"] = ("Seven Sprite", "Elemental Sete"),
+        ["Drifter"] = ("Aura Sprite", "Elemental Caçadora de Tesouros"),
+        ["ZeroPoint"] = ("Zero Point Sprite", "Elemental do Ponto Zero"),
     };
 
     private static readonly Dictionary<string, string?> Images = new();
@@ -62,7 +67,7 @@ public static class Sprites
     {
         lock (Images)
         {
-            var key = kind + "-" + variant;
+            var key = kind + "-" + Canon(variant);
             if (Images.TryGetValue(key, out var cached)) return cached;
             var asm = typeof(Sprites).Assembly;
             using var s = asm.GetManifestResourceStream($"Sprites.{key}.png") ?? asm.GetManifestResourceStream($"Sprites.{kind}-A.png");
@@ -80,8 +85,20 @@ public static class Sprites
     public static (string Kind, string Variant) Parse(string id)
     {
         var m = Id.Match(id);
-        return m.Success ? (m.Groups["kind"].Value, m.Groups["variant"].Success ? m.Groups["variant"].Value : "A") : (id, "A");
+        return m.Success ? (m.Groups["kind"].Value, Canon(m.Groups["variant"].Success ? m.Groups["variant"].Value : "A")) : (id, "A");
     }
+
+    /// <summary>
+    /// One key per look: the plain one is "A" ("Variant_A" on the wiki, "Variant_Base" in the replays), the Infinite
+    /// one "I", the Gummy one "Candy" (its id); the key of the pictures (Assets/Sprites/{Kind}-{Key}.png).
+    /// </summary>
+    public static string Canon(string variant) => variant switch
+    {
+        "" or "A" or "Base" => "A",
+        "Infinite" => "I",
+        "Gummy" => "Candy",
+        _ => variant,
+    };
 
     /// <summary>"Oscar II" (the sprite, whatever its variant).</summary>
     public static string KindName(string kind)
@@ -92,17 +109,33 @@ public static class Sprites
     }
 
     /// <summary>"Cursed", "Jeweled"...; empty for the plain one.</summary>
-    public static string VariantName(string variant) => variant switch
+    /// <remarks>
+    /// Portuguese: Infinito and De volta from Epic's pt-BR text of the season ("Novas Variantes: Infinito... De volta"),
+    /// Dourado and Gelatinoso from Epic's Brazilian status account ("Elementais Dourados", "Variantes Gelatinosas"),
+    /// Galáctico, Metalizado, Gema, Pato and Cubo from the Brazilian sprite lists (fortnitedex.com/pt). Out of Time is
+    /// the name of the live event that gave Nox's special look, kept in English in Brazil too.
+    /// </remarks>
+    public static string VariantName(string variant) => Canon(variant) switch
     {
-        "A" or "" or "Base" => "",
-        "Gold" => L.T("Doré", "Gold", "Dorado", "Dourado"),
+        "A" => "",
+        "Gold" or "LiquidGold" => L.T("Doré", "Gold", "Dorado", "Dourado"),
         "Cursed" => L.T("Maudit", "Cursed", "Maldito", "Amaldiçoado"),
         "Jeweled" => L.T("Fortune", "Fortune", "Fortuna", "Valioso"),
-        "LiquidGold" => L.T("Doré", "Gold", "Dorado", "Dourado"),
-        // Fortnite Infinite: the Infinite look (same word as the season's name in each language).
-        "Infinite" => L.T("Infini", "Infinite", "Infinito", "Infinito"),
-        _ => Regex.Replace(variant, "(?<=[a-z])(?=[A-Z])", " "),
+        // Fortnite Infinite (December 2026): the Infinite look of the 10 new sprites, the returning ones' looks.
+        "I" => L.T("Infini", "Infinite", "Infinito", "Infinito"),
+        "Unvaulted" => L.T("Unvaulted", "Unvaulted", "Unvaulted", "De volta"),
+        "Candy" => L.T("Gummy", "Gummy", "Gummy", "Gelatinoso"),
+        "Galaxy" => L.T("Galaxy", "Galaxy", "Galaxy", "Galáctico"),
+        "Holofoil" => L.T("Holofoil", "Holofoil", "Holofoil", "Metalizado"),
+        "Gem" => L.T("Gem", "Gem", "Gem", "Gema"),
+        "Quack" => L.T("Quack", "Quack", "Quack", "Pato"),
+        "Cube" => L.T("Cube", "Cube", "Cube", "Cubo"),
+        "Special" => "Out of Time",
+        var v => Regex.Replace(v, "(?<=[a-z])(?=[A-Z])", " "),
     };
+
+    /// <summary>The look's name to show on its own: "Normal" for the plain one.</summary>
+    public static string LookName(string variant) => VariantName(variant) is { Length: > 0 } n ? n : L.T("Normal", "Normal", "Normal", "Normal");
 
     /// <summary>"Oscar II Amaldiçoado".</summary>
     public static string Name(string id)
@@ -184,7 +217,7 @@ public static class Sprites
                 perMin = g.Value.Seconds >= 60 ? Math.Round(g.Value.Chests / (g.Value.Seconds / 60.0), 2) : (double?)null,
                 share = total == 0 ? 0 : (int)Math.Round(100.0 * g.Value.Chests / total),
                 kinds = kindList.Select(k => new { name = L.Name(k), key = k, n = g.Value.Kinds.GetValueOrDefault(k) }),
-                variants = g.Value.Variants.OrderByDescending(v => v.Value).Select(v => new { name = VariantName(v.Key) is { Length: > 0 } n ? n : L.T("Normal", "Normal", "Normal", "Normal"), n = v.Value, img = Image(g.Key, v.Key) }),
+                variants = g.Value.Variants.OrderByDescending(v => v.Value).Select(v => new { name = LookName(v.Key), n = v.Value, img = Image(g.Key, v.Key) }),
             })
             .ToList();
         return new { matches = matches.Count, skipped = view.Count - matches.Count, total, rows, collection = SpriteCatalog.Collection(data) };
