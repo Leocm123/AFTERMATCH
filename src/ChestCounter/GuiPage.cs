@@ -722,7 +722,8 @@ public static class GuiPage
         .switch span:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
         .switch input:checked+span{background:var(--team)}.switch input:checked+span:after{transform:translateX(22px)}
         .switch input:focus-visible+span{outline:3px solid var(--accent)}
-        .badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#f6d8c9;color:#a3361f;font-size:12px;font-weight:700;vertical-align:1px;cursor:help;text-transform:none;letter-spacing:0;font-style:normal}
+        .badge{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:transparent;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);color:var(--warn);font:700 11px/1.55 "Segoe UI",system-ui,sans-serif;vertical-align:1px;cursor:help;text-transform:none;letter-spacing:0;white-space:nowrap}
+        .kpi .v .badge{margin-left:10px;vertical-align:middle;position:relative;top:-3px}
         .perfbadge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--team);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
         /* ---- Panels ---- */
         .card,.panel,.kpi,.goal{background:var(--surface);color:var(--sink);border:1px solid var(--sline);border-radius:14px;backdrop-filter:var(--glass)}
@@ -875,10 +876,10 @@ public static class GuiPage
         .spark-l{display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;opacity:.85}
         .editbtn{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border-radius:9px;border:1px solid color-mix(in srgb,var(--heroink) 45%,transparent);background:transparent;color:var(--heroink);cursor:pointer;display:grid;place-items:center;z-index:1}
         .editbtn:hover{background:color-mix(in srgb,var(--heroink) 15%,transparent)}
-        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}.kpis.kx{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
         .kpi{padding:14px 16px;min-width:0}
-        .kpi .k{font-size:12px;font-weight:600;display:flex;gap:7px;align-items:center;color:var(--smuted)}
-        .kpi .k .ic{width:15px;height:15px;color:var(--kicon)}
+        .kpi .k{font-size:12px;font-weight:600;display:flex;gap:7px;align-items:flex-start;line-height:16px;color:var(--smuted)}
+        .kpi .k .ic{flex:none;width:15px;height:15px;margin-top:.5px;color:var(--kicon)}
         :root[data-accent="arena"] .kpi .k{text-transform:uppercase;font-size:11.5px;letter-spacing:.06em}
         .kpi .v{font-size:36px;font-weight:700;line-height:1.1;margin-top:6px}
         .kpi .s{font-size:12.5px;color:var(--smuted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1767,9 +1768,11 @@ public static class GuiPage
           h+=`<section class="kpis">${kpi('chest',esc(T.hChestsSeason),esc(S.total),esc(T.avgShort)+' '+esc(S.average)+(S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''),chestEdit)}
             ${kpi('calendar',esc(T.hChestsToday),esc(S.todayChests),esc(fmt(T.inMatches,S.todayMatches)))}
             ${kpi('crosshair',esc(T.hKillsToday),esc(K.today),esc(fmt(T.inMatches,S.todayMatches)))}
-            ${kpi('trophy',esc(T.hWins),esc(S.wins),esc(fmt(T.hWinsSub,S.matches,S.top10)))}
-            ${S.hasTreasures?kpi('star',esc(T.treasures),esc(S.treasures),S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):''):''}
-            ${S.squad?kpi('team',esc(T.squad)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(S.squad.total),esc(fmt(T.squadSub,S.squad.team))):''}</section>`;
+            ${kpi('trophy',esc(T.hWins),esc(S.wins),esc(fmt(T.hWinsSub,S.matches,S.top10)))}</section>`;
+          // Optional extras (treasures, squad total) in their own row, so the 4 above keep their width and stay aligned.
+          const extra=(S.hasTreasures?kpi('star',esc(T.treasures),esc(S.treasures),S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):''):'')
+            +(S.squad?kpi('team',esc(T.squad),esc(S.squad.total)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(fmt(T.squadSub,S.squad.team))):'');
+          if(extra)h+=`<section class="kpis kx">${extra}</section>`;
           // The goals (Settings): today's and this week's chests.
           const goals=(S.goals||[]).map(g=>`<div class="goal${g.done?' done':''}">${ring(g.pct/100,g.done?IC.check:g.pct+'%')}<div><div class="t">${esc(g.label)}</div><div class="v num">${esc(g.text.replace(' ✓','').replace('/',' / '))}</div><div class="s">${g.done?esc(T.goalDone):esc(fmt(T.goalLeft,g.left))}</div></div></div>`);
           if(goals.length)h+=`<section class="goals">${goals.join('')}</section>`;

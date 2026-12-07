@@ -286,7 +286,7 @@ public static class ReportWriter
         .tsw .trk:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
         .tsw input:checked+.trk{background:var(--team)}.tsw input:checked+.trk:after{transform:translateX(16px)}
         .tsw input:focus-visible+.trk{outline:3px solid var(--gold);outline-offset:2px}
-        .tsw .badge{display:inline-block;margin-left:2px;padding:1px 8px;border-radius:999px;background:#f6d8c9;color:var(--warn);font-size:12px;font-weight:700}
+        .tsw .badge{display:inline-block;margin-left:2px;padding:0 7px;border-radius:999px;background:transparent;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);color:var(--warn);font-size:11px;font-weight:700;line-height:1.55}
         .statsbar{display:flex;justify-content:flex-end;margin:-22px 0 -10px}
         .squadtile,.sq{display:none}
         body.showsquad .squadtile{display:flex}body.showsquad .sq{display:table-cell}

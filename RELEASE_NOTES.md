@@ -2,6 +2,11 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.1**
+- **Total do esquadrão no Início**: agora fica numa linha própria, junto com Tesouros, abaixo de Baús na temporada, Baús hoje, Abates hoje e Vitórias.
+  - O ícone não fica mais desalinhado, e os 4 cartões de cima ficam do mesmo tamanho.
+- **Etiqueta "impreciso"** em vermelho vazado, combinando com o resto do app, no Início, no Overlay e no relatório.
+
 **Novidades da 2.0.0**
 - **Nome e cara novos: AFTERMATCH.** O contador de baús virou um app de pós-partida completo, com logo nova (a seta de replay em volta de uma mira) e ícone novo.
   - O arquivo continua `ChestCounter.exe`. Seus dados, configurações e partidas já registradas ficam onde estão: nada é apagado nem analisado de novo.
