@@ -37,26 +37,27 @@ public static class Sprites
         ["StarLight"] = ("Sweet Dreams", "Doces Sonhos"),
         // Fortnite Infinite season 1 (December 2026). Codenames: the "Item ID" of each sprite on the Fortnite wiki
         // (ESD_InfinitySprite = Fin, ESD_AssassinSprite = Dirk...), matching the abilities seen in the replays
-        // (Burdee_HealShare, Knight_Shield, Bookwyrm_XPShare, Nox_CooldownReduction). Epic's own pt-BR text of the season
-        // ("Elementais novos: Fin, Nox, Stitchup...") keeps the new sprites' names as they are: the same in Portuguese.
+        // (Burdee_HealShare, Knight_Shield, Bookwyrm_XPShare, Nox_CooldownReduction). Portuguese: the names of the
+        // pt-BR game's collection (the "Elementário"), as fortniteking.com/elementais lists them per sprite (Specks is
+        // "Sabichinho", Dirk "Sombrio"...; Fin and Nox keep their names), not the English ones of Epic's pt-BR notes.
         ["Infinity"] = ("Fin", "Fin"),
         ["Nox"] = ("Nox", "Nox"),
-        ["Assassin"] = ("Dirk", "Dirk"),
-        ["Commando"] = ("Cammo", "Cammo"),
-        ["Knight"] = ("Maddival", "Maddival"),
-        ["Burdee"] = ("Burdie", "Burdie"),
-        ["Forageable"] = ("Durrry", "Durrry"),
-        ["Triage"] = ("Stitchup", "Stitchup"),
-        ["Motorhead"] = ("Fixem", "Fixem"),
-        ["Bookwyrm"] = ("Specks", "Specks"),
-        // Sprites of earlier seasons back this season: the names of Epic's pt-BR text of the season. The Aura Sprite
-        // (ESD_DrifterSprite: a Shock Rock charge after enough damage) is "Elemental Caçadora de Tesouros" there.
+        ["Assassin"] = ("Dirk", "Sombrio"),
+        ["Commando"] = ("Cammo", "Guerrilheiro"),
+        ["Knight"] = ("Maddival", "Cavaleiro"),
+        ["Burdee"] = ("Burdie", "Piupiu"),
+        ["Forageable"] = ("Durrry", "Durrr"),
+        ["Triage"] = ("Stitchup", "Médico"),
+        ["Motorhead"] = ("Fixem", "Mecânico"),
+        ["Bookwyrm"] = ("Specks", "Sabichinho"),
+        // Sprites of earlier seasons back this season: their names in the game's collection (same list). Epic's pt-BR
+        // notes call some of them otherwise ("Elemental Sete", "Elemental Caçadora de Tesouros" for the Aura Sprite).
         ["Ghost"] = ("Ghost Sprite", "Elemental Fantasma"),
         ["Water"] = ("Water Sprite", "Elemental de Água"),
         ["Peely"] = ("Peeky Peely Sprite", "Elemental Embananado Bisbilhoteiro"),
-        ["Air"] = ("Air Sprite", "Elemental de Ar"),
-        ["Seven"] = ("Seven Sprite", "Elemental Sete"),
-        ["Drifter"] = ("Aura Sprite", "Elemental Caçadora de Tesouros"),
+        ["Air"] = ("Air Sprite", "Elemental do Ar"),
+        ["Seven"] = ("Seven Sprite", "Elemental dos Sete"),
+        ["Drifter"] = ("Aura Sprite", "Sprite de Aura"),
         ["ZeroPoint"] = ("Zero Point Sprite", "Elemental do Ponto Zero"),
     };
 
@@ -110,12 +111,18 @@ public static class Sprites
 
     /// <summary>"Cursed", "Jeweled"...; empty for the plain one.</summary>
     /// <remarks>
-    /// Portuguese: Infinito and De volta from Epic's pt-BR text of the season ("Novas Variantes: Infinito... De volta"),
-    /// Dourado and Gelatinoso from Epic's Brazilian status account ("Elementais Dourados", "Variantes Gelatinosas"),
-    /// Galáctico, Metalizado, Gema, Pato and Cubo from the Brazilian sprite lists (fortnitedex.com/pt). Out of Time is
-    /// the name of the live event that gave Nox's special look, kept in English in Brazil too.
+    /// Portuguese: the looks of the pt-BR game's collection (fortniteking.com/elementais): Infinito, Dourado,
+    /// Gelatinoso, Galáctico, Metalizado, Gema, Cubo, the Water Sprite's "Pato de Água" (the others' Quack look keeps
+    /// its name there) and Nox's "Sem Tempo" (the Out of Time event, "Sem Tempo" in Brazil). De volta: Epic's pt-BR
+    /// text of the season ("Novas Variantes: Infinito... De volta").
     /// </remarks>
-    public static string VariantName(string variant) => Canon(variant) switch
+    public static string VariantName(string variant, string? kind = null) => (Canon(variant), kind) switch
+    {
+        ("Quack", "Water") => L.T("Quack", "Quack", "Quack", "Pato de Água"),
+        var (v, _) => LookWord(v),
+    };
+
+    private static string LookWord(string variant) => variant switch
     {
         "A" => "",
         "Gold" or "LiquidGold" => L.T("Doré", "Gold", "Dorado", "Dourado"),
@@ -128,20 +135,20 @@ public static class Sprites
         "Galaxy" => L.T("Galaxy", "Galaxy", "Galaxy", "Galáctico"),
         "Holofoil" => L.T("Holofoil", "Holofoil", "Holofoil", "Metalizado"),
         "Gem" => L.T("Gem", "Gem", "Gem", "Gema"),
-        "Quack" => L.T("Quack", "Quack", "Quack", "Pato"),
+        "Quack" => "Quack",
         "Cube" => L.T("Cube", "Cube", "Cube", "Cubo"),
-        "Special" => "Out of Time",
+        "Special" => L.T("Out of Time", "Out of Time", "Out of Time", "Sem Tempo"),
         var v => Regex.Replace(v, "(?<=[a-z])(?=[A-Z])", " "),
     };
 
     /// <summary>The look's name to show on its own: "Normal" for the plain one.</summary>
-    public static string LookName(string variant) => VariantName(variant) is { Length: > 0 } n ? n : L.T("Normal", "Normal", "Normal", "Normal");
+    public static string LookName(string variant, string? kind = null) => VariantName(variant, kind) is { Length: > 0 } n ? n : L.T("Normal", "Normal", "Normal", "Normal");
 
     /// <summary>"Oscar II Amaldiçoado".</summary>
     public static string Name(string id)
     {
         var (kind, variant) = Parse(id);
-        var v = VariantName(variant);
+        var v = VariantName(variant, kind);
         return v.Length == 0 ? KindName(kind) : $"{KindName(kind)} {v}";
     }
 
@@ -217,7 +224,7 @@ public static class Sprites
                 perMin = g.Value.Seconds >= 60 ? Math.Round(g.Value.Chests / (g.Value.Seconds / 60.0), 2) : (double?)null,
                 share = total == 0 ? 0 : (int)Math.Round(100.0 * g.Value.Chests / total),
                 kinds = kindList.Select(k => new { name = L.Name(k), key = k, n = g.Value.Kinds.GetValueOrDefault(k) }),
-                variants = g.Value.Variants.OrderByDescending(v => v.Value).Select(v => new { name = LookName(v.Key), n = v.Value, img = Image(g.Key, v.Key) }),
+                variants = g.Value.Variants.OrderByDescending(v => v.Value).Select(v => new { name = LookName(v.Key, g.Key), n = v.Value, img = Image(g.Key, v.Key) }),
             })
             .ToList();
         return new { matches = matches.Count, skipped = view.Count - matches.Count, total, rows, collection = SpriteCatalog.Collection(data) };

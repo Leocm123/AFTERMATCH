@@ -180,7 +180,7 @@ public static class SpriteCatalog
                 looks = e.Looks.Concat(looks.Keys.Where(k => !e.Looks.Contains(k))).Select(k => new
                 {
                     key = k,
-                    name = Sprites.LookName(k),
+                    name = Sprites.LookName(k, e.Kind),
                     img = Sprites.Image(e.Kind, k),
                     seen = looks.ContainsKey(k),
                 }).ToList(),
