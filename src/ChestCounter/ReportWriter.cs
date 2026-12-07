@@ -435,7 +435,7 @@ public static class ReportWriter
         var killMatches = matches.Count(m => Kills.Of(m) != null);
 
         var sb = new StringBuilder();
-        var title = L.T("Compteur de coffres", "Chest Counter", "Contador de cofres", "Contador de Baús");
+        var title = "AFTERMATCH · " + L.T("Coffres", "Chests", "Cofres", "Baús");
         var updated = L.T(
             $"Mis à jour le {L.Shown(DateTime.UtcNow).ToString("dd/MM/yyyy", Fr)} à {L.Clock(L.Shown(DateTime.UtcNow), seconds: true)} · actualisation auto",
             $"Updated {L.Shown(DateTime.UtcNow).ToString("d MMM yyyy", Fr)} at {L.Clock(L.Shown(DateTime.UtcNow), seconds: true)} · auto refresh",
@@ -646,7 +646,7 @@ public static class ReportWriter
             // Tabs: one part at a time, the last one opened kept; an empty tab has no button.
             var rtabs=[].slice.call(document.querySelectorAll('.rtab')),rbtns=[].slice.call(document.querySelectorAll('.rtabs button'));
             rbtns.forEach(function(b){var t=document.querySelector('.rtab[data-rtab="'+b.getAttribute('data-t')+'"]');if(!t||!t.textContent.trim())b.hidden=true});
-            function showTab(id){rtabs.forEach(function(t){t.hidden=t.getAttribute('data-rtab')!==id});rbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===id);b.setAttribute('aria-selected',b.getAttribute('data-t')===id?'true':'false')});put('chestcounter-rtab',id)}
+            function showTab(id){rtabs.forEach(function(t){t.hidden=t.getAttribute('data-rtab')!==id});rbtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===id);b.setAttribute('aria-selected',b.getAttribute('data-t')===id?'true':'false')});put('chestcounter-rtab',id);try{if(window.self!==window.top)window.parent.postMessage({cc:'rtab',id:id},location.origin)}catch(e){}}
             var rcur=get('chestcounter-rtab');if(!rbtns.some(function(b){return b.getAttribute('data-t')===rcur&&!b.hidden}))rcur='summary';
             rbtns.forEach(function(b){b.onclick=function(){showTab(b.getAttribute('data-t'));window.scrollTo(0,0)}});showTab(rcur);
             [].forEach.call(document.querySelectorAll('.pager'),function(box){

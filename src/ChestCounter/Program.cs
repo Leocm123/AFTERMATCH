@@ -60,7 +60,7 @@ for (var i = 0; i < args.Length; i++)
             var langIndex = Array.IndexOf(args, "--lang");
             L.Set(langIndex >= 0 && langIndex + 1 < args.Length ? L.Normalize(args[langIndex + 1]) ?? L.SystemDefault : L.SystemDefault);
             Console.WriteLine(L.T("""
-                Compteur de coffres Fortnite
+                AFTERMATCH (Fortnite)
 
                 Options :
                   --lang <fr|en|es>   langue de l'outil (français, anglais ou espagnol)
@@ -70,7 +70,7 @@ for (var i = 0; i < args.Length; i++)
                   --reset-config      repose les questions de configuration
                   --overlay-preview <fichier.png>   enregistre des aperçus de l'overlay puis quitte
                 """, """
-                Fortnite Chest Counter
+                AFTERMATCH (Fortnite)
 
                 Options:
                   --lang <fr|en|es>   language of the tool (French, English or Spanish)
@@ -80,7 +80,7 @@ for (var i = 0; i < args.Length; i++)
                   --reset-config      ask the setup questions again
                   --overlay-preview <file.png>   save previews of the overlay, then quit
                 """, """
-                Contador de cofres de Fortnite
+                AFTERMATCH (Fortnite)
 
                 Opciones:
                   --lang <fr|en|es>   idioma de la herramienta (francés, inglés o español)
@@ -90,7 +90,7 @@ for (var i = 0; i < args.Length; i++)
                   --reset-config      vuelve a hacer las preguntas de configuración
                   --overlay-preview <archivo.png>   guarda vistas previas del overlay y sale
                 """, """
-                Contador de baús do Fortnite
+                AFTERMATCH (Fortnite)
 
                 Opções:
                   --lang <fr|en|es|pt>   idioma da ferramenta (francês, inglês, espanhol ou português)
@@ -126,12 +126,12 @@ if (previewPath == null && !AcquireInstance(instance, afterUpdate ? TimeSpan.Fro
     }
     // An older version is open (it cannot be brought to the front): say where it is.
     L.Set(store.LoadConfig()?.Language ?? L.SystemDefault);
-    var alreadyOpen = L.T("Le compteur de coffres est déjà ouvert : regarde dans la barre des tâches.",
-        "The chest counter is already open: look in the taskbar.",
-        "El contador de cofres ya está abierto: búscalo en la barra de tareas.", "O contador de baús já está aberto: olhe na barra de tarefas.");
+    var alreadyOpen = L.T("AFTERMATCH est déjà ouvert : regarde dans la barre des tâches.",
+        "AFTERMATCH is already open: look in the taskbar.",
+        "AFTERMATCH ya está abierto: búscalo en la barra de tareas.", "O AFTERMATCH já está aberto: olhe na barra de tarefas.");
     if (gui && OperatingSystem.IsWindows())
     {
-        System.Windows.Forms.MessageBox.Show(alreadyOpen, "Chest Counter", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        System.Windows.Forms.MessageBox.Show(alreadyOpen, "AFTERMATCH", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
     }
     else
     {
@@ -170,7 +170,7 @@ if (!config.ThemeMigrated)
 Themes.Set(config.Theme);
 config.ApplyGoals();
 Performance.Apply(config);
-var appName = L.T("Compteur de coffres Fortnite", "Fortnite Chest Counter", "Contador de cofres de Fortnite", "Contador de baús do Fortnite");
+var appName = "AFTERMATCH";
 
 if (demosArg != null) config.DemosFolder = demosArg;
 var defaultDemos = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FortniteGame", "Saved", "Demos");
@@ -415,15 +415,15 @@ if (gui)
         var startUrl = guiServer.Url + "&w=1" + (Environment.GetEnvironmentVariable("CHESTCOUNTER_GUI_TAB") is { Length: > 0 } startTab ? "#" + startTab : "");
         GuiWindow.Start(startUrl, Path.Combine(store.Folder, "webview"), $"{appName} {AppInfo.VersionText}", startHidden: auto,
             quit: () => { quit = true; wake.Set(); },
-            closeQuestion: () => L.T("Fermer le compteur de coffres ?\n\nTes prochaines parties ne seront comptées qu'à sa prochaine ouverture.",
-                "Close the chest counter?\n\nYour next matches will only be counted when it is opened again.",
-                "¿Cerrar el contador de cofres?\n\nTus próximas partidas solo se contarán cuando se vuelva a abrir.", "Fechar o contador de baús?\n\nSuas próximas partidas só serão contadas quando ele for aberto de novo."),
+            closeQuestion: () => L.T("Fermer AFTERMATCH ?\n\nTes prochaines parties ne seront comptées qu'à sa prochaine ouverture.",
+                "Close AFTERMATCH?\n\nYour next matches will only be counted when it is opened again.",
+                "¿Cerrar AFTERMATCH?\n\nTus próximas partidas solo se contarán cuando se vuelva a abrir.", "Fechar o AFTERMATCH?\n\nSuas próximas partidas só serão contadas quando ele for aberto de novo."),
             closeTitle: () => appName,
             openText: () => L.T("Ouvrir", "Open", "Abrir", "Abrir"),
             quitText: () => L.T("Fermer le compteur", "Close the counter", "Cerrar el contador", "Fechar o contador"),
-            trayNotice: () => L.T("Le compteur continue de compter dans la zone de notification, à côté de l'horloge, en bas à droite de la barre des tâches (icône du coffre, parfois derrière la petite flèche ^). Clique dessus pour le rouvrir.",
-                "The counter keeps counting in the notification area, next to the clock, at the bottom right of the taskbar (chest icon, sometimes behind the small ^ arrow). Click it to open it again.",
-                "El contador sigue contando en el área de notificación, junto al reloj, abajo a la derecha de la barra de tareas (icono del cofre, a veces detrás de la pequeña flecha ^). Haz clic en él para volver a abrirlo.", "O contador continua contando na área de notificação, ao lado do relógio, no canto inferior direito da barra de tarefas (ícone de baú, às vezes atrás da setinha ^). Clique nele para abrir de novo."));
+            trayNotice: () => L.T("Le compteur continue de compter dans la zone de notification, à côté de l'horloge, en bas à droite de la barre des tâches (icône d'AFTERMATCH, parfois derrière la petite flèche ^). Clique dessus pour le rouvrir.",
+                "The counter keeps counting in the notification area, next to the clock, at the bottom right of the taskbar (AFTERMATCH icon, sometimes behind the small ^ arrow). Click it to open it again.",
+                "El contador sigue contando en el área de notificación, junto al reloj, abajo a la derecha de la barra de tareas (icono de AFTERMATCH, a veces detrás de la pequeña flecha ^). Haz clic en él para volver a abrirlo.", "O contador continua contando na área de notificação, ao lado do relógio, no canto inferior direito da barra de tarefas (ícone do AFTERMATCH, às vezes atrás da setinha ^). Clique nele para abrir de novo."));
     }
     else if (!auto)
     {
@@ -1144,6 +1144,9 @@ object BuildGuiState()
         locale = L.Culture.Name,
         todayChests = L.N(Goals.ChestsToday(matches)),
         todayMatches = L.N(matches.Count(m => Goals.When(m).Date == Goals.Today)),
+        // The Home's wins tile: Victory Royales and top 10 finishes of the season shown.
+        wins = L.N(matches.Count(m => m.Placement == 1)),
+        top10 = L.N(matches.Count(m => m.Placement is >= 1 and <= 10)),
         // The session that just ended (Fortnite closed), until dismissed.
         sessionSummary = sessionSummary is not { } ss ? null : new
         {
@@ -1304,7 +1307,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             {
                 config.Language = code;
                 L.Set(code);
-                appName = L.T("Compteur de coffres Fortnite", "Fortnite Chest Counter", "Contador de cofres de Fortnite", "Contador de baús do Fortnite");
+                appName = "AFTERMATCH";
             }
             break;
         case "theme":

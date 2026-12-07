@@ -75,6 +75,8 @@ public static class Icons
         ["refresh"] ="<path d=\"M20 11a8 8 0 0 0-14.6-4.5L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.6 4.5L20 16\"/><path d=\"M20 20v-4h-4\"/>",
         // Fortnite Infinite: the infinity sign.
         ["infinity"] = "<path d=\"M12 12c-2-2.7-3.6-4-5.4-4a4 4 0 0 0 0 8c1.8 0 3.4-1.3 5.4-4zm0 0c2 2.7 3.6 4 5.4 4a4 4 0 0 0 0-8c-1.8 0-3.4 1.3-5.4 4z\"/>",
+        // The app's mark (AFTERMATCH): the replay arrow around a crosshair.
+        ["aftermatch"] = "<path d=\"M13.48 3.63A8.5 8.5 0 1 1 5.99 5.99\" stroke-width=\"2.2\"/><path d=\"M8.25 3.73L7.26 8.4 3.58 4.72z\" fill=\"currentColor\" stroke-width=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\" stroke-width=\"1.5\"/><path d=\"M12 6.6v2.2M12 15.2v2.2M6.6 12h2.2M15.2 12h2.2\" stroke-width=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\".7\" fill=\"currentColor\" stroke=\"none\"/>",
     };
 
     /// <summary>An icon as inline SVG ("chest", "trophy"...). <paramref name="fill"/>: filled shape (the star of a treasure).</summary>

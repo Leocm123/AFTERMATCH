@@ -69,7 +69,7 @@ public static class DiscordNotify
 
         var payload = new
         {
-            username = L.T("Compteur de coffres", "Chest Counter", "Contador de cofres", "Contador de Baús"),
+            username = "AFTERMATCH",
             embeds = new[]
             {
                 new
@@ -115,7 +115,7 @@ public static class DiscordNotify
         lines.AddRange(s.Records.Select(r => $"{L.T("Nouveau record", "New record", "Nuevo récord", "Novo recorde")}{L.T(" : ", ": ", ": ", ": ")}{r}"));
         var payload = new
         {
-            username = L.T("Compteur de coffres", "Chest Counter", "Contador de cofres", "Contador de Baús"),
+            username = "AFTERMATCH",
             embeds = new[]
             {
                 new
@@ -146,7 +146,7 @@ public static class DiscordNotify
         {
             var payload = new
             {
-                username = L.T("Compteur de coffres", "Chest Counter", "Contador de cofres", "Contador de Baús"),
+                username = "AFTERMATCH",
                 content = L.T("Le compteur de coffres est connecté à ce salon.", "The chest counter is connected to this channel.",
                     "El contador de cofres está conectado a este canal.", "O contador de baús está conectado a este canal."),
             };

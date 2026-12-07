@@ -15,10 +15,11 @@ public static class Themes
 {
     public static readonly Theme[] All =
     {
-        // The default since 1.28.0: near-black blue, dark cards, amber accent, Anton titles (fortniteking-like).
+        // The default (2.0.0, AFTERMATCH): the colors of Fortnite Infinite, cyan to violet, near-black background, dark
+        // glass cards, Anton titles; in the window each main tab has its own color (the report is the gold of Chests).
         new("infinito", "Infini", "Infinite", "Infinito", "Infinito",
-            "--bg:#080b10;--ink:#ffffff;--ink2:#ffffff;--muted:rgba(255,255,255,.6);--title:#ffffff;--gold:#f5a623;--card:#0f141c;--cink:#ffffff;--cmuted:rgba(255,255,255,.6);--line:rgba(255,255,255,.08);--track:rgba(255,255,255,.08);--team:#2fd08a;--hero:#121926;--heroline:rgba(255,255,255,.12);--heroink:#ffffff;--herotext:rgba(255,255,255,.72);--herokey:#f5a623",
-            (245, 166, 35), (196, 122, 16), (236, 240, 246), (245, 166, 35)),
+            "--bg:#07090d;--ink:#ffffff;--ink2:#ffffff;--muted:rgba(255,255,255,.6);--title:#ffffff;--gold:#FFC53D;--card:#0f131b;--cink:#ffffff;--cmuted:rgba(255,255,255,.6);--line:rgba(255,255,255,.08);--track:rgba(255,255,255,.08);--team:#2fd08a;--hero:#13161f;--heroline:rgba(255,255,255,.12);--heroink:#ffffff;--herotext:rgba(255,255,255,.72);--herokey:#FFC53D",
+            (53, 208, 255), (139, 92, 255), (236, 240, 246), (53, 208, 255)),
         new("pirate", "Pirate (original)", "Pirate (original)", "Pirata (original)", "Pirata (original)", "",
             (255, 210, 63), (224, 165, 38), (255, 233, 166), (242, 184, 75)),
         new("noite", "Nuit", "Night", "Noche", "Noite",

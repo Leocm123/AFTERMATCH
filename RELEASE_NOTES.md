@@ -2,6 +2,25 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.0**
+- **Nome e cara novos: AFTERMATCH.** O contador de baús virou um app de pós-partida completo, com logo nova (a seta de replay em volta de uma mira) e ícone novo.
+  - O arquivo continua `ChestCounter.exe`. Seus dados, configurações e partidas já registradas ficam onde estão: nada é apagado nem analisado de novo.
+- **Tema Infinito com as cores do Fortnite Infinito** (ciano e violeta), agora com uma cor por seção:
+  - Início em ciano, Baús em dourado, Abates em vermelho, Infinito em violeta, Elementais em lilás e Mapa em verde;
+  - a cor acende o item do menu, os botões e o brilho no topo da página.
+  - Os outros 7 temas (Pirata, Noite, Arena, Brasil, Neon, Gelo e Lava) continuam em Configurações → Tema.
+- **Menu reorganizado**: Início, Baús, Abates, Infinito, Elementais e Mapa em cima; Temporadas, Overlay, Configurações e Ajuda em "Mais".
+- **"Relatório" agora se chama "Baús"**, com Resumo, Estatísticas e Partidas.
+  - **Veículos** e **Baús por elemental** entraram no fim de Baús → Estatísticas.
+  - A aba Elementais fica só com o Livro de coleção.
+- **Abates em 3 sub-abas**: Resumo (com o modo Live), Análise (elementais, esquadrão e mais detalhes, com atalhos no topo) e Partidas.
+- **Início novo**:
+  - os abates da temporada em destaque;
+  - a Jornada do Infinito, a última partida e as conquistas;
+  - Baús na temporada, Baús hoje, Abates hoje e Vitórias (com o top 10);
+  - as metas e as missões.
+  - Os recordes ficam nas abas Baús e Abates.
+
 **Novidades da 1.28.0**
 - **Visual novo: tema Infinito**, inspirado no fortniteking.com, agora o padrão:
   - fundo azul quase preto, cartões escuros com borda fina e o destaque em âmbar;

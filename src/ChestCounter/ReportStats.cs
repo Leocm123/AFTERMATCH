@@ -24,7 +24,8 @@ public static class ReportStats
         :root[data-accent="arena"] .pirate{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:700;font-style:italic;text-transform:uppercase;font-size:.85em}
         :root[data-accent="infinito"] .pirate{font-family:Anton,Impact,"Segoe UI",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.015em;font-size:.9em}
         :root[data-accent="infinito"] .tile,:root[data-accent="infinito"] .card,:root[data-accent="infinito"] .hcard,:root[data-accent="infinito"] .rec{border-radius:16px}
-        :root[data-accent="infinito"] .tile.hero{border-width:1px;background:radial-gradient(90% 120% at 100% 0,rgba(245,166,35,.2) 0,transparent 60%),linear-gradient(180deg,#121926,#0c1118)}
+        :root[data-accent="infinito"] .tile.hero{border-width:1px;background:radial-gradient(90% 120% at 100% 0,rgba(255,197,61,.2) 0,transparent 60%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+        :root[data-accent="infinito"] .tile.hero .v{background:linear-gradient(180deg,#FFE7A0,#FFB13B 55%,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent}
         :root[data-accent="infinito"] .tile .v{font-family:Anton,Impact,"Segoe UI",sans-serif;font-weight:400;letter-spacing:.01em}
         :root[data-accent="infinito"] header{border-bottom-color:rgba(255,255,255,.1)}
         :root[data-accent="infinito"] h2.pirate{font-size:23px;margin-top:12px}:root[data-accent="infinito"] .head h2.pirate{margin-top:12px}

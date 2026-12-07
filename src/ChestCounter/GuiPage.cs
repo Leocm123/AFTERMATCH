@@ -10,10 +10,22 @@ public static class GuiPage
     public static Dictionary<string, string> Texts() => new()
     {
         ["home"] = L.T("Accueil", "Home", "Inicio", "Início"),
-        ["report"] = L.T("Rapport", "Report", "Informe", "Relatório"),
+        ["report"] = L.T("Coffres", "Chests", "Cofres", "Baús"),
         ["overlay"] = L.T("Overlay", "Overlay", "Overlay", "Overlay"),
         ["settings"] = L.T("Réglages", "Settings", "Ajustes", "Configurações"),
         ["help"] = L.T("Aide", "Help", "Ayuda", "Ajuda"),
+        ["navMore"] = L.T("Plus", "More", "Más", "Mais"),
+        ["ktAnalysis"] = L.T("Analyse", "Analysis", "Análisis", "Análise"),
+        ["bySprite"] = L.T("Par esprit", "By sprite", "Por espíritu", "Por elemental"),
+        ["bySpriteSub"] = L.T("les coffres ouverts avec chaque esprit sur toi", "the chests opened with each sprite on you", "los cofres abiertos con cada espíritu encima", "os baús abertos com cada elemental equipado"),
+        ["byVehicle"] = L.T("Par véhicule", "By vehicle", "Por vehículo", "Por veículo"),
+        ["byVehicleSub"] = L.T("les coffres comptés depuis chaque véhicule", "the chests counted from each vehicle", "los cofres contados desde cada vehículo", "os baús contados de dentro de cada veículo"),
+        ["hChestsSeason"] = L.T("Coffres de la saison", "Season chests", "Cofres de la temporada", "Baús na temporada"),
+        ["hChestsToday"] = L.T("Coffres aujourd'hui", "Chests today", "Cofres hoy", "Baús hoje"),
+        ["hKillsToday"] = L.T("Éliminations aujourd'hui", "Eliminations today", "Eliminaciones hoy", "Abates hoje"),
+        ["hWins"] = L.T("Victoires", "Wins", "Victorias", "Vitórias"),
+        ["hWinsSub"] = L.T("sur {0} parties · top 10 : {1}", "in {0} matches · top 10: {1}", "en {0} partidas · top 10: {1}", "em {0} partidas · top 10: {1}"),
+        ["hLast"] = L.T("Dernière partie", "Last match", "Última partida", "Última partida"),
         ["total"] = L.T("Coffres au total", "Chests in total", "Cofres en total", "Baús no total"),
         ["totalSub"] = L.T("ouverts ou détruits par toi", "opened or destroyed by you", "abiertos o destruidos por ti", "abertos ou destruídos por você"),
         ["byHand"] = L.T("dont {0} ajoutés à la main", "{0} of them added by hand", "de ellos, {0} añadidos a mano", "{0} deles adicionados manualmente"),
@@ -28,7 +40,7 @@ public static class GuiPage
         ["treasures"] = L.T("Trésors", "Treasures", "Tesoros", "Tesouros"),
         ["matches"] = L.T("parties", "matches", "partidas", "partidas"),
         ["perMatch"] = L.T("{0} par partie", "{0} per match", "{0} por partida", "{0} por partida"),
-        ["openReport"] = L.T("Ouvrir le rapport", "Open the report", "Abrir el informe", "Abrir o relatório"),
+        ["openReport"] = L.T("Voir les coffres", "See the chests", "Ver los cofres", "Ver baús"),
         ["showOverlay"] = L.T("Afficher l'overlay", "Show the overlay", "Mostrar el overlay", "Mostrar o overlay"),
         ["hideOverlay"] = L.T("Masquer l'overlay", "Hide the overlay", "Ocultar el overlay", "Esconder o overlay"),
         ["lock"] = L.T("Verrouiller l'overlay", "Lock the overlay", "Bloquear el overlay", "Travar o overlay"),
@@ -172,7 +184,7 @@ public static class GuiPage
         ["mapEmpty"] = L.T("La carte se remplit avec les parties analysées à partir de la version 1.8.", "The map fills up with the matches analyzed from version 1.8 on.", "El mapa se llena con las partidas analizadas desde la versión 1.8.", "O mapa é preenchido com as partidas analisadas a partir da versão 1.8."),
         ["mapStorm"] = L.T("Dans la tempête", "In the storm", "En la tormenta", "Na tempestade"),
         ["mapSource"] = L.T("Carte", "Map", "Mapa", "Mapa"),
-        ["brand"] = L.T("Compteur de coffres", "Chest Counter", "Contador de cofres", "Contador de Baús"),
+        ["brand"] = "AFTERMATCH",
         ["map"] = L.T("Carte", "Map", "Mapa", "Mapa"),
         ["tlTitle"] = L.T("Chronologie de la partie", "Match timeline", "Cronología de la partida", "Linha do tempo da partida"),
         ["tlChest"] = L.T("Coffre ouvert", "Chest opened", "Cofre abierto", "Baú aberto"),
@@ -535,9 +547,9 @@ public static class GuiPage
         ["h12"] = L.T("12 h", "12-hour", "12 h", "12 horas"),
         ["h24"] = L.T("24 h", "24-hour", "24 h", "24 horas"),
         ["tray"] = L.T("Réduire dans la zone de notification", "Minimize to the notification area", "Minimizar al área de notificación", "Minimizar para a área de notificação"),
-        ["trayHelp"] = L.T("Oui : réduire la fenêtre la range à côté de l'horloge, en bas à droite de la barre des tâches (icône du coffre, parfois derrière la petite flèche ^). Non : elle reste dans la barre des tâches comme une fenêtre normale. Dans les deux cas, le compteur continue de compter.",
-            "Yes: minimizing the window puts it next to the clock, at the bottom right of the taskbar (chest icon, sometimes behind the small ^ arrow). No: it stays in the taskbar like a normal window. Either way, the counter keeps counting.",
-            "Sí: minimizar la ventana la coloca junto al reloj, abajo a la derecha de la barra de tareas (icono del cofre, a veces detrás de la pequeña flecha ^). No: se queda en la barra de tareas como una ventana normal. En ambos casos, el contador sigue contando.", "Sim: minimizar a janela coloca ela ao lado do relógio, no canto inferior direito da barra de tarefas (ícone de baú, às vezes atrás da setinha ^). Não: ela fica na barra de tarefas como uma janela normal. Nos dois casos, o contador continua contando."),
+        ["trayHelp"] = L.T("Oui : réduire la fenêtre la range à côté de l'horloge, en bas à droite de la barre des tâches (icône d'AFTERMATCH, parfois derrière la petite flèche ^). Non : elle reste dans la barre des tâches comme une fenêtre normale. Dans les deux cas, le compteur continue de compter.",
+            "Yes: minimizing the window puts it next to the clock, at the bottom right of the taskbar (AFTERMATCH icon, sometimes behind the small ^ arrow). No: it stays in the taskbar like a normal window. Either way, the counter keeps counting.",
+            "Sí: minimizar la ventana la coloca junto al reloj, abajo a la derecha de la barra de tareas (icono de AFTERMATCH, a veces detrás de la pequeña flecha ^). No: se queda en la barra de tareas como una ventana normal. En ambos casos, el contador sigue contando.", "Sim: minimizar a janela coloca ela ao lado do relógio, no canto inferior direito da barra de tarefas (ícone do AFTERMATCH, às vezes atrás da setinha ^). Não: ela fica na barra de tarefas como uma janela normal. Nos dois casos, o contador continua contando."),
         ["footerWindow"] = L.T("La croix de la fenêtre ferme le compteur (après confirmation).", "The close button of the window stops the counter (after asking).", "La cruz de la ventana cierra el contador (tras confirmarlo).", "O botão de fechar da janela para o contador (depois de perguntar)."),
         ["withFortnite"] = L.T("Ouvrir avec Fortnite", "Open with Fortnite", "Abrir con Fortnite", "Abrir com o Fortnite"),
         ["withFortniteHelp"] = L.T("Un petit processus invisible attend Fortnite et ouvre le compteur, qui se ferme après.", "A tiny invisible process waits for Fortnite and opens the counter, which closes afterwards.", "Un pequeño proceso invisible espera a Fortnite y abre el contador, que se cierra después.", "Um processo minúsculo e invisível espera o Fortnite e abre o contador, que fecha depois."),
@@ -587,7 +599,7 @@ public static class GuiPage
 
     private const string Template = """
         <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Chest Counter</title>
+        <title>AFTERMATCH</title>
         <style>__FONT__
         /* Design tokens. Pirate (default): parchment panels, wooden side bar, Pirata One titles. */
         :root{--bg:#101a22;--bgimg:none;--ink:#f2e6c9;--muted:#b8b0a0;
@@ -626,13 +638,21 @@ public static class GuiPage
         :root[data-accent="lava"]{--bg:#1c0b07;--ink:#fbe6dc;--muted:#c9a596;--side:#140704;--sideline:#3a160c;--sideink:#f3d2c4;--sidemuted:#c09584;--navon:#ff8a3d;--navonink:#1c0b07;--navicon:#6e1a0a;--logo:#6e1a0a;--logoink:#ffd166;--logoline:#ff8a3d;
           --surface:#fdf1ea;--sink:#2d120a;--smuted:#7a4f40;--sline:#f0d3c4;--strack:#f7e2d6;--kicon:#e8541e;--accent:#e8541e;--ring:#e8541e;--btn:#6e1a0a;--btnink:#ffe9dc;--btnline:#ff8a3d;--ghostink:#fbe6dc;--ghostline:#ff8a3d;
           --herobg:linear-gradient(135deg,#8a2410,#6e1a0a);--heroline:#ff8a3d;--heroink:#ffd166;--herotext:#ffe9dc;--herokey:#ffb184;--herobar:rgba(255,209,102,.28);--herobarhi:#ffd166;--title:#ff7a2f;--ptitle:#6e1a0a;--field:#ffffff;--fieldink:#2d120a;--fieldline:#f0d3c4}
-        /* Infinito (default): near-black blue background, dark cards with a thin light border, Anton titles in capitals,
-           pill buttons, amber accent, rarity gradients. Its own rules are at the end of this sheet. */
-        :root[data-accent="infinito"]{--bg:#080b10;--bgimg:radial-gradient(60% 38% at 50% -8%,rgba(58,160,255,.12) 0,transparent 70%),radial-gradient(45% 35% at 100% 0,rgba(245,166,35,.07) 0,transparent 70%);--ink:#ffffff;--muted:rgba(255,255,255,.6);
-          --side:#0a0e14;--sideline:rgba(255,255,255,.07);--sideink:rgba(255,255,255,.78);--sidemuted:rgba(255,255,255,.5);--navon:rgba(245,166,35,.14);--navonink:#ffffff;--navicon:#f5a623;--logo:linear-gradient(135deg,#f5a623,#ff8a1f);--logoink:#1a0f00;--logoline:transparent;
-          --surface:#0f141c;--sink:#ffffff;--smuted:rgba(255,255,255,.6);--sline:rgba(255,255,255,.08);--strack:rgba(255,255,255,.08);--sdash:solid;--kicon:#f5a623;--accent:#f5a623;--ring:#f5a623;
-          --btn:linear-gradient(90deg,#f5a623,#ff8a1f);--btnink:#1a0f00;--btnline:transparent;--ghost:rgba(255,255,255,.05);--ghostink:#ffffff;--ghostline:rgba(255,255,255,.12);
-          --herobg:radial-gradient(90% 120% at 100% 0,rgba(245,166,35,.2) 0,transparent 60%),linear-gradient(180deg,#121926,#0c1118);--heroline:rgba(255,255,255,.1);--heroink:#ffffff;--herotext:rgba(255,255,255,.7);--herokey:#f5a623;--herobar:rgba(255,255,255,.13);--herobarhi:#f5a623;--herostrong:#ffd070;
+        /* Infinito (default), the colors of Fortnite Infinite: near-black background, dark glass cards with a thin light
+           border, Anton titles in capitals, pill buttons, rarity gradients, and each main tab in its own color (--sec:
+           Home cyan, Chests gold, Eliminations red, Infinite violet, Sprites lilac, Map green), which lights its menu
+           item, its buttons and the glow at the top. Its own rules are at the end of this sheet. */
+        :root[data-accent="infinito"]{--sec:#35D0FF;--sec2:#8B5CFF;--secink:#06131f}
+        :root[data-accent="infinito"][data-sec="report"]{--sec:#FFC53D;--sec2:#FF8A1F;--secink:#1a0f00}
+        :root[data-accent="infinito"][data-sec="kills"]{--sec:#FF4D6D;--sec2:#ff8fa3;--secink:#2a0710}
+        :root[data-accent="infinito"][data-sec="infinite"]{--sec:#8B5CFF;--sec2:#35D0FF;--secink:#ffffff}
+        :root[data-accent="infinito"][data-sec="sprites"]{--sec:#D46BFF;--sec2:#9a2fe0;--secink:#ffffff}
+        :root[data-accent="infinito"][data-sec="map"]{--sec:#2FD08A;--sec2:#159a63;--secink:#03200f}
+        :root[data-accent="infinito"]{--bg:#07090d;--bgimg:radial-gradient(1100px 440px at 55% -170px,color-mix(in srgb,var(--sec) 17%,transparent) 0,transparent 70%);--ink:#ffffff;--muted:rgba(255,255,255,.6);
+          --side:#090c12;--sideline:rgba(255,255,255,.07);--sideink:rgba(255,255,255,.72);--sidemuted:rgba(255,255,255,.45);--navon:rgba(255,255,255,.07);--navonink:#ffffff;--navicon:var(--sec);--logo:linear-gradient(135deg,#35D0FF,#8B5CFF);--logoink:#ffffff;--logoline:transparent;
+          --surface:#0f131b;--sink:#ffffff;--smuted:rgba(255,255,255,.6);--sline:rgba(255,255,255,.08);--strack:rgba(255,255,255,.08);--sdash:solid;--kicon:var(--sec);--accent:var(--sec);--ring:var(--sec);
+          --btn:linear-gradient(90deg,var(--sec),var(--sec2));--btnink:var(--secink);--btnline:transparent;--ghost:rgba(255,255,255,.05);--ghostink:#ffffff;--ghostline:rgba(255,255,255,.12);
+          --herobg:radial-gradient(60% 130% at 0 0,rgba(255,77,109,.2) 0,transparent 60%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));--heroline:rgba(255,255,255,.09);--heroink:#ffffff;--herotext:rgba(255,255,255,.7);--herokey:#FF4D6D;--herobar:rgba(255,77,109,.26);--herobarhi:#FF4D6D;--herostrong:#ff8fa3;
           --title:#ffffff;--ptitle:#ffffff;--tfont:Anton,Impact,"Segoe UI",sans-serif;--tweight:400;--tstyle:normal;--ttrans:uppercase;--tsize:40px;--psize:20px;--nstyle:normal;
           --field:rgba(255,255,255,.05);--fieldink:#ffffff;--fieldline:rgba(255,255,255,.14);--optbg:#121926;--optink:#ffffff;
           --ok:#3ddc84;--warnc:#f5a623;--err:#ff5d5d;--tre:#c27bff;--info:#3aa0ff;--team:#2fd08a;--warn:#ff5d5d;--glass:none;--shadow:0 20px 60px rgba(0,0,0,.45);
@@ -652,6 +672,8 @@ public static class GuiPage
         .brand .logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--logo);color:var(--logoink);border:1.5px solid var(--logoline);flex:none}
         .brand .logo .ic{width:23px;height:23px}
         .brand b{display:block;font-size:20px;line-height:1.05;color:var(--title)}
+        .brand .wm{font:400 22px/1 Anton,Impact,"Segoe UI",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-bottom:3px}.brand .wm span{color:var(--accent)}
+        .navsep{font:800 10.5px "Segoe UI",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sidemuted);padding:12px 12px 4px}
         .brand small{color:var(--sidemuted);font-size:12px}
         .navi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--sideink);font:600 14.5px "Segoe UI",system-ui,sans-serif;cursor:pointer;text-align:left}
         :root[data-accent="arena"] .navi{font-family:Bahnschrift,"Segoe UI";font-style:italic;text-transform:uppercase;letter-spacing:.03em}
@@ -676,7 +698,7 @@ public static class GuiPage
         #reportPane{grid-column:1/-1}
         #rep{width:100%;min-height:400px;border:0;display:block;background:transparent;overflow:hidden;border-radius:12px}
         @media (max-width:1100px){main.home{grid-template-columns:minmax(0,1fr)}#activityPane{position:static;max-height:420px}}
-        @media (max-width:760px){#side{width:68px;padding:18px 10px}#side .brand div,.navi span,.sfoot .acct,.status span,.sbtn span{display:none}.brand{padding:0 0 18px;justify-content:center}.navi{justify-content:center;padding:10px}.status{justify-content:center}main{padding:20px 16px}}
+        @media (max-width:760px){#side{width:68px;padding:18px 10px}#side .brand div,.navi span,.navsep,.sfoot .acct,.status span,.sbtn span{display:none}.brand{padding:0 0 18px;justify-content:center}.navi{justify-content:center;padding:10px}.status{justify-content:center}main{padding:20px 16px}}
         /* ---- Page header ---- */
         .top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
         .top h1{margin:0;font-size:var(--tsize);line-height:1.05;color:var(--title)}
@@ -861,6 +883,16 @@ public static class GuiPage
         .kpi .v{font-size:36px;font-weight:700;line-height:1.1;margin-top:6px}
         .kpi .s{font-size:12.5px;color:var(--smuted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+        /* Home, under the eliminations: the Infinite run, the last match, the achievements. */
+        .hrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+        .hlast .hlv{display:flex;flex-direction:column;gap:2px;margin-top:4px}.hlast .hlv .v{white-space:nowrap}
+        .hlast .v .o{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:.42em;vertical-align:.95em;margin-left:1px}
+        .hlast .hlm{font-weight:600;font-size:14px;line-height:1.3}
+        .hlast .hlt{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.hlast .hlt span{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--sink) 8%,transparent);color:var(--sink)}
+        /* Shortcuts to the sections of a long tab (Eliminations > Analysis). */
+        .jump{display:flex;flex-wrap:wrap;gap:8px}.jump button{padding:6px 14px;border-radius:999px;border:1px solid var(--sline);background:transparent;color:var(--smuted);font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+        /* Chests > Statistics: the chests per sprite and per vehicle, under the report. */
+        #extraPane{grid-column:1/-1;display:flex;flex-direction:column;gap:14px}#extraPane .kisec{margin:10px 0 0;font-size:24px;color:var(--title)}#extraPane .kisec small{font-family:"Segoe UI",system-ui,sans-serif;text-transform:none;letter-spacing:0;font-style:normal}
         .goal{padding:14px;display:flex;gap:13px;align-items:center;min-width:0}
         .goal>div:last-child{min-width:0}
         .ring{width:56px;height:56px;flex:none;position:relative;color:var(--sink)}
@@ -1008,26 +1040,33 @@ public static class GuiPage
         .top .kick{display:none}
         /* ---- Infinito: dark glass cards, Anton display type in capitals, pills, amber accent ---- */
         :root[data-accent="infinito"] .top .kick{display:block;font:800 11.5px "Segoe UI",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-        :root[data-accent="infinito"] .top h1{letter-spacing:.01em;line-height:1}
+        :root[data-accent="infinito"] .top h1{letter-spacing:.01em;line-height:1.12}
         :root[data-accent="infinito"] .ttl{letter-spacing:.015em}
         :root[data-accent="infinito"] .card,:root[data-accent="infinito"] .panel,:root[data-accent="infinito"] .kpi,:root[data-accent="infinito"] .goal{border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .15s,transform .15s,box-shadow .15s}
         :root[data-accent="infinito"] .kpi:hover,:root[data-accent="infinito"] .goal:hover,:root[data-accent="infinito"] .card.homeinf:hover{border-color:rgba(255,255,255,.16)}
         :root[data-accent="infinito"] .hero{border-width:1px;border-radius:18px}
         :root[data-accent="infinito"] :is(.hero .v,.kpi .v,.colpct b,.colnums b,.infbig,.infn b,.infw,.lvnums b,.mstats b,.sgrid b,.spn .v,.goal .v,.colcount b,.spf b){font-family:Anton,Impact,"Segoe UI",sans-serif;font-weight:400;font-stretch:normal;letter-spacing:.01em}
-        :root[data-accent="infinito"] .hero .v{font-size:86px}:root[data-accent="infinito"] .kpi .v{font-size:38px}
+        :root[data-accent="infinito"] .hero .v{font-size:118px;line-height:.95;background:linear-gradient(180deg,#ffc2cd,#FF4D6D 72%);-webkit-background-clip:text;background-clip:text;color:transparent}:root[data-accent="infinito"] .kpi .v{font-size:38px}
         :root[data-accent="infinito"] .colgrp,:root[data-accent="infinito"] .colkick{letter-spacing:.1em}
         :root[data-accent="infinito"] .kpi .k{text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
-        :root[data-accent="infinito"] .navi{border-radius:999px}:root[data-accent="infinito"] .navi.on{box-shadow:inset 0 0 0 1px rgba(245,166,35,.35)}
+        :root[data-accent="infinito"] .navi{border-radius:12px;position:relative}:root[data-accent="infinito"] .navi.on{background:color-mix(in srgb,var(--c) 14%,transparent)}:root[data-accent="infinito"] .navi.on .ic{color:var(--c)}
+        :root[data-accent="infinito"] .navi.on::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--c);box-shadow:0 0 14px var(--c)}
+        :root[data-accent="infinito"] .brand .wm span{background:linear-gradient(90deg,#35D0FF,#8B5CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+        :root[data-accent="infinito"] .brand .logo{box-shadow:0 6px 18px rgba(90,108,255,.35)}
         :root[data-accent="infinito"] .status,:root[data-accent="infinito"] .sbtn{border-radius:999px}
         :root[data-accent="infinito"] button.b{border-radius:999px;padding:8px 18px}
-        :root[data-accent="infinito"] button.b.main{box-shadow:0 6px 20px rgba(245,140,30,.25)}
+        :root[data-accent="infinito"] button.b.main{box-shadow:0 6px 20px color-mix(in srgb,var(--sec) 28%,transparent)}
         :root[data-accent="infinito"] .seg,:root[data-accent="infinito"] .ktabs{border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--sline)}
         :root[data-accent="infinito"] .seg button{border-radius:999px}:root[data-accent="infinito"] .seg button.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
         :root[data-accent="infinito"] select,:root[data-accent="infinito"] input[type=text],:root[data-accent="infinito"] input[type=number]{border-radius:10px}
-        :root[data-accent="infinito"] .bar{border-radius:999px}:root[data-accent="infinito"] .bar i{border-radius:999px;background:linear-gradient(90deg,#f5a623,#ff8a1f)}
-        :root[data-accent="infinito"] dialog{border-radius:18px;background:#0f141c;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-        :root[data-accent="infinito"] :is(.colfil button.on,.colmk button.on,.infrun .infm span.w,.sncard .tag.snon){color:#1a0f00}
-        :root[data-accent="infinito"] .notice .ni{color:#1a0f00}
+        :root[data-accent="infinito"] .bar{border-radius:999px}:root[data-accent="infinito"] .bar i{border-radius:999px;background:linear-gradient(90deg,var(--sec),var(--sec2))}
+        :root[data-accent="infinito"] dialog{border-radius:18px;background:#0f131b;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+        :root[data-accent="infinito"] :is(.colfil button.on,.colmk button.on,.infrun .infm span.w,.sncard .tag.snon){color:var(--secink)}
+        :root[data-accent="infinito"] .notice .ni{color:var(--secink)}
+        :root[data-accent="infinito"] .hlast .hlt .c{background:rgba(255,197,61,.14);color:#FFC53D}:root[data-accent="infinito"] .hlast .hlt .k2{background:rgba(255,77,109,.14);color:#ff8fa3}
+        :root[data-accent="infinito"] .homeinf{background:radial-gradient(120% 120% at 100% 0,rgba(139,92,255,.32),transparent 60%),radial-gradient(90% 100% at 0 100%,rgba(53,208,255,.2),transparent 60%),linear-gradient(180deg,#121428,#0c0f1d);border-color:rgba(139,92,255,.35)}
+        :root[data-accent="infinito"] .homeinf .k .ic{color:#35D0FF}
+        :root[data-accent="infinito"] .jump button.on,:root[data-accent="infinito"] .jump button:hover{border-color:color-mix(in srgb,var(--sec) 50%,transparent);color:var(--sec)}
         :root[data-accent="infinito"] .colfil button,:root[data-accent="infinito"] .colmk button{border-radius:999px}
         /* The book's cards: a rarity bar on the left and a soft rarity glow instead of the top border; names in Anton. */
         :root[data-accent="infinito"] .colc{border-top-width:1px;border-top-color:var(--sline);box-shadow:inset 3px 0 0 var(--rc),inset 0 1px 0 rgba(255,255,255,.04);background:radial-gradient(110% 55% at 0 0,color-mix(in srgb,var(--rc) 13%,transparent),transparent 62%),var(--surface)}
@@ -1047,10 +1086,10 @@ public static class GuiPage
           <button type="button" id="wmax"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect id="wmaxicon" x=".55" y=".55" width="8.9" height="8.9" fill="none" stroke="currentColor" stroke-width="1.1"/><path id="wresicon" d="M2.5 2.5V.55h6.95v6.95H7.5M.55 2.5h6.95v6.95H.55z" fill="none" stroke="currentColor" stroke-width="1.1" style="display:none"/></svg></button>
           <button type="button" id="wclose" class="x"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M.5.5l9 9M9.5.5l-9 9" stroke="currentColor" stroke-width="1.2"/></svg></button>
         </div></div>
-        <div id="shell"><aside id="side"></aside><div id="scroll"><main id="main"><div id="app"><p class="note">…</p></div><aside id="activityPane" class="panel hidden"><h3 class="ttl"></h3><div class="log"></div></aside><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><section id="mapPane" class="hidden"></section></main></div></div>
+        <div id="shell"><aside id="side"></aside><div id="scroll"><main id="main"><div id="app"><p class="note">…</p></div><aside id="activityPane" class="panel hidden"><h3 class="ttl"></h3><div class="log"></div></aside><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><section id="extraPane" class="hidden"></section><section id="mapPane" class="hidden"></section></main></div></div>
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="ttl" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
         <script>
-        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','kills','infinite','report','map','sprites','vehicles','seasons','overlay','settings','help'];
+        const TOKEN='__TOKEN__',IC=__ICONS__,TABS=['home','report','kills','infinite','sprites','map','seasons','overlay','settings','help'],MAIN_TABS=['home','report','kills','infinite','sprites','map'];
         let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{const t=localStorage.getItem('cc-gui-tab');return TABS.includes(t)?t:'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
@@ -1070,13 +1109,16 @@ public static class GuiPage
         function row(title,help,control){return `<div class="row"><div><div class="t">${title}</div>${help?`<div class="h">${help}</div>`:''}</div><div>${control}</div></div>`}
         function sel(act,value,opts){return `<select onchange="api('${act}',this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`}
         function setTab(t){const was=tab;tab=t;try{localStorage.setItem('cc-gui-tab',t)}catch(e){}render(true);if(t!==was)scroller().scrollTop=0}
-        const NAV={home:'home',report:'report',map:'map',kills:'crosshair',infinite:'infinity',sprites:'spirit',vehicles:'car',seasons:'calendar',overlay:'overlay',settings:'gear',help:'help'};
+        const NAV={home:'home',report:'chest',map:'map',kills:'crosshair',infinite:'infinity',sprites:'spirit',seasons:'calendar',overlay:'overlay',settings:'gear',help:'help'};
+        // Each main tab's own color (the Infinito theme lights its menu item, its buttons and the glow at the top with it).
+        const SEC={home:'#35D0FF',report:'#FFC53D',kills:'#FF4D6D',infinite:'#8B5CFF',sprites:'#D46BFF',map:'#2FD08A'};
         // The side bar: the app, its tabs, and what the counter is doing (with the account and, in a browser, quit).
         function side(T){
-          const tabs=TABS.filter(t=>t!=='map'||!S.perf);
+          const main=MAIN_TABS.filter(t=>t!=='map'||!S.perf),more=TABS.filter(t=>!MAIN_TABS.includes(t));
+          const nb=t=>`<button class="navi ${t===tab?'on':''}" onclick="setTab('${t}')" title="${esc(T[t])}" style="--c:${SEC[t]||'var(--accent)'}">${IC[NAV[t]]}<span>${esc(T[t])}</span></button>`;
           const acct=S.profiles.length>1?`<div class="acct">${esc(T.profile)}<select aria-label="${esc(T.profile)}" onchange="api('profile',this.value)">${S.profiles.map(p=>`<option value="${esc(p.key)}" ${p.key===S.profileKey?'selected':''}>${esc(p.name)} (${esc(p.matches)})</option>`).join('')}</select></div>`:(S.player?`<div class="acct">${esc(T.account)}: ${esc(S.player)}</div>`:'');
-          return `<div class="brand"><span class="logo">${IC.chest}</span><div><b class="ttl">${esc(T.brand)}</b><small>Fortnite · v${esc(S.version)}</small></div></div>
-            ${tabs.map(t=>`<button class="navi ${t===tab?'on':''}" onclick="setTab('${t}')" title="${esc(T[t])}">${IC[NAV[t]]}<span>${esc(T[t])}</span></button>`).join('')}
+          return `<div class="brand"><span class="logo">${IC.aftermatch}</span><div><b class="wm">AFTER<span>MATCH</span></b><small>Fortnite · v${esc(S.version)}</small></div></div>
+            ${main.map(nb).join('')}<div class="navsep">${esc(T.navMore)}</div>${more.map(nb).join('')}
             <div class="sfoot"><div class="status ${S.status.kind}" title="${esc(S.status.text)}"><i></i><span>${esc(S.status.text)}</span></div>${seasonSel(T)}${acct}
             ${S.settings.windowed?'':`<button class="sbtn" onclick="quit()" title="${esc(T.quit)}">${IC.power}<span>${esc(T.quit)}</span></button>`}</div>`;
         }
@@ -1120,7 +1162,7 @@ public static class GuiPage
           return `<div class="top"><div>${S.seasonName?`<div class="kick">${esc(S.seasonName)}</div>`:''}<h1 class="ttl">${esc(T[tab])}</h1><div class="sub">${esc(day.charAt(0).toUpperCase()+day.slice(1))}</div></div>${buttons?`<div class="btnrow">${buttons}</div>`:''}</div>`;
         }
         function render(force){
-          const T=S.txt;document.documentElement.lang=S.lang;if(document.title!==T.brand)document.title=T.brand;document.documentElement.dataset.accent=S.settings.theme||'infinito';document.body.classList.toggle('perf',!!S.perf);
+          const T=S.txt;document.documentElement.lang=S.lang;if(document.title!==T.brand)document.title=T.brand;document.documentElement.dataset.accent=S.settings.theme||'infinito';document.documentElement.dataset.sec=tab;document.body.classList.toggle('perf',!!S.perf);
           if(tab==='map'&&S.perf)tab='report';
           if(!(busySide()&&!force)){const sd=side(T);if(force||sd!==sideHtml){$('#side').innerHTML=sd;sideHtml=sd}}
           if(!force&&busy())return;
@@ -1129,11 +1171,11 @@ public static class GuiPage
           if(!force&&pressedAt&&Date.now()-pressedAt<3000)return;
           $('#main').classList.toggle('home',tab==='home');
           let v='';
-          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='vehicles')v=vehicles(T);else if(tab==='kills')v=kills(T);else if(tab==='infinite')v=infinite(T);else if(tab==='seasons')v=seasons(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
+          if(tab==='home')v=home(T);else if(tab==='report')v=header(T,`<button class="b" onclick="openRecap()">${IC.sparkle}${esc(T.recap)}</button><button class="b main" onclick="api('openReportFile')">${IC.report}${esc(T.openInBrowser)}</button>`);else if(tab==='map')v=header(T,'');else if(tab==='sprites')v=sprites(T);else if(tab==='kills')v=kills(T);else if(tab==='infinite')v=infinite(T);else if(tab==='seasons')v=seasons(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
           // Rebuilt only when something changed: the buttons stay the same elements between two refreshes.
           const app=notices(T)+(['overlay','settings','help'].includes(tab)?'':seasonBar(T))+v;
           if(force||app!==appHtml){$('#app').innerHTML=app;appHtml=app}
-          showActivity(T);showReport();showMap(T);winTitles();
+          showActivity(T);showReport();showExtra(T);showMap(T);winTitles();
         }
         // pressedAt: when the mouse button went down (0 once released). Forgotten after 3 s in case the release was
         // missed (outside the window), so the page never stops refreshing.
@@ -1197,7 +1239,7 @@ public static class GuiPage
         async function loadSprites(key){
           sdLoading=true;
           try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'spriteData'})});SD=(await r.json()).result;sdKey=key}catch(e){}
-          sdLoading=false;if(tab==='sprites')render(true);
+          sdLoading=false;if(tab==='sprites'||tab==='report')render(true);
         }
         // Its own tabs (kept in this browser): the season's collection, and the chests per sprite. An earlier season has
         // no collection: the chests only.
@@ -1270,12 +1312,14 @@ public static class GuiPage
           if(sdKey!==key&&!sdLoading)loadSprites(key);
           let h=header(T,'');
           if(!SD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
-          if(SD.collection){
-            if(spTab!=='chests')spTab='collection';
-            h+=`<div class="seg ktabs">${[['collection',T.spTabCollection],['chests',T.spTabChests]].map(([k,t])=>`<button type="button" class="${k===spTab?'on':''}" onclick="setSpTab('${k}')">${esc(t)}</button>`).join('')}</div>`;
-            if(spTab==='collection')return h+collection(T,SD.collection);
-          }
-          if(!SD.rows.length)return h+`<div class="card spempty">${IC.spirit}<div><b>${esc(T.spEmptyT)}</b><p>${esc(SD.skipped?T.spOld:T.spEmpty)}</p></div></div>`;
+          // The season's collection book. An earlier season has none: its chests per sprite (also in Chests > Statistics).
+          if(SD.collection)return h+collection(T,SD.collection);
+          return h+spriteChests(T);
+        }
+        // The chests per sprite carried (Chests > Statistics, and the Sprites tab of an earlier season).
+        function spriteChests(T){
+          let h='';
+          if(!SD.rows.length)return `<div class="card spempty">${IC.spirit}<div><b>${esc(T.spEmptyT)}</b><p>${esc(SD.skipped?T.spOld:T.spEmpty)}</p></div></div>`;
           const max=Math.max(1,...SD.rows.map(r=>r.chests)),n=v=>Number(v).toLocaleString(S.locale);
           h+=`<p class="spintro">${esc(fmt(T.spIntro,n(SD.total),n(SD.matches)))}${SD.skipped?' '+esc(fmt(T.spSkipped,n(SD.skipped))):''}</p><div class="spgrid">`;
           for(const r of SD.rows){
@@ -1290,20 +1334,33 @@ public static class GuiPage
           }
           return h+'</div>';
         }
-        // ---- The Vehicles tab: chests counted from each vehicle (destroyed by driving into them, mostly), same layout as
-        // the Elementals tab, with the chests destroyed on foot as the last card to compare.
+        // ---- Chests > Statistics, under the report's own statistics: the chests per sprite and per vehicle (were tabs of
+        // their own). The report tells which of its tabs is open (message "rtab"); the last one is remembered by the page.
+        // ?rtab=stats (address of the page): opens the report on that tab (tests, shortcuts).
+        let rtab=(()=>{const q=new URLSearchParams(location.search).get('rtab');try{if(q)localStorage.setItem('chestcounter-rtab',q);return localStorage.getItem('chestcounter-rtab')||'summary'}catch(e){return q||'summary'}})(),extraHtml=null;
+        window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.cc==='rtab'){rtab=e.data.id;if(S)showExtra(S.txt)}});
+        function showExtra(T){
+          const pane=$('#extraPane'),on=tab==='report'&&rtab==='stats';pane.classList.toggle('hidden',!on);
+          if(!on)return;
+          const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
+          if(sdKey!==key&&!sdLoading)loadSprites(key);
+          if(vdKey!==key&&!vdLoading)loadVehicles(key);
+          const wait=`<div class="card">${esc(T.spLoading)}</div>`;
+          const html=`<h2 class="kisec ttl" id="x-spr">${IC.spirit}<span>${esc(T.bySprite)}</span><small>${esc(T.bySpriteSub)}</small></h2>${SD?spriteChests(T):wait}`
+            +`<h2 class="kisec ttl" id="x-veh">${IC.car}<span>${esc(T.byVehicle)}</span><small>${esc(T.byVehicleSub)}</small></h2>${VD?vehiclesBody(T):wait}`;
+          if(html!==extraHtml){pane.innerHTML=html;extraHtml=html}
+        }
+        // The chests counted from each vehicle (destroyed by driving into them, mostly), with the chests destroyed on foot
+        // as the last card to compare.
         let VD=null,vdKey=null,vdLoading=false;
         async function loadVehicles(key){
           vdLoading=true;
           try{const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action:'vehicleData'})});VD=(await r.json()).result;vdKey=key}catch(e){}
-          vdLoading=false;if(tab==='vehicles')render(true);
+          vdLoading=false;if(tab==='report')render(true);
         }
-        function vehicles(T){
-          const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
-          if(vdKey!==key&&!vdLoading)loadVehicles(key);
-          let h=header(T,'');
-          if(!VD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
-          if(!VD.rows.length)return h+`<div class="card spempty">${IC.car}<div><b>${esc(T.veEmptyT)}</b><p>${esc(VD.skipped&&!VD.matches?T.veOld:T.veEmpty)}</p></div></div>`;
+        function vehiclesBody(T){
+          let h='';
+          if(!VD.rows.length)return `<div class="card spempty">${IC.car}<div><b>${esc(T.veEmptyT)}</b><p>${esc(VD.skipped&&!VD.matches?T.veOld:T.veEmpty)}</p></div></div>`;
           const max=Math.max(1,...VD.rows.map(r=>r.chests)),n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':v.toLocaleString(S.locale,{maximumFractionDigits:2}),one=v=>v.toLocaleString(S.locale,{maximumFractionDigits:1});
           h+=`<p class="spintro">${esc(fmt(T.veIntro,n(VD.total),n(VD.matches),one(VD.minutes),one(VD.km)))}${VD.skipped?' '+esc(fmt(T.spSkipped,n(VD.skipped))):''}`;
           if(VD.destroyedAll)h+=`<br>${esc(fmt(T.veShare,n(VD.destroyedInVehicles),n(VD.destroyedAll),Math.round(100*VD.destroyedInVehicles/VD.destroyedAll)))}`;
@@ -1338,10 +1395,12 @@ public static class GuiPage
           const key=S.reportStamp+'|'+S.lang+'|'+S.seasonView;
           if(kdKey!==key&&!kdLoading)loadKills(key);
           let h=header(T,'');
-          const tabs=[['summary',T.ktSummary],['live',T.ktLive],['sprites',T.sprites],['squad',T.ktSquad],['details',T.kiMore],['matches',T.ktMatches]];
+          // Three tabs: Summary (with the live mode), Analysis (sprites, squad, details), Matches. The old ones lead to theirs.
+          const tabs=[['summary',T.ktSummary],['analysis',T.ktAnalysis],['matches',T.ktMatches]];
+          kTab=({live:'summary',sprites:'analysis',squad:'analysis',details:'analysis'})[kTab]||kTab;
           if(!tabs.some(t=>t[0]===kTab))kTab='summary';
-          h+=`<div class="seg ktabs">${tabs.map(([k,t])=>`<button type="button" class="${k===kTab?'on':''}" onclick="setKTab('${k}')">${k==='live'&&S.streamLive?'<span class="ktdot"></span>':''}${esc(t)}</button>`).join('')}</div>`;
-          if(kTab==='live')return h+liveCard(T);
+          h+=`<div class="seg ktabs">${tabs.map(([k,t])=>`<button type="button" class="${k===kTab?'on':''}" onclick="setKTab('${k}')">${k==='summary'&&S.streamLive?'<span class="ktdot"></span>':''}${esc(t)}</button>`).join('')}</div>`;
+          if(kTab==='summary'&&S.streamLive)h+=liveCard(T);
           if(!KD)return h+`<div class="card">${esc(T.spLoading)}</div>`;
           if(!KD.matches)return h+`<div class="card spempty">${IC.crosshair}<div><b>${esc(T.kiEmptyT)}</b><p>${esc(T.kiEmpty)}</p></div></div>`;
           const n=v=>Number(v).toLocaleString(S.locale),d=v=>v==null?'—':Number(v).toLocaleString(S.locale,{maximumFractionDigits:2});
@@ -1361,21 +1420,27 @@ public static class GuiPage
             h+=sect('calendar',T.ktPerDay,'')+`<div class="card kchart"><div class="kbars">${KD.perDay.map((x,i)=>`<div class="kb${i===KD.perDay.length-1?' today':''}" title="${esc(x.day)}: ${n(x.kills)} · ${esc(fmt(T.kiInMatches,n(x.matches)))}"><i style="height:${Math.max(2,Math.round(100*x.kills/dmax))}%"></i>${x.kills?`<b class="num">${n(x.kills)}</b>`:''}</div>`).join('')}</div><div class="kaxis"><span>${esc(KD.perDay[0].label)}</span><span>${esc(T.ktTodayLow)}</span></div></div>`;
             // The eliminations goals (Settings).
             if(KD.goals.length)h+=sect('target',T.ktGoals,'')+`<div class="card lvgoals" style="padding:16px 18px;margin-top:0">${KD.goals.map(g=>`<div class="lvg"><div><span>${esc(g.label)}</span><b class="num${g.done?' ok':''}">${esc(g.text)}</b></div><span class="spk"><i style="width:${g.pct}%${g.done?';background:var(--team)':''}"></i></span></div>`).join('')}</div>`;
+            // The live mode, off: its button at the end (on: its card is at the top).
+            if(!S.streamLive)h+=sect('play',T.ktLive,'')+liveCard(T);
             return h;
           }
-          if(kTab==='sprites'){
-            if(!KD.sprites.length)return h+`<div class="card spempty">${IC.spirit}<div><b>${esc(T.spEmptyT)}</b><p>${esc(T.spEmpty)}</p></div></div>`;
-            const max=Math.max(1,...KD.sprites.map(r=>r.kills));
-            return h+`<p class="spintro">${esc(T.kiSpritesSub)}</p><div class="spgrid">`+KD.sprites.map(r=>`<div class="kpi spc${r.none?' none':''}"><div class="sph"><span class="spi${r.img?' pic':''}">${r.img?`<img src="${r.img}" alt="">`:IC.spirit}</span><div><b>${esc(r.name)}</b></div></div>
-              <div class="spn"><span class="v num">${n(r.kills)}</span><span class="s">${esc(T.kiTotal).toLowerCase()} · ${r.share}%</span></div><div class="bar"><i style="width:${Math.round(100*r.kills/max)}%"></i></div>
-              <div class="spf"><div><b class="num">${n(r.knocks)}</b><span>${esc(T.kiKnocks).toLowerCase()}</span></div><div><b class="num">${d(r.perMin)}</b><span>${esc(T.spPerMin)}</span></div><div><b class="num">${n(r.matches)}</b><span>${esc(T.matches)}</span></div><div><b class="num">${r.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})}</b><span>min</span></div></div></div>`).join('')+`</div>`;
-          }
-          if(kTab==='squad')return h+`<p class="spintro">${esc(T.kiRankSub)}</p>`+kRanking(T,n,d);
           if(kTab==='matches'){
             const rows=KD.recent.map(m=>`<tr class="kmrow" data-sid="${esc(m.id)}" title="${esc(T.ktOnMap)}" onclick="pendingMatch=this.dataset.sid;setTab('map');openPendingMatch()"><td class="num">${esc(m.when)}</td><td>${esc(m.mode)}</td><td class="num${m.win?' kwin':''}">${esc(m.place)}</td><td class="num r on">${n(m.kills)}</td><td class="num r">${m.knocks==null?'—':n(m.knocks)}</td><td class="num r">${m.squad==null?'—':n(m.squad)}</td><td class="num r">${m.longest==null?'—':n(m.longest)+' m'}</td></tr>`).join('');
             return h+`<div class="card kirank"><table><thead><tr><th>${esc(T.ktDate)}</th><th>${esc(T.ktMode)}</th><th>${esc(T.ktPlace)}</th><th class="r on">${esc(T.kiTotal)}</th><th class="r">${esc(T.kiKnocks)}</th><th class="r">Squad</th><th class="r">${esc(T.ktLongestShort)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
           }
-          // Details: everything else, as lists in one panel.
+          // Analysis: the sprites, the squad, then everything else as lists in one panel (shortcuts at the top).
+          const jump=[['ka-spr',T.sprites],['ka-sq',T.ktSquad],['ka-det',T.kiMore]];
+          h+=`<div class="jump">${jump.map(([id,t])=>`<button type="button" onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(t)}</button>`).join('')}</div>`;
+          h+=`<div id="ka-spr">${sect('spirit',T.sprites,T.kiSpritesSub)}</div>`;
+          if(!KD.sprites.length)h+=`<div class="card spempty">${IC.spirit}<div><b>${esc(T.spEmptyT)}</b><p>${esc(T.spEmpty)}</p></div></div>`;
+          else{
+            const max=Math.max(1,...KD.sprites.map(r=>r.kills));
+            h+=`<div class="spgrid">`+KD.sprites.map(r=>`<div class="kpi spc${r.none?' none':''}"><div class="sph"><span class="spi${r.img?' pic':''}">${r.img?`<img src="${r.img}" alt="">`:IC.spirit}</span><div><b>${esc(r.name)}</b></div></div>
+              <div class="spn"><span class="v num">${n(r.kills)}</span><span class="s">${esc(T.kiTotal).toLowerCase()} · ${r.share}%</span></div><div class="bar"><i style="width:${Math.round(100*r.kills/max)}%"></i></div>
+              <div class="spf"><div><b class="num">${n(r.knocks)}</b><span>${esc(T.kiKnocks).toLowerCase()}</span></div><div><b class="num">${d(r.perMin)}</b><span>${esc(T.spPerMin)}</span></div><div><b class="num">${n(r.matches)}</b><span>${esc(T.matches)}</span></div><div><b class="num">${r.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})}</b><span>min</span></div></div></div>`).join('')+`</div>`;
+          }
+          h+=`<div id="ka-sq">${sect('team',T.ktSquad,T.kiRankSub)}</div>`+kRanking(T,n,d);
+          h+=`<div id="ka-det">${sect('layers',T.kiMore,'')}</div>`;
           const group=(title,sub,rows)=>{const max=Math.max(1,...rows.map(r=>r[1]));return `<div class="kig"><h4>${esc(title)}</h4>${sub?`<div class="kis">${esc(sub)}</div>`:''}
             <ul class="spkl">${rows.length?rows.map(r=>`<li${r[1]?'':' class="z"'}><span>${esc(r[0])}</span><span class="spk"><i style="width:${Math.round(100*r[1]/max)}%"></i></span><b class="num">${r[2]}</b></li>`).join(''):`<li class="z"><span>—</span></li>`}</ul></div>`};
           h+=`<div class="card kidet">`;
@@ -1667,7 +1732,7 @@ public static class GuiPage
         function home(T){
           let h='';
           const o=S.overlay;
-          h+=header(T,(o.running?`<button class="b" onclick="api('toggleOverlayVisible')">${IC.eye}${esc(o.visible?T.hideOverlay:T.showOverlay)}</button><button class="b" onclick="api('toggleOverlayLock')">${IC.lock}${esc(o.locked?T.unlock:T.lock)}</button>`:'')+`<button class="b main" onclick="setTab('report')">${IC.report}${esc(T.openReport)}</button>`);
+          h+=header(T,(o.running?`<button class="b" onclick="api('toggleOverlayVisible')">${IC.eye}${esc(o.visible?T.hideOverlay:T.showOverlay)}</button><button class="b" onclick="api('toggleOverlayLock')">${IC.lock}${esc(o.locked?T.unlock:T.lock)}</button>`:'')+`<button class="b main" onclick="setTab('report')">${IC.chest}${esc(T.openReport)}</button>`);
           if(S.autoClose)h+=`<div class="card notice warning"><span class="ni">${IC.warning}</span><div class="nb"><div class="nt">${esc(S.status.text)}</div><div>${esc(T.autoCloseText)}</div><div class="actions"><button class="b main" onclick="api('keepOpen')">${esc(T.keepOpen)}</button></div></div></div>`;
           if(S.firstRun){const s=S.settings;h+=`<div class="card"><h2 class="in ttl">${esc(T.welcome)}</h2><p style="margin-top:0">${esc(T.welcomeText)}</p>
             <div class="t" style="font-weight:600;margin-top:14px">${esc(T.welcomeQuick)}</div>
@@ -1692,15 +1757,21 @@ public static class GuiPage
           const kpi=(icon,label,value,sub,edit)=>`<div class="kpi${edit?' kitot':''}">${edit||''}<div class="k">${IC[icon]}<span>${label}</span></div><div class="v num">${value}</div><div class="s">${sub||'&nbsp;'}</div></div>`;
           // The chests: added by hand only in "All seasons" (what was opened before the counter has no season).
           const chestEdit=S.chestsEditable?`<button type="button" class="kiedit" onclick="openManual()" title="${esc(T.editChests)}" aria-label="${esc(T.editChests)}">__PENCIL__</button>`:'';
-          h+=`<section class="kpis">${kpi('calendar',esc(T.todayTile),esc(K.today),esc(S.todayChests)+' '+esc(T.chestsCap)+' · '+esc(S.todayMatches)+' '+esc(T.matches))}
-            ${kpi('last',esc(T.lastShort),esc(S.last?K.last:'—'),S.last?esc(S.last.chests)+' '+esc(T.chestsCap)+' · '+esc(S.last.place):'')}
-            ${kpi('avg',esc(T.kiAvg),esc(K.avg),esc(fmt(T.inMatches,S.matches)))}
-            ${kpi('chest',esc(T.chestsTile),esc(S.total),'+'+esc(S.todayChests)+' '+esc(T.today)+' · '+esc(T.avgShort).toLowerCase()+' '+esc(S.average)+(S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''),chestEdit)}
+          // The Infinite run, the last match, the achievements.
+          const lm=S.last,cards=[];
+          if(S.infinite)cards.push(`<div class="kpi homeinf" role="button" tabindex="0" onclick="setTab('infinite')" onkeydown="if(event.key==='Enter')setTab('infinite')"><div class="k">${IC.infinity}<span>${esc(T.infHome)}</span></div><div class="v num">${S.infinite.partial?'≥ ':''}${esc(S.infinite.level)}</div><div class="s">${esc(fmt(T.infHomeSub,S.infinite.best,S.infinite.track))}</div></div>`);
+          if(lm)cards.push(`<div class="kpi hlast"><div class="k">${IC.last}<span>${esc(T.hLast)}</span></div><div class="hlv"><b class="v num">${esc(lm.place).replace(/[ºª°]/g,m=>`<span class="o">${m}</span>`)}</b><div><div class="hlm">${esc(lm.mode)}</div><div class="hlt"><span class="c">${esc(lm.chests)} ${esc(T.chestsCap)}</span><span class="k2">${esc(K.last)} ${esc(T.kills).toLowerCase()}</span><span>${esc(lm.when)}</span></div></div></div></div>`);
+          if(S.achievements)cards.push(`<div class="goal hach">${ring(S.achPct,esc(S.achievements.split(' ')[0]))}<div><div class="t">${esc(T.achievements)}</div><div class="v num">${esc(S.achievements)}</div><div class="ach">${(S.achIcons||[]).map(i=>`<i>${IC[i]||''}</i>`).join('')}</div></div></div>`);
+          if(cards.length)h+=`<section class="hrow">${cards.join('')}</section>`;
+          // The chests of the season and of today, the eliminations of today, the wins (the best matches: in their tabs).
+          h+=`<section class="kpis">${kpi('chest',esc(T.hChestsSeason),esc(S.total),esc(T.avgShort)+' '+esc(S.average)+(S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''),chestEdit)}
+            ${kpi('calendar',esc(T.hChestsToday),esc(S.todayChests),esc(fmt(T.inMatches,S.todayMatches)))}
+            ${kpi('crosshair',esc(T.hKillsToday),esc(K.today),esc(fmt(T.inMatches,S.todayMatches)))}
+            ${kpi('trophy',esc(T.hWins),esc(S.wins),esc(fmt(T.hWinsSub,S.matches,S.top10)))}
             ${S.hasTreasures?kpi('star',esc(T.treasures),esc(S.treasures),S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):''):''}
-            ${S.squad?kpi('team',esc(T.squad)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(S.squad.total),esc(fmt(T.squadSub,S.squad.team))):''}
-            ${S.infinite?`<div class="kpi homeinf" role="button" tabindex="0" onclick="setTab('infinite')" onkeydown="if(event.key==='Enter')setTab('infinite')"><div class="k">${IC.infinity}<span>${esc(T.infHome)}</span></div><div class="v num">${S.infinite.partial?'≥ ':''}${esc(S.infinite.level)}</div><div class="s">${esc(fmt(T.infHomeSub,S.infinite.best,S.infinite.track))}</div></div>`:''}</section>`;
+            ${S.squad?kpi('team',esc(T.squad)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(S.squad.total),esc(fmt(T.squadSub,S.squad.team))):''}</section>`;
+          // The goals (Settings): today's and this week's chests.
           const goals=(S.goals||[]).map(g=>`<div class="goal${g.done?' done':''}">${ring(g.pct/100,g.done?IC.check:g.pct+'%')}<div><div class="t">${esc(g.label)}</div><div class="v num">${esc(g.text.replace(' ✓','').replace('/',' / '))}</div><div class="s">${g.done?esc(T.goalDone):esc(fmt(T.goalLeft,g.left))}</div></div></div>`);
-          if(S.achievements)goals.push(`<div class="goal">${ring(S.achPct,esc(S.achievements.split(' ')[0]))}<div><div class="t">${esc(T.achievements)}</div><div class="v num">${esc(S.achievements)}</div><div class="ach">${(S.achIcons||[]).map(i=>`<i>${IC[i]||''}</i>`).join('')}</div></div></div>`);
           if(goals.length)h+=`<section class="goals">${goals.join('')}</section>`;
           const msi=m=>`<div class="msi${m.done?' done':''}"><span class="msic">${m.img?`<img src="${m.img}" alt="">`:IC[m.icon]}</span><div class="msb"><div class="mst"><span>${esc(m.title)}</span><b class="num">${m.done?IC.check:''}${esc(m.value)} / ${esc(m.target)}</b></div><div class="bar"><i style="width:${m.pct}%"></i></div></div></div>`;
           if(S.dailyMissions&&S.dailyMissions.length)h+=`<section class="card missions"><div class="msh"><h3>${IC.calendar}${esc(T.dailyMissions)}</h3><small>${esc(fmt(T.dailyMissionsHelp,S.dailyMissions.filter(m=>m.done).length,S.dailyMissions.length))}</small></div>${S.dailyMissions.map(msi).join('')}</section>`;
@@ -1711,7 +1782,7 @@ public static class GuiPage
         // A card of grouped settings: its icon, title and one line about it, then its rows.
         function scard(icon,title,desc,body,cls){return `<section class="card scard ${cls||''}"><div class="ch">${IC[icon]}<div><h3>${title}</h3>${desc?`<p>${desc}</p>`:''}</div></div>${body}</section>`}
         // The themes as small previews (background, panel, accent) instead of a list.
-        const SWATCH={infinito:['#080b10','#16202c','#f5a623'],pirate:['#101a22','#7a4a1e','#ffd36a'],noite:['#0b1016','#121a24','#f2b84b'],arena:['#0d0b2b','#7a3cff','#ffe14d'],brasil:['#062b1b','#002776','#ffdf00'],neon:['#0e0a1c','#2b0f52','#ff5fd8'],gelo:['#0b1a2b','#0f3c66','#7fd3ff'],lava:['#1c0b07','#6e1a0a','#ff8a3d']};
+        const SWATCH={infinito:['#07090d','#13161f','#35D0FF'],pirate:['#101a22','#7a4a1e','#ffd36a'],noite:['#0b1016','#121a24','#f2b84b'],arena:['#0d0b2b','#7a3cff','#ffe14d'],brasil:['#062b1b','#002776','#ffdf00'],neon:['#0e0a1c','#2b0f52','#ff5fd8'],gelo:['#0b1a2b','#0f3c66','#7fd3ff'],lava:['#1c0b07','#6e1a0a','#ff8a3d']};
         function themePicker(s){return `<div class="themes">${s.themes.map(([id,name])=>{const c=SWATCH[id]||['#222','#444','#999'];return `<button type="button" class="theme ${id===s.theme?'on':''}" onclick="api('theme','${esc(id)}')"><i style="background:linear-gradient(135deg,${c[0]} 0 55%,${c[1]} 55%);--b:${c[2]}"></i>${esc(name)}</button>`}).join('')}</div>`}
         function overlay(T){
           const o=S.overlay;
