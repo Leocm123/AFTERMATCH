@@ -1233,6 +1233,7 @@ object BuildGuiState()
             discordAlerts = DiscordNotify.On(config),
             discordKills = config.DiscordKills,
             discordChests = config.DiscordChests,
+            discordReplay = config.DiscordReplay,
             windowed = guiWindowed,
             minimizeToTray = config.MinimizeToTray,
             startWithFortnite = config.StartWithFortnite,
@@ -1369,6 +1370,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "discordAlert": if (Str().Split('=') is [var alert, var state]) DiscordNotify.Set(config, alert, state == "1"); break;
         case "discordKills": config.DiscordKills = Math.Clamp(Int(), 1, 1000); break;
         case "discordChests": config.DiscordChests = Math.Clamp(Int(), 1, 1000); break;
+        case "discordReplay": config.DiscordReplay = Array.IndexOf(DiscordNotify.ReplayModes, Str()) >= 0 ? Str() : "off"; break;
         case "discordTest":
             settingsChanged = false;
             result = DiscordNotify.TestAsync(Str(), config, Profiles.View(data, config, "current").Matches).GetAwaiter().GetResult() is { } failed ? new { error = failed } : new { ok = true };

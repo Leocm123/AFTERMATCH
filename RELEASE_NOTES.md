@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.6**
+- **Replay no Discord**: em *Configurações → Discord → Anexar o replay*, o arquivo .replay da partida vai junto com a mensagem, só nas vitórias ou em toda mensagem.
+- Com o arquivo, dá para rever a partida no Fortnite (na mesma versão do jogo) ou num site de replays, e ele fica guardado no canal mesmo depois que o Fortnite apaga os replays antigos.
+- Os replays costumam ter de 2 a 10 MB. Se o servidor recusar o arquivo inteiro (10 MB sem impulso), vai uma versão leve, sem os checkpoints: em média metade do tamanho, e nos testes todos couberam.
+- A versão leve guarda a partida inteira e abre no Fortnite, inclusive para pular para qualquer ponto da linha do tempo. Só fica um pouco pior: pular é um pouco mais lento e alguns detalhes, como as armas, podem aparecer pior. Por isso ela só vai quando o arquivo inteiro não cabe, e a mensagem avisa.
+- O arquivo vai com um nome que diz qual é a partida, como `AFTERMATCH_2026-12-07_09h41_top3.replay` (data, hora e colocação), em vez de "UnsavedReplay".
+- Se nem a versão leve couber, a mensagem sai sem o arquivo e avisa o tamanho.
+
 **Novidades da 2.0.5**
 - **Alertas do Discord novos**: em vez de "Toda partida" ou "Só tesouros, conquistas e metas", agora você liga cada alerta separadamente em *Configurações → Discord*.
 - **Partida**: vitória, muitos abates, muitos baús (você escolhe a partir de quantos) e toda partida, mesmo sem destaque.

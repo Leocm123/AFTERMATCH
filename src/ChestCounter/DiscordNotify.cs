@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
@@ -9,11 +10,19 @@ namespace ChestCounter;
 /// Optional: posts to a Discord channel through a webhook the player pasted in Settings (off by default). One message
 /// per match, and only when one of the alerts the player turned on happens (or "every match"): the highlights on top
 /// (victory, many eliminations or chests, the Infinite run, goals, records), the match's figures below. Plus the
-/// session's summary when Fortnite closes. Only what is shown here is sent: nothing else leaves the PC.
+/// session's summary when Fortnite closes. Only what is shown here is sent, and the match's replay file if the player
+/// chose to attach it (<see cref="Config.DiscordReplay"/>): nothing else leaves the PC.
 /// </summary>
 public static class DiscordNotify
 {
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10) };
+    /// <summary>The replay upload: a few MB, on a home connection.</summary>
+    private static readonly HttpClient Upload = new() { Timeout = TimeSpan.FromMinutes(3) };
+    /// <summary>The most a Discord server takes (boost level 3); a server without boosts takes 10 MB.</summary>
+    private const long MaxUpload = 100L << 20, FreeUpload = 10L << 20;
+
+    /// <summary>Attaching the match's replay: "off", "wins" (only victories) or "all" (every match message).</summary>
+    public static readonly string[] ReplayModes = { "off", "wins", "all" };
     private static readonly JsonSerializerOptions Json = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
 
     /// <summary>Only Discord's own webhook addresses are accepted.</summary>
@@ -74,13 +83,33 @@ public static class DiscordNotify
     {
         if (IsValid(config.DiscordWebhook) && MatchPayload(config, m, allMatches, goalsReached, records) is { } payload)
         {
-            Post(config, payload);
+            Post(config, payload, ReplayOf(config, m), (ReplayName(m), ReplayName(m, light: true)), note => MatchPayload(config, m, allMatches, goalsReached, records, always: true, note: note)!);
         }
     }
 
+    /// <summary>
+    /// The attached replay's name: "AFTERMATCH_2026-12-07_09h41_top3.replay" (the match's start in the time shown, its
+    /// placement), "…_leve.replay" for the light one. Plain letters: Discord changes the others.
+    /// </summary>
+    public static string ReplayName(MatchRecord m, bool light = false) =>
+        $"AFTERMATCH_{Goals.When(m):yyyy-MM-dd_HH}h{Goals.When(m):mm}" + (m.Placement is int p && p > 0 ? $"_top{p}" : "")
+        + (light ? "_" + L.T("allege", "light", "ligero", "leve") : "") + ".replay";
+
+    /// <summary>The match's replay file to attach, or null (not chosen, or Fortnite deleted it).</summary>
+    private static string? ReplayOf(Config config, MatchRecord m)
+    {
+        if (config.DiscordReplay == "off" || (config.DiscordReplay == "wins" && m.Placement != 1) || m.ReplayFile.Length == 0)
+        {
+            return null;
+        }
+        var path = Path.Combine(config.DemosFolder, m.ReplayFile);
+        return File.Exists(path) ? path : null;
+    }
+
     /// <summary>The message for a match, or null when none of the alerts on happened (<paramref name="always"/>: even then).</summary>
+    /// <param name="note">A last line (the replay could not go with it).</param>
     public static object? MatchPayload(Config config, MatchRecord m, IReadOnlyList<MatchRecord> allMatches,
-        IReadOnlyList<Goals.Progress> goalsReached, IReadOnlyList<Insights.Record> records, bool always = false, string? content = null)
+        IReadOnlyList<Goals.Progress> goalsReached, IReadOnlyList<Insights.Record> records, bool always = false, string? content = null, string? note = null)
     {
         var on = On(config);
         var won = m.Placement == 1;
@@ -126,6 +155,10 @@ public static class DiscordNotify
         if (highlights.Count == 0 && !on.Contains("match") && !always)
         {
             return null;
+        }
+        if (note != null)
+        {
+            highlights.Add($"*{note}*");
         }
 
         // The match's figures, then the day's.
@@ -213,14 +246,146 @@ public static class DiscordNotify
     /// <summary>The JSON sent to Discord (null fields left out).</summary>
     public static string ToJson(object payload) => JsonSerializer.Serialize(payload, Json);
 
-    private static void Post(Config config, object payload)
+    /// <param name="replay">A file to attach (the match's replay), or null.</param>
+    /// <param name="without">The message again, with a last line about the replay (light version, or why it is not attached).</param>
+    /// <param name="fileName">The name it goes with (<see cref="ReplayName"/>); the light one's ends in "_leve".</param>
+    private static void Post(Config config, object payload, string? replay = null, (string Full, string Light)? fileName = null, Func<string, object>? without = null)
     {
         var url = config.DiscordWebhook!.Trim();
         _ = Task.Run(async () =>
         {
-            try { using var _ = await Http.PostAsJsonAsync(url, payload, Json); }
+            try
+            {
+                if (replay != null && await SendReplayAsync(url, payload, replay, fileName ?? (Path.GetFileName(replay), Path.GetFileNameWithoutExtension(replay) + "_leve.replay"), without) is { } fallback)
+                {
+                    payload = fallback;
+                }
+                else if (replay != null)
+                {
+                    return;
+                }
+                using var _ = await Http.PostAsJsonAsync(url, payload, Json);
+            }
             catch { /* offline: the next one will try again */ }
         });
+    }
+
+    /// <summary>The smallest file this server refused (too big): bigger ones are not tried again until the app restarts.</summary>
+    private static long refusedFrom = long.MaxValue;
+
+    /// <summary>
+    /// The message with the replay: the whole file first; if the server refuses it (its size limit), the light version
+    /// (<see cref="WithoutCheckpoints"/>) with a line saying so. Null when one of them went; otherwise the message to send
+    /// without the file, with the reason.
+    /// </summary>
+    private static async Task<object?> SendReplayAsync(string url, object payload, string path, (string Full, string Light) names, Func<string, object>? without)
+    {
+        byte[] bytes;
+        try
+        {
+            // Fortnite may still hold the file: read it without locking it.
+            await using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            bytes = new byte[file.Length];
+            await file.ReadExactlyAsync(bytes);
+        }
+        catch
+        {
+            return payload; // deleted meanwhile: the message alone
+        }
+        var size = (long)bytes.Length;
+        if (size <= MaxUpload && size < refusedFrom && await UploadAsync(url, payload, bytes, names.Full))
+        {
+            return null;
+        }
+        if (WithoutCheckpoints(bytes) is { } light && light.Length < size)
+        {
+            size = light.Length;
+            var lightNote = L.T("Replay allégé (sans les checkpoints) pour tenir dans la limite du serveur : quelques détails, comme les armes, peuvent s'afficher moins bien.",
+                "Light replay (without checkpoints) to fit the server's limit: a few details, like weapons, may look worse.",
+                "Replay ligero (sin los checkpoints) para caber en el límite del servidor: algunos detalles, como las armas, pueden verse peor.",
+                "Replay leve (sem os checkpoints) para caber no limite do servidor: alguns detalhes, como as armas, podem aparecer pior.");
+            if (size <= MaxUpload && size < refusedFrom && await UploadAsync(url, without?.Invoke(lightNote) ?? payload, light, names.Light))
+            {
+                return null;
+            }
+        }
+        return without?.Invoke(size > FreeUpload
+            ? L.T($"Replay trop lourd pour ce serveur Discord ({MB(size)}).", $"Replay too big for this Discord server ({MB(size)}).",
+                $"Replay demasiado grande para este servidor de Discord ({MB(size)}).", $"Replay grande demais para este servidor do Discord ({MB(size)}).")
+            : L.T("Le replay n'a pas pu être envoyé.", "The replay could not be sent.", "No se pudo enviar el replay.", "Não deu para enviar o replay.")) ?? payload;
+    }
+
+    private static string MB(long bytes) => $"{L.N((int)Math.Ceiling(bytes / 1048576.0))} MB";
+
+    /// <summary>The message with the file attached (Discord's multipart form). False when Discord refused it or it failed.</summary>
+    private static async Task<bool> UploadAsync(string url, object payload, byte[] bytes, string fileName)
+    {
+        try
+        {
+            using var form = new MultipartFormDataContent();
+            form.Add(new StringContent(ToJson(payload), Encoding.UTF8, "application/json"), "payload_json");
+            var part = new ByteArrayContent(bytes);
+            part.Headers.ContentType = new("application/octet-stream");
+            form.Add(part, "files[0]", fileName);
+            using var response = await Upload.PostAsync(url, form);
+            if (response.StatusCode == System.Net.HttpStatusCode.RequestEntityTooLarge)
+            {
+                refusedFrom = Math.Min(refusedFrom, bytes.Length);
+            }
+            return response.IsSuccessStatusCode;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// The replay without its checkpoints: the full snapshots of the world Fortnite saves along the match to jump in the
+    /// timeline (half the file or more). The match itself (the network stream from start to end) and the events stay, so
+    /// it plays and reads the same, only jumping ahead is slower. Null when the file is not laid out as expected.
+    /// </summary>
+    public static byte[]? WithoutCheckpoints(byte[] b)
+    {
+        try
+        {
+            if (BitConverter.ToUInt32(b, 0) != 0x1CA2E27F)
+            {
+                return null;
+            }
+            var version = BitConverter.ToUInt32(b, 4);
+            var o = 8;
+            if (version >= 7)
+            {
+                o += 4 + BitConverter.ToInt32(b, o) * 20; // custom versions: a GUID and a number each
+            }
+            o += 12; // length, network version, changelist
+            var nameLength = BitConverter.ToInt32(b, o);
+            o += 4 + (nameLength < 0 ? -nameLength * 2 : nameLength) + 4; // the replay's name, live or not
+            if (version >= 3) o += 8; // date
+            if (version >= 2) o += 4; // compressed
+            if (version >= 6) o += 4 + 4 + BitConverter.ToInt32(b, o + 4); // encrypted, key
+            using var light = new MemoryStream(b.Length);
+            light.Write(b, 0, o);
+            var dropped = false;
+            while (o + 8 <= b.Length)
+            {
+                var type = BitConverter.ToUInt32(b, o);
+                var size = BitConverter.ToInt32(b, o + 4);
+                if (size < 0 || o + 8L + size > b.Length)
+                {
+                    return null;
+                }
+                if (type == 2) dropped = true; // checkpoint
+                else light.Write(b, o, 8 + size);
+                o += 8 + size;
+            }
+            return dropped && o == b.Length ? light.ToArray() : null;
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     /// <summary>

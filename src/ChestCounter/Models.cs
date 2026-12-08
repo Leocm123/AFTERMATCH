@@ -286,6 +286,8 @@ public sealed class Config
     /// <summary>The "many eliminations" and "many chests" alerts: from how many in a match.</summary>
     public int DiscordKills { get; set; } = 5;
     public int DiscordChests { get; set; } = 20;
+    /// <summary>Attach the match's replay file to its Discord message: "off", "wins" or "all" (see <see cref="DiscordNotify.ReplayModes"/>).</summary>
+    public string DiscordReplay { get; set; } = "off";
 
     /// <summary>Applies the goals to <see cref="Goals"/> (overlay, home tab, report).</summary>
     public void ApplyGoals()

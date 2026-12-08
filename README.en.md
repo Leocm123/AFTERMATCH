@@ -32,7 +32,7 @@ AFTERMATCH reads the replays Fortnite saves on your PC and builds your stats by 
 | **Map** | Where you open chests and where you eliminate, with the season's places. |
 | **Overlay** | Your numbers over the game, and a page ready for OBS. |
 
-Also: daily and weekly chest and elimination goals (pick the numbers yourself or let the app work them out from your recent average), past seasons, 8 color themes, optional alerts in a Discord channel (victory, many eliminations or chests, the Infinite run, goals reached, records and the session summary: you pick which) and a performance mode for lower-end PCs.
+Also: daily and weekly chest and elimination goals (pick the numbers yourself or let the app work them out from your recent average), past seasons, 8 color themes, optional alerts in a Discord channel (victory, many eliminations or chests, the Infinite run, goals reached, records and the session summary: you pick which, and can attach the match's replay) and a performance mode for lower-end PCs.
 
 ## Getting started
 
@@ -51,7 +51,7 @@ Also: daily and weekly chest and elimination goals (pick the numbers yourself or
 
 - ✅ **Only reads the replay files** Fortnite itself writes to `%LOCALAPPDATA%\FortniteGame\Saved\Demos`, without changing them.
 - ✅ **Does not touch the game**: no Fortnite file is modified, nothing is injected, the game's memory is never read.
-- ✅ **No login, no Epic account.** None of your data is sent. The app only goes online to check for updates (here on GitHub), to download the season's map and places ([fortnite-api.com](https://fortnite-api.com)) and the treasure hunt data (from the original project). Discord alerts are only sent if you paste a webhook in the settings.
+- ✅ **No login, no Epic account.** None of your data is sent. The app only goes online to check for updates (here on GitHub), to download the season's map and places ([fortnite-api.com](https://fortnite-api.com)) and the treasure hunt data (from the original project). Discord alerts are only sent if you paste a webhook in the settings, and the replay file only goes with them if you choose so.
 - ✅ **Open source**: every version is built by GitHub Actions from the code in this repository.
 - ✅ **Lightweight**: runs at low priority and idles between matches.
 
