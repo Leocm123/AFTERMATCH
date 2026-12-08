@@ -8,7 +8,7 @@
 
 [![version](https://img.shields.io/github/v/release/Leocm123/AFTERMATCH?style=flat-square&label=version&color=35D0FF)](https://github.com/Leocm123/AFTERMATCH/releases/latest) [![downloads](https://img.shields.io/github/downloads/Leocm123/AFTERMATCH/total?style=flat-square&label=downloads&color=8B5CFF)](https://github.com/Leocm123/AFTERMATCH/releases) ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20and%2011-3a7bd5?style=flat-square) [![MIT license](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
 
-### [⬇ Download AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/ChestCounter.exe)
+### [⬇ Download AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/AFTERMATCH.exe)
 
 Windows 10 and 11 · free · no install · [release notes](https://github.com/Leocm123/AFTERMATCH/releases) · [Português](README.md)
 
@@ -39,8 +39,8 @@ Also: past seasons, 8 color themes, an optional match summary in a Discord chann
 > [!IMPORTANT]
 > **Turn on replays in Fortnite**: *Settings → Game → Replays → Record Replays: **On***. Without replays, AFTERMATCH has nothing to read.
 
-1. **[Download AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/ChestCounter.exe)**. The file is `ChestCounter.exe`, and that is all: nothing to install.
-2. **Run `ChestCounter.exe`.** Windows may show *"Windows protected your PC"* because the program has no paid digital signature. Click **More info → Run anyway**.
+1. **[Download AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/AFTERMATCH.exe)**. The file is `AFTERMATCH.exe`, and that is all: nothing to install.
+2. **Run `AFTERMATCH.exe`.** Windows may show *"Windows protected your PC"* because the program has no paid digital signature. Click **More info → Run anyway**.
 3. **Done.** The app opens in your Windows language, and the replays already on your PC are counted right away. Language, theme and goals are in **Settings**.
 4. **Keep AFTERMATCH open while you play.** You can minimize it: it keeps counting.
 
@@ -66,7 +66,7 @@ Set Fortnite to **Windowed Fullscreen** (*Settings → Video → Window Mode*) f
 | **Ctrl+Shift+O** | Show / hide the overlay (works in game). |
 | **Ctrl+Shift+L** | Lock / unlock. Unlocked, drag it to move it. |
 
-**Streaming (OBS):** the app keeps `%APPDATA%\ChestCounter\overlay.html` up to date, with a transparent background. In OBS: *Sources → + → Browser*, tick *Local file* and pick that file (width 380, height 300). **Copy the path** in the Overlay tab copies it for you. To show it on stream only, turn off the in-game overlay: the page keeps being updated.
+**Streaming (OBS):** the app keeps `%APPDATA%\ChestCounter\overlay.html` up to date, with a transparent background. In OBS: *Sources → + → Browser*, tick *Local file* and pick that file (width 460, height 300). **Copy the path** in the Overlay tab copies it for you. To show it on stream only, turn off the in-game overlay: the page keeps being updated.
 
 ## Your data
 
@@ -94,6 +94,8 @@ At startup, AFTERMATCH checks GitHub for a new version. If there is one, the **H
 **My antivirus flagged the file.** Programs without a paid digital signature sometimes get false alerts. All the code is here, and each version's exe is built from it by GitHub Actions.
 
 **The window is blank or opened in my browser.** The window uses Microsoft Edge WebView2, built into Windows 11 and almost every Windows 10. Without it, the app opens the same page in your browser. You can install it from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (*Evergreen Bootstrapper*).
+
+**I have `ChestCounter.exe`: is it another program?** No: it is the same app, under its name until version 2.0.2, and it keeps updating itself. For the new name, close the app (**Quit the counter**), download `AFTERMATCH.exe`, run it and delete `ChestCounter.exe`: your history is in the data folder and stays there.
 
 **Can a match count twice?** No, even if you rename or save the replay.
 

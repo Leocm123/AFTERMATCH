@@ -8,7 +8,7 @@
 
 [![versão](https://img.shields.io/github/v/release/Leocm123/AFTERMATCH?style=flat-square&label=vers%C3%A3o&color=35D0FF)](https://github.com/Leocm123/AFTERMATCH/releases/latest) [![downloads](https://img.shields.io/github/downloads/Leocm123/AFTERMATCH/total?style=flat-square&label=downloads&color=8B5CFF)](https://github.com/Leocm123/AFTERMATCH/releases) ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20e%2011-3a7bd5?style=flat-square) [![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-555?style=flat-square)](LICENSE)
 
-### [⬇ Baixar o AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/ChestCounter.exe)
+### [⬇ Baixar o AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/AFTERMATCH.exe)
 
 Windows 10 e 11 · grátis · sem instalação · [novidades de cada versão](https://github.com/Leocm123/AFTERMATCH/releases) · [English](README.en.md)
 
@@ -54,8 +54,8 @@ E ainda: histórico das temporadas, 8 temas de cores (Infinito, Pirata, Noite, A
 > [!IMPORTANT]
 > **Ative os replays no Fortnite**: *Configurações → Jogo → Replays → Gravar Replays: **Ativado***. Sem replays, o AFTERMATCH não tem o que ler.
 
-1. **[Baixe o AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/ChestCounter.exe)**. O arquivo se chama `ChestCounter.exe` e é só ele: não precisa instalar nada.
-2. **Abra o `ChestCounter.exe`.** O Windows pode mostrar *"O Windows protegeu o computador"*, porque o programa não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**.
+1. **[Baixe o AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/AFTERMATCH.exe)**. O arquivo é o `AFTERMATCH.exe`, e é só ele: não precisa instalar nada.
+2. **Abra o `AFTERMATCH.exe`.** O Windows pode mostrar *"O Windows protegeu o computador"*, porque o programa não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**.
 3. **Pronto.** O app abre no idioma do Windows, e os replays que já estão no seu PC são contados na hora. Idioma, tema e metas ficam em **Configurações**.
 4. **Deixe o AFTERMATCH aberto enquanto joga.** Pode minimizar: ele continua contando.
 
@@ -81,7 +81,7 @@ Use o Fortnite em **Tela Cheia em Janela** (*Configurações → Vídeo → Modo
 | **Ctrl+Shift+O** | Mostra / esconde o overlay (funciona dentro do jogo). |
 | **Ctrl+Shift+L** | Trava / destrava. Destravado, arraste para mover. |
 
-**Para stream (OBS):** o app mantém atualizado o arquivo `%APPDATA%\ChestCounter\overlay.html`, com fundo transparente. No OBS: *Fontes → + → Navegador*, marque *Arquivo local* e escolha esse arquivo (largura 380, altura 300). O botão **Copiar o caminho** da aba Overlay copia o endereço para você. Para mostrar só na stream, desligue o overlay no jogo: a página continua sendo atualizada.
+**Para stream (OBS):** o app mantém atualizado o arquivo `%APPDATA%\ChestCounter\overlay.html`, com fundo transparente. No OBS: *Fontes → + → Navegador*, marque *Arquivo local* e escolha esse arquivo (largura 460, altura 300). O botão **Copiar o caminho** da aba Overlay copia o endereço para você. Para mostrar só na stream, desligue o overlay no jogo: a página continua sendo atualizada.
 
 ## Seus dados
 
@@ -109,6 +109,8 @@ Ao abrir, o AFTERMATCH procura uma versão nova aqui no GitHub. Se houver, a aba
 **O antivírus reclamou do arquivo.** Programas sem assinatura digital paga às vezes geram alerta falso. O código está todo aqui, e o exe de cada versão é gerado pelo GitHub Actions a partir dele.
 
 **A janela ficou em branco ou abriu no navegador.** A janela usa o Microsoft Edge WebView2, que já vem no Windows 11 e em quase todo Windows 10. Sem ele, o app abre a mesma página no navegador. Dá para instalar pelo [site da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (*Evergreen Bootstrapper*).
+
+**Tenho o `ChestCounter.exe`, é outro programa?** Não: é o mesmo app, com o nome que ele tinha até a versão 2.0.2. Ele continua se atualizando sozinho. Se quiser o nome novo, feche o app (**Sair do contador**), baixe o `AFTERMATCH.exe`, abra e apague o `ChestCounter.exe`: o histórico fica na pasta de dados e continua lá.
 
 **Uma partida pode contar duas vezes?** Não, nem se você renomear ou salvar o replay.
 
