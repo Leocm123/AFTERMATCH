@@ -2,6 +2,15 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.4**
+- **Meta automática de abates**: como já existia para os baús, o app define suas metas de abates por dia e por semana pela sua média recente, com 10% a mais. Para ligar, vá em *Configurações → Metas → Abates*.
+- **Painel do overlay**: durante a partida aparece só um ponto vermelho, como no HUD, em vez da etiqueta "Em partida".
+- **Configurações reorganizadas**:
+  - os cartões ficam lado a lado com a mesma altura, sem buracos entre eles;
+  - as metas de baús e de abates ficam em duas colunas, com a meta automática em cada uma e as metas da live logo abaixo;
+  - idioma e horários foram para o cartão Aparência;
+  - os números das metas são salvos assim que você sai do campo ou aperta Enter, sem botão Salvar.
+
 **Novidades da 2.0.3**
 - **Overlay com visual novo**, no jogo e na página do OBS:
   - **HUD em estilo placar**: números com sombra suave em vez do contorno grosso. A meta do dia vira uma linha embaixo do total, e as outras metas e números ficam em linhas curtas logo abaixo.

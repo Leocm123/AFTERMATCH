@@ -198,5 +198,4 @@ public static class OverlayModel
 
     /// <summary>Tag of the Panel while a match is in progress: its chests are counted once it is over (the replay can be read
     /// only then).</summary>
-    public static string InMatchLabel => L.T("En partie", "In a match", "En partida", "Em partida");
 }

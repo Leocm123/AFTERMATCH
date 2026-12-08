@@ -2,7 +2,8 @@ namespace ChestCounter;
 
 /// <summary>
 /// Elimination goals (Settings): per day, per week, during the live, and the squad's during the live. Shown on the
-/// overlay (eliminations, or chests + eliminations) and in the Kills tab.
+/// overlay (eliminations, or chests + eliminations) and in the Kills tab. The daily and weekly ones can be set by the
+/// counter from the player's recent days and weeks, like the chest goals (<see cref="Goals.Auto"/>).
 /// </summary>
 public static class KillGoals
 {
@@ -10,6 +11,39 @@ public static class KillGoals
     public static int Weekly { get; set; }
     public static int Live { get; set; }
     public static int LiveSquad { get; set; }
+
+    /// <summary>Daily and weekly goals set by the counter from the player's recent days and weeks (Settings), instead of fixed numbers.</summary>
+    public static bool Auto { get; set; }
+
+    /// <summary>
+    /// Suggested daily goal: the average of the last 14 days played (today left out) plus 10 %, rounded up, at least 3;
+    /// 0 without history. Only the matches whose replay tells the eliminations count.
+    /// </summary>
+    public static int SuggestedDaily(IReadOnlyList<MatchRecord> matches)
+    {
+        var today = Goals.Today;
+        var days = matches.Where(m => Kills.Of(m) != null && Goals.When(m).Date < today && Goals.When(m).Date >= today.AddDays(-14))
+            .GroupBy(m => Goals.When(m).Date).Select(g => Kills.Total(g)).ToList();
+        return days.Count == 0 ? 0 : Math.Max(3, (int)Math.Ceiling(days.Average() * 1.1));
+    }
+
+    /// <summary>Suggested weekly goal: the average of the last 4 weeks played (this one left out) plus 10 %, rounded up to 5, at least 10.</summary>
+    public static int SuggestedWeekly(IReadOnlyList<MatchRecord> matches)
+    {
+        var week = Goals.WeekStart(Goals.Today);
+        var weeks = matches.Where(m => Kills.Of(m) != null && Goals.When(m).Date < week && Goals.When(m).Date >= week.AddDays(-28))
+            .GroupBy(m => Goals.WeekStart(Goals.When(m).Date)).Select(g => Kills.Total(g)).ToList();
+        return weeks.Count == 0 ? 0 : Math.Max(10, (int)Math.Ceiling(weeks.Average() * 1.1 / 5) * 5);
+    }
+
+    /// <summary>The daily and weekly goals in force: the suggested ones when automatic (the fixed ones while there is no history).</summary>
+    public static (int Daily, int Weekly) Targets(IReadOnlyList<MatchRecord> matches)
+    {
+        if (!Auto) return (Daily, Weekly);
+        var d = SuggestedDaily(matches);
+        var w = SuggestedWeekly(matches);
+        return (d > 0 ? d : Daily, w > 0 ? w : Weekly);
+    }
 
     public static string DailyLabel => L.T("Éliminations du jour", "Eliminations today", "Eliminaciones del día", "Abates do dia");
     public static string WeeklyLabel => L.T("Éliminations de la semaine", "Eliminations this week", "Eliminaciones de la semana", "Abates da semana");
@@ -21,14 +55,15 @@ public static class KillGoals
     {
         var list = new List<Goals.Progress>();
         var liveKills = Kills.Live(live);
-        if (Daily > 0)
+        var (daily, weekly) = Targets(matches);
+        if (daily > 0)
         {
-            list.Add(new(DailyLabel, Kills.Total(matches.Where(m => Goals.When(m).Date == Goals.Today)) + liveKills, Daily, L.T("Jour", "Day", "Día", "Dia")));
+            list.Add(new(DailyLabel, Kills.Total(matches.Where(m => Goals.When(m).Date == Goals.Today)) + liveKills, daily, L.T("Jour", "Day", "Día", "Dia")));
         }
-        if (Weekly > 0)
+        if (weekly > 0)
         {
             var from = Goals.WeekStart(Goals.Today);
-            list.Add(new(WeeklyLabel, Kills.Total(matches.Where(m => Goals.When(m).Date >= from)) + liveKills, Weekly, L.T("Semaine", "Week", "Semana", "Semana")));
+            list.Add(new(WeeklyLabel, Kills.Total(matches.Where(m => Goals.When(m).Date >= from)) + liveKills, weekly, L.T("Semaine", "Week", "Semana", "Semana")));
         }
         if (StreamLive.On && Live > 0)
         {

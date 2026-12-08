@@ -13,7 +13,7 @@ namespace ChestCounter;
 /// <item>"hud": a broadcast scoreboard, no background. The total with the chest, the first goal underlining it, the goals
 /// and the facts in small capitals, all with a soft shadow; a red dot while a match is in progress.</item>
 /// <item>"classic" (the "Panel"): a dark glass card. The total under a small title, the facts in columns, the goals as thin
-/// bars; an "in a match" tag while a match is in progress.</item>
+/// bars; a red dot on the right while a match is in progress.</item>
 /// <item>"clean" / "stack": outlined figures like the game's, no goals, on one line or one fact per line.</item>
 /// </list>
 /// Chests are only counted once a match is over (its replay can be read only then): during the match the overlays just
@@ -358,9 +358,8 @@ internal static class OverlayRenderer
         var factValue = new Face(Regular, FontStyle.Bold, S(17));
         var goalLabel = new Face(SemiBold, FontStyle.Regular, S(10.5), Tracking: S(.85), Upper: true);
         var goalNum = new Face(Regular, FontStyle.Bold, S(13));
-        var tagFace = new Face(Regular, FontStyle.Bold, S(11), Tracking: S(1.1), Upper: true);
 
-        // Top: [chest] CHESTS / 198   ([crosshair] ELIMINATIONS / 37)          (• IN A MATCH)
+        // Top: [chest] CHESTS / 198   ([crosshair] ELIMINATIONS / 37)          (•)
         float IconW(bool kills) => kills ? S(40) : S(46);
         float IconH(bool kills) => kills ? IconW(true) * 26 / 30 : IconW(false) * 40 / 48;
         var blocks = Totals(v).Select(t => (t.Kills, Title: plan.Text(t.Kills ? OverlayModel.KillsTitle : OverlayModel.ChestsTitle, kick), Value: plan.Text(t.Value, big))).ToList();
@@ -369,10 +368,10 @@ internal static class OverlayRenderer
         var textH = kickH + S(6) + bigH;
         var topH = Math.Max(blocks.Max(b => IconH(b.Kills)), textH);
         var topW = blocks.Sum(b => IconW(b.Kills) + S(11) + Math.Max(b.Title.Width, b.Value.Width)) + (blocks.Count - 1) * S(20);
-        var tag = v.CurrentLive ? plan.Text(OverlayModel.InMatchLabel, tagFace) : null;
-        var tagW = tag == null ? 0 : S(8) + S(6) + S(6) + tag.Width + S(8);
+        var dot = S(10);
+        var dotW = v.CurrentLive ? S(16) + dot + S(4) : 0;
         var lockW = locked ? 0 : S(26);
-        var topNeed = topW + (tagW > 0 ? S(16) + tagW : 0) + lockW;
+        var topNeed = topW + dotW + lockW;
 
         // Facts in columns.
         var facts = Facts(v).Select(f => (f.Treasure, Label: plan.Text(f.Label, factLabel), Value: plan.Text(f.Value, factValue))).ToList();
@@ -388,7 +387,6 @@ internal static class OverlayRenderer
         var goalsNeed = goals.Count == 0 ? 0 : labelCol + S(8) + S(110) + S(8) + numCol;
         var goalNumH = plan.DigitHeight(goalNum);
         var goalLabelH = plan.DigitHeight(goalLabel);
-        var tagH = plan.DigitHeight(tagFace);
 
         var innerW = Math.Max(S(272), Math.Max(topNeed, Math.Max(factsNeed, goalsNeed)));
         var cardW = innerW + 2 * padX;
@@ -456,22 +454,10 @@ internal static class OverlayRenderer
             {
                 Padlock(g, new RectangleF(right - S(22), mid - S(11), S(22), S(22)), Hex(0xD2D8E4));
             }
-            if (tag != null)
+            if (v.CurrentLive)
             {
-                // "• IN A MATCH": the chests of a match are counted when it is over.
-                var tr = right - lockW - tagW;
-                var pill = new RectangleF(tr, mid - S(10), tagW, S(20));
-                using var p = Round(pill, S(10));
-                using (var b = new SolidBrush(Color.FromArgb(46, Red)))
-                {
-                    g.FillPath(b, p);
-                }
-                using (var pen = new Pen(Color.FromArgb(153, Red), Math.Max(1, s)))
-                {
-                    g.DrawPath(pen, p);
-                }
-                Dot(g, tr + S(8) + S(3), mid, S(6), 0, glow: false);
-                Draw(g, tag, tr + S(8) + S(6) + S(6), mid + tagH / 2, White, Fx.None, s);
+                // A match is in progress (its chests will be counted when it is over): only the red dot says so, as on the HUD.
+                Dot(g, right - lockW - S(4) - dot / 2, mid, dot, 0, glow: true);
             }
 
             // Facts, spread over the width under a thin line.

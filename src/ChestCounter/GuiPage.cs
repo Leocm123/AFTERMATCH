@@ -104,11 +104,13 @@ public static class GuiPage
             "Para PCs mais fracos: não lê o replay durante a partida (os baús são contados no final), prioridade mínima, janela liberada da memória ao minimizar, relatório enxuto e sem página do OBS."),
         ["obsPerf"] = L.T("Désactivé en mode performance (Réglages).", "Off in performance mode (Settings).", "Desactivado en modo rendimiento (Ajustes).", "Desligado no modo desempenho (Configurações)."),
         ["goals"] = L.T("Objectifs", "Goals", "Metas", "Metas"),
-        ["goalsHelp"] = L.T("Un nombre de coffres à ouvrir : affiché sur l'overlay, l'accueil et le rapport. 0 = pas d'objectif.",
-            "A number of chests to open: shown on the overlay, the home tab and the report. 0 = no goal.",
-            "Un número de cofres que abrir: se muestra en el overlay, el inicio y el informe. 0 = sin meta.",
-            "Um número de baús para abrir: aparece no overlay, no Início e no relatório. 0 = sem meta."),
-        ["goalDaily"] = L.T("Objectif du jour", "Daily goal", "Meta del día", "Meta do dia"),
+        ["goalsHelp"] = L.T("Affichés sur l'overlay et dans l'app. 0 = pas d'objectif.", "Shown on the overlay and in the app. 0 = no goal.", "Se muestran en el overlay y en la app. 0 = sin meta.", "Aparecem no overlay e no app. 0 = sem meta."),
+        ["perDay"] = L.T("Par jour", "Per day", "Por día", "Por dia"),
+        ["perWeek"] = L.T("Par semaine", "Per week", "Por semana", "Por semana"),
+        ["perDayFallback"] = L.T("Par jour (sans historique)", "Per day (without history)", "Por día (sin historial)", "Por dia (sem histórico)"),
+        ["perWeekFallback"] = L.T("Par semaine (sans historique)", "Per week (without history)", "Por semana (sin historial)", "Por semana (sem histórico)"),
+        ["fromMonday"] = L.T("Depuis lundi.", "From Monday.", "Desde el lunes.", "A partir de segunda."),
+        ["goalsLive"] = L.T("Pendant le live", "During the live", "Durante el directo", "Durante a live"),
         ["autoGoals"] = L.T("Objectifs automatiques", "Automatic goals", "Metas automáticas", "Meta automática"),
         ["autoGoalsHelp"] = L.T("Le compteur fixe les objectifs d'après tes 14 derniers jours et 4 dernières semaines (+10 %).",
             "The counter sets the goals from your last 14 days and 4 weeks (+10%).",
@@ -116,12 +118,10 @@ public static class GuiPage
             "O contador define as metas pelos seus últimos 14 dias e 4 semanas (+10%)."),
         ["autoGoalsNow"] = L.T("En ce moment : {0} par jour · {1} par semaine", "Right now: {0} a day · {1} a week", "Ahora: {0} por día · {1} por semana", "Agora: {0} por dia · {1} por semana"),
         ["autoGoalsNone"] = L.T("Pas encore d'historique : les nombres ci-dessous sont utilisés.", "No history yet: the numbers below are used.", "Aún no hay historial: se usan los números de abajo.", "Ainda sem histórico: os números abaixo são usados."),
-        ["goalDailyFallback"] = L.T("Objectif du jour (sans historique)", "Daily goal (without history)", "Meta del día (sin historial)", "Meta do dia (sem histórico)"),
         ["missions"] = L.T("Missions de la semaine", "Weekly missions", "Misiones de la semana", "Missões da semana"),
         ["dailyMissions"] = L.T("Missions du jour", "Today's missions", "Misiones del día", "Missões do dia"),
         ["dailyMissionsHelp"] = L.T("{0}/{1} accomplies · nouvelles demain", "{0}/{1} done · new ones tomorrow", "{0}/{1} cumplidas · nuevas mañana", "{0}/{1} concluídas · novas amanhã"),
         ["missionsHelp"] = L.T("{0}/{1} accomplies · nouvelles lundi", "{0}/{1} done · new ones on Monday", "{0}/{1} cumplidas · nuevas el lunes", "{0}/{1} concluídas · novas na segunda"),
-        ["goalWeekly"] = L.T("Objectif de la semaine (depuis lundi)", "Weekly goal (from Monday)", "Meta de la semana (desde el lunes)", "Meta da semana (a partir de segunda)"),
         ["achievements"] = L.T("Succès", "Achievements", "Logros", "Conquistas"),
         ["perfOn"] = L.T("Activer le mode performance", "Turn on performance mode", "Activar el modo rendimiento", "Ativar o modo desempenho"),
         ["showInGame"] = L.T("Afficher en jeu", "Show in game", "Mostrar en el juego", "Mostrar no jogo"),
@@ -155,9 +155,10 @@ public static class GuiPage
         ["rcStreak"] = L.T("Plus longue série (jours)", "Longest streak (days)", "Racha más larga (días)", "Maior sequência (dias)"),
         ["grpLook"] =L.T("Apparence", "Look", "Apariencia", "Aparência"),
         ["grpPerfHelp"] = L.T("Pour que le jeu garde toute la puissance du PC.", "So that the game keeps all the power of the PC.", "Para que el juego conserve toda la potencia del PC.", "Para o jogo ficar com toda a força do PC."),
-        ["grpTime"] = L.T("Heures", "Times", "Horas", "Horários"),
-        ["grpWindow"] = L.T("Fenêtre et démarrage", "Window and startup", "Ventana e inicio", "Janela e inicialização"),
-        ["grpWindowHelp"] = L.T("Comment le compteur s'ouvre, se réduit et se met à jour.", "How the counter opens, minimizes and updates.", "Cómo se abre, se minimiza y se actualiza el contador.", "Como o contador abre, minimiza e se atualiza."),
+        ["grpWindow"] = L.T("Fenêtre", "Window", "Ventana", "Janela"),
+        ["grpWindowHelp"] = L.T("Où elle va quand tu la réduis, et les notifications.", "Where it goes when minimized, and the notifications.", "Adónde va al minimizarla y las notificaciones.", "Para onde ela vai ao minimizar e os avisos."),
+        ["grpStart"] = L.T("Démarrage et mises à jour", "Startup and updates", "Inicio y actualizaciones", "Inicialização e atualizações"),
+        ["grpStartHelp"] = L.T("Comment le compteur s'ouvre et se met à jour.", "How the counter opens and updates.", "Cómo se abre y se actualiza el contador.", "Como o contador abre e se atualiza."),
         ["grpReplays"] = L.T("Replays et compte", "Replays and account", "Repeticiones y cuenta", "Replays e conta"),
         ["grpReplaysHelp"] = L.T("Où Fortnite enregistre tes parties.", "Where Fortnite saves your matches.", "Dónde guarda Fortnite tus partidas.", "Onde o Fortnite salva suas partidas."),
         ["shortcuts"] = L.T("Raccourcis", "Shortcuts", "Atajos", "Atalhos"),
@@ -279,11 +280,9 @@ public static class GuiPage
         ["ktPlace"] = L.T("Place", "Placement", "Puesto", "Colocação"),
         ["ktLongestShort"] = L.T("Plus loin", "Longest", "Más lejos", "Mais longo"),
         ["ktOnMap"] = L.T("Voir cette partie sur la carte", "See this match on the map", "Ver esta partida en el mapa", "Ver esta partida no mapa"),
-        ["kgDaily"] = L.T("Éliminations par jour", "Eliminations per day", "Eliminaciones por día", "Abates por dia"),
-        ["kgWeekly"] = L.T("Éliminations par semaine", "Eliminations per week", "Eliminaciones por semana", "Abates por semana"),
-        ["kgLive"] = L.T("Tes éliminations pendant le live", "Your eliminations during the live", "Tus eliminaciones en el directo", "Seus abates na live"),
+        ["kgLive"] = L.T("Tes éliminations", "Your eliminations", "Tus eliminaciones", "Seus abates"),
         ["kgLiveHelp"] = L.T("Comptées depuis « Lancer le live » (onglet Éliminations).", "Counted from \"Start the live\" (Eliminations tab).", "Contadas desde «Iniciar directo» (pestaña Eliminaciones).", "Contados desde \"Começar live\" (aba Abates)."),
-        ["kgSquad"] = L.T("Éliminations de l'équipe pendant le live", "Squad eliminations during the live", "Eliminaciones del equipo en el directo", "Abates do squad na live"),
+        ["kgSquad"] = L.T("Éliminations de l'équipe", "Squad eliminations", "Eliminaciones del equipo", "Abates do squad"),
         ["kgSquadHelp"] = L.T("Les tiennes et celles de tes coéquipiers, toutes parties du live.", "Yours and your teammates', every match of the live.", "Las tuyas y las de tus compañeros, todas las partidas del directo.", "Os seus e os dos seus colegas, em todas as partidas da live."),
         ["lvHideMe"] = L.T("Me cacher sur la page OBS", "Hide me on the OBS page", "Ocultarme en la página de OBS", "Esconder meu nome na página do OBS"),
         ["lvHideMeHelp"] = L.T("Les viewers ne voient que leur classement et le total de l'équipe : pas ta ligne, pas tes éliminations, le MVP entre eux. Pour que personne ne se compare à toi.",
@@ -539,8 +538,8 @@ public static class GuiPage
         ["discordNotable"] = L.T("Seulement trésors, succès et objectifs", "Only treasures, achievements and goals", "Solo tesoros, logros y metas", "Só tesouros, conquistas e metas"),
         ["saved"] = L.T("Enregistré.", "Saved.", "Guardado.", "Salvo."),
         ["theme"] = L.T("Thème", "Theme", "Tema", "Tema"),
-        ["themeHelp"] = L.T("Couleurs de la fenêtre, du rapport et de l'overlay.", "Colors of the window, the report and the overlay.",
-            "Colores de la ventana, del informe y del overlay.", "Cores da janela, do relatório e do overlay."),
+        ["themeHelp"] = L.T("Couleurs, langue et heures de la fenêtre, du rapport et de l'overlay.", "Colors, language and times of the window, the report and the overlay.",
+            "Colores, idioma y horas de la ventana, del informe y del overlay.", "Cores, idioma e horários da janela, do relatório e do overlay."),
         ["clock"] = L.T("Horloge", "Clock", "Reloj", "Relógio"),
         ["clockAuto"] = L.T("Comme Windows ({0})", "Same as Windows ({0})", "Como Windows ({0})", "Igual ao Windows ({0})"),
         ["clock12"] = L.T("12 heures (10:54 PM)", "12-hour (10:54 PM)", "12 horas (10:54 PM)", "12 horas (10:54 PM)"),
@@ -548,9 +547,10 @@ public static class GuiPage
         ["h12"] = L.T("12 h", "12-hour", "12 h", "12 horas"),
         ["h24"] = L.T("24 h", "24-hour", "24 h", "24 horas"),
         ["tray"] = L.T("Réduire dans la zone de notification", "Minimize to the notification area", "Minimizar al área de notificación", "Minimizar para a área de notificação"),
-        ["trayHelp"] = L.T("Oui : réduire la fenêtre la range à côté de l'horloge, en bas à droite de la barre des tâches (icône d'AFTERMATCH, parfois derrière la petite flèche ^). Non : elle reste dans la barre des tâches comme une fenêtre normale. Dans les deux cas, le compteur continue de compter.",
-            "Yes: minimizing the window puts it next to the clock, at the bottom right of the taskbar (AFTERMATCH icon, sometimes behind the small ^ arrow). No: it stays in the taskbar like a normal window. Either way, the counter keeps counting.",
-            "Sí: minimizar la ventana la coloca junto al reloj, abajo a la derecha de la barra de tareas (icono de AFTERMATCH, a veces detrás de la pequeña flecha ^). No: se queda en la barra de tareas como una ventana normal. En ambos casos, el contador sigue contando.", "Sim: minimizar a janela coloca ela ao lado do relógio, no canto inferior direito da barra de tarefas (ícone do AFTERMATCH, às vezes atrás da setinha ^). Não: ela fica na barra de tarefas como uma janela normal. Nos dois casos, o contador continua contando."),
+        ["trayHelp"] = L.T("Réduite, la fenêtre va à côté de l'horloge (parfois derrière la petite flèche ^) au lieu de la barre des tâches. Le compteur continue de compter.",
+            "When minimized, the window goes next to the clock (sometimes behind the small ^ arrow) instead of the taskbar. The counter keeps counting.",
+            "Al minimizarla, la ventana va junto al reloj (a veces detrás de la flechita ^) en lugar de la barra de tareas. El contador sigue contando.",
+            "Ao minimizar, a janela vai para perto do relógio (às vezes atrás da setinha ^) em vez da barra de tarefas. O contador continua contando."),
         ["footerWindow"] = L.T("La croix de la fenêtre ferme le compteur (après confirmation).", "The close button of the window stops the counter (after asking).", "La cruz de la ventana cierra el contador (tras confirmarlo).", "O botão de fechar da janela para o contador (depois de perguntar)."),
         ["withFortnite"] = L.T("Ouvrir avec Fortnite", "Open with Fortnite", "Abrir con Fortnite", "Abrir com o Fortnite"),
         ["withFortniteHelp"] = L.T("Un petit processus invisible attend Fortnite et ouvre le compteur, qui se ferme après.", "A tiny invisible process waits for Fortnite and opens the counter, which closes afterwards.", "Un pequeño proceso invisible espera a Fortnite y abre el contador, que se cierra después.", "Um processo minúsculo e invisível espera o Fortnite e abre o contador, que fecha depois."),
@@ -970,7 +970,21 @@ public static class GuiPage
         .scard .ch p{margin:2px 0 0;font-size:13px;color:var(--smuted)}
         .scard .row:first-of-type{border-top:1px solid var(--sline)}
         .scard>p{font-size:14px;margin:10px 0 12px}
-        .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;padding:12px 0 6px}
+        /* Settings: two columns at most, the cards of a row as tall as each other. */
+        .setgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(440px,calc((100% - 16px)/2))),1fr));align-items:stretch}
+        .gcols,.gpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,calc((100% - 32px)/2))),1fr));gap:0 32px}
+        .gwide{grid-column:1/-1}
+        /* Chests and eliminations share their rows (title, automatic, per day, per week): they stay level side by side. */
+        .gcols>.gcol:not(.gwide){display:grid;grid-template-rows:subgrid;grid-row:span 4}
+        .gcol h4{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--smuted)}
+        .gcol h4 .ic{width:16px;height:16px;color:var(--kicon)}
+        .gpair .row{border-top:1px solid var(--sline);border-bottom:0}
+        .gnum{width:100px;transition:border-color .2s,box-shadow .2s}
+        .gnum.saved{border-color:#3fdc8a;box-shadow:0 0 0 3px rgba(63,220,138,.25)}
+        .themes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;padding:12px 0 6px}
+        .lookcard{container-type:inline-size}
+        @container (max-width:1000px){.themes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        @container (max-width:480px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .theme{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:12px;border:2px solid var(--sline);background:transparent;color:var(--sink);font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;text-align:left}
         .theme:hover{border-color:var(--kicon)}.theme.on{border-color:var(--kicon);box-shadow:0 0 0 3px color-mix(in srgb,var(--kicon) 25%,transparent)}
         .theme i{display:block;height:44px;border-radius:8px;position:relative;overflow:hidden}
@@ -1108,6 +1122,8 @@ public static class GuiPage
         const fmt=(s,...a)=>a.reduce((r,v,i)=>r.replace('{'+i+'}',v),s);
         async function api(action,value){const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action,value})});const j=await r.json();await refresh(true);return j.result}
         async function refresh(force){if(stopped)return;try{const r=await fetch('/api/state',{headers:{'X-Token':TOKEN}});S=await r.json();render(force)}catch(e){if(S){$('#app').innerHTML='<div class="card">'+esc(S.txt.offline)+'</div>';appHtml=null;$('#activityPane').classList.add('hidden')}}}
+        // A number saved as soon as it is typed (leaving the field or Enter), with a short green flash.
+        async function saveNum(act,id,v){await api(act,v||'0');const e=document.getElementById(id);if(e){e.classList.add('saved');setTimeout(()=>e.classList.remove('saved'),1500)}}
         function busy(){const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)}
         function busySide(){const a=document.activeElement;return a&&a.closest&&a.closest('#side')&&a.tagName==='SELECT'}
         function sw(id,on,act){return `<label class="switch"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="api('${act}',this.checked)"><span></span></label>`}
@@ -1809,24 +1825,33 @@ public static class GuiPage
         }
         function settings(T){
           const s=S.settings;
-          const look=scard('palette',esc(T.grpLook),esc(T.themeHelp),themePicker(s)+row(esc(T.language),'',sel('language',s.language,s.languages)),'wide');
+          const look=scard('palette',esc(T.grpLook),esc(T.themeHelp),themePicker(s)+row(esc(T.language),'',sel('language',s.language,s.languages))
+            +row(esc(T.times),esc(T.timesHelp),sel('timeZone',s.timeZone,[['local',fmt(T.timesLocal,s.localZone)],['utc',T.timesUtc]]))
+            +row(esc(T.clock),'',sel('clockFormat',s.clockFormat,[['auto',fmt(T.clockAuto,s.windowsClock==='24'?T.h24:T.h12)],['12',T.clock12],['24',T.clock24]])),'wide lookcard');
+          // Goals: chests and eliminations side by side (automatic or fixed, per day and per week), then the live's.
+          const num=(act,id,v)=>`<input type="number" class="gnum" id="${id}" min="0" step="1" value="${v||''}" placeholder="0" onchange="saveNum('${act}','${id}',this.value)">`;
+          const gcol=(icon,title,auto,autoAct,autoId,d,w,dayAct,dayId,day,weekAct,weekId,week)=>`<div class="gcol"><h4>${IC[icon]}${esc(title)}</h4>`
+            +row(esc(T.autoGoals),esc(T.autoGoalsHelp)+(auto?'<br><b>'+esc(d||w?fmt(T.autoGoalsNow,d||'—',w||'—'):T.autoGoalsNone)+'</b>':''),sw(autoId,auto,autoAct))
+            +row(esc(auto?T.perDayFallback:T.perDay),'',num(dayAct,dayId,day))
+            +row(esc(auto?T.perWeekFallback:T.perWeek),esc(T.fromMonday),num(weekAct,weekId,week))+'</div>';
+          const goals=scard('target',esc(T.goals),esc(T.goalsHelp),'<div class="gcols">'
+            +gcol('chest',T.ovChests,s.autoGoals,'autoGoals','autog',s.suggestedDaily,s.suggestedWeekly,'dailyGoal','gday',s.dailyGoal,'weeklyGoal','gweek',s.weeklyGoal)
+            +gcol('crosshair',T.kills,s.autoKillGoals,'autoKillGoals','autokg',s.suggestedKillDaily,s.suggestedKillWeekly,'killDailyGoal','gkd',s.killDailyGoal,'killWeeklyGoal','gkw',s.killWeeklyGoal)
+            +`<div class="gcol gwide"><h4>${IC.play}${esc(T.goalsLive)}</h4><div class="gpair">`
+            +row(esc(T.kgLive),esc(T.kgLiveHelp),num('liveKillGoal','gkl',s.liveKillGoal))
+            +row(esc(T.kgSquad),esc(T.kgSquadHelp),num('liveSquadKillGoal','gks',s.liveSquadKillGoal))+'</div></div></div>','wide');
           const perf=scard('bolt',esc(T.perf)+(s.performanceRecommended&&!s.performanceMode?`<span class="perfbadge">${esc(T.perfRecommended)}</span>`:''),esc(T.grpPerfHelp),row(esc(T.perfOn),esc(T.perfHelp),sw('pm',s.performanceMode,'performanceMode')));
-          const time=scard('clock',esc(T.grpTime),esc(T.timesHelp),row(esc(T.times),'',sel('timeZone',s.timeZone,[['local',fmt(T.timesLocal,s.localZone)],['utc',T.timesUtc]]))
-            +row(esc(T.clock),'',sel('clockFormat',s.clockFormat,[['auto',fmt(T.clockAuto,s.windowsClock==='24'?T.h24:T.h12)],['12',T.clock12],['24',T.clock24]])));
-          const win=scard('window',esc(T.grpWindow),esc(T.grpWindowHelp),(s.windowed?row(esc(T.tray),esc(T.trayHelp),sw('tr',s.minimizeToTray,'minimizeToTray'))+row(esc(T.notifs),esc(T.notifsHelp),sw('wn',s.windowsNotifications,'windowsNotifications')):'')
-            +(s.canStartWithFortnite?row(esc(T.withFortnite),esc(T.withFortniteHelp),sw('wf',s.startWithFortnite,'startWithFortnite')):'')
+          const win=s.windowed?scard('window',esc(T.grpWindow),esc(T.grpWindowHelp),row(esc(T.tray),esc(T.trayHelp),sw('tr',s.minimizeToTray,'minimizeToTray'))+row(esc(T.notifs),esc(T.notifsHelp),sw('wn',s.windowsNotifications,'windowsNotifications'))):'';
+          const start=scard('power',esc(T.grpStart),esc(T.grpStartHelp),(s.canStartWithFortnite?row(esc(T.withFortnite),esc(T.withFortniteHelp),sw('wf',s.startWithFortnite,'startWithFortnite')):'')
             +row(esc(T.updates),'',sel('updateMode',s.updateMode,[['prompt',T.upPrompt],['auto',T.upAuto],['off',T.upOff]])));
           const replays=scard('folder',esc(T.grpReplays),esc(T.grpReplaysHelp),(S.profiles.length>1?row(esc(T.profile),'',sel('profile',S.profileKey,S.profiles.map(p=>[p.key,p.name+' ('+p.matches+' · '+p.chests+')']))):'')
             +`<div class="row"><div style="flex:1"><div class="t">${esc(T.demos)}</div>${s.demosExists?'':`<div class="h">${esc(T.demosMissing)}</div>`}<div class="actions" style="margin-top:6px"><input type="text" id="demos" value="${esc(s.demos)}" style="flex:1;min-width:0"><button class="b" onclick="api('demosFolder',$('#demos').value)">${esc(T.save)}</button></div></div></div>`);
-          const sugg=s.suggestedDaily||s.suggestedWeekly?fmt(T.autoGoalsNow,s.suggestedDaily||'—',s.suggestedWeekly||'—'):T.autoGoalsNone;
-          const goals=scard('target',esc(T.goals),esc(T.goalsHelp),row(esc(T.autoGoals),esc(T.autoGoalsHelp)+(s.autoGoals?'<br><b>'+esc(sugg)+'</b>':''),sw('autog',s.autoGoals,'autoGoals'))+row(esc(s.autoGoals?T.goalDailyFallback:T.goalDaily),'',`<div class="actions"><input type="number" id="gday" min="0" step="1" value="${s.dailyGoal||''}" placeholder="0" style="width:100px"><button class="b" onclick="api('dailyGoal',$('#gday').value||'0')">${esc(T.save)}</button></div>`)
-            +row(esc(T.goalWeekly),'',`<div class="actions"><input type="number" id="gweek" min="0" step="1" value="${s.weeklyGoal||''}" placeholder="0" style="width:100px"><button class="b" onclick="api('weeklyGoal',$('#gweek').value||'0')">${esc(T.save)}</button></div>`)
-            // Eliminations goals: per day, per week, and during the live (the player's and the squad's).
-            +[['killDailyGoal','gkd',s.killDailyGoal,T.kgDaily,''],['killWeeklyGoal','gkw',s.killWeeklyGoal,T.kgWeekly,''],['liveKillGoal','gkl',s.liveKillGoal,T.kgLive,T.kgLiveHelp],['liveSquadKillGoal','gks',s.liveSquadKillGoal,T.kgSquad,T.kgSquadHelp]]
-              .map(([act,id,v,label,help])=>row(esc(label),esc(help),`<div class="actions"><input type="number" id="${id}" min="0" step="1" value="${v||''}" placeholder="0" style="width:100px"><button class="b" onclick="api('${act}',$('#${id}').value||'0')">${esc(T.save)}</button></div>`)).join(''));
           const discord=scard('chat','Discord',esc(T.discordHelp),`<div class="row"><div style="flex:1"><div class="t">${esc(T.discordUrl)}</div><div class="actions" style="margin-top:6px"><input type="text" id="dhook" value="${esc(s.discordWebhook)}" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:0"><button class="b" onclick="saveDiscord()">${esc(T.save)}</button><button class="b" onclick="testDiscord()">${esc(T.discordTest)}</button></div>${discordMsg?`<div class="h" style="margin-top:6px">${esc(discordMsg)}</div>`:''}</div></div>`
             +row(esc(T.discordMode),'',sel('discordMode',s.discordMode,[['match',T.discordAll],['treasure',T.discordNotable]])));
-          return header(T,'')+`<div class="cards">${look}${perf}${time}${win}${replays}${goals}${discord}</div>`;
+          // Side by side in pairs of about the same height (an odd one out takes the whole width), then Discord across.
+          const pairs=[win,start,replays,perf].filter(Boolean);
+          if(pairs.length%2)pairs[pairs.length-1]=pairs[pairs.length-1].replace('class="card scard ','class="card scard wide ');
+          return header(T,'')+`<div class="cards setgrid">${look}${goals}${pairs.join('')}${discord.replace('class="card scard ','class="card scard wide ')}</div>`;
         }
         function perfRow(T,s,id){return row(esc(T.perf)+(s.performanceRecommended&&!s.performanceMode?`<span class="perfbadge">${esc(T.perfRecommended)}</span>`:''),esc(T.perfHelp),sw(id,s.performanceMode,'performanceMode'))}
         let discordMsg='';

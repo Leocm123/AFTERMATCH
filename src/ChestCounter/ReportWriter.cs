@@ -1589,7 +1589,7 @@ public static class ReportWriter
 
     /// <summary>
     /// The "Panel" as a web page, for OBS: a dark glass card with the theme's stripe. The total under a small title, the
-    /// facts in columns, the goals as thin bars, an "in a match" tag while a match is in progress.
+    /// facts in columns, the goals as thin bars, a red dot on the right while a match is in progress.
     /// </summary>
     private static string OverlayPanel(OverlayView v)
     {
@@ -1600,7 +1600,7 @@ public static class ReportWriter
             $"<div class=\"t\">{icon}<div><div class=\"kick\">{H(title)}</div><div class=\"big{(live ? " live" : "")}\">{H(value)}</div></div></div>";
         var top = Block(TotalSvg(v, accent), v.Kills ? OverlayModel.KillsTitle : OverlayModel.ChestsTitle, v.Total, live)
             + (v.KillsTotal is { } k ? Block(string.Format(CrosshairSvg, accent), OverlayModel.KillsTitle, k, false) : "")
-            + (v.CurrentLive ? $"<span class=\"tag\"><i></i>{H(OverlayModel.InMatchLabel)}</span>" : "");
+            + (v.CurrentLive ? "<i class=\"dot\"></i>" : "");
         var facts = string.Concat(OverlayFacts(v).Select(f => $"<div><small>{H(f.Label)}</small><b{(f.Treasure ? " class=\"t\"" : "")}>{(f.Treasure ? "★ " : "")}{H(f.Value)}</b></div>"));
         var goals = string.Concat((v.Goals ?? []).Select(g =>
             $"<div class=\"g\">{H(g.Short)}<div class=\"bar\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></div><em{(g.Done ? " class=\"ok\"" : "")}>{H(g.Numbers)}</em></div>"));
@@ -1617,8 +1617,7 @@ public static class ReportWriter
             .t svg{width:46px;height:38px;flex:none}
             .kick{font-weight:600;font-size:10.5px;letter-spacing:.14em;color:#9fb0c8;text-transform:uppercase}
             .big{font-weight:700;font-size:40px;line-height:1;font-stretch:condensed}.big.live{color:{{accent}}}
-            .tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;background:rgba(255,59,48,.18);border:1px solid rgba(255,59,48,.6);padding:3px 8px;border-radius:20px}
-            .tag i{width:6px;height:6px;border-radius:50%;background:#ff3b30}
+            .dot{margin:0 4px 0 auto;width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px #ff3b30;flex:none}
             .facts{display:flex;justify-content:space-between;gap:14px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
             .facts div{display:flex;flex-direction:column}
             .facts small{font-weight:600;font-size:9.5px;letter-spacing:.1em;color:#8796ad;text-transform:uppercase}

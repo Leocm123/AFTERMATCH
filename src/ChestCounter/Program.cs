@@ -1223,6 +1223,9 @@ object BuildGuiState()
             autoGoals = config.AutoGoals,
             suggestedDaily = Goals.SuggestedDaily(matches),
             suggestedWeekly = Goals.SuggestedWeekly(matches),
+            autoKillGoals = config.AutoKillGoals,
+            suggestedKillDaily = KillGoals.SuggestedDaily(matches),
+            suggestedKillWeekly = KillGoals.SuggestedWeekly(matches),
             discordWebhook = config.DiscordWebhook ?? "",
             discordMode = config.DiscordMode,
             windowed = guiWindowed,
@@ -1335,6 +1338,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
         case "autoGoals": config.AutoGoals = Bool(); config.ApplyGoals(); break;
         case "killDailyGoal": config.KillDailyGoal = Int(); config.ApplyGoals(); break;
         case "killWeeklyGoal": config.KillWeeklyGoal = Int(); config.ApplyGoals(); break;
+        case "autoKillGoals": config.AutoKillGoals = Bool(); config.ApplyGoals(); break;
         case "liveKillGoal": config.LiveKillGoal = Int(); config.ApplyGoals(); break;
         case "liveSquadKillGoal": config.LiveSquadKillGoal = Int(); config.ApplyGoals(); break;
         // The live mode: from now on (a match already in progress counts with it, from its start), or off.

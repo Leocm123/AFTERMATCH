@@ -262,6 +262,8 @@ public sealed class Config
     public int KillWeeklyGoal { get; set; }
     public int LiveKillGoal { get; set; }
     public int LiveSquadKillGoal { get; set; }
+    /// <summary>Elimination goals per day and per week suggested by the counter from the recent days and weeks (the numbers above are used while there is no history).</summary>
+    public bool AutoKillGoals { get; set; }
 
     /// <summary>The season the window shows: "current" (default), a season's id (<see cref="GameModes.Seasons"/>) or "all".</summary>
     public string SeasonView { get; set; } = "current";
@@ -295,6 +297,7 @@ public sealed class Config
         KillGoals.Weekly = KillWeeklyGoal;
         KillGoals.Live = LiveKillGoal;
         KillGoals.LiveSquad = LiveSquadKillGoal;
+        KillGoals.Auto = AutoKillGoals;
         StreamLive.Since = LiveSinceUtc;
     }
 
