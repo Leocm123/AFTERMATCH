@@ -32,6 +32,7 @@ public static class GuiPage
         ["session"] = L.T("Session", "Session", "Sesión", "Sessão"),
         ["last"] = L.T("Dernière partie", "Last match", "Última partida", "Última partida"),
         ["squad"] = L.T("Total d'équipe", "Squad total", "Total del equipo", "Total do esquadrão"),
+        ["squadWith"] = L.T("avec l'équipe", "with your squad", "con el equipo", "com o esquadrão"),
         ["squadSub"] = L.T("toi + {0} par tes coéquipiers", "you + {0} by your teammates", "tú + {0} de tus compañeros", "você + {0} dos seus colegas de equipe"),
         ["inaccurate"] = L.T("imprécis", "inaccurate", "impreciso", "impreciso"),
         ["inaccurateWhy"] = L.T("Compté dans TES replays : un coffre ouvert par un coéquipier à plus de 150 m de toi n'y est pas, et rien n'est enregistré après ton départ de la partie. Le vrai total de l'équipe est plus haut.",
@@ -584,7 +585,7 @@ public static class GuiPage
         ["helpText"] = L.T("Le compteur lit les replays que Fortnite enregistre et compte tes coffres quelques secondes après chaque partie (Battle Royale de la saison seulement). Laisse-le ouvert pendant que tu joues : tu peux réduire la fenêtre, il continue de compter.",
             "The counter reads the replays Fortnite saves and counts your chests a few seconds after each match (the season's Battle Royale only). Keep it open while you play: you can minimize the window, it keeps counting.",
             "El contador lee las repeticiones que guarda Fortnite y cuenta tus cofres unos segundos después de cada partida (solo el Battle Royale de la temporada). Déjalo abierto mientras juegas: puedes minimizar la ventana, sigue contando.", "O contador lê os replays que o Fortnite salva e conta seus baús alguns segundos depois de cada partida (só o Battle Royale da temporada). Deixe ele aberto enquanto joga: você pode minimizar a janela, ele continua contando."),
-        ["uninstall"] = L.T("Désinstaller ChestCounter", "Uninstall ChestCounter", "Desinstalar ChestCounter", "Desinstalar o ChestCounter"),
+        ["uninstall"] = L.T("Désinstaller AFTERMATCH", "Uninstall AFTERMATCH", "Desinstalar AFTERMATCH", "Desinstalar o AFTERMATCH"),
         ["keepData"] = L.T("Garder mon historique et mes réglages", "Keep my history and settings", "Conservar mi historial y mis ajustes", "Manter meu histórico e configurações"),
         ["deleteData"] = L.T("Tout supprimer", "Delete everything", "Borrarlo todo", "Apagar tudo"),
         ["uninstallConfirm"] = L.T("Désinstaller maintenant ? Le compteur se ferme et ChestCounter.exe est supprimé.", "Uninstall now? The counter closes and ChestCounter.exe is deleted.", "¿Desinstalar ahora? El contador se cierra y se borra ChestCounter.exe.", "Desinstalar agora? O contador fecha e o ChestCounter.exe é apagado."),
@@ -723,7 +724,6 @@ public static class GuiPage
         .switch input:checked+span{background:var(--team)}.switch input:checked+span:after{transform:translateX(22px)}
         .switch input:focus-visible+span{outline:3px solid var(--accent)}
         .badge{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:transparent;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);color:var(--warn);font:700 11px/1.55 "Segoe UI",system-ui,sans-serif;vertical-align:1px;cursor:help;text-transform:none;letter-spacing:0;white-space:nowrap}
-        .kpi .v .badge{margin-left:10px;vertical-align:middle;position:relative;top:-3px}
         .perfbadge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--team);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
         /* ---- Panels ---- */
         .card,.panel,.kpi,.goal{background:var(--surface);color:var(--sink);border:1px solid var(--sline);border-radius:14px;backdrop-filter:var(--glass)}
@@ -876,7 +876,11 @@ public static class GuiPage
         .spark-l{display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;opacity:.85}
         .editbtn{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border-radius:9px;border:1px solid color-mix(in srgb,var(--heroink) 45%,transparent);background:transparent;color:var(--heroink);cursor:pointer;display:grid;place-items:center;z-index:1}
         .editbtn:hover{background:color-mix(in srgb,var(--heroink) 15%,transparent)}
-        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}.kpis.kx{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+        .kpi .kfoot{margin-top:10px;padding-top:9px;border-top:1px solid var(--sline);display:flex;flex-direction:column;gap:6px}
+        .kpi .kf{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--smuted);cursor:help;min-width:0}
+        .kpi .kf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+        .kpi .kf .ic{flex:none;width:13px;height:13px;color:var(--kicon)}.kpi .kf b{color:var(--sink);font-size:13px;font-weight:700}
         .kpi{padding:14px 16px;min-width:0}
         .kpi .k{font-size:12px;font-weight:600;display:flex;gap:7px;align-items:flex-start;line-height:16px;color:var(--smuted)}
         .kpi .k .ic{flex:none;width:15px;height:15px;margin-top:.5px;color:var(--kicon)}
@@ -1755,7 +1759,7 @@ public static class GuiPage
           h+=`<section class="hero">${S.seasonCurrent?`<button type="button" class="editbtn" onclick="openSeasonKills()" title="${esc(T.kiGameEdit)}" aria-label="${esc(T.kiGameEdit)}">__PENCIL__</button>`:''}
             <div><div class="k">${IC.crosshair}${esc(S.seasonCurrent?T.kiGameT:T.kiTotal+' · '+(S.seasonName||''))}</div><div class="v num">${esc(K.total)}</div><div class="d"><b>+${esc(K.today)} ${esc(T.today)}</b> · ${esc(K.game?fmt(T.heroKillsGame,K.counted):T.heroKillsSub)}</div></div>
             <div><div class="spark" role="img" aria-label="${esc(T.heroKillsLast14)}">${sp.map((d,i)=>`<i class="${i===sp.length-1?'hi':''}" style="height:${Math.max(3,Math.round(d/max*100))}%" title="${d}"></i>`).join('')}</div><div class="spark-l"><span>${esc(S.sparkFrom)}</span><span>${esc(T.last14)}</span><span>${esc(T.today)}</span></div></div></section>`;
-          const kpi=(icon,label,value,sub,edit)=>`<div class="kpi${edit?' kitot':''}">${edit||''}<div class="k">${IC[icon]}<span>${label}</span></div><div class="v num">${value}</div><div class="s">${sub||'&nbsp;'}</div></div>`;
+          const kpi=(icon,label,value,sub,edit,foot)=>`<div class="kpi${edit?' kitot':''}">${edit||''}<div class="k">${IC[icon]}<span>${label}</span></div><div class="v num">${value}</div><div class="s">${sub||'&nbsp;'}</div>${foot||''}</div>`;
           // The chests: added by hand only in "All seasons" (what was opened before the counter has no season).
           const chestEdit=S.chestsEditable?`<button type="button" class="kiedit" onclick="openManual()" title="${esc(T.editChests)}" aria-label="${esc(T.editChests)}">__PENCIL__</button>`:'';
           // The Infinite run, the last match, the achievements.
@@ -1764,15 +1768,15 @@ public static class GuiPage
           if(lm)cards.push(`<div class="kpi hlast"><div class="k">${IC.last}<span>${esc(T.hLast)}</span></div><div class="hlv"><b class="v num">${esc(lm.place).replace(/[ºª°]/g,m=>`<span class="o">${m}</span>`)}</b><div><div class="hlm">${esc(lm.mode)}</div><div class="hlt"><span class="c">${esc(lm.chests)} ${esc(T.chestsCap)}</span><span class="k2">${esc(K.last)} ${esc(T.kills).toLowerCase()}</span><span>${esc(lm.when)}</span></div></div></div></div>`);
           if(S.achievements)cards.push(`<div class="goal hach">${ring(S.achPct,esc(S.achievements.split(' ')[0]))}<div><div class="t">${esc(T.achievements)}</div><div class="v num">${esc(S.achievements)}</div><div class="ach">${(S.achIcons||[]).map(i=>`<i>${IC[i]||''}</i>`).join('')}</div></div></div>`);
           if(cards.length)h+=`<section class="hrow">${cards.join('')}</section>`;
+          // Small lines under the season's chests: the squad total (Overlay setting, inaccurate) and the treasures, when there are any.
+          // The squad total is a lower bound (a teammate far away is not in the replay): "251+", the why on hover.
+          const foot=(S.squad?`<div class="kf" title="${esc(fmt(T.squadSub,S.squad.team)+' · '+T.inaccurate+': '+T.inaccurateWhy)}">${IC.team}<span><b class="num">${esc(S.squad.total)}+</b> ${esc(T.squadWith)}</span></div>`:'')
+            +(S.hasTreasures?`<div class="kf" title="${S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):''}">${IC.star}<span><b class="num">${esc(S.treasures)}</b> ${esc(T.treasures.toLowerCase())}${S.treasureEvery?' · '+esc(fmt(T.every,S.treasureEvery)):''}</span></div>`:'');
           // The chests of the season and of today, the eliminations of today, the wins (the best matches: in their tabs).
-          h+=`<section class="kpis">${kpi('chest',esc(T.hChestsSeason),esc(S.total),esc(T.avgShort)+' '+esc(S.average)+(S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''),chestEdit)}
+          h+=`<section class="kpis">${kpi('chest',esc(T.hChestsSeason),esc(S.total),esc(T.avgShort)+' '+esc(S.average)+(S.manual?' · '+esc(fmt(T.byHand,S.manualText.replace('+',''))):''),chestEdit,foot&&`<div class="kfoot">${foot}</div>`)}
             ${kpi('calendar',esc(T.hChestsToday),esc(S.todayChests),esc(fmt(T.inMatches,S.todayMatches)))}
             ${kpi('crosshair',esc(T.hKillsToday),esc(K.today),esc(fmt(T.inMatches,S.todayMatches)))}
             ${kpi('trophy',esc(T.hWins),esc(S.wins),esc(fmt(T.hWinsSub,S.matches,S.top10)))}</section>`;
-          // Optional extras (treasures, squad total) in their own row, so the 4 above keep their width and stay aligned.
-          const extra=(S.hasTreasures?kpi('star',esc(T.treasures),esc(S.treasures),S.treasureEvery?esc(fmt(T.every,S.treasureEvery)):''):'')
-            +(S.squad?kpi('team',esc(T.squad),esc(S.squad.total)+`<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span>`,esc(fmt(T.squadSub,S.squad.team))):'');
-          if(extra)h+=`<section class="kpis kx">${extra}</section>`;
           // The goals (Settings): today's and this week's chests.
           const goals=(S.goals||[]).map(g=>`<div class="goal${g.done?' done':''}">${ring(g.pct/100,g.done?IC.check:g.pct+'%')}<div><div class="t">${esc(g.label)}</div><div class="v num">${esc(g.text.replace(' ✓','').replace('/',' / '))}</div><div class="s">${g.done?esc(T.goalDone):esc(fmt(T.goalLeft,g.left))}</div></div></div>`);
           if(goals.length)h+=`<section class="goals">${goals.join('')}</section>`;

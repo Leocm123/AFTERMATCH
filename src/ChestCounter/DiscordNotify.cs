@@ -147,8 +147,8 @@ public static class DiscordNotify
             var payload = new
             {
                 username = "AFTERMATCH",
-                content = L.T("Le compteur de coffres est connecté à ce salon.", "The chest counter is connected to this channel.",
-                    "El contador de cofres está conectado a este canal.", "O contador de baús está conectado a este canal."),
+                content = L.T("AFTERMATCH est connecté à ce salon.", "AFTERMATCH is connected to this channel.",
+                    "AFTERMATCH está conectado a este canal.", "O AFTERMATCH está conectado a este canal."),
             };
             using var response = await Http.PostAsJsonAsync(url!.Trim(), payload);
             return response.IsSuccessStatusCode ? null : $"Discord: {(int)response.StatusCode} {response.ReasonPhrase}";

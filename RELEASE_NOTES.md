@@ -2,6 +2,12 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.2**
+- **Total do esquadrão mais compacto**: em vez de um cartão só para ele, agora é uma linha dentro de **Baús na temporada** ("251+ com o esquadrão"). O "+" lembra que o total real é maior, porque colegas longe de você não aparecem no seu replay; a explicação aparece ao passar o mouse.
+- **O AFTERMATCH tem casa nova**: github.com/Leocm123/AFTERMATCH, com página nova, imagens das telas e o link de download que sempre baixa a versão mais recente. O endereço antigo continua levando para lá.
+- **Informar um problema** (aba Ajuda) agora abre as issues do AFTERMATCH, com formulário em português.
+- "Desinstalar o AFTERMATCH" e a mensagem de teste do Discord com o nome novo.
+
 **Novidades da 2.0.1**
 - **Total do esquadrão no Início**: agora fica numa linha própria, junto com Tesouros, abaixo de Baús na temporada, Baús hoje, Abates hoje e Vitórias.
   - O ícone não fica mais desalinhado, e os 4 cartões de cima ficam do mesmo tamanho.

@@ -7,16 +7,17 @@ public static class AppInfo
 
     public static string VersionText => $"{Version.Major}.{Version.Minor}.{Math.Max(0, Version.Build)}";
 
-    /// <summary>This fork: where the updater looks for new versions of the exe (its GitHub releases).</summary>
-    public const string Repo = "Leocm123/Fortnite-ChestCounter";
-    public static string RepoUrl => "https://github.com/" + Repo;
-
     /// <summary>
-    /// The original project: it keeps the treasure hunt data (content.json, treasure pictures) up to date every week,
-    /// and replay-reading bugs are fixed there, so the data and the bug reports still go to it.
+    /// This fork (AFTERMATCH): where the updater looks for new versions of the exe (its GitHub releases) and where
+    /// problems are reported. It was named Leocm123/Fortnite-ChestCounter until 2.0.2: GitHub redirects the old name,
+    /// so the versions already installed still find their updates.
     /// </summary>
+    public const string Repo = "Leocm123/AFTERMATCH";
+    public static string RepoUrl => "https://github.com/" + Repo;
+    public static string IssuesUrl => RepoUrl + "/issues";
+
+    /// <summary>The original project (LED-N): it keeps the treasure hunt data (content.json, treasure pictures) up to date.</summary>
     public const string UpstreamRepo = "LED-N/Fortnite-ChestCounter";
-    public static string IssuesUrl => "https://github.com/" + UpstreamRepo + "/issues";
 
     /// <summary>Path of ChestCounter.exe when running as the published exe (null under "dotnet ChestCounter.dll").</summary>
     public static string? ExePath

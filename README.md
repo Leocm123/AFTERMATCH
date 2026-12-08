@@ -1,209 +1,134 @@
 <div align="center">
 
-**English** · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md)
+<img src="docs/icon.png" alt="" width="96">
 
-<img src="docs/icon.png" alt="" width="88">
+# AFTERMATCH
 
-# Fortnite Chest Counter
+**O pós-partida do Fortnite: seus baús, abates, elementais e a jornada do Infinito, contados a partir dos seus replays.**
 
-[![version](https://img.shields.io/github/v/release/LED-N/Fortnite-ChestCounter?style=flat-square&label=version&color=e8b04b)](../../releases/latest) [![downloads](https://img.shields.io/github/downloads/LED-N/Fortnite-ChestCounter/total?style=flat-square&label=downloads&color=e8b04b)](../../releases) ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-3a7bd5?style=flat-square) [![license](https://img.shields.io/github/license/LED-N/Fortnite-ChestCounter?style=flat-square&label=license&color=555)](LICENSE)
+[![versão](https://img.shields.io/github/v/release/Leocm123/AFTERMATCH?style=flat-square&label=vers%C3%A3o&color=35D0FF)](https://github.com/Leocm123/AFTERMATCH/releases/latest) [![downloads](https://img.shields.io/github/downloads/Leocm123/AFTERMATCH/total?style=flat-square&label=downloads&color=8B5CFF)](https://github.com/Leocm123/AFTERMATCH/releases) ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20e%2011-3a7bd5?style=flat-square) [![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-555?style=flat-square)](LICENSE)
 
-**Counts every chest you open in Fortnite, match after match, with an overlay that blends into the game.**
+### [⬇ Baixar o AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/ChestCounter.exe)
 
-<img src="docs/overlay-en.png" alt="Overlay between two matches" height="150">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/overlay-match-en.png" alt="Overlay during a match" height="150">
+Windows 10 e 11 · grátis · sem instalação · [novidades de cada versão](https://github.com/Leocm123/AFTERMATCH/releases) · [English](README.en.md)
 
-[**⬇ Download ChestCounter.exe**](../../releases/latest) · Windows 10 / 11 · free · no install
+<img src="docs/inicio.png" alt="Aba Início do AFTERMATCH" width="860">
 
 </div>
 
 ---
 
-Chest Counter reads the replays Fortnite saves after each match and keeps a running count of the chests you opened, along with the **treasure hunt treasures** you got from your chests. A transparent overlay shows your figures over the game, like the rest of the HUD, and the counter's window keeps your whole history, your chances of getting the gold outfit and your collection of treasures.
+## O que ele mostra
 
-> It counts the chests **you opened**. It does not show where chests are on the map.
+O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estatísticas sozinho, partida após partida. Você joga normalmente; alguns segundos depois de cada partida, os números entram.
 
-## How it works (and why it is safe)
+| | |
+|---|---|
+| **Início** | Abates da temporada, a jornada do Infinito, a última partida, conquistas, baús e abates do dia, vitórias, metas e missões. |
+| **Baús** | Total e baús por dia; estatísticas por modo, por colocação, ritmo na partida, onde você pousa, o que seus baús dão, por tipo, por elemental e por veículo; todas as partidas. |
+| **Abates** | K/D, abates por partida e por minuto, recordes, abate mais longo, análise por elemental e por esquadrão, e todas as partidas. |
+| **Infinito** | A jornada (vitórias seguidas), o recorde da temporada, as partidas como Infinito e a trilha de Infinitos eliminados. |
+| **Elementais** | O livro de coleção com todas as variantes: marque o que você já coletou e coroe as dominadas. |
+| **Mapa** | Onde você abre baús e onde elimina, com os locais da temporada. |
+| **Overlay** | Seus números por cima do jogo, e uma página pronta para o OBS. |
 
-Fortnite can record a **replay file** of every match on your PC. Chest Counter reads these files once the match is over, and nothing else.
+E ainda: histórico das temporadas, 8 temas de cores (Infinito, Pirata, Noite, Arena, Brasil, Neon, Gelo e Lava), português, inglês, francês e espanhol, um resumo opcional das partidas num canal do Discord e um modo desempenho para PCs mais fracos.
 
-- ✅ **Only reads replay files**: the `.replay` files Fortnite writes to `%LOCALAPPDATA%\FortniteGame\Saved\Demos`. They are opened read-only and never modified.
-- ✅ **No game modification**: nothing in the Fortnite install folder is touched, no file is added or changed.
-- ✅ **No access to the game's memory**: the tool never reads, writes or injects anything into the Fortnite process. It does not interact with the running game at all.
-- ✅ **No data sent**: no login, no access to your Epic account, no telemetry. It only goes online to GitHub, to download: the treasure hunt data (weeks, odds, Treasure Hours, a few kilobytes at each start), the pictures of the treasure collection (once) and, unless you turn it off, a new version of the tool. Nothing is sent.
-- ✅ **Nothing opened to the network**: the window shows a page that the counter serves to your PC only (`127.0.0.1`, with a random key).
-- ✅ **Lightweight**: runs at low priority (and in "efficiency mode" on Windows 11), sleeps between matches, and the window's display engine is stopped while the window is in the notification area.
+<table>
+<tr>
+<td width="50%"><img src="docs/baus.png" alt="Aba Baús"><br><sub><b>Baús</b>: resumo, estatísticas e partidas</sub></td>
+<td width="50%"><img src="docs/abates.png" alt="Aba Abates"><br><sub><b>Abates</b>: K/D, recordes e análise</sub></td>
+</tr>
+<tr>
+<td><img src="docs/elementais.png" alt="Aba Elementais"><br><sub><b>Elementais</b>: o livro de coleção</sub></td>
+<td><img src="docs/mapa.jpg" alt="Aba Mapa"><br><sub><b>Mapa</b>: seus baús e abates no mapa</sub></td>
+</tr>
+<tr>
+<td><img src="docs/infinito.png" alt="Aba Infinito"><br><sub><b>Infinito</b>: jornada e trilha</sub></td>
+<td><img src="docs/overlay.png" alt="Overlay no jogo"><br><sub><b>Overlay</b>: por cima do jogo e no OBS</sub></td>
+</tr>
+</table>
+
+## Como começar
 
 > [!IMPORTANT]
-> **Replays must be turned on in Fortnite**: *Settings → Game → Replays → Record Replays: **On***. Without replays, the tool has nothing to read.
+> **Ative os replays no Fortnite**: *Configurações → Jogo → Replays → Gravar Replays: **Ativado***. Sem replays, o AFTERMATCH não tem o que ler.
 
-Because Fortnite only writes the replay's decryption key when the match ends, chests are counted **a few seconds after each match**, not during it. While you play, a **red dot** next to the overlay's total shows that a match is in progress.
-
-## Getting started
-
-1. Download **[`ChestCounter.exe`](../../releases/latest)**. This single file is all you need.
-2. Turn on replays in Fortnite (see above).
-3. Run `ChestCounter.exe`.
-   > Windows may show *"Windows protected your PC"* because the exe is not signed. Click *More info → Run anyway*.
-4. The counter's window opens. No questions to answer: the **Welcome** card sets the three things that matter (they stay in **Settings**), and the replays already on your PC are counted right away.
-
-<p align="center"><img src="docs/welcome-en.png" alt="First launch: the welcome card" width="820"></p>
-
-5. Keep the counter open while you play. You can minimize it: it keeps counting (in the taskbar, or next to the clock if you chose the notification area). A few seconds after each match, its chests are added.
+1. **[Baixe o AFTERMATCH](https://github.com/Leocm123/AFTERMATCH/releases/latest/download/ChestCounter.exe)**. O arquivo se chama `ChestCounter.exe` e é só ele: não precisa instalar nada.
+2. **Abra o `ChestCounter.exe`.** O Windows pode mostrar *"O Windows protegeu o computador"*, porque o programa não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**.
+3. **Pronto.** O app abre no idioma do Windows, e os replays que já estão no seu PC são contados na hora. Idioma, tema e metas ficam em **Configurações**.
+4. **Deixe o AFTERMATCH aberto enquanto joga.** Pode minimizar: ele continua contando.
 
 > [!TIP]
-> Fortnite only keeps a limited number of unsaved replays and deletes the oldest ones, and a match played while the counter is closed is not counted. Turn on **Settings → Open with Fortnite** so you never have to think about it.
+> O Fortnite apaga os replays mais antigos sozinho, e uma partida jogada com o app fechado não é contada. Ligue **Configurações → Abrir com o Fortnite** para nunca precisar lembrar. O que o app já contou fica guardado, mesmo depois que o replay some.
 
-## The window
+## É seguro?
 
-Five tabs: **Home**, **Report**, **Overlay**, **Settings** and **Help**. At the top, your account and what the counter is doing (*Waiting for a match*, *Match in progress*, *Counting the chests…*).
+- ✅ **Só lê os arquivos de replay** que o próprio Fortnite grava em `%LOCALAPPDATA%\FortniteGame\Saved\Demos`, sem alterar nada.
+- ✅ **Não mexe no jogo**: não modifica arquivos do Fortnite, não injeta nada e não lê a memória do jogo.
+- ✅ **Sem login e sem conta Epic.** Nenhum dado seu é enviado. O app só acessa a internet para procurar atualizações (aqui no GitHub), baixar o mapa e os locais da temporada ([fortnite-api.com](https://fortnite-api.com)) e os dados da caça ao tesouro (do projeto original). O resumo no Discord só é enviado se você colar um webhook nas configurações.
+- ✅ **Código aberto**: cada versão é compilada pelo GitHub Actions a partir do código deste repositório.
+- ✅ **Leve**: roda com prioridade baixa e fica parado entre as partidas.
 
-- **Home**: your total, this session, your last match and your treasures, the buttons of the overlay and of the updates, and the activity (each match counted, or why one was skipped).
-- **Report**: all your statistics (see below).
-- **Overlay**: the in-game overlay and the page for OBS.
-- **Settings**: language, times (local or UTC, 12- or 24-hour clock), notification area, open with Fortnite, updates, replays folder.
-- **Help**: how it works, your data folder, the error log, a link to report a problem, and **Uninstall**.
+O overlay mostra só os seus próprios números (baús, abates, metas). Se for usar em um torneio, confira as regras da organização sobre overlays.
 
-<p align="center"><img src="docs/home-en.png" alt="Home tab" width="820"></p>
+## Overlay
 
-The close button asks before stopping the counter (a match played while it is closed is not counted). Starting `ChestCounter.exe` again brings the window back to the front.
+Use o Fortnite em **Tela Cheia em Janela** (*Configurações → Vídeo → Modo de Janela*) para o overlay aparecer por cima do jogo. Na aba **Overlay** você escolhe o que ele conta (baús ou abates), o estilo, o tamanho e a opacidade.
 
-### Chests opened before the counter
-
-Click the **pencil** of *Chests in total* (Home or Report) to add the chests you opened before using the counter. Each number you type is added to what you already added (a negative number removes some), and the list below shows every addition, with a **×** to undo it. Tick **Opened this week** for chests of the current week: they then count in this week's chances too. Don't know how many? Enter the number of matches shown in Fortnite (*Career → Stats*): the counter multiplies the matches it has not seen by your average (a new estimate replaces the previous one).
-
-<p align="center"><img src="docs/edit-en.png" alt="Editing the number of chests" width="820"></p>
-
-### Settings
-
-<p align="center"><img src="docs/settings-en.png" alt="Settings tab" width="820"></p>
-
-| Setting | What it does |
+| Atalho | O que faz |
 |---|---|
-| Language | French, English or Spanish. |
-| Times shown in | Local time (default) or UTC, for the weeks, Treasure Hours and matches. |
-| Clock | Same as Windows (default), 12-hour or 24-hour. |
-| Minimize to the notification area | Yes: minimizing the window puts it next to the clock, at the bottom right of the taskbar (chest icon, sometimes behind the small ^ arrow). No (default): it stays in the taskbar like a normal window. |
-| Open with Fortnite | See below. |
-| Updates | Offered (default), installed automatically or off. |
-| Replays folder | Only change it if you moved it. |
-| Account (profile) | Shown when several Fortnite accounts recorded replays on this PC. |
+| **Ctrl+Shift+O** | Mostra / esconde o overlay (funciona dentro do jogo). |
+| **Ctrl+Shift+L** | Trava / destrava. Destravado, arraste para mover. |
 
-## Open with Fortnite
+**Para stream (OBS):** o app mantém atualizado o arquivo `%APPDATA%\ChestCounter\overlay.html`, com fundo transparente. No OBS: *Fontes → + → Navegador*, marque *Arquivo local* e escolha esse arquivo (largura 380, altura 300). O botão **Copiar o caminho** da aba Overlay copia o endereço para você. Para mostrar só na stream, desligue o overlay no jogo: a página continua sendo atualizada.
 
-With this option, a tiny invisible process starts with Windows and checks every few seconds whether Fortnite is running. It reads nothing from the game: it only looks at the list of running programs. When Fortnite starts, it opens the counter minimized (the game keeps the screen). When Fortnite closes, the counter counts your last match, then closes 30 seconds later; **Keep the counter open** on the Home tab (or starting `ChestCounter.exe` again) keeps it open. Can be turned off at any time in **Settings**: the invisible process stops and is removed from the Windows startup. While the option is on, the invisible process keeps running after you quit the counter, so Windows refuses to delete or move `ChestCounter.exe`. Turn the option off first, or use **Help → Uninstall**.
+## Seus dados
 
-## The overlay
+Tudo fica no seu PC, em `%APPDATA%\ChestCounter` (**Ajuda → Abrir a pasta de dados**):
 
-Just the figures, outlined like the game's own, with no background: put it under the minimap and it blends into the HUD.
-
-- **Big**: your **total** chests, with the golden chest. During a match, a **red dot** shows next to it (the match's chests are counted at the end).
-- **Last**: the chests of your last match, still shown during the next one.
-- **Session**: the chests since the counter was started.
-- **★**: your treasures.
-
-| Shortcut | What it does |
+| Arquivo | O que é |
 |---|---|
-| **Ctrl+Shift+O** | Show / hide the overlay. Works anywhere, even in game. |
-| **Ctrl+Shift+L** | Lock / unlock. **Locked**: the mouse goes through it (best in game). **Unlocked**: a background shows, hold the left mouse button to move it, right-click to hide it. |
+| `data.json` | Todo o seu histórico. **Faça uma cópia** se trocar de PC. |
+| `config.json` | Suas configurações e a posição do overlay. |
+| `report.html` | O relatório de baús, para abrir no navegador. |
+| `overlay.html` | O overlay transparente para o OBS. |
+| `matches.csv` | Uma linha por partida, para Excel ou Google Planilhas. |
+| `errors.log` | Detalhes de replays que não deu para ler. |
 
-To see it over the game, set Fortnite to **Windowed Fullscreen** (*Settings → Video → Window Mode*): in exclusive fullscreen, Windows cannot draw anything on top of the game. The **Overlay** tab turns it on or off and sets its style (HUD, or classic: a dark card with more details), its size and its opacity. **Show the squad total** adds a line with your chests + those of your teammates (off by default, and inaccurate: a chest a teammate opens more than 150 m away from you is not in your replays).
+As atualizações mantêm o seu histórico e as suas configurações.
 
-<p align="center"><img src="docs/overlay-tab-en.png" alt="Overlay tab" width="820"></p>
+## Atualizações
 
-**Streaming (OBS).** The counter keeps writing `overlay.html` (data folder): the same figures, in the style you chose, with a transparent background, refreshed every 5 seconds. In OBS: *Sources → + → Browser*, tick *Local file*, pick `%APPDATA%\ChestCounter\overlay.html`, width 360 × height 220 (450 × 300 for the classic style). **Copy the path** in the Overlay tab copies it for you. Want it on the stream only, not on your screen? Turn off *In-game overlay*: the OBS page keeps being updated.
+Ao abrir, o AFTERMATCH procura uma versão nova aqui no GitHub. Se houver, a aba **Início** mostra as novidades e o botão **Instalar**: ele baixa, confere e reinicia sozinho. Em **Configurações → Atualizações** dá para escolher entre *Oferecidas* (padrão), *Instaladas automaticamente* ou *Desligadas*.
 
-## The report
+## Perguntas frequentes
 
-The **Report** tab updates by itself after each match: total, matches, average, best match, treasures (and **1 treasure every N chests**), chests per day, chest types and where your treasures come from. The switch under the figures adds the **squad total** (off by default). The long parts fold: click their title to open them.
+**Nada foi contado.** Confira se os replays estão ativados no Fortnite e se o app estava aberto quando a partida terminou. A **Atividade**, na aba Início, diz por que uma partida foi ignorada.
 
-<p align="center"><img src="docs/report-en.png" alt="Report tab" width="820"></p>
+**O antivírus reclamou do arquivo.** Programas sem assinatura digital paga às vezes geram alerta falso. O código está todo aqui, e o exe de cada versão é gerado pelo GitHub Actions a partir dele.
 
-- **Your chances** (open): the chance that each treasure has already dropped for you at least once, with a word for it (*Unlikely*, *Likely*, *Almost certain*…). A chest only gives the treasure of its week, so the **weekly** ones (gold outfit, vehicle & decal, pickaxe or back bling, jam track, loading screen) count this week's chests, with their picture and a countdown until they leave; the **Pirate Shop Access** and gizmos count the whole hunt. The odds are those published by Epic Games. During a **Treasure Hour**, chests count with their boosted odds, the banner shows the current or next one with a countdown, and the odds of the boosted treasures change live (in orange).
-- **They got it in your matches** (experimental): the Pirate Shop Access and gold outfits that other players got near you.
-- **Your collection**: this season's treasures, week by week, to tick what you obtained. A treasure from a golden chest seen in your replays is ticked by itself.
-- **Treasures found** and **Latest matches**: every treasure and every match, 10 at a time.
+**A janela ficou em branco ou abriu no navegador.** A janela usa o Microsoft Edge WebView2, que já vem no Windows 11 e em quase todo Windows 10. Sem ele, o app abre a mesma página no navegador. Dá para instalar pelo [site da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (*Evergreen Bootstrapper*).
 
-<p align="center"><img src="docs/chances-en.png" alt="Your chances" width="820"></p>
+**Uma partida pode contar duas vezes?** Não, nem se você renomear ou salvar o replay.
 
-The same report is also written to `report.html` (data folder), to open in a browser.
+**Joguei com o app fechado.** Abra o AFTERMATCH antes que o Fortnite apague o replay: as partidas que ainda estão no PC são contadas na hora.
 
-## Treasures
+**Como desinstalar?** **Ajuda → Desinstalar o AFTERMATCH**: ele fecha, desliga o *Abrir com o Fortnite* e apaga o exe. Você escolhe se mantém o seu histórico ou apaga tudo.
 
-- **★★ Golden chest (certain).** When a chest gives a treasure hunt reward (cosmetic, jam track, loading screen, vehicle…), the server spawns a golden chest carrying the **prize id**. The tool reads it from the replay and names the prize.
-- **★ Every treasure received (exact moment).** Each treasure you receive is recorded with its exact time and the chest it came from; it only counts if that chest is **yours**. When the item can be identified it is named; otherwise it shows as **"Treasure (unknown type)"** (golden firework, portable extractor, locators, extraction accelerator…), whose exact type is not in the replay.
-- **Team treasures (estimate).** The treasure hunt shares every treasure with the whole team: the ones your teammates find can be shown in *Treasures found* (switch), marked with the team icon. They are deduced from the treasures you receive without opening a chest, and never count in your totals.
-- A treasure that came from something other than a chest (ammo box…) is flagged with ⚑ and **low reliability**: it is most likely a mistake in reading the replay.
+## Encontrou um problema?
 
-The game only sends prize ids, not names: the names, the weeks, the odds and the Treasure Hours come from [`content/content.json`](content/content.json), read from GitHub at each start, so that a new week shows up without a new version of the tool.
+[Abra uma issue](https://github.com/Leocm123/AFTERMATCH/issues/new/choose) contando o que aconteceu e anexe o `errors.log` (**Ajuda → Abrir o log de erros**). O botão **Informar um problema**, na aba Ajuda, leva direto para lá.
 
-## Profiles (several accounts on one PC)
+## Créditos e licença
 
-The replays saved on a PC are normally its player's: **no name to type**, the tool counts the player who recorded each replay. If it finds replays from several accounts, each account gets its own profile with its own statistics, and a list next to the name, at the top of the window, switches between them. After a match on another account, the counter follows that account by itself. A match played on another account is saved in that account's profile, never lost.
+O AFTERMATCH começou como uma versão personalizada do [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter), de LED-N, e segue a mesma licença [MIT](LICENSE).
 
-## Updates
+- Leitura dos replays: [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor), de Shiqan (MIT), com pequenas alterações ([`lib/PATCHES.md`](lib/PATCHES.md)).
+- Mapa e locais da temporada: [fortnite-api.com](https://fortnite-api.com). Nomes e variantes dos elementais: Fortnite Wiki e [fortniteking.com](https://fortniteking.com).
+- Fontes [Anton](https://fonts.google.com/specimen/Anton) e [Pirata One](https://fonts.google.com/specimen/Pirata+One) (SIL Open Font License).
+- Janela: [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-At startup, the counter checks GitHub for a new version. If there is one, the Home tab shows **what's new in your language**, with **Install**: it is downloaded, verified, and the counter restarts. Your history and settings are kept. After the update, the Home tab shows once what has changed. **Check for updates** asks GitHub again at any time. In the settings you can choose *offered* (default), *installed automatically* (only between two matches) or *off* (no update check).
+Quer compilar ou contribuir? Veja [`docs/DESENVOLVIMENTO.md`](docs/DESENVOLVIMENTO.md).
 
-## Your data
-
-Everything is stored in `%APPDATA%\ChestCounter` (**Help → Open the data folder**):
-
-| File | Content |
-|---|---|
-| `data.json` | Your whole history. **Back it up** if you change PC. |
-| `config.json` | Your settings, your profile, the overlay position. |
-| `report.html` | The report, to open in a browser. |
-| `overlay.html` | Transparent overlay for OBS. |
-| `matches.csv` | One line per match, for Excel or Google Sheets. |
-| `content.json`, `images\` | The treasure hunt data and pictures downloaded from GitHub. |
-| `webview\` | The data of the window's display engine. |
-| `errors.log` | Details of unreadable replays, to attach to a bug report. |
-
-To start over, delete this folder (or keep `data.json` to keep your history). If you used the old version (ChestTracker), your `%APPDATA%\ChestTracker` folder is taken over automatically.
-
-## FAQ
-
-**Nothing is counted.** Check that replays are turned on in Fortnite, and that the counter is running when the match ends. The top of the window tells you if the replays folder is missing, and the activity on the Home tab says why a match was skipped.
-
-**Are ammo boxes counted?** No. Ammo boxes, food boxes and loot cannons are not part of the chest total. Chests you **destroy** instead of opening are counted. A chest that is refilled during the match and that you open again counts once more; coming back near a chest you already opened (dug-up buried chest, sprite chest) does not count it twice.
-
-**Which modes are counted?** Only **Battle Royale on the season's map** (build and zero build, solo to squads), where the chest treasure hunt runs. Not counted: ranked, OG, Reload, Blitz and other limited-time modes, Creative and UEFN islands, LEGO, Festival, private matches. The counter reads the map and the mode from each replay; a skipped match says why in the activity.
-
-**A match with ⚠ in the report?** Fortnite did not record what your vehicle destroyed in that replay: chest loot was seen along your drive with no chest recorded, so those chests cannot be counted. The ⚠ says what to do.
-
-**Fortnite closed in the middle of a match.** Its replay is incomplete (Fortnite never wrote the decryption key): that match cannot be counted, and the tool shows it as an "incomplete replay".
-
-**"Cannot read this replay".** A Fortnite update can change the replay format; the parser then needs an update. Matches already counted are kept. [Open an issue](../../issues) with `errors.log` attached (**Help → Open the error log**).
-
-**I can't delete `ChestCounter.exe` ("the file is open in another program"): why?** With **Open with Fortnite** on, a small invisible process keeps using the exe, even with the counter closed. Two ways out:
-- **Help → Uninstall ChestCounter**: it turns the option off, closes the counter and deletes the exe. You choose whether to keep your history and settings (`%APPDATA%\ChestCounter`, handy if you reinstall later) or to delete everything.
-- Or set **Settings → Open with Fortnite** to *off*, close the counter, then delete `ChestCounter.exe` yourself.
-
-**Where did the window go?** With **Settings → Minimize to the notification area** on, a minimized counter is next to the clock, at the bottom right of the taskbar (chest icon, sometimes behind the small ^ arrow); a click on it opens it again. Starting `ChestCounter.exe` again also brings it back.
-
-**The window stays blank or opens in my browser.** The window uses Microsoft Edge WebView2, built into Windows 11 and installed on almost every Windows 10. Without it, the counter opens the same page in your browser. You can install it from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) (*Evergreen Bootstrapper*).
-
-**Already open?** Only one counter can run at a time: starting it again brings the open window to the front.
-
-**Can a match be counted twice?** No, even if you rename or save the replay.
-
-## Command line options
-
-```
-ChestCounter.exe --lang <fr|en|es>   change the language
-ChestCounter.exe --demos <folder>    another replays folder
-ChestCounter.exe --data <folder>     another data folder
-ChestCounter.exe --once              analyze the finished replays, then quit (writes into the terminal)
-ChestCounter.exe --reset-config      forget the settings (your history is kept)
-ChestCounter.exe --overlay-preview <file.png>   save previews of the overlay, then quit
-```
-
-## Build it yourself
-
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows x64), then double-click **`build.bat`**: the exe is written to `dist\ChestCounter.exe`. The GitHub Actions workflow builds the exe on every push and attaches it to a release when a `v*` tag is pushed, with the text of [`RELEASE_NOTES.md`](RELEASE_NOTES.md) (also shown in the counter after an update).
-
-## License and credits
-
-[MIT](LICENSE). Replay reading is based on [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor) by Shiqan (MIT), slightly modified: see [`lib/PATCHES.md`](lib/PATCHES.md). The window uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). The headings use the [Pirata One](https://fonts.google.com/specimen/Pirata+One) font (SIL Open Font License, [`src/ChestCounter/Assets/PirataOne-OFL.txt`](src/ChestCounter/Assets/PirataOne-OFL.txt)). Treasure pictures and schedule: [fortnite.bot](https://fortnite.bot). Thanks to [koiseka](https://github.com/koiseka) for their counting fixes ([#6](../../pull/6)).
-
-This project is not affiliated with, endorsed or sponsored by Epic Games. Fortnite is a trademark of Epic Games, Inc.
+O AFTERMATCH não é afiliado, endossado nem patrocinado pela Epic Games. Fortnite e as imagens do jogo são marcas e propriedade da Epic Games, Inc.

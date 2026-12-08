@@ -1,0 +1,11 @@
+name: Sugestão / Suggestion
+description: Uma ideia para o AFTERMATCH / An idea for AFTERMATCH
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qual é a ideia? / What is the idea?
+      description: O que você gostaria de ver no app e para que serviria. / What you would like to see in the app, and what for.
+    validations:
+      required: true

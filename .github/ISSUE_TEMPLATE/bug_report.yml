@@ -1,28 +1,33 @@
-name: Bug report / Signaler un bug
-description: Something does not work (unreadable replay, wrong count…) / Quelque chose ne marche pas (replay illisible, mauvais compte…)
+name: Problema / Bug report
+description: Algo não funciona (replay que não foi lido, contagem errada…) / Something does not work (unreadable replay, wrong count…)
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Quanto mais detalhes, mais rápido dá para corrigir.
+        Thanks for reporting! The more details, the faster it gets fixed.
   - type: textarea
     id: what
     attributes:
-      label: What happened? / Que s'est-il passé ?
-      description: What you did, what you expected, what you got. / Ce que tu as fait, ce que tu attendais, ce que tu as obtenu.
+      label: O que aconteceu? / What happened?
+      description: O que você fez, o que esperava e o que aconteceu. Prints ajudam. / What you did, what you expected, what you got. Screenshots help.
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Chest Counter version / Version du compteur
-      description: Shown in the window title, e.g. 1.2.0. / Affichée dans le titre de la fenêtre, par ex. 1.2.0.
+      label: Versão do AFTERMATCH / AFTERMATCH version
+      description: Aparece embaixo do nome, no canto de cima da janela (ex. 2.0.2). / Shown under the name, at the top left of the window (e.g. 2.0.2).
     validations:
       required: true
   - type: input
     id: season
     attributes:
-      label: Fortnite season or update / Saison ou mise à jour de Fortnite
+      label: Temporada ou atualização do Fortnite / Fortnite season or update
   - type: textarea
     id: log
     attributes:
       label: errors.log
-      description: Paste the content of %APPDATA%\ChestCounter\errors.log (or attach the file). / Colle le contenu de %APPDATA%\ChestCounter\errors.log (ou joins le fichier).
+      description: Ajuda → Abrir o log de erros, e cole o conteúdo aqui (ou anexe o arquivo). / Help → Open the error log, then paste its content here (or attach the file).
       render: text
