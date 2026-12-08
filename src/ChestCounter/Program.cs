@@ -919,6 +919,9 @@ void AfterNewMatches(HashSet<string> known)
     var unlocked = Achievements.All.Where(a => a.Unlocked(statsAfter) && !a.Unlocked(statsBefore)).ToList();
     var goalsBefore = Goals.Of(before);
     var reached = Goals.Of(view.Matches).Where(g => g.Done && !goalsBefore.Any(b => b.Label == g.Label && b.Done)).ToList();
+    // Elimination goals too, for Discord (the activity log and Windows keep the chest ones).
+    var killGoalsBefore = KillGoals.Of(before, null);
+    var killsReached = KillGoals.Of(view.Matches, null).Where(g => g.Done && !killGoalsBefore.Any(b => b.Label == g.Label && b.Done)).ToList();
     var missionsBefore = Missions.All(career, careerBefore);
     var missionsDone = Missions.All(career, career.Matches).Where(x => x.Done && !missionsBefore.Any(b => b.Id == x.Id && b.Done)).ToList();
 
@@ -948,7 +951,7 @@ void AfterNewMatches(HashSet<string> known)
     for (var i = 0; i < recent.Count; i++)
     {
         var lastOne = i == recent.Count - 1;
-        DiscordNotify.MatchCounted(config, recent[i], view.Matches, view.TotalChests, lastOne ? unlocked : [], lastOne ? reached : [], lastOne ? records : []);
+        DiscordNotify.MatchCounted(config, recent[i], view.Matches, lastOne ? [.. reached, .. killsReached] : [], lastOne ? records : []);
     }
     if (recent.Count > 0 && config.WindowsNotifications && guiWindowed && OperatingSystem.IsWindows())
     {
@@ -1002,7 +1005,7 @@ void CheckGameSession()
     Console.ForegroundColor = ConsoleColor.Cyan;
     Console.WriteLine($"{L.Stamp} {L.T("Session terminée", "Session over", "Sesión terminada", "Sessão encerrada")}: {text}");
     Console.ResetColor();
-    DiscordNotify.SessionOver(config, summary, view.TotalChests);
+    DiscordNotify.SessionOver(config, summary);
     if (config.WindowsNotifications && guiWindowed)
     {
         GuiWindow.Notify(L.T("Session terminée", "Session over", "Sesión terminada", "Sessão encerrada"), text + (summary.Records.Count > 0 ? "\n" + string.Join("\n", summary.Records.Take(3)) : ""));
@@ -1227,7 +1230,9 @@ object BuildGuiState()
             suggestedKillDaily = KillGoals.SuggestedDaily(matches),
             suggestedKillWeekly = KillGoals.SuggestedWeekly(matches),
             discordWebhook = config.DiscordWebhook ?? "",
-            discordMode = config.DiscordMode,
+            discordAlerts = DiscordNotify.On(config),
+            discordKills = config.DiscordKills,
+            discordChests = config.DiscordChests,
             windowed = guiWindowed,
             minimizeToTray = config.MinimizeToTray,
             startWithFortnite = config.StartWithFortnite,
@@ -1360,10 +1365,13 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
                 settingsChanged = false;
             }
             break;
-        case "discordMode": config.DiscordMode = Array.IndexOf(DiscordNotify.Modes, Str()) >= 0 ? Str() : "match"; break;
+        // "win=1" / "win=0": one alert on or off.
+        case "discordAlert": if (Str().Split('=') is [var alert, var state]) DiscordNotify.Set(config, alert, state == "1"); break;
+        case "discordKills": config.DiscordKills = Math.Clamp(Int(), 1, 1000); break;
+        case "discordChests": config.DiscordChests = Math.Clamp(Int(), 1, 1000); break;
         case "discordTest":
             settingsChanged = false;
-            result = DiscordNotify.TestAsync(Str()).GetAwaiter().GetResult() is { } failed ? new { error = failed } : new { ok = true };
+            result = DiscordNotify.TestAsync(Str(), config, Profiles.View(data, config, "current").Matches).GetAwaiter().GetResult() is { } failed ? new { error = failed } : new { ok = true };
             break;
         case "profile": if (Profiles.List(data).Any(p => p.Key == Str())) config.Profile = Str(); break;
         // The season the window and the report show ("current", a past season's id or "all").

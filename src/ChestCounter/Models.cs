@@ -277,9 +277,15 @@ public sealed class Config
     /// </summary>
     public bool LiveHideMe { get; set; }
 
-    /// <summary>Discord webhook the summaries are posted to (null = off), and "match" or "treasure" (see <see cref="DiscordNotify"/>).</summary>
+    /// <summary>Discord webhook the alerts are posted to (null = off), see <see cref="DiscordNotify"/>.</summary>
     public string? DiscordWebhook { get; set; }
+    /// <summary>Before 2.0.5: "match" (every match) or "treasure" (only notable ones). Kept: it sets the alerts until one is changed.</summary>
     public string DiscordMode { get; set; } = "match";
+    /// <summary>The Discord alerts on (<see cref="DiscordNotify.Alerts"/>); null = never changed (they follow <see cref="DiscordMode"/>).</summary>
+    public List<string>? DiscordAlerts { get; set; }
+    /// <summary>The "many eliminations" and "many chests" alerts: from how many in a match.</summary>
+    public int DiscordKills { get; set; } = 5;
+    public int DiscordChests { get; set; } = 20;
 
     /// <summary>Applies the goals to <see cref="Goals"/> (overlay, home tab, report).</summary>
     public void ApplyGoals()

@@ -526,16 +526,32 @@ public static class GuiPage
         ["inMatches"] = L.T("sur {0} parties", "over {0} matches", "en {0} partidas", "em {0} partidas"),
         ["goalDone"] = L.T("objectif atteint", "goal reached", "meta cumplida", "meta batida"),
         ["goalLeft"] = L.T("encore {0} coffres", "{0} chests to go", "faltan {0} cofres", "faltam {0} baús"),
-        ["discordHelp"] = L.T("Optionnel : colle le webhook d'un salon (Paramètres du salon → Intégrations → Webhooks) pour y publier un résumé après chaque partie. Rien d'autre n'est envoyé ; vide = désactivé.",
-            "Optional: paste a channel's webhook (Channel settings → Integrations → Webhooks) to post a summary there after each match. Nothing else is sent; empty = off.",
-            "Opcional: pega el webhook de un canal (Ajustes del canal → Integraciones → Webhooks) para publicar un resumen tras cada partida. No se envía nada más; vacío = desactivado.",
-            "Opcional: cole o webhook de um canal (Configurações do canal → Integrações → Webhooks) para postar um resumo depois de cada partida. Nada mais é enviado; vazio = desligado."),
+        ["discordHelp"] = L.T("Optionnel : colle le webhook d'un salon (Paramètres du salon → Intégrations → Webhooks). Un message par partie, seulement quand une des alertes activées ci-dessous arrive : les temps forts en haut, les chiffres de la partie en bas. Rien d'autre n'est envoyé ; vide = désactivé.",
+            "Optional: paste a channel's webhook (Channel settings → Integrations → Webhooks). One message per match, only when one of the alerts turned on below happens: the highlights on top, the match's figures below. Nothing else is sent; empty = off.",
+            "Opcional: pega el webhook de un canal (Ajustes del canal → Integraciones → Webhooks). Un mensaje por partida, solo cuando ocurre una de las alertas activadas abajo: lo destacado arriba, los números de la partida abajo. No se envía nada más; vacío = desactivado.",
+            "Opcional: cole o webhook de um canal (Configurações do canal → Integrações → Webhooks). Uma mensagem por partida, só quando acontece um dos alertas ligados abaixo: os destaques em cima e os números da partida embaixo. Nada mais é enviado; vazio = desligado."),
         ["discordUrl"] = L.T("Webhook du salon", "Channel webhook", "Webhook del canal", "Webhook do canal"),
         ["discordTest"] = L.T("Tester", "Test", "Probar", "Testar"),
         ["discordSent"] = L.T("Message de test envoyé : regarde le salon.", "Test message sent: check the channel.", "Mensaje de prueba enviado: mira el canal.", "Mensagem de teste enviada: confira o canal."),
-        ["discordMode"] = L.T("Publier", "Post", "Publicar", "Postar"),
-        ["discordAll"] = L.T("Chaque partie", "Every match", "Cada partida", "Toda partida"),
-        ["discordNotable"] = L.T("Seulement trésors, succès et objectifs", "Only treasures, achievements and goals", "Solo tesoros, logros y metas", "Só tesouros, conquistas e metas"),
+        ["dgMatch"] = L.T("Partie", "Match", "Partida", "Partida"),
+        ["dgRun"] = L.T("Infini", "Infinite", "Infinito", "Infinito"),
+        ["dgMarks"] = L.T("Étapes", "Milestones", "Hitos", "Marcos"),
+        ["dWin"] = L.T("Victoire", "Victory", "Victoria", "Vitória"),
+        ["dWinHelp"] = L.T("Top 1.", "Victory Royale.", "Victoria magistral.", "Vitória Royale."),
+        ["dKills"] = L.T("Beaucoup d'éliminations", "Many eliminations", "Muchas eliminaciones", "Muitos abates"),
+        ["dChests"] = L.T("Beaucoup de coffres", "Many chests", "Muchos cofres", "Muitos baús"),
+        ["dFrom"] = L.T("À partir de ce nombre dans une partie.", "From this many in one match.", "Desde este número en una partida.", "A partir deste número numa partida."),
+        ["dEvery"] = L.T("Chaque partie", "Every match", "Cada partida", "Toda partida"),
+        ["dEveryHelp"] = L.T("Publie même sans temps fort.", "Posts even without a highlight.", "Publica aunque no haya nada destacado.", "Posta mesmo sem destaque."),
+        ["dRunUp"] = L.T("La série monte", "Run goes up", "La racha sube", "Jornada subiu"),
+        ["dRunUpHelp"] = L.T("Chaque victoire d'affilée en Infini.", "Each win in a row as an Infinite.", "Cada victoria seguida como Infinito.", "Cada vitória seguida como Infinito."),
+        ["dRunEnd"] = L.T("Fin de la série", "Run over", "Fin de la racha", "Fim da jornada"),
+        ["dRunEndHelp"] = L.T("Combien de victoires elle a duré et où elle s'est terminée.", "How many wins it lasted and where it ended.", "Cuántas victorias duró y dónde terminó.", "Quantas vitórias durou e onde terminou."),
+        ["dGoals"] = L.T("Objectifs atteints", "Goals reached", "Metas cumplidas", "Metas batidas"),
+        ["dGoalsHelp"] = L.T("De coffres et d'éliminations.", "Chests and eliminations.", "De cofres y de eliminaciones.", "De baús e de abates."),
+        ["dRecords"] = L.T("Nouveaux records", "New records", "Nuevos récords", "Novos recordes"),
+        ["dSession"] = L.T("Résumé de la session", "Session summary", "Resumen de la sesión", "Resumo da sessão"),
+        ["dSessionHelp"] = L.T("Quand Fortnite se ferme.", "When Fortnite closes.", "Cuando Fortnite se cierra.", "Quando o Fortnite fecha."),
         ["saved"] = L.T("Enregistré.", "Saved.", "Guardado.", "Salvo."),
         ["theme"] = L.T("Thème", "Theme", "Tema", "Tema"),
         ["themeHelp"] = L.T("Couleurs, langue et heures de la fenêtre, du rapport et de l'overlay.", "Colors, language and times of the window, the report and the overlay.",
@@ -974,6 +990,9 @@ public static class GuiPage
         .setgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(440px,calc((100% - 16px)/2))),1fr));align-items:stretch}
         .gcols,.gpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,calc((100% - 32px)/2))),1fr));gap:0 32px}
         .gwide{grid-column:1/-1}
+        .dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+        .dcols .row>div:last-child{display:flex;align-items:center;gap:10px;flex:none}
+        .gnum.dnum{width:72px}
         /* Chests and eliminations share their rows (title, automatic, per day, per week): they stay level side by side. */
         .gcols>.gcol:not(.gwide){display:grid;grid-template-rows:subgrid;grid-row:span 4}
         .gcol h4{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--smuted)}
@@ -1847,7 +1866,13 @@ public static class GuiPage
           const replays=scard('folder',esc(T.grpReplays),esc(T.grpReplaysHelp),(S.profiles.length>1?row(esc(T.profile),'',sel('profile',S.profileKey,S.profiles.map(p=>[p.key,p.name+' ('+p.matches+' · '+p.chests+')']))):'')
             +`<div class="row"><div style="flex:1"><div class="t">${esc(T.demos)}</div>${s.demosExists?'':`<div class="h">${esc(T.demosMissing)}</div>`}<div class="actions" style="margin-top:6px"><input type="text" id="demos" value="${esc(s.demos)}" style="flex:1;min-width:0"><button class="b" onclick="api('demosFolder',$('#demos').value)">${esc(T.save)}</button></div></div></div>`);
           const discord=scard('chat','Discord',esc(T.discordHelp),`<div class="row"><div style="flex:1"><div class="t">${esc(T.discordUrl)}</div><div class="actions" style="margin-top:6px"><input type="text" id="dhook" value="${esc(s.discordWebhook)}" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:0"><button class="b" onclick="saveDiscord()">${esc(T.save)}</button><button class="b" onclick="testDiscord()">${esc(T.discordTest)}</button></div>${discordMsg?`<div class="h" style="margin-top:6px">${esc(discordMsg)}</div>`:''}</div></div>`
-            +row(esc(T.discordMode),'',sel('discordMode',s.discordMode,[['match',T.discordAll],['treasure',T.discordNotable]])));
+            // The alerts, in three groups; the many kills/chests ones with their number.
+            +'<div class="dcols">'+[[IC.play,T.dgMatch,[['win',T.dWin,T.dWinHelp],['kills',T.dKills,T.dFrom,'discordKills','dkn',s.discordKills],['chests',T.dChests,T.dFrom,'discordChests','dcn',s.discordChests],['match',T.dEvery,T.dEveryHelp]]],
+              [IC.infinity,T.dgRun,[['runUp',T.dRunUp,T.dRunUpHelp],['runEnd',T.dRunEnd,T.dRunEndHelp]]],
+              [IC.trophy,T.dgMarks,[['goals',T.dGoals,T.dGoalsHelp],['records',T.dRecords,''],['session',T.dSession,T.dSessionHelp]]]]
+              .map(([ic,title,items])=>`<div class="gcol"><h4>${ic}${esc(title)}</h4>`+items.map(([k,t,h,act,id,v])=>{const on=s.discordAlerts.includes(k);
+                return row(esc(t),esc(h),(act?`<input type="number" class="gnum dnum" id="${id}" min="1" step="1" value="${v}" onchange="saveNum('${act}','${id}',this.value)">`:'')
+                  +`<label class="switch"><input type="checkbox" ${on?'checked':''} onchange="api('discordAlert','${k}='+(this.checked?1:0))"><span></span></label>`)}).join('')+'</div>').join('')+'</div>');
           // Side by side in pairs of about the same height (an odd one out takes the whole width), then Discord across.
           const pairs=[win,start,replays,perf].filter(Boolean);
           if(pairs.length%2)pairs[pairs.length-1]=pairs[pairs.length-1].replace('class="card scard ','class="card scard wide ');

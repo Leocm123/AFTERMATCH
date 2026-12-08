@@ -32,7 +32,7 @@ O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estat
 | **Mapa** | Onde você abre baús e onde elimina, com os locais da temporada. |
 | **Overlay** | Seus números por cima do jogo, e uma página pronta para o OBS. |
 
-E ainda: metas de baús e de abates por dia e por semana (você escolhe os números ou deixa o app calcular pela sua média recente), histórico das temporadas, 8 temas de cores (Infinito, Pirata, Noite, Arena, Brasil, Neon, Gelo e Lava), português, inglês, francês e espanhol, um resumo opcional das partidas num canal do Discord e um modo desempenho para PCs mais fracos.
+E ainda: metas de baús e de abates por dia e por semana (você escolhe os números ou deixa o app calcular pela sua média recente), histórico das temporadas, 8 temas de cores (Infinito, Pirata, Noite, Arena, Brasil, Neon, Gelo e Lava), português, inglês, francês e espanhol, alertas opcionais num canal do Discord (vitória, muitos abates ou baús, a jornada do Infinito, metas batidas, recordes e o resumo da sessão: você escolhe quais) e um modo desempenho para PCs mais fracos.
 
 <table>
 <tr>
@@ -70,7 +70,7 @@ E ainda: metas de baús e de abates por dia e por semana (você escolhe os núme
 
 - ✅ **Só lê os arquivos de replay** que o próprio Fortnite grava em `%LOCALAPPDATA%\FortniteGame\Saved\Demos`, sem alterar nada.
 - ✅ **Não mexe no jogo**: não modifica arquivos do Fortnite, não injeta nada e não lê a memória do jogo.
-- ✅ **Sem login e sem conta Epic.** Nenhum dado seu é enviado. O app só acessa a internet para procurar atualizações (aqui no GitHub), baixar o mapa e os locais da temporada ([fortnite-api.com](https://fortnite-api.com)) e os dados da caça ao tesouro (do projeto original). O resumo no Discord só é enviado se você colar um webhook nas configurações.
+- ✅ **Sem login e sem conta Epic.** Nenhum dado seu é enviado. O app só acessa a internet para procurar atualizações (aqui no GitHub), baixar o mapa e os locais da temporada ([fortnite-api.com](https://fortnite-api.com)) e os dados da caça ao tesouro (do projeto original). Os alertas do Discord só são enviados se você colar um webhook nas configurações.
 - ✅ **Código aberto**: cada versão é compilada pelo GitHub Actions a partir do código deste repositório.
 - ✅ **Leve**: roda com prioridade baixa e fica parado entre as partidas.
 

@@ -164,7 +164,7 @@ public static class Insights
 
     // ---- Session summary (when Fortnite closes) ---------------------------------------------------------------------
 
-    public sealed record Session(DateTime From, DateTime To, int Matches, int Chests, int BestMatch, int Treasures, int Storm, double AvgPlacement, List<string> Records);
+    public sealed record Session(DateTime From, DateTime To, int Matches, int Chests, int BestMatch, int Treasures, int Storm, double AvgPlacement, List<string> Records, int Kills, int Wins);
 
     public static Session? SessionOf(IReadOnlyList<MatchRecord> all, DateTime fromUtc, DateTime toUtc)
     {
@@ -178,7 +178,7 @@ public static class Insights
         return new Session(fromUtc, toUtc, inSession.Count, inSession.Sum(m => m.ChestsOpened), inSession.Max(m => m.ChestsOpened),
             inSession.Sum(m => m.TreasureFinds.Count), inSession.Sum(m => m.Chests.Count(c => c.InStorm == true)),
             placed.Count > 0 ? placed.Average(m => m.Placement!.Value) : 0,
-            Broken(before, all).Select(r => $"{r.Name}: {r.ValueText}").ToList());
+            Broken(before, all).Select(r => $"{r.Name}: {r.ValueText}").ToList(), Kills.Total(inSession), inSession.Count(m => m.Placement == 1));
     }
 
     // ---- The season's recap (shareable picture) ----------------------------------------------------------------------

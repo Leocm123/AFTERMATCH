@@ -2,6 +2,17 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.5**
+- **Alertas do Discord novos**: em vez de "Toda partida" ou "Só tesouros, conquistas e metas", agora você liga cada alerta separadamente em *Configurações → Discord*.
+- **Partida**: vitória, muitos abates, muitos baús (você escolhe a partir de quantos) e toda partida, mesmo sem destaque.
+- **Infinito**: cada vitória seguida na jornada, e o fim da jornada, com quantas vitórias ela durou e onde terminou.
+- **Marcos**: metas batidas (agora as de abates também), novos recordes e o resumo da sessão, que agora dá para desligar.
+- **Uma mensagem por partida**: os destaques em cima e, embaixo, a colocação, os abates, os baús e o resumo do dia.
+- **Resumo da sessão** no Discord agora com vitórias e abates.
+- **O botão Testar** manda um exemplo com a sua última partida, para você ver como a mensagem fica no canal.
+- Tesouros e conquistas saíram das mensagens do Discord.
+- Quem já usava o Discord continua recebendo o mesmo de antes: "Toda partida" liga todos os alertas, e "Só tesouros, conquistas e metas" liga vitória, jornada, metas, recordes e resumo da sessão.
+
 **Novidades da 2.0.4**
 - **Meta automática de abates**: como já existia para os baús, o app define suas metas de abates por dia e por semana pela sua média recente, com 10% a mais. Para ligar, vá em *Configurações → Metas → Abates*.
 - **Painel do overlay**: durante a partida aparece só um ponto vermelho, como no HUD, em vez da etiqueta "Em partida".
