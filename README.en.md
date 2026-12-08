@@ -26,13 +26,13 @@ AFTERMATCH reads the replays Fortnite saves on your PC and builds your stats by 
 |---|---|
 | **Home** | Season eliminations, the Infinite run, your last match, achievements, today's chests and eliminations, wins, goals and missions. |
 | **Chests** | Total and chests per day; stats by mode, by placement, pace in the match, where you land, what your chests give, by type, by sprite and by vehicle; every match. |
-| **Eliminations** | K/D, eliminations per match and per minute, records, longest elimination, analysis by sprite and by squad, and every match. |
+| **Eliminations** | K/D, eliminations per match and per minute, records, longest elimination, goals, analysis by sprite and by squad, and every match. |
 | **Infinite** | The run (wins in a row), the season record, your matches as the Infinite and the track of Infinites eliminated. |
 | **Sprites** | The collection book with every variant: tick what you collected and crown the mastered ones. |
 | **Map** | Where you open chests and where you eliminate, with the season's places. |
 | **Overlay** | Your numbers over the game, and a page ready for OBS. |
 
-Also: past seasons, 8 color themes, an optional match summary in a Discord channel and a performance mode for lower-end PCs.
+Also: daily and weekly chest and elimination goals (pick the numbers yourself or let the app work them out from your recent average), past seasons, 8 color themes, an optional match summary in a Discord channel and a performance mode for lower-end PCs.
 
 ## Getting started
 
@@ -59,7 +59,7 @@ The overlay only shows your own numbers (chests, eliminations, goals). If you us
 
 ## Overlay
 
-Set Fortnite to **Windowed Fullscreen** (*Settings → Video → Window Mode*) for the overlay to show over the game. The **Overlay** tab sets what it counts (chests or eliminations), its style, size and opacity.
+Set Fortnite to **Windowed Fullscreen** (*Settings → Video → Window Mode*) for the overlay to show over the game. The **Overlay** tab sets what it counts (chests, eliminations or both), its style, size and opacity. The styles are **HUD** (shadowed figures, like a scoreboard), **Panel** (a dark card with the goals as bars) and **Clean** (outlined figures, on one line or stacked). During a match only a red dot shows: its chests come in once it is over and the replay is read.
 
 | Shortcut | What it does |
 |---|---|

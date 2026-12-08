@@ -26,13 +26,13 @@ O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estat
 |---|---|
 | **Início** | Abates da temporada, a jornada do Infinito, a última partida, conquistas, baús e abates do dia, vitórias, metas e missões. |
 | **Baús** | Total e baús por dia; estatísticas por modo, por colocação, ritmo na partida, onde você pousa, o que seus baús dão, por tipo, por elemental e por veículo; todas as partidas. |
-| **Abates** | K/D, abates por partida e por minuto, recordes, abate mais longo, análise por elemental e por esquadrão, e todas as partidas. |
+| **Abates** | K/D, abates por partida e por minuto, recordes, abate mais longo, metas, análise por elemental e por esquadrão, e todas as partidas. |
 | **Infinito** | A jornada (vitórias seguidas), o recorde da temporada, as partidas como Infinito e a trilha de Infinitos eliminados. |
 | **Elementais** | O livro de coleção com todas as variantes: marque o que você já coletou e coroe as dominadas. |
 | **Mapa** | Onde você abre baús e onde elimina, com os locais da temporada. |
 | **Overlay** | Seus números por cima do jogo, e uma página pronta para o OBS. |
 
-E ainda: histórico das temporadas, 8 temas de cores (Infinito, Pirata, Noite, Arena, Brasil, Neon, Gelo e Lava), português, inglês, francês e espanhol, um resumo opcional das partidas num canal do Discord e um modo desempenho para PCs mais fracos.
+E ainda: metas de baús e de abates por dia e por semana (você escolhe os números ou deixa o app calcular pela sua média recente), histórico das temporadas, 8 temas de cores (Infinito, Pirata, Noite, Arena, Brasil, Neon, Gelo e Lava), português, inglês, francês e espanhol, um resumo opcional das partidas num canal do Discord e um modo desempenho para PCs mais fracos.
 
 <table>
 <tr>
@@ -46,6 +46,10 @@ E ainda: histórico das temporadas, 8 temas de cores (Infinito, Pirata, Noite, A
 <tr>
 <td><img src="docs/infinito.png" alt="Aba Infinito"><br><sub><b>Infinito</b>: jornada e trilha</sub></td>
 <td><img src="docs/overlay.png" alt="Overlay no jogo"><br><sub><b>Overlay</b>: por cima do jogo e no OBS</sub></td>
+</tr>
+<tr>
+<td><img src="docs/configuracoes.png" alt="Aba Configurações"><br><sub><b>Configurações</b>: aparência, metas e mais</sub></td>
+<td><img src="docs/overlay-painel.png" alt="Overlay no estilo Painel"><br><sub><b>Overlay Painel</b>: o ponto vermelho indica partida em andamento</sub></td>
 </tr>
 </table>
 
@@ -74,7 +78,7 @@ O overlay mostra só os seus próprios números (baús, abates, metas). Se for u
 
 ## Overlay
 
-Use o Fortnite em **Tela Cheia em Janela** (*Configurações → Vídeo → Modo de Janela*) para o overlay aparecer por cima do jogo. Na aba **Overlay** você escolhe o que ele conta (baús ou abates), o estilo, o tamanho e a opacidade.
+Use o Fortnite em **Tela Cheia em Janela** (*Configurações → Vídeo → Modo de Janela*) para o overlay aparecer por cima do jogo. Na aba **Overlay** você escolhe o que ele conta (baús, abates ou os dois), o estilo, o tamanho e a opacidade. Os estilos são **HUD** (números com sombra, como um placar), **Painel** (um cartão escuro com as metas em barras) e **Limpo** (números com contorno, numa linha ou empilhados). Durante a partida aparece só um ponto vermelho: os baús dela entram quando ela acaba e o replay é lido.
 
 | Atalho | O que faz |
 |---|---|

@@ -28,7 +28,8 @@ AFTERMATCH.exe --overlay-preview <arquivo.png>   salva prévias do overlay (PNG 
 
 1. Suba a `<Version>` em `src/ChestCounter/ChestCounter.csproj`.
 2. Escreva as novidades no topo de [`RELEASE_NOTES.md`](../RELEASE_NOTES.md), numa seção **Novidades da X.Y.Z**. Esse texto vira a página da release e aparece no app depois da atualização.
-3. Crie a tag `vX.Y.Z` e dê push. O GitHub Actions ([`build.yml`](../.github/workflows/build.yml)) compila o exe e o anexa à release, e os apps instalados oferecem a atualização.
+3. Atualize o `README.md` e o `README.en.md`, e refaça as imagens de `docs/` das telas que mudaram. Use uma cópia dos dados (`--data`) e esconda o nome da conta e os caminhos pessoais.
+4. Crie a tag `vX.Y.Z` e dê push. O GitHub Actions ([`build.yml`](../.github/workflows/build.yml)) compila o exe e o anexa à release, e os apps instalados oferecem a atualização.
 
 A release leva o `AFTERMATCH.exe` e uma cópia dele com o nome antigo, `ChestCounter.exe`. **Não tire essa cópia**: o atualizador das versões até a 2.0.2 procura um arquivo com esse nome exato, e os links de download divulgados antes da troca de nome apontam para ele. O atualizador das versões novas procura o `AFTERMATCH.exe` primeiro e o `ChestCounter.exe` como reserva, e mantém o nome do arquivo de quem atualiza.
 
