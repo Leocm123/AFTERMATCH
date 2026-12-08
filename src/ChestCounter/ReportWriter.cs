@@ -1467,7 +1467,7 @@ public static class ReportWriter
             """;
     }
 
-    public static string Overlay(OverlayView v) => OverlayStyle switch { "classic" => OverlayPanel(v), "clean" => OverlayClean(v, stacked: false), "stack" => OverlayClean(v, stacked: true), _ => OverlayHud(v, icons: false) };
+    public static string Overlay(OverlayView v) => OverlayStyle switch { "classic" => OverlayPanel(v), "clean" => OverlayClean(v, stacked: false), "stack" => OverlayClean(v, stacked: true), _ => OverlayHud(v) };
 
     /// <summary>The clean look as a web page, for OBS: outlined figures, no goals, no background; on one line or stacked.</summary>
     private static string OverlayClean(OverlayView v, bool stacked)
@@ -1486,7 +1486,7 @@ public static class ReportWriter
                  -webkit-text-stroke:4px #0b0f18;paint-order:stroke fill;letter-spacing:.01em}
             .total{display:flex;align-items:center;gap:8px;font-size:34px;line-height:1;font-stretch:condensed}
             .total.live{color:{{accent}}}
-            .total svg{width:24px;height:20px;flex:none}
+            .total svg{width:30px;height:25px;flex:none}
             .dot{width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #0b0f18;flex:none}
             .f{display:flex;gap:12px;font-size:20px;font-stretch:semi-condensed}
             .f i{font-style:inherit;color:{{label}}}.f .t{color:#d6beff}
@@ -1498,14 +1498,16 @@ public static class ReportWriter
             """;
     }
 
-    private const string ChestSvg = """<svg viewBox="0 0 30 26" aria-hidden="true"><rect x="2" y="10" width="26" height="14" rx="2" fill="{0}" stroke="#0b0f18" stroke-width="2.5"/><path d="M2 12 Q15 -2 28 12" fill="{1}" stroke="#0b0f18" stroke-width="2.5"/><rect x="12.5" y="12" width="5" height="6" rx="1" fill="#0b0f18"/></svg>""";
+    /// <summary>The chest: a curved lid, gold bands, rim and lock plate, outlined in dark (same drawing as the in-game
+    /// overlay's, OverlayRenderer.Chest).</summary>
+    private const string ChestSvg = """<svg viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="cwL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3914e"/><stop offset="1" stop-color="#a65a2b"/></linearGradient><linearGradient id="cwB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b86a35"/><stop offset="1" stop-color="#76391a"/></linearGradient><linearGradient id="cwG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe88a"/><stop offset=".55" stop-color="#f5c440"/><stop offset="1" stop-color="#d4921a"/></linearGradient><clipPath id="cwLc"><path d="M5 20V16.5C5 9.5 13 5.5 24 5.5S43 9.5 43 16.5V20Z"/></clipPath><clipPath id="cwBc"><rect x="5" y="20" width="38" height="16" rx="3"/></clipPath></defs><rect x="5" y="20" width="38" height="16" rx="3" fill="url(#cwB)"/><path d="M5 20V16.5C5 9.5 13 5.5 24 5.5S43 9.5 43 16.5V20Z" fill="url(#cwL)"/><g clip-path="url(#cwLc)"><rect x="10" y="0" width="5" height="22" fill="url(#cwG)"/><rect x="33" y="0" width="5" height="22" fill="url(#cwG)"/><path d="M11 9.5C14 7.6 18.5 6.6 24 6.6" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/></g><g clip-path="url(#cwBc)"><rect x="10" y="18" width="5" height="20" fill="url(#cwG)"/><rect x="33" y="18" width="5" height="20" fill="url(#cwG)"/><rect x="5" y="31" width="38" height="1.4" fill="#000" opacity=".18"/></g><g fill="none" stroke="#0b0f18" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="20" width="38" height="16" rx="3"/><path d="M5 20V16.5C5 9.5 13 5.5 24 5.5S43 9.5 43 16.5V20Z"/></g><rect x="3.6" y="18.2" width="40.8" height="4.2" rx="2.1" fill="url(#cwG)" stroke="#0b0f18" stroke-width="2"/><path d="M19.5 17.5h9v7.5q0 3.5-4.5 5.4-4.5-1.9-4.5-5.4z" fill="url(#cwG)" stroke="#0b0f18" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="22.4" r="1.6" fill="#0b0f18"/><path d="M23.2 23.4h1.6l.5 3.2h-2.6z" fill="#0b0f18"/></svg>""";
 
     /// <summary>A crosshair (eliminations), outlined like the figures.</summary>
     private const string CrosshairSvg = """<svg viewBox="0 0 30 26" aria-hidden="true"><g fill="none" stroke-linecap="round"><g stroke="#0b0f18" stroke-width="5"><circle cx="15" cy="13" r="8"/><path d="M15 1v6M15 19v6M3 13h6M21 13h6"/></g><g stroke="{0}" stroke-width="2.4"><circle cx="15" cy="13" r="8"/><path d="M15 1v6M15 19v6M3 13h6M21 13h6"/></g></g></svg>""";
 
     /// <summary>The icon next to the total: the chest, or the crosshair when the overlay counts eliminations.</summary>
     private static string TotalSvg(OverlayView v, string accent) =>
-        v.Kills ? string.Format(CrosshairSvg, accent) : string.Format(ChestSvg, accent, Hex(Themes.Current.AccentDeep));
+        v.Kills ? string.Format(CrosshairSvg, accent) : ChestSvg;
 
     /// <summary>The big figure(s): "[chest] 40", "[crosshair] 5", or both side by side ("Chests + eliminations").</summary>
     private static string TotalsHtml(OverlayView v, string accent) =>
@@ -1540,77 +1542,94 @@ public static class ReportWriter
     }
 
     /// <summary>
-    /// The HUD looks as a web page, for OBS ("Browser" source, local file): transparent, outlined figures like the
-    /// game's. Aligned block (goals as label | bar | number) or bars with icons. Refreshes itself every 5 seconds.
+    /// The HUD as a web page, for OBS ("Browser" source, local file, transparent): a broadcast scoreboard with no
+    /// background. The total with the chest, the first goal underlining it, the goals and the facts in small capitals,
+    /// all with a soft shadow; a red dot while a match is in progress (its chests are counted once it is over).
+    /// Refreshes itself every 5 seconds.
     /// </summary>
-    private static string OverlayHud(OverlayView v, bool icons)
+    private static string OverlayHud(OverlayView v)
     {
         var accent = Hex(Themes.Current.Accent);
-        var label = Hex(Themes.Current.Label);
+        var deep = Hex(Themes.Current.AccentDeep);
         var live = v.CurrentLive && v.Current is { } c && c != "…";
-        var chips = string.Join("", OverlayFacts(v).Select(f => f.Treasure ? $"<span class=\"t\">★ {H(f.Value)}</span>" : $"<span><i>{H(f.Label)}</i> {H(f.Value)}</span>"));
-        var goals = string.Concat((v.Goals ?? []).Select(g => icons
-            ? $"<div class=\"gi\"><span class=\"ib\">{(g.Label == Goals.DailyLabel ? "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/></svg>" : "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>")}</span><span class=\"tr big\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b><em>{H(g.Numbers)}</em></span></div>"
-            : $"<span class=\"k\">{H(g.Short)}</span><span class=\"tr\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></span><span class=\"n{(g.Done ? " ok" : "")}\">{H(g.Numbers)}</span>"));
+        var totals = $"{TotalSvg(v, accent)}<b{(live ? " class=\"live\"" : "")}>{H(v.Total)}</b>"
+            + (v.KillsTotal is { } k ? $"<span class=\"k\">{string.Format(CrosshairSvg, accent)}<b>{H(k)}</b></span>" : "");
+        var goals = v.Goals ?? [];
+        var goalLine = goals.Count == 0 ? "" : $"<div class=\"ul\"><b class=\"{(goals[0].Done ? "done" : "")}\" style=\"width:{goals[0].Percent}%\"></b></div>"
+            + $"<div class=\"cap\">{string.Concat(goals.Select(g => $"<span><b{(g.Done ? " class=\"ok\"" : "")}>{H(g.Numbers)}</b> {H(g.Short)}</span>"))}</div>";
+        var facts = string.Concat(OverlayFacts(v).Select(f => f.Treasure ? $"<span><b class=\"t\">★ {H(f.Value)}</b></span>" : $"<span>{H(f.Label)} <b>{H(f.Value)}</b></span>"));
         return $$"""
             <!doctype html><html lang="{{L.Code}}"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">
             <title>{{OverlayTitle(v)}}</title>
             <style>
+            html{display:flex;justify-content:flex-end}
             html,body{margin:0;background:transparent}
-            body{padding:10px 14px;display:inline-block;color:#fff;font-family:Bahnschrift,"Segoe UI",sans-serif;font-style:italic;font-weight:700;text-align:right}
-            .o{-webkit-text-stroke:4px #0b0f18;paint-order:stroke fill;letter-spacing:.01em}
-            .total{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:46px;line-height:1.05;font-stretch:condensed}
-            .total.live{color:{{accent}}}
-            .total svg{width:30px;height:26px;flex:none}
-            .dot{width:13px;height:13px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #0b0f18;flex:none}
-            .chips{display:flex;justify-content:flex-end;gap:14px;font-size:21px;font-stretch:semi-condensed;line-height:1.3}
-            .chips i{font-style:inherit;color:{{label}}}.chips .t{color:#d6beff}
-            .goals{display:grid;grid-template-columns:auto 130px auto;gap:6px 9px;align-items:center;justify-content:end;margin-top:8px;font-size:19px}
-            .goals .k{text-align:right;color:{{label}}}.goals .n{text-align:left}.goals .n.ok{color:#3fdc8a}
-            .tr{position:relative;display:block;height:11px;border-radius:6px;background:rgba(11,15,24,.75);box-shadow:0 0 0 2px #0b0f18;overflow:hidden}
-            .tr b{position:absolute;inset:0 auto 0 0;background:{{accent}}}.tr b.done{background:#3fdc8a}
-            .gis{display:flex;flex-direction:column;gap:7px;margin-top:8px;align-items:flex-end}
-            .gi{display:flex;align-items:center;gap:8px}
-            .ib{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0b0f18}
-            .ib svg{width:16px;height:16px;fill:none;stroke:{{label}};stroke-width:2.4}
-            .tr.big{width:170px;height:24px;border-radius:12px}
-            .tr em{position:relative;display:block;text-align:center;font-size:15px;line-height:24px;-webkit-text-stroke:3px #0b0f18;paint-order:stroke fill}
-            </style></head><body class="o">
-            <div class="total{{(live ? " live" : "")}}">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{TotalsHtml(v, accent)}}</div>
-            <div class="chips">{{chips}}</div>
-            {{((v.Goals?.Count ?? 0) == 0 ? "" : icons ? $"<div class=\"gis\">{goals}</div>" : $"<div class=\"goals\">{goals}</div>")}}
+            body{padding:14px 16px;max-width:calc(100vw - 32px);display:flex;flex-direction:column;align-items:flex-end;color:#fff;font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:600;
+                 text-shadow:0 1px 2px #000,0 0 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.75),0 0 12px rgba(0,0,0,.45)}
+            .top{display:flex;align-items:center;gap:10px}
+            .top svg{width:50px;height:42px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+            .top .k{display:flex;align-items:center;gap:10px;margin-left:8px}
+            .top .k svg{width:44px;height:38px}
+            .top b{font-size:52px;font-weight:700;line-height:1;font-stretch:condensed;letter-spacing:.01em}
+            .top b.live{color:{{accent}}}
+            .dot{width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #0b0f18,0 0 8px #ff3b30;flex:none;margin-right:-2px}
+            .ul{align-self:stretch;min-width:250px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);margin:8px 0 5px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+            .ul b{display:block;height:100%;background:linear-gradient(90deg,{{deep}},{{accent}})}.ul b.done{background:#3fdc8a}
+            .cap{display:flex;flex-wrap:wrap;justify-content:flex-end;font-size:13px;line-height:21px;letter-spacing:.12em;color:#e3ebf7;text-transform:uppercase}
+            .cap span{white-space:nowrap}.cap span+span::before{content:"·";margin:0 8px;opacity:.6}.cap span.nl::before{visibility:hidden}
+            .cap b{font-size:16px;font-weight:700;letter-spacing:.02em;color:#fff}.cap b.ok{color:#3fdc8a}.cap b.t{color:#d6beff}
+            </style></head><body>
+            <div class="top">{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{totals}}</div>
+            {{goalLine}}
+            <div class="cap">{{facts}}</div>
+            <script>/* a narrow OBS source wraps the line: no dot at the start of the next one (once the page has its size) */function dots(){for(const c of document.querySelectorAll(".cap"))[...c.children].forEach((s,i,a)=>s.classList.toggle("nl",i>0&&s.offsetTop!==a[i-1].offsetTop))}addEventListener("load",dots);addEventListener("resize",dots)</script>
             </body></html>
             """;
     }
 
-    /// <summary>The quest panel as a web page, for OBS: a translucent dark plate, clean white text, thin bars.</summary>
+    /// <summary>
+    /// The "Panel" as a web page, for OBS: a dark glass card with the theme's stripe. The total under a small title, the
+    /// facts in columns, the goals as thin bars, an "in a match" tag while a match is in progress.
+    /// </summary>
     private static string OverlayPanel(OverlayView v)
     {
         var accent = Hex(Themes.Current.Accent);
+        var deep = Hex(Themes.Current.AccentDeep);
         var live = v.CurrentLive && v.Current is { } c && c != "…";
-        var facts = string.Concat(OverlayFacts(v).Select(f => $"<span>{H(f.Label)}<b{(f.Treasure ? " class=\"t\"" : "")}>{H(f.Value)}</b></span>"));
+        static string Block(string icon, string title, string value, bool live) =>
+            $"<div class=\"t\">{icon}<div><div class=\"kick\">{H(title)}</div><div class=\"big{(live ? " live" : "")}\">{H(value)}</div></div></div>";
+        var top = Block(TotalSvg(v, accent), v.Kills ? OverlayModel.KillsTitle : OverlayModel.ChestsTitle, v.Total, live)
+            + (v.KillsTotal is { } k ? Block(string.Format(CrosshairSvg, accent), OverlayModel.KillsTitle, k, false) : "")
+            + (v.CurrentLive ? $"<span class=\"tag\"><i></i>{H(OverlayModel.InMatchLabel)}</span>" : "");
+        var facts = string.Concat(OverlayFacts(v).Select(f => $"<div><small>{H(f.Label)}</small><b{(f.Treasure ? " class=\"t\"" : "")}>{(f.Treasure ? "★ " : "")}{H(f.Value)}</b></div>"));
         var goals = string.Concat((v.Goals ?? []).Select(g =>
-            $"<div class=\"g\"><div class=\"gh\"><span>{H(g.Label)}</span><b{(g.Done ? " class=\"ok\"" : "")}>{H(g.Numbers)}</b></div><div class=\"tr\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></div></div>"));
+            $"<div class=\"g\">{H(g.Short)}<div class=\"bar\"><b class=\"{(g.Done ? "done" : "")}\" style=\"width:{g.Percent}%\"></b></div><em{(g.Done ? " class=\"ok\"" : "")}>{H(g.Numbers)}</em></div>"));
         return $$"""
             <!doctype html><html lang="{{L.Code}}"><head><meta charset="utf-8"><meta http-equiv="refresh" content="5">
             <title>{{OverlayTitle(v)}}</title>
             <style>
             html,body{margin:0;background:transparent}
-            body{padding:8px;display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;color:#fff}
-            .p{width:280px;padding:12px 14px 14px;border-radius:10px;background:rgba(14,20,34,.78);border:1px solid rgba(68,86,120,.6);box-shadow:0 2px 12px rgba(0,0,0,.3)}
-            .total{display:flex;align-items:center;gap:9px;font:700 34px Bahnschrift,"Segoe UI",sans-serif;line-height:1}
-            .total.live{color:{{accent}}}
-            .total svg{width:28px;height:24px;flex:none}
-            .dot{width:10px;height:10px;border-radius:50%;background:#ff3b30;flex:none}
-            .total small{margin-left:auto;text-align:right;font:600 12.5px "Segoe UI",sans-serif;color:#b9c4d6;line-height:1.2}
-            .facts{display:flex;justify-content:space-between;margin:10px 0 2px;font-size:13px;color:#b9c4d6}
-            .facts b{margin-left:5px;color:#fff;font:700 16px Bahnschrift,"Segoe UI",sans-serif}.facts b.t{color:#d6beff}
-            .g{margin-top:9px}.gh{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
-            .gh b{font:700 15px Bahnschrift,"Segoe UI",sans-serif}.gh b.ok{color:#3fdc8a}
-            .tr{position:relative;height:7px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:4px;overflow:hidden}
-            .tr b{position:absolute;inset:0 auto 0 0;background:{{accent}}}.tr b.done{background:#3fdc8a}
+            body{padding:8px;display:inline-block;font-family:Bahnschrift,"Segoe UI",sans-serif;color:#fff}
+            .p{min-width:272px;padding:12px 14px 13px;border-radius:14px;background:rgba(9,12,19,.74);border:1px solid rgba(255,255,255,.1);box-shadow:0 4px 14px rgba(0,0,0,.25);position:relative;overflow:hidden}
+            .p::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient({{accent}},{{deep}})}
+            .top{display:flex;align-items:center;gap:20px}
+            .t{display:flex;align-items:center;gap:11px}
+            .t svg{width:46px;height:38px;flex:none}
+            .kick{font-weight:600;font-size:10.5px;letter-spacing:.14em;color:#9fb0c8;text-transform:uppercase}
+            .big{font-weight:700;font-size:40px;line-height:1;font-stretch:condensed}.big.live{color:{{accent}}}
+            .tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;background:rgba(255,59,48,.18);border:1px solid rgba(255,59,48,.6);padding:3px 8px;border-radius:20px}
+            .tag i{width:6px;height:6px;border-radius:50%;background:#ff3b30}
+            .facts{display:flex;justify-content:space-between;gap:14px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
+            .facts div{display:flex;flex-direction:column}
+            .facts small{font-weight:600;font-size:9.5px;letter-spacing:.1em;color:#8796ad;text-transform:uppercase}
+            .facts b{font-weight:700;font-size:17px;line-height:1.15}.facts b.t{color:#d6beff}
+            .g{display:grid;grid-template-columns:minmax(52px,auto) 1fr minmax(46px,auto);align-items:center;gap:8px;margin-top:7px;font-weight:600;font-size:10.5px;letter-spacing:.08em;color:#9fb0c8;text-transform:uppercase}
+            .facts+.g{margin-top:10px}
+            .bar{min-width:110px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+            .bar b{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,{{deep}},{{accent}})}.bar b.done{background:#3fdc8a}
+            .g em{font-weight:700;font-size:13px;font-style:normal;color:#fff;letter-spacing:0;text-align:right}.g em.ok{color:#3fdc8a}
             </style></head><body><div class="p">
-            <div class="total{{(live ? " live" : "")}}">{{TotalsHtml(v, accent)}}{{(v.CurrentLive ? "<i class=\"dot\"></i>" : "")}}{{(v.KillsTotal != null ? "" : "<small>" + (v.Kills ? L.T("éliminations<br>au total", "eliminations<br>in total", "eliminaciones<br>en total", "abates<br>no total") : L.T("coffres<br>au total", "chests<br>in total", "cofres<br>en total", "baús<br>no total")) + "</small>")}}</div>
+            <div class="top">{{top}}</div>
             <div class="facts">{{facts}}</div>
             {{goals}}
             </div></body></html>

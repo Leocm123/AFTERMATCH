@@ -1,6 +1,19 @@
-**Português** · Baixe o **`ChestCounter.exe`** abaixo e execute. Nada para instalar. Já usa? O contador oferece a atualização na aba Início. Seu histórico e suas configurações são mantidos.
+**Português** · Baixe o **`AFTERMATCH.exe`** abaixo e execute. Nada para instalar. Já usa? O app oferece a atualização na aba Início. Seu histórico e suas configurações são mantidos. (O `ChestCounter.exe` da lista é o mesmo programa com o nome antigo, para as versões até a 2.0.2 se atualizarem sozinhas.)
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
+
+**Novidades da 2.0.3**
+- **Overlay com visual novo**, no jogo e na página do OBS:
+  - **HUD em estilo placar**: números com sombra suave em vez do contorno grosso. A meta do dia vira uma linha embaixo do total, e as outras metas e números ficam em linhas curtas logo abaixo.
+  - **Durante a partida, só um ponto vermelho** avisa que ela está em andamento. Os baús dela entram quando a partida acaba e o replay é lido.
+  - **Painel em cartão de vidro**: escuro e translúcido, com o total, os números em colunas e as metas em barras finas. Durante a partida aparece a etiqueta "Em partida".
+  - **Baú novo**, de madeira e ouro, em todos os estilos.
+  - **Bordas lisas**: o overlay do jogo agora tem transparência suavizada, sem serrilhado nas letras e no baú.
+  - **OBS**: a largura recomendada passa a ser 460. Se a fonte do OBS for mais estreita, a linha de números quebra em duas em vez de ser cortada.
+- **O programa agora se chama `AFTERMATCH.exe`**, e aparece assim também no Gerenciador de Tarefas, nas notificações e nos aplicativos de inicialização do Windows.
+  - Já usa? A atualização mantém o nome do seu arquivo (`ChestCounter.exe`), para os seus atalhos continuarem funcionando.
+  - Quer o nome novo? Feche o app (**Sair do contador**), baixe o `AFTERMATCH.exe`, abra e apague o `ChestCounter.exe` antigo. O histórico continua, porque fica na pasta de dados, não no exe. O *Abrir com o Fortnite* passa sozinho para o arquivo novo.
+- **O link de download antigo continua funcionando**: toda versão também vem com uma cópia `ChestCounter.exe`.
 
 **Novidades da 2.0.2**
 - **Total do esquadrão mais compacto**: em vez de um cartão só para ele, agora é uma linha dentro de **Baús na temporada** ("251+ com o esquadrão"). O "+" lembra que o total real é maior, porque colegas longe de você não aparecem no seu replay; a explicação aparece ao passar o mouse.

@@ -72,7 +72,7 @@ public static class GuiPage
             "Small always-on-top window that shows your chests in game (Fortnite in \"Windowed Fullscreen\"). Ctrl+Shift+O: show / hide, Ctrl+Shift+L: lock.",
             "Pequeña ventana siempre visible que muestra tus cofres en el juego (Fortnite en «Pantalla completa en ventana»). Ctrl+Mayús+O: mostrar / ocultar, Ctrl+Mayús+L: bloquear.", "Janelinha sempre por cima que mostra seus baús no jogo (Fortnite em \"Tela Cheia em Janela\"). Ctrl+Shift+O: mostrar / esconder, Ctrl+Shift+L: travar."),
         ["style"] = L.T("Style", "Style", "Estilo", "Estilo"),
-        ["hud"] = L.T("HUD (chiffres du jeu, objectifs en barres)", "HUD (game-style figures, goal bars)", "HUD (cifras del juego, metas en barras)", "HUD (números do jogo, metas em barras)"),
+        ["hud"] = L.T("HUD (chiffres avec ombre, sans fond)", "HUD (shadowed figures, no background)", "HUD (cifras con sombra, sin fondo)", "HUD (números com sombra, sem fundo)"),
         ["clean"] = L.T("Épuré (sans fond ni objectifs)", "Clean (no background, no goals)", "Limpio (sin fondo ni metas)", "Limpo (sem fundo nem metas)"),
         ["stacked"] = L.T("Empilé", "Stacked", "Apilado", "Empilhado"),
         ["stackedHelp"] = L.T("Un chiffre par ligne au lieu d'une seule ligne.", "One figure per line instead of a single line.", "Una cifra por línea en vez de una sola línea.", "Um número por linha em vez de uma linha só."),
@@ -85,9 +85,9 @@ public static class GuiPage
             "Your chests + those of all your teammates (random ones too), on the overlay and the home tab.",
             "Tus cofres + los de todos tus compañeros (también los aleatorios), en el overlay y el inicio.", "Seus baús + os de todos os seus colegas (inclusive aleatórios), no overlay e na aba Início."),
         ["obs"] = L.T("Overlay pour OBS (stream)", "Overlay for OBS (stream)", "Overlay para OBS (directo)", "Overlay para o OBS (stream)"),
-        ["obsSteps"] = L.T("Dans OBS : Sources → + → Navigateur, coche « Fichier local », choisis ce fichier. Largeur 380, hauteur 300. Pour ne l'avoir que sur le stream, désactive l'overlay en jeu : la page continue d'être mise à jour.",
-            "In OBS: Sources → + → Browser, tick \"Local file\", pick this file. Width 380, height 300. To have it on the stream only, turn the in-game overlay off: the page keeps being updated.",
-            "En OBS: Fuentes → + → Navegador, marca «Archivo local», elige este archivo. Ancho 380, alto 300. Para tenerlo solo en el directo, desactiva el overlay en el juego: la página se sigue actualizando.", "No OBS: Fontes → + → Navegador, marque \"Arquivo local\" e escolha este arquivo. Largura 380, altura 300. Para ele aparecer só na stream, desligue o overlay no jogo: a página continua sendo atualizada."),
+        ["obsSteps"] = L.T("Dans OBS : Sources → + → Navigateur, coche « Fichier local », choisis ce fichier. Largeur 460, hauteur 300. Pour ne l'avoir que sur le stream, désactive l'overlay en jeu : la page continue d'être mise à jour.",
+            "In OBS: Sources → + → Browser, tick \"Local file\", pick this file. Width 460, height 300. To have it on the stream only, turn the in-game overlay off: the page keeps being updated.",
+            "En OBS: Fuentes → + → Navegador, marca «Archivo local», elige este archivo. Ancho 460, alto 300. Para tenerlo solo en el directo, desactiva el overlay en el juego: la página se sigue actualizando.", "No OBS: Fontes → + → Navegador, marque \"Arquivo local\" e escolha este arquivo. Largura 460, altura 300. Para ele aparecer só na stream, desligue o overlay no jogo: a página continua sendo atualizada."),
         ["copy"] = L.T("Copier le chemin", "Copy the path", "Copiar la ruta", "Copiar o caminho"),
         ["copied"] = L.T("Copié !", "Copied!", "¡Copiado!", "Copiado!"),
         ["preview"] = L.T("Aperçu", "Preview", "Vista previa", "Prévia"),
@@ -170,7 +170,7 @@ public static class GuiPage
         ["dataHelp"] = L.T("Historique, réglages, rapport et journal d'erreurs, sur ce PC.", "History, settings, report and error log, on this PC.", "Historial, ajustes, informe y registro de errores, en este PC.", "Histórico, configurações, relatório e log de erros, neste PC."),
         ["supportTitle"] = L.T("Besoin d'aide ?", "Need help?", "¿Necesitas ayuda?", "Precisa de ajuda?"),
         ["supportHelp"] = L.T("Un replay illisible ou un compte faux : signale-le avec le journal d'erreurs.", "An unreadable replay or a wrong count: report it with the error log.", "Una repetición ilegible o una cuenta errónea: infórmalo con el registro de errores.", "Um replay ilegível ou uma contagem errada: informe com o log de erros."),
-        ["uninstallHelp"] = L.T("Ferme le compteur et supprime ChestCounter.exe.", "Closes the counter and deletes ChestCounter.exe.", "Cierra el contador y borra ChestCounter.exe.", "Fecha o contador e apaga o ChestCounter.exe."),
+        ["uninstallHelp"] = L.T("Ferme AFTERMATCH et supprime son fichier .exe.", "Closes AFTERMATCH and deletes its .exe file.", "Cierra AFTERMATCH y borra su archivo .exe.", "Fecha o AFTERMATCH e apaga o arquivo .exe dele."),
         ["mapAll"] = L.T("Tout", "All", "Todo", "Tudo"),
         ["mapWeek"] = L.T("Cette semaine", "This week", "Esta semana", "Esta semana"),
         ["mapLast"] = L.T("Dernière partie", "Last match", "Última partida", "Última partida"),
@@ -588,11 +588,11 @@ public static class GuiPage
         ["uninstall"] = L.T("Désinstaller AFTERMATCH", "Uninstall AFTERMATCH", "Desinstalar AFTERMATCH", "Desinstalar o AFTERMATCH"),
         ["keepData"] = L.T("Garder mon historique et mes réglages", "Keep my history and settings", "Conservar mi historial y mis ajustes", "Manter meu histórico e configurações"),
         ["deleteData"] = L.T("Tout supprimer", "Delete everything", "Borrarlo todo", "Apagar tudo"),
-        ["uninstallConfirm"] = L.T("Désinstaller maintenant ? Le compteur se ferme et ChestCounter.exe est supprimé.", "Uninstall now? The counter closes and ChestCounter.exe is deleted.", "¿Desinstalar ahora? El contador se cierra y se borra ChestCounter.exe.", "Desinstalar agora? O contador fecha e o ChestCounter.exe é apagado."),
+        ["uninstallConfirm"] = L.T("Désinstaller maintenant ? AFTERMATCH se ferme et son fichier .exe est supprimé.", "Uninstall now? AFTERMATCH closes and its .exe file is deleted.", "¿Desinstalar ahora? AFTERMATCH se cierra y se borra su archivo .exe.", "Desinstalar agora? O AFTERMATCH fecha e o arquivo .exe dele é apagado."),
         ["quit"] = L.T("Quitter le compteur", "Quit the counter", "Salir del contador", "Sair do contador"),
         ["quitConfirm"] = L.T("Arrêter le compteur ? Les parties jouées ensuite ne seront comptées qu'à sa prochaine ouverture.", "Stop the counter? Matches played afterwards are only counted when it is opened again.", "¿Detener el contador? Las partidas jugadas después solo se cuentan cuando se vuelva a abrir.", "Parar o contador? As partidas jogadas depois só serão contadas quando ele for aberto de novo."),
         ["closed"] = L.T("Le compteur est arrêté. Tu peux fermer cette fenêtre.", "The counter is stopped. You can close this window.", "El contador está detenido. Puedes cerrar esta ventana.", "O contador está parado. Você pode fechar esta janela."),
-        ["offline"] = L.T("Le compteur ne répond plus (fermé ?). Relance ChestCounter.exe.", "The counter does not answer (closed?). Start ChestCounter.exe again.", "El contador no responde (¿cerrado?). Vuelve a abrir ChestCounter.exe.", "O contador não responde (fechado?). Abra o ChestCounter.exe de novo."),
+        ["offline"] = L.T("AFTERMATCH ne répond plus (fermé ?). Relance-le.", "AFTERMATCH does not answer (closed?). Start it again.", "AFTERMATCH no responde (¿cerrado?). Vuelve a abrirlo.", "O AFTERMATCH não responde (fechado?). Abra de novo."),
         ["footer"] = L.T("Fermer cette fenêtre ne coupe pas le compteur.", "Closing this window does not stop the counter.", "Cerrar esta ventana no detiene el contador.", "Fechar esta janela não para o contador."),
     };
 
@@ -980,7 +980,7 @@ public static class GuiPage
         kbd{display:inline-block;min-width:26px;padding:3px 8px;border-radius:6px;border:1px solid var(--sline);border-bottom-width:3px;background:color-mix(in srgb,var(--sink) 5%,transparent);font:700 12px "Segoe UI",system-ui,sans-serif;text-align:center;white-space:nowrap}
         .stage{margin-top:12px;border-radius:12px;min-height:250px;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,#3b6fb6 0%,#6fa0d8 38%,#9cc26a 62%,#5d8a3c 100%);position:relative;overflow:hidden}
         .stage:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 80% 10%,rgba(255,255,255,.35),transparent 70%)}
-        .stage iframe{position:relative;border:0;width:380px;height:240px;max-width:100%;background:transparent}
+        .stage iframe{position:relative;border:0;width:460px;height:240px;max-width:100%;background:transparent}
         /* ---- Map tab ---- */
         #mapPane{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
         @media (max-width:1100px){#mapPane{grid-template-columns:1fr}}

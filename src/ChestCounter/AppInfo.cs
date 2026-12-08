@@ -19,13 +19,22 @@ public static class AppInfo
     /// <summary>The original project (LED-N): it keeps the treasure hunt data (content.json, treasure pictures) up to date.</summary>
     public const string UpstreamRepo = "LED-N/Fortnite-ChestCounter";
 
-    /// <summary>Path of ChestCounter.exe when running as the published exe (null under "dotnet ChestCounter.dll").</summary>
+    /// <summary>Name of the exe in the releases. Until 2.0.2 it was ChestCounter.exe: the releases still carry a copy under
+    /// that name (<see cref="LegacyExeName"/>), the one the updater of those versions looks for.</summary>
+    public const string ExeName = "AFTERMATCH.exe";
+    public const string LegacyExeName = "ChestCounter.exe";
+
+    /// <summary>
+    /// Path of the exe when running as the published exe, whatever its file name (AFTERMATCH.exe, an older
+    /// ChestCounter.exe, "AFTERMATCH (1).exe" from a browser…); null under "dotnet AFTERMATCH.dll".
+    /// </summary>
     public static string? ExePath
     {
         get
         {
             var p = Environment.ProcessPath;
-            return p != null && Path.GetFileName(p).Equals("ChestCounter.exe", StringComparison.OrdinalIgnoreCase) ? p : null;
+            return p != null && p.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
+                && !Path.GetFileNameWithoutExtension(p).Equals("dotnet", StringComparison.OrdinalIgnoreCase) ? p : null;
         }
     }
 

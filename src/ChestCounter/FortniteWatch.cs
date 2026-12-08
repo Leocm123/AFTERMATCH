@@ -14,7 +14,8 @@ namespace ChestCounter;
 public static class FortniteWatch
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValue = "ChestCounter";
+    private const string RunValue = "AFTERMATCH";
+    private const string LegacyRunValue = "ChestCounter"; // its name until 2.0.2: removed when the entry is written again
     // CHESTCOUNTER_GAME_PROCESS: another process name, to test the standby without Fortnite.
     private static readonly string[] GameProcesses =
         { Environment.GetEnvironmentVariable("CHESTCOUNTER_GAME_PROCESS") is { Length: > 0 } test ? test : "FortniteClient-Win64-Shipping" };
@@ -39,7 +40,7 @@ public static class FortniteWatch
 
     /// <summary>
     /// Turns "start with Fortnite" on or off: entry at Windows logon + standby started or stopped right away.
-    /// Returns false when it cannot be done (tool not run from ChestCounter.exe).
+    /// Returns false when it cannot be done (tool not run from its .exe).
     /// </summary>
     public static bool Apply(bool enabled, string dataDir)
     {
@@ -53,12 +54,22 @@ public static class FortniteWatch
                 {
                     return false;
                 }
-                key.SetValue(RunValue, $"\"{exe}\" --standby {DataArg(dataDir)}"); // refreshed at each launch: follows the exe if it is moved
+                // Refreshed at each launch: follows the exe if it is moved or renamed (ChestCounter.exe → AFTERMATCH.exe).
+                var command = $"\"{exe}\" --standby {DataArg(dataDir)}";
+                var before = (key.GetValue(RunValue) ?? key.GetValue(LegacyRunValue)) as string;
+                key.SetValue(RunValue, command);
+                key.DeleteValue(LegacyRunValue, throwOnMissingValue: false);
+                if (before != null && !string.Equals(before, command, StringComparison.OrdinalIgnoreCase))
+                {
+                    // The standby still waiting runs the previous exe (and keeps that file in use): replace it.
+                    StopStandbyAndWait();
+                }
                 StartStandby(exe, dataDir);
             }
             else
             {
                 key.DeleteValue(RunValue, throwOnMissingValue: false);
+                key.DeleteValue(LegacyRunValue, throwOnMissingValue: false);
                 StopStandby();
             }
             return true;
@@ -87,6 +98,21 @@ public static class FortniteWatch
         {
             stop.Set();
             stop.Dispose();
+        }
+    }
+
+    /// <summary>Stops the standby and waits (up to 3 s) until it is gone, so that a new one can start.</summary>
+    private static void StopStandbyAndWait()
+    {
+        StopStandby();
+        for (var i = 0; i < 30; i++)
+        {
+            if (!Mutex.TryOpenExisting(AppInfo.StandbyMutex, out var running))
+            {
+                return;
+            }
+            running.Dispose();
+            Thread.Sleep(100);
         }
     }
 

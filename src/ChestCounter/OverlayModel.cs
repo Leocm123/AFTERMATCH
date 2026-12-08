@@ -190,4 +190,13 @@ public static class OverlayModel
 
     /// <summary>Label of the squad total (the player + every teammate, duo, trio or squad).</summary>
     public static string SquadLabel => L.T("Équipe", "Squad", "Equipo", "Esquadrão");
+
+    /// <summary>Small titles above the totals on the Panel.</summary>
+    public static string ChestsTitle => L.T("Coffres", "Chests", "Cofres", "Baús");
+
+    public static string KillsTitle => L.T("Éliminations", "Eliminations", "Eliminaciones", "Abates");
+
+    /// <summary>Tag of the Panel while a match is in progress: its chests are counted once it is over (the replay can be read
+    /// only then).</summary>
+    public static string InMatchLabel => L.T("En partie", "In a match", "En partida", "Em partida");
 }

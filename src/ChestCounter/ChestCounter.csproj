@@ -5,13 +5,16 @@
     <!-- Windows Forms + WebView2: the window of the graphical interface (GuiWindow). -->
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <!-- Only ChestCounter.exe in the output: no documentation files of the packages next to it. -->
+    <!-- Only AFTERMATCH.exe in the output: no documentation files of the packages next to it. -->
     <CopyDocumentationFilesFromPackages>false</CopyDocumentationFilesFromPackages>
     <PublishDocumentationFiles>false</PublishDocumentationFiles>
     <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
-    <AssemblyName>ChestCounter</AssemblyName>
+    <!-- The exe is AFTERMATCH.exe (ChestCounter.exe until 2.0.2; the releases still carry a copy under that name, see build.yml). -->
+    <AssemblyName>AFTERMATCH</AssemblyName>
+    <Product>AFTERMATCH</Product>
+    <AssemblyTitle>AFTERMATCH</AssemblyTitle>
     <RootNamespace>ChestCounter</RootNamespace>
-    <Version>2.0.2</Version>
+    <Version>2.0.3</Version>
     <InvariantGlobalization>false</InvariantGlobalization>
     <!-- Single-file publish: the parser discovers its types by reflection, so no trimming. -->
     <PublishTrimmed>false</PublishTrimmed>

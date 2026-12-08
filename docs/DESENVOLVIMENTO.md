@@ -2,13 +2,13 @@
 
 ## Compilar
 
-Instale o [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows x64) e dê dois cliques em **`build.bat`**. O exe sai em `dist\ChestCounter.exe`.
+Instale o [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows x64) e dê dois cliques em **`build.bat`**. O exe sai em `dist\AFTERMATCH.exe`.
 
 O app é C# (.NET 10, WinForms + WebView2). Pastas principais:
 
 | Pasta | O que tem |
 |---|---|
-| `src/ChestCounter` | O app: leitura dos replays (`ReplayAnalyzer.cs`), janela (`GuiPage.cs`, uma página HTML servida em `127.0.0.1`), relatório (`ReportWriter.cs`, `ReportStats.cs`), overlay (`NativeOverlay.cs`), temas (`Themes.cs`), textos (`L.T("fr", "en", "es", "pt")`). |
+| `src/ChestCounter` | O app: leitura dos replays (`ReplayAnalyzer.cs`), janela (`GuiPage.cs`, uma página HTML servida em `127.0.0.1`), relatório (`ReportWriter.cs`, `ReportStats.cs`), overlay (`NativeOverlay.cs` é a janela, `OverlayRenderer.cs` desenha; a página do OBS fica em `ReportWriter.cs`), temas (`Themes.cs`), textos (`L.T("fr", "en", "es", "pt")`). |
 | `lib` | [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor) com pequenas alterações ([`lib/PATCHES.md`](../lib/PATCHES.md)). |
 | `content`, `assets` | Dados e imagens da caça ao tesouro, que vêm do projeto original. O `content.json` vai embutido no exe como reserva, e o app baixa a versão atual (e as imagens) do repositório do LED-N. |
 | `docs` | Imagens do README e este guia. |
@@ -16,12 +16,12 @@ O app é C# (.NET 10, WinForms + WebView2). Pastas principais:
 ## Opções de linha de comando
 
 ```
-ChestCounter.exe --lang <fr|en|es|pt>   muda o idioma
-ChestCounter.exe --demos <pasta>        outra pasta de replays
-ChestCounter.exe --data <pasta>         outra pasta de dados (bom para testar sem mexer no seu histórico)
-ChestCounter.exe --once                 analisa os replays terminados e sai (escreve no terminal)
-ChestCounter.exe --reset-config         volta as configurações ao padrão (o histórico fica)
-ChestCounter.exe --overlay-preview <arquivo.png>   salva prévias do overlay e sai
+AFTERMATCH.exe --lang <fr|en|es|pt>   muda o idioma
+AFTERMATCH.exe --demos <pasta>        outra pasta de replays
+AFTERMATCH.exe --data <pasta>         outra pasta de dados (bom para testar sem mexer no seu histórico)
+AFTERMATCH.exe --once                 analisa os replays terminados e sai (escreve no terminal)
+AFTERMATCH.exe --reset-config         volta as configurações ao padrão (o histórico fica)
+AFTERMATCH.exe --overlay-preview <arquivo.png>   salva prévias do overlay (PNG transparente, cada estilo e estado) e sai
 ```
 
 ## Publicar uma versão
@@ -30,7 +30,7 @@ ChestCounter.exe --overlay-preview <arquivo.png>   salva prévias do overlay e s
 2. Escreva as novidades no topo de [`RELEASE_NOTES.md`](../RELEASE_NOTES.md), numa seção **Novidades da X.Y.Z**. Esse texto vira a página da release e aparece no app depois da atualização.
 3. Crie a tag `vX.Y.Z` e dê push. O GitHub Actions ([`build.yml`](../.github/workflows/build.yml)) compila o exe e o anexa à release, e os apps instalados oferecem a atualização.
 
-O atualizador procura o arquivo `ChestCounter.exe` na última release, então o nome do exe não pode mudar.
+A release leva o `AFTERMATCH.exe` e uma cópia dele com o nome antigo, `ChestCounter.exe`. **Não tire essa cópia**: o atualizador das versões até a 2.0.2 procura um arquivo com esse nome exato, e os links de download divulgados antes da troca de nome apontam para ele. O atualizador das versões novas procura o `AFTERMATCH.exe` primeiro e o `ChestCounter.exe` como reserva, e mantém o nome do arquivo de quem atualiza.
 
 ## Dados dos usuários
 

@@ -193,20 +193,31 @@ if (previewPath != null)
         return 1;
     }
     NativeOverlay.SetAppearance(config.OverlaySize, config.OverlayOpacity);
-    // Locked, as in game. Each style in its three states: idle, match in progress, live count.
+    // Locked, as in game. Each style in its states: idle, match in progress, live count (rare: a replay can usually be
+    // read only once the match is over), and unlocked (the plate and the padlock to move it).
     NativeOverlay.Start(-20000, -20000, true, (_, _) => { }, _ => { });
     OverlayModel.Content = config.OverlayContent; OverlayModel.ShowRun = config.OverlayInfinite;
     var fakeLive = new MatchRecord { ChestsOpened = 12, TreasureFinds = { new TreasureFind { Item = "Trésor" } }, Events = [new MatchEvent { T = 120, Kind = "elim" }, new MatchEvent { T = 300, Kind = "elim" }] };
     foreach (var style in NativeOverlay.Styles)
     {
         NativeOverlay.SetStyle(style);
-        foreach (var (suffix, live, inProgress) in new[] { ("-idle", (MatchRecord?)null, false), ("-inprogress", null, true), ("-live", fakeLive, true) })
+        foreach (var (suffix, live, inProgress) in new[] { ("-idle", (MatchRecord?)null, false), ("-inprogress", null, true), ("-live", fakeLive, true), ("-unlocked", null, false) })
         {
+            var unlock = suffix == "-unlocked";
+            if (unlock)
+            {
+                NativeOverlay.ToggleLock();
+            }
             NativeOverlay.Update(OverlayModel.Build(previewData, live, inProgress, config.ShowSquadTotal));
             Thread.Sleep(600);
             var name = Path.GetFileNameWithoutExtension(previewPath) + (style == "classic" ? "" : "-" + style) + suffix + ".png";
             var file = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(previewPath)) ?? ".", name);
             Console.WriteLine(NativeOverlay.Snapshot(file) ? L.T($"Aperçu : {file}", $"Preview: {file}", $"Vista previa: {file}", $"Prévia: {file}") : L.T($"Échec de la capture : {file}", $"Capture failed: {file}", $"Error de captura: {file}", $"Falha na captura: {file}"));
+            if (unlock)
+            {
+                NativeOverlay.ToggleLock();
+                Thread.Sleep(300);
+            }
         }
     }
     return 0;
@@ -662,9 +673,9 @@ void ToggleStartWithFortnite()
         return;
     }
     Console.ForegroundColor = ConsoleColor.Red;
-    Console.WriteLine(L.T("Ouvrir avec Fortnite : impossible ici, lance le compteur depuis ChestCounter.exe.",
-        "Open with Fortnite: not possible here, run the counter from ChestCounter.exe.",
-        "Abrir con Fortnite: no es posible aquí, abre el contador desde ChestCounter.exe.", "Abrir com o Fortnite: não é possível aqui, execute o contador pelo ChestCounter.exe."));
+    Console.WriteLine(L.T("Ouvrir avec Fortnite : impossible ici, lance le compteur depuis AFTERMATCH.exe.",
+        "Open with Fortnite: not possible here, run the counter from AFTERMATCH.exe.",
+        "Abrir con Fortnite: no es posible aquí, abre el contador desde AFTERMATCH.exe.", "Abrir com o Fortnite: não é possível aqui, execute o contador pelo AFTERMATCH.exe."));
     Console.ResetColor();
 }
 
@@ -696,7 +707,7 @@ string? UninstallNow(bool deleteData)
 {
     if (!OperatingSystem.IsWindows() || AppInfo.ExePath is not { } exe)
     {
-        return "ChestCounter.exe";
+        return AppInfo.ExeName;
     }
     // Nothing may start again: no entry at Windows logon, no standby (it would keep the exe in use).
     FortniteWatch.Apply(false, dataDir);
@@ -722,7 +733,8 @@ string? UninstallNow(bool deleteData)
     if (deleteData)
     {
         lines.Add($"rmdir /s /q \"{Path.GetFullPath(store.Folder)}\" >nul 2>&1");
-        // Native libraries unpacked by the single-file exe.
+        // Native libraries unpacked by the single-file exe (folder named after the assembly: ChestCounter until 2.0.2).
+        lines.Add("rmdir /s /q \"%TEMP%\\.net\\AFTERMATCH\" >nul 2>&1");
         lines.Add("rmdir /s /q \"%TEMP%\\.net\\ChestCounter\" >nul 2>&1");
     }
     lines.Add("(goto) 2>nul & del \"%~f0\"");

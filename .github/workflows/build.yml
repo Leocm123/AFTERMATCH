@@ -1,4 +1,4 @@
-name: Build ChestCounter.exe
+name: Build AFTERMATCH.exe
 on:
   push:
     branches: ['**']
@@ -16,13 +16,20 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Publish
         run: dotnet publish src/ChestCounter/ChestCounter.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
+      # The same exe under its name until 2.0.2: the updater of those versions looks for ChestCounter.exe in the
+      # latest release, and links shared before the rename point to it. Keep it in every release.
+      - name: Copy under the old name
+        shell: pwsh
+        run: Copy-Item dist/AFTERMATCH.exe dist/ChestCounter.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: ChestCounter
-          path: dist/ChestCounter.exe
+          name: AFTERMATCH
+          path: dist/AFTERMATCH.exe
       - name: Attach to the release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/ChestCounter.exe
+          files: |
+            dist/AFTERMATCH.exe
+            dist/ChestCounter.exe
           body_path: RELEASE_NOTES.md
