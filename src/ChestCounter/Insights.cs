@@ -10,7 +10,8 @@ public static class Insights
 
     /// <param name="Value">What is compared (higher is better, unless <paramref name="LowerIsBetter"/>).</param>
     /// <param name="When">The day the record was set (shown as "new!" when it is today).</param>
-    public sealed record Record(string Id, string Icon, string Name, double Value, string ValueText, string Detail, DateTime When, bool LowerIsBetter = false)
+    /// <param name="Holder">For a record that adds up (a day, a week, a run): which day, week or run holds it.</param>
+    public sealed record Record(string Id, string Icon, string Name, double Value, string ValueText, string Detail, DateTime When, bool LowerIsBetter = false, string? Holder = null)
     {
         public bool IsNew => When.Date >= Goals.Today;
         public bool Beats(Record before) => LowerIsBetter ? Value < before.Value : Value > before.Value;
@@ -34,11 +35,11 @@ public static class Insights
         list.Add(new("match", "chest", T("Meilleure partie", "Best match", "Mejor partida", "Melhor partida"), best.ChestsOpened, Chests(best.ChestsOpened), MatchDetail(best), Goals.When(best)));
 
         var day = matches.GroupBy(m => Goals.When(m).Date).Select(g => (Day: g.Key, Chests: g.Sum(m => m.ChestsOpened))).OrderByDescending(x => x.Chests).ThenBy(x => x.Day).First();
-        list.Add(new("day", "calendar", T("Meilleur jour", "Best day", "Mejor día", "Melhor dia"), day.Chests, Chests(day.Chests), day.Day.ToString("dddd dd/MM", L.Culture), day.Day));
+        list.Add(new("day", "calendar", T("Meilleur jour", "Best day", "Mejor día", "Melhor dia"), day.Chests, Chests(day.Chests), day.Day.ToString("dddd dd/MM", L.Culture), day.Day, Holder: $"{day.Day:yyyy-MM-dd}"));
 
         var week = matches.GroupBy(m => Goals.WeekStart(Goals.When(m).Date)).Select(g => (Week: g.Key, Chests: g.Sum(m => m.ChestsOpened))).OrderByDescending(x => x.Chests).ThenBy(x => x.Week).First();
         list.Add(new("week", "calendar-check", T("Meilleure semaine", "Best week", "Mejor semana", "Melhor semana"), week.Chests, Chests(week.Chests),
-            T($"semaine du {Day(week.Week)}", $"week of {Day(week.Week)}", $"semana del {Day(week.Week)}", $"semana de {Day(week.Week)}"), week.Week.AddDays(6) < Goals.Today ? week.Week.AddDays(6) : Goals.Today));
+            T($"semaine du {Day(week.Week)}", $"week of {Day(week.Week)}", $"semana del {Day(week.Week)}", $"semana de {Day(week.Week)}"), week.Week.AddDays(6) < Goals.Today ? week.Week.AddDays(6) : Goals.Today, Holder: $"{week.Week:yyyy-MM-dd}"));
 
         var fast = matches.Select(m => (m, n: ProgressStats.MostInWindow(m, 60))).OrderByDescending(x => x.n).ThenBy(x => Goals.When(x.m)).First();
         if (fast.n > 0)
@@ -72,7 +73,7 @@ public static class Insights
             var from = Goals.When(run.Matches[0]);
             var to = Goals.When(run.Matches[^1]);
             list.Add(new("infrun", "infinity", T("Plus longue série Infini", "Longest Infinite run", "Racha Infinito más larga", "Maior jornada do Infinito"), run.Wins,
-                L.Count(run.Wins, "victoire", "win", "victoria", "vitória"), from.Date == to.Date ? Day(from) : $"{Day(from)} – {Day(to)}", to));
+                L.Count(run.Wins, "victoire", "win", "victoria", "vitória"), from.Date == to.Date ? Day(from) : $"{Day(from)} – {Day(to)}", to, Holder: run.Matches[0].SessionId));
         }
         var asInfinite = matches.Where(m => m.Infinite == true && Kills.Of(m) > 0).OrderByDescending(m => Kills.Of(m)).ThenBy(Goals.When).FirstOrDefault();
         if (asInfinite != null)
@@ -92,16 +93,28 @@ public static class Insights
         if (treasureDay.N > 0)
         {
             list.Add(new("treasures", "star", T("Le plus de trésors en un jour", "Most treasures in a day", "Más tesoros en un día", "Mais tesouros num dia"), treasureDay.N,
-                L.Count(treasureDay.N, "trésor", "treasure", "tesoro", "tesouro"), treasureDay.Day.ToString("dddd dd/MM", L.Culture), treasureDay.Day));
+                L.Count(treasureDay.N, "trésor", "treasure", "tesoro", "tesouro"), treasureDay.Day.ToString("dddd dd/MM", L.Culture), treasureDay.Day, Holder: $"{treasureDay.Day:yyyy-MM-dd}"));
         }
 
         var (_, streak) = ProgressStats.Streaks(matches);
         if (streak > 1)
         {
             list.Add(new("streak", "repeat", T("Plus longue série", "Longest streak", "Racha más larga", "Maior sequência"), streak, L.Count(streak, "jour", "day", "día", "dia"),
-                T("jours de suite avec une partie", "days in a row with a match", "días seguidos con una partida", "dias seguidos com partida"), DateTime.MinValue));
+                T("jours de suite avec une partie", "days in a row with a match", "días seguidos con una partida", "dias seguidos com partida"), DateTime.MinValue, Holder: "streak"));
         }
         return list;
+    }
+
+    /// <summary>
+    /// The records worth an alert (Discord, Windows) when matches are counted: those the new matches beat, except a record
+    /// that only grows. Once a day, a week or an Infinite run holds a record, each match added to it beats it again: it
+    /// is news only the first time (the record held by another day, week or run before). The streak of days grows with
+    /// the first match of each day: never an alert (the session's summary and the window show it).
+    /// </summary>
+    public static List<Record> News(IReadOnlyList<MatchRecord> before, IReadOnlyList<MatchRecord> after)
+    {
+        var old = Records(before).ToDictionary(r => r.Id);
+        return Records(after).Where(r => r.Id != "streak" && old.TryGetValue(r.Id, out var o) && r.Beats(o) && (r.Holder == null || r.Holder != o.Holder)).ToList();
     }
 
     /// <summary>The records the new matches beat (records that already existed before them).</summary>

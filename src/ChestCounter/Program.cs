@@ -938,7 +938,8 @@ void AfterNewMatches(HashSet<string> known)
     {
         Console.WriteLine($"   {L.T("Mission accomplie", "Mission complete", "Misión cumplida", "Missão concluída")}: {x.Title}");
     }
-    var records = Insights.Broken(before, view.Matches);
+    // Records that only grow (the day, the week already holding one) are news once, not at every match.
+    var records = Insights.News(before, view.Matches);
     foreach (var r in records)
     {
         Console.WriteLine($"   {L.T("Nouveau record", "New record", "Nuevo récord", "Novo recorde")}: {r.Name} — {r.ValueText}");

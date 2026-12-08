@@ -2,6 +2,11 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.7**
+- **Recordes de dia e de semana não disparam mais alertas a cada partida.** Quando o dia ou a semana já é o seu recorde, cada baú a mais quebrava o recorde de novo, e toda partida ia para o Discord (com o replay) e para as notificações do Windows. Agora esses recordes avisam uma vez só: na partida em que o dia, a semana ou a jornada do Infinito passa o recorde anterior.
+- A maior sequência de dias seguidos não gera mais alerta por partida; ela continua no resumo da sessão e na janela.
+- Recordes de uma partida só (melhor partida, mais abates, mais baús em 1 minuto e outros) continuam avisando normalmente.
+
 **Novidades da 2.0.6**
 - **Replay no Discord**: em *Configurações → Discord → Anexar o replay*, o arquivo .replay da partida vai junto com a mensagem, só nas vitórias ou em toda mensagem.
 - Com o arquivo, dá para rever a partida no Fortnite (na mesma versão do jogo) ou num site de replays, e ele fica guardado no canal mesmo depois que o Fortnite apaga os replays antigos.
