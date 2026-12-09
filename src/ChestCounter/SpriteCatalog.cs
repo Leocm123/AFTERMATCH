@@ -176,6 +176,7 @@ public static class SpriteCatalog
         {
             var carried = new Dictionary<string, HashSet<string>>(); // look -> matches
             var won = new Dictionary<string, DateTime>(); // look -> first Victory Royale with it at the end
+            var lastWon = new Dictionary<string, DateTime>(); // look -> latest one
             var inMatches = new HashSet<string>();
             var seconds = 0.0;
             foreach (var m in matches)
@@ -191,7 +192,11 @@ public static class SpriteCatalog
                     (carried.TryGetValue(id.Variant, out var set) ? set : carried[id.Variant] = new()).Add(m.SessionId);
                     seconds += Math.Max(0, s.To - s.From);
                     var when = m.MatchStartUtc ?? m.AnalyzedAtUtc;
-                    if (m.Placement == 1 && s.To >= end - 3 && (!won.TryGetValue(id.Variant, out var first) || when < first)) won[id.Variant] = when;
+                    if (m.Placement == 1 && s.To >= end - 3)
+                    {
+                        if (!won.TryGetValue(id.Variant, out var first) || when < first) won[id.Variant] = when;
+                        if (!lastWon.TryGetValue(id.Variant, out var last) || when > last) lastWon[id.Variant] = when;
+                    }
                 }
             }
             var mark = data.SpriteMarks.GetValueOrDefault(e.Kind) ?? (OldKind(e.Kind) is { } old ? data.SpriteMarks.GetValueOrDefault(old) : null);
@@ -200,7 +205,9 @@ public static class SpriteCatalog
             // the game) is added once seen.
             var looks = e.Looks.Concat(carried.Keys.Where(k => !e.Looks.Contains(k))).Select(k =>
             {
-                var auto = won.TryGetValue(k, out var date);
+                // Ticked by a Victory Royale, unless unticked by hand after it (the game did not give it).
+                var auto = won.TryGetValue(k, out var date)
+                    && !(mark?.Unticked.TryGetValue(k, out var unticked) == true && lastWon[k] <= unticked);
                 var collected = auto || mark?.Collected.Contains(k) == true || mark?.Masters.Contains(k) == true;
                 return new
                 {

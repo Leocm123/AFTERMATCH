@@ -451,7 +451,7 @@ public static class GuiPage
         ["colGot"] = L.T("Collecté", "Collected", "Coleccionado", "Coletado"),
         ["colMissingLook"] = L.T("Manque", "Missing", "Falta", "Falta"),
         ["colMasteredLook"] = L.T("Maîtrisé", "Mastered", "Dominado", "Dominado"),
-        ["colAuto"] = L.T("Collecté tout seul : victoire avec lui le {0}", "Collected by itself: Victory Royale with it on {0}", "Coleccionado solo: victoria con él el {0}", "Coletado sozinho: vitória com ele em {0}"),
+        ["colAuto"] = L.T("Collecté tout seul : victoire avec lui le {0}. Le jeu ne te l'a pas donné ? Clique pour décocher.", "Collected by itself: Victory Royale with it on {0}. The game did not give it? Click to unmark.", "Coleccionado solo: victoria con él el {0}. ¿El juego no te lo dio? Haz clic para desmarcarlo.", "Coletado sozinho: vitória com ele em {0}. O jogo não te deu? Clique para desmarcar."),
         ["colTapMark"] = L.T("Cliquer pour cocher comme collecté", "Click to mark as collected", "Haz clic para marcarlo como coleccionado", "Clique para marcar como coletado"),
         ["colTapUnmark"] = L.T("Cliquer pour décocher", "Click to unmark", "Haz clic para desmarcarlo", "Clique para desmarcar"),
         ["colCrownOn"] = L.T("Maîtriser cette variante", "Master this variant", "Dominar esta variante", "Dominar esta variante"),
@@ -1310,14 +1310,14 @@ public static class GuiPage
         function colCard(T,c,color){
           const n=v=>Number(v).toLocaleString(S.locale),k=esc(c.kind),L=c.looks.length,allGot=c.collected>=L,allMst=c.mastered>=L;
           const tags=`<span class="r">${esc(c.rarityName)}</span><span>${esc(c.available?c.originName:T.colSoonTag)}</span>${c.originSeason?`<span>${esc(c.originSeason)}</span>`:''}`;
-          // A look, as a locker tile: click it to tick it collected (one collected by a Victory Royale stays ticked), the
+          // A look, as a locker tile: click it to tick it collected or untick it (also one a Victory Royale ticked), the
           // crown masters it, the small number is how many matches it was carried in.
           const tiles=c.looks.map(l=>{
             const img=l.img?`<img src="${l.img}" alt="">`:'';
             if(!c.available)return `<div class="colvt soon"><div class="colvb" title="${esc(l.name+' · '+fmt(T.colAvailableOn,c.fromLong))}">${img}<span class="lk">${IC.lock}</span><span class="n"><span>${esc(l.name)}</span></span></div></div>`;
             const state=l.mastered?T.colMasteredLook:l.collected?T.colGot:T.colMissingLook,crown=l.mastered?T.colCrownOff:T.colCrownOn;
             const tip=`${l.name} · ${state}\n${l.auto?fmt(T.colAuto,l.autoDate):l.collected?T.colTapUnmark:T.colTapMark}`;
-            return `<div class="colvt${l.collected?' got':''}${l.mastered?' mst':''}"><button type="button" class="colvb" aria-pressed="${l.collected}"${l.auto?' aria-disabled="true"':''} aria-label="${esc(l.name+' · '+state)}" title="${esc(tip)}" onclick="${l.auto?'':`spriteMark('${k}','collected',${!l.collected},'${esc(l.key)}')`}">${img}<span class="n">${l.collected?IC.check:''}<span>${esc(l.name)}</span></span></button>`
+            return `<div class="colvt${l.collected?' got':''}${l.mastered?' mst':''}"><button type="button" class="colvb" aria-pressed="${l.collected}" aria-label="${esc(l.name+' · '+state)}" title="${esc(tip)}" onclick="spriteMark('${k}','collected',${!l.collected},'${esc(l.key)}')">${img}<span class="n">${l.collected?IC.check:''}<span>${esc(l.name)}</span></span></button>`
               +`<button type="button" class="colcr" aria-pressed="${l.mastered}" title="${esc(crown)}" aria-label="${esc(crown)}" onclick="spriteMark('${k}','mastered',${!l.mastered},'${esc(l.key)}')">${IC.crown}</button>`
               +`${l.carried?`<span class="colcar" title="${esc(l.carried===1?T.colCarriedLook1:fmt(T.colCarriedLook,n(l.carried)))}">${n(l.carried)}</span>`:''}</div>`}).join('');
           const seg=c.looks.map(l=>`<i class="${l.mastered?'mst':l.collected?'got':''}"></i>`).join('');

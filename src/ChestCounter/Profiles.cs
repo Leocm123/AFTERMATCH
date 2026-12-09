@@ -133,9 +133,10 @@ public static class Profiles
         {
             switch (mark, on)
             {
-                case ("collected", true): m.Collected.Add(l); break;
-                case ("collected", false): m.Collected.Remove(l); m.Masters.Remove(l); break;
-                case ("mastered", true): m.Masters.Add(l); m.Collected.Add(l); break;
+                case ("collected", true): m.Collected.Add(l); m.Unticked.Remove(l); break;
+                // Also a look a Victory Royale ticked by itself (the game did not give it): it stays unticked until the next one.
+                case ("collected", false): m.Collected.Remove(l); m.Masters.Remove(l); m.Unticked[l] = DateTime.UtcNow; break;
+                case ("mastered", true): m.Masters.Add(l); m.Collected.Add(l); m.Unticked.Remove(l); break;
                 case ("mastered", false): m.Masters.Remove(l); break;
             }
         }

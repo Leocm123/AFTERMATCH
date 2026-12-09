@@ -2,6 +2,10 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.8**
+- **Dá para desmarcar um elemental marcado sozinho.** Quando o replay mostra uma Vitória Royale com o elemental na mão, o app marca aquela variante como coletada. Se o jogo não te deu (por um bug do jogo), agora é só clicar nela no Livro de coleção para desmarcar.
+- A variante desmarcada só volta a ser marcada sozinha se você vencer outra partida com ela.
+
 **Novidades da 2.0.7**
 - **Recordes de dia e de semana não disparam mais alertas a cada partida.** Quando o dia ou a semana já é o seu recorde, cada baú a mais quebrava o recorde de novo, e toda partida ia para o Discord (com o replay) e para as notificações do Windows. Agora esses recordes avisam uma vez só: na partida em que o dia, a semana ou a jornada do Infinito passa o recorde anterior.
 - A maior sequência de dias seguidos não gera mais alerta por partida; ela continua no resumo da sessão e na janela.

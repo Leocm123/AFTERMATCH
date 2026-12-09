@@ -408,6 +408,12 @@ public sealed class SpriteMark
 
     public bool Wish { get; set; }
 
+    /// <summary>
+    /// Looks unticked by hand, and when (UTC), although a Victory Royale with them was seen: the game did not give it (a
+    /// bug of the game). The Victory Royales up to then no longer tick it; a later one does again.
+    /// </summary>
+    public Dictionary<string, DateTime> Unticked { get; set; } = new();
+
     /// <summary>1.26 marked the whole sprite: read as its plain look, never written again.</summary>
     [JsonPropertyName("Extracted")]
     public bool? OldExtracted { get => null; set { if (value == true) Collected.Add("A"); } }
@@ -415,7 +421,7 @@ public sealed class SpriteMark
     [JsonPropertyName("Mastered")]
     public bool? OldMastered { get => null; set { if (value == true) { Collected.Add("A"); Masters.Add("A"); } } }
 
-    [JsonIgnore] public bool Empty => Collected.Count == 0 && Masters.Count == 0 && !Wish;
+    [JsonIgnore] public bool Empty => Collected.Count == 0 && Masters.Count == 0 && Unticked.Count == 0 && !Wish;
 }
 
 public sealed class TrackerData
