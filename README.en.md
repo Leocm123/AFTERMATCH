@@ -28,7 +28,7 @@ AFTERMATCH reads the replays Fortnite saves on your PC and builds your stats by 
 | **Chests** | Total and chests per day; stats by mode, by placement, pace in the match, where you land, what your chests give, by type, by sprite and by vehicle; every match. |
 | **Eliminations** | K/D, eliminations per match and per minute, records, longest elimination, goals, analysis by sprite and by squad, and every match. |
 | **Infinite** | The run (wins in a row), the season record, your matches as the Infinite and the track of Infinites eliminated. |
-| **Sprites** | The collection book with every variant: tick what you collected and crown the mastered ones. |
+| **Sprites** | The collection book with every variant: tick what you collected, crown the mastered ones and share a picture of your progress or of just what is missing. |
 | **Map** | Where you open chests and where you eliminate, with the season's places. |
 | **Overlay** | Your numbers over the game, and a page ready for OBS. |
 

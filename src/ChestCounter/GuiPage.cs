@@ -424,6 +424,12 @@ public static class GuiPage
             "Tick what you have collected, crown the variants you mastered and see what is left. A Victory Royale with a sprite ticks its variant by itself; check the rest in the game's Spritedeck.",
             "Marca lo que ya coleccionaste, corona las variantes dominadas y mira lo que falta. Una victoria con un espíritu marca su variante sola; lo demás, compruébalo en el Spritedeck del juego.",
             "Marque o que você já coletou, coroe as variantes dominadas e veja quanto falta. Uma vitória com o elemental marca a variante sozinha; o resto, confira no Elementário do jogo."),
+        ["colShare"] = L.T("Partager", "Share", "Compartir", "Compartilhar"),
+        ["colShareNote"] = L.T("Ton livre en image, pour comparer avec tes amis.", "Your book as a picture, to compare with your friends.", "Tu libro en imagen, para comparar con tus amigos.", "O seu livro em imagem, para comparar com os amigos."),
+        ["colShareAll"] = L.T("Tout", "Everything", "Todo", "Tudo"),
+        ["colShareMissing"] = L.T("Ce qui manque", "Only what is missing", "Solo lo que falta", "Só o que falta"),
+        ["colShareMissingTitle"] = L.T("Ce qui me manque", "What I am missing", "Lo que me falta", "O que me falta"),
+        ["colShareDone"] = L.T("Collection complète !", "Collection complete!", "¡Colección completa!", "Coleção completa!"),
         ["colProgress"] = L.T("Progression", "Progress", "Progreso", "Progresso"),
         ["colCollected"] = L.T("Collectés", "Collected", "Coleccionados", "Coletados"),
         ["colMastered"] = L.T("Maîtrisés", "Mastered", "Dominados", "Dominados"),
@@ -1336,7 +1342,7 @@ public static class GuiPage
             +`<div class="colseg colhseg" title="${esc(n(C.collected)+" / "+n(C.forms))}">${C.cards.filter(c=>c.available).map(c=>c.looks.map(l=>`<i data-r="${esc(c.rarity)}" style="--rc:${rcol(c.rarity,color(c.rarity))}" class="${l.mastered?"mst":l.collected?"got":""}"></i>`).join("")).join("")}</div>`
             +`<div class="colnums"><div><b class="num">${n(C.collected)}</b><span>/ ${n(C.forms)} · ${esc(T.colCollected)}</span></div><div><b class="num">${n(C.mastered)}</b><span>${esc(T.colMastered)}</span></div>${C.wishes?`<div><b class="num">${n(C.wishes)}</b><span>${esc(T.colWishes)}</span></div>`:''}</div>`
             +`<div class="colrar">${C.rarities.map(r=>`<button type="button" data-r="${r.id}" style="--rc:${rcol(r.id,r.color)}" class="${rar===r.id?'on':''}" aria-pressed="${rar===r.id}" onclick="setColF('rar','${r.id}')">${esc(r.name)} <b class="num">${n(r.collected)}/${n(r.forms)}</b></button>`).join('')}</div>`
-            +`<div class="colact"><button type="button" class="b" onclick="colAsk('collected',${!allGot})">${IC.check}${esc(allGot?T.colUnmarkAll:T.colMarkAll)}</button><button type="button" class="b" onclick="colAsk('mastered',${!allMst})">${IC.crown}${esc(allMst?T.colUnmasterAll:T.colMasterAll)}</button></div></div>`;
+            +`<div class="colact"><button type="button" class="b main" onclick="openColShare()">${IC.sparkle}${esc(T.colShare)}</button><button type="button" class="b" onclick="colAsk('collected',${!allGot})">${IC.check}${esc(allGot?T.colUnmarkAll:T.colMarkAll)}</button><button type="button" class="b" onclick="colAsk('mastered',${!allMst})">${IC.crown}${esc(allMst?T.colUnmasterAll:T.colMasterAll)}</button></div></div>`;
           const oname=o=>(C.cards.find(c=>(c.origin==='infinite')===(o==='infinite'))||{}).originName||'';
           const chip=(key,v,label,cur)=>`<button type="button" class="${cur===v?'on':''}" aria-pressed="${cur===v}" onclick="setColF('${key}','${v}')">${esc(label)}</button>`;
           h+=`<div class="colfil">${[['all',T.colFAll],['missing',T.colFMissing],['collected',T.colCollected],['mastered',T.colMastered],['wish',T.colFWish]].map(([v,l])=>chip('st',v,l,st)).join('')}<span class="sep"></span>`
@@ -1965,6 +1971,106 @@ public static class GuiPage
           lines.forEach(([l,v],i)=>{const y=950+i*58;if(i===1&&sprImg){g.font=`700 34px "Segoe UI",sans-serif`;const w=g.measureText(String(v)).width;g.drawImage(sprImg,W-80-w-58,y-40,50,50)}g.fillStyle='rgba(255,255,255,.6)';g.font=`600 26px "Segoe UI",sans-serif`;g.fillText(l,80,y);g.fillStyle='#ffffff';g.font=`700 34px "Segoe UI",sans-serif`;g.textAlign='right';g.fillText(String(v),W-80,y);g.textAlign='left';g.fillStyle='rgba(255,255,255,.1)';g.fillRect(80,y+18,W-160,2)});
           g.fillStyle=ring;g.fillRect(80,H-120,90,6);
           g.fillStyle='rgba(255,255,255,.55)';g.font=`600 24px "Segoe UI",sans-serif`;g.fillText('Fortnite · '+T.brand,80,H-70);
+        }
+        // ---- The collection book as a picture, to save or copy and compare: every look of every sprite out now (got,
+        // mastered or missing), or only the missing ones (to show a friend what is left). 1080 wide, as tall as needed.
+        let colShareMode='all';
+        async function openColShare(mode){
+          const T=S.txt,d=$('#dlg'),C=SD&&SD.collection;if(!C)return;colShareMode=mode||colShareMode;
+          $('#dlgT').textContent=T.colBook;
+          $('#dlgB').innerHTML=`<p class="note" style="margin:0 0 12px">${esc(T.colShareNote)}</p><div class="seg" style="margin-bottom:12px">${[['all',T.colShareAll],['missing',T.colShareMissing]].map(([k,t])=>`<button type="button" class="${k===colShareMode?'on':''}" onclick="openColShare('${k}')">${esc(t)}</button>`).join('')}</div><div style="max-height:60vh;overflow:auto;border-radius:12px"><canvas id="colCv" width="1080" height="1350" style="width:100%;display:block"></canvas></div><div class="actions" style="margin-top:12px"><button class="b main" id="colSave">${esc(T.recapSave)}</button><button class="b" id="colCopy">${esc(T.recapCopy)}</button></div>`;
+          d.style.width='min(560px,calc(100% - 32px))';
+          if(!d.open)d.showModal();
+          try{await Promise.all([document.fonts.load('60px "Pirata One"'),document.fonts.load('60px Anton')])}catch(e){}
+          await drawColShare($('#colCv'),C,T,colShareMode);
+          $('#colSave').onclick=()=>{const a=document.createElement('a');a.href=$('#colCv').toDataURL('image/png');a.download=colShareMode==='missing'?'elementais-faltando.png':'livro-de-colecao.png';a.click()};
+          $('#colCopy').onclick=()=>$('#colCv').toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#colCopy').textContent=T.copied}catch(e){$('#colCopy').textContent='—'}});
+          d.addEventListener('close',()=>{d.style.width=''},{once:true});
+        }
+        async function drawColShare(c,C,T,mode){
+          const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+          const theme=S.settings.theme||'infinito',pirate=theme==='pirate',inf=theme==='infinito',bg=css('--bg')||'#101a22',accent=css(inf?'--accent':'--title')||'#f0c057',ring=css('--ring')||accent;
+          const titleFont=pirate?'"Pirata One",serif':inf?'Anton,Impact,sans-serif':'Bahnschrift,"Segoe UI",sans-serif',num='Bahnschrift,"Segoe UI",sans-serif',ui='"Segoe UI",sans-serif';
+          const n=v=>Number(v).toLocaleString(S.locale),gold='#f5c542',missing=mode==='missing';
+          const rc=id=>css('--r-'+id)||((C.rarities.find(r=>r.id===id)||{}).color)||accent;
+          // The sprites out now, by rarity (as in the book); "missing": only the looks not got yet, and the sprites with some.
+          const cards=C.rarities.flatMap(r=>C.cards.filter(x=>x.available&&x.rarity===r.id))
+            .map(x=>({x,looks:missing?x.looks.filter(l=>!l.collected):x.looks})).filter(o=>o.looks.length);
+          // Two columns of cards, each in the shorter one; 4 looks a row in a card.
+          const W=1080,M=80,gap=20,cw=(W-2*M-gap)/2,pad=16,per=4,tg=10,tw=(cw-2*pad-(per-1)*tg)/per,thH=tw+30,head=60;
+          const cardH=o=>head+Math.ceil(o.looks.length/per)*(thH+tg)-tg+pad;
+          const top=missing?360:560,colY=[top,top];
+          const place=cards.map(o=>{const k=colY[0]<=colY[1]?0:1,y=colY[k];colY[k]+=cardH(o)+gap;return {o,x:M+k*(cw+gap),y,h:cardH(o)}});
+          const bodyEnd=cards.length?Math.max(...colY)-gap:top+140;
+          c.width=W;c.height=bodyEnd+(missing?110:160);
+          const g=c.getContext('2d'),H=c.height;
+          const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+          const fit=(text,size,min,weight,font,max)=>{let t=text,s=size;const ok=()=>{g.font=`${weight} ${s}px ${font}`;return g.measureText(t).width<=max};while(!ok()&&s>min)s--;while(!ok()&&t.length>3)t=t.slice(0,-2)+'…';return t};
+          g.fillStyle=bg;g.fillRect(0,0,W,H);
+          const glow=g.createRadialGradient(W*.85,0,0,W*.85,0,W);glow.addColorStop(0,accent+'55');glow.addColorStop(1,'transparent');g.fillStyle=glow;g.fillRect(0,0,W,H);
+          g.textBaseline='alphabetic';g.textAlign='left';
+          g.fillStyle=accent;g.font=`700 26px ${num}`;g.letterSpacing='6px';g.fillText(T.brand.toUpperCase(),M,110);g.letterSpacing='0px';
+          const title=missing?T.colShareMissingTitle:T.colBook;
+          g.fillStyle='#ffffff';g.font=`${pirate||inf?400:700} ${pirate?96:84}px ${titleFont}`;g.fillText(inf?title.toUpperCase():title,M,210);
+          g.fillStyle='rgba(255,255,255,.65)';g.font=`500 30px ${ui}`;g.fillText([S.player,S.seasonName].filter(Boolean).join(' · '),M,262);
+          if(missing){
+            // How many are missing, out of how many.
+            g.fillStyle=accent;g.font=`700 44px ${num}`;const left=n(C.forms-C.collected);g.fillText(left,M,322);
+            const lw=g.measureText(left).width;g.fillStyle='rgba(255,255,255,.75)';g.font=`600 28px ${ui}`;
+            g.fillText(`${T.colFMissing.toLowerCase()} · ${n(C.collected)} / ${n(C.forms)} ${T.colCollected.toLowerCase()}`,M+lw+16,320);
+          }else{
+            // Progress: the percent big, collected and mastered, then one bar per rarity.
+            rr(M,300,W-2*M,220,28,'rgba(255,255,255,.07)');
+            g.fillStyle=accent;g.font=`700 120px ${num}`;const pct=n(C.percent)+'%';g.fillText(pct,M+36,440);
+            const px=M+36+g.measureText(pct).width+40;
+            g.fillStyle='#ffffff';g.font=`700 40px ${num}`;g.fillText(`${n(C.collected)} / ${n(C.forms)}`,px,385);
+            g.fillStyle='rgba(255,255,255,.6)';g.font=`600 24px ${ui}`;g.fillText(T.colCollected.toLowerCase(),px,418);
+            g.fillStyle=gold;g.font=`700 40px ${num}`;g.fillText(n(C.mastered),px+260,385);
+            g.fillStyle='rgba(255,255,255,.6)';g.font=`600 24px ${ui}`;g.fillText(T.colMastered.toLowerCase(),px+260,418);
+            const bw=(W-2*M-72-(C.rarities.length-1)*14)/C.rarities.length;
+            C.rarities.forEach((r,i)=>{const x=M+36+i*(bw+14),y=470;rr(x,y,bw,10,5,'rgba(255,255,255,.12)');if(r.forms)rr(x,y,Math.max(10,bw*r.collected/r.forms),10,5,rc(r.id));
+              g.fillStyle='rgba(255,255,255,.75)';g.font=`600 20px ${ui}`;g.fillText(`${r.name} ${n(r.collected)}/${n(r.forms)}`,x,500)});
+          }
+          // The pictures of the looks (once each).
+          const pics=new Map();
+          await Promise.all(place.flatMap(p=>p.o.looks).filter(l=>l.img&&!pics.has(l.img)).map(async l=>{pics.set(l.img,null);const im=new Image();im.src=l.img;try{await im.decode();pics.set(l.img,im)}catch(e){}}));
+          const crown=(cx,cy,s)=>{g.beginPath();g.moveTo(cx-s,cy+s*.55);g.lineTo(cx-s,cy-s*.45);g.lineTo(cx-s*.5,cy);g.lineTo(cx,cy-s*.7);g.lineTo(cx+s*.5,cy);g.lineTo(cx+s,cy-s*.45);g.lineTo(cx+s,cy+s*.55);g.closePath();g.fillStyle=gold;g.fill()};
+          const check=(cx,cy)=>{g.beginPath();g.moveTo(cx-5,cy);g.lineTo(cx-1.5,cy+4);g.lineTo(cx+5.5,cy-4);g.strokeStyle='#ffffff';g.lineWidth=2.6;g.lineCap='round';g.lineJoin='round';g.stroke()};
+          // One card per sprite: its name and looks got, then each look: got (in the rarity's color, ✓), mastered
+          // (gold, crown) or missing (grey, dashed).
+          for(const {o,x,y,h} of place){
+            const s=o.x,col=rc(s.rarity),all=s.collected>=s.looks.length;
+            rr(x,y,cw,h,22,'rgba(255,255,255,.06)');
+            const grad=g.createLinearGradient(0,y,0,y+80);grad.addColorStop(0,col+'40');grad.addColorStop(1,'transparent');rr(x,y,cw,80,22,grad);
+            g.textAlign='left';g.fillStyle='#ffffff';g.fillText(fit(s.name,26,18,700,ui,cw-2*pad-90),x+pad,y+40);
+            g.textAlign='right';g.fillStyle=all?col:'rgba(255,255,255,.85)';g.font=`700 26px ${num}`;g.fillText(`${s.collected}/${s.looks.length}`,x+cw-pad,y+40);
+            o.looks.forEach((l,i)=>{
+              const tx=x+pad+(i%per)*(tw+tg),ty=y+head+Math.floor(i/per)*(thH+tg);
+              if(l.collected){const lg=g.createLinearGradient(0,ty,0,ty+tw);lg.addColorStop(0,col+'77');lg.addColorStop(1,col+'22');rr(tx,ty,tw,tw,14,lg)}
+              else rr(tx,ty,tw,tw,14,'rgba(255,255,255,.04)');
+              const im=l.img&&pics.get(l.img);
+              if(im){const sz=tw-14;if(!l.collected&&!missing){g.filter='grayscale(1)';g.globalAlpha=.3}g.drawImage(im,tx+7,ty+7,sz,sz);g.filter='none';g.globalAlpha=1}
+              g.beginPath();g.roundRect(tx+1,ty+1,tw-2,tw-2,13);
+              if(l.mastered){g.strokeStyle=gold;g.lineWidth=3;g.stroke()}
+              else if(l.collected){g.strokeStyle=col;g.lineWidth=2;g.stroke()}
+              else{g.setLineDash([6,5]);g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=2;g.stroke();g.setLineDash([])}
+              if(l.collected){const bx=tx+tw-13,by=ty+13;g.beginPath();g.arc(bx,by,11,0,Math.PI*2);g.fillStyle=l.mastered?'#1a1a1a':col;g.fill();if(l.mastered)crown(bx,by+1,7);else check(bx,by)}
+              g.textAlign='center';g.fillStyle=l.collected||missing?'#ffffff':'rgba(255,255,255,.45)';
+              g.fillText(fit(l.name,15,12,600,ui,tw+4),tx+tw/2,ty+tw+21);
+            });
+          }
+          g.textAlign='left';
+          if(missing&&!cards.length){g.fillStyle=accent;g.font=`700 48px ${num}`;g.fillText(T.colShareDone,M,top+70)}
+          // Legend (the whole book) and signature.
+          if(!missing){
+            const ly=H-100;let lx=M;g.font=`600 22px ${ui}`;
+            const item=(draw,t)=>{draw(lx);g.fillStyle='rgba(255,255,255,.7)';g.textAlign='left';g.fillText(t,lx+32,ly+8);lx+=32+g.measureText(t).width+44};
+            item(x=>{g.beginPath();g.arc(x+11,ly,11,0,Math.PI*2);g.fillStyle=accent;g.fill();check(x+11,ly)},T.colGot);
+            item(x=>{g.beginPath();g.arc(x+11,ly,11,0,Math.PI*2);g.fillStyle='#1a1a1a';g.fill();crown(x+11,ly+1,7)},T.colMasteredLook);
+            item(x=>{g.beginPath();g.roundRect(x,ly-11,22,22,6);g.setLineDash([4,3]);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=2;g.stroke();g.setLineDash([])},T.colMissingLook);
+          }
+          g.fillStyle=ring;g.fillRect(M,H-56,90,6);
+          g.fillStyle='rgba(255,255,255,.55)';g.font=`600 24px ${ui}`;g.textAlign='right';g.fillText('Fortnite · '+T.brand,W-M,H-46);g.textAlign='left';
         }
         async function copyObs(){await api('copyObsPath');copied=true;render(true);setTimeout(()=>{copied=false;render(true)},2000)}
         function help(T){

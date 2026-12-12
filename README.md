@@ -28,7 +28,7 @@ O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estat
 | **Baús** | Total e baús por dia; estatísticas por modo, por colocação, ritmo na partida, onde você pousa, o que seus baús dão, por tipo, por elemental e por veículo; todas as partidas. |
 | **Abates** | K/D, abates por partida e por minuto, recordes, abate mais longo, metas, análise por elemental e por esquadrão, e todas as partidas. |
 | **Infinito** | A jornada (vitórias seguidas), o recorde da temporada, as partidas como Infinito e a trilha de Infinitos eliminados. |
-| **Elementais** | O livro de coleção com todas as variantes: marque o que você já coletou e coroe as dominadas. |
+| **Elementais** | O livro de coleção com todas as variantes: marque o que você já coletou, coroe as dominadas e compartilhe uma imagem do seu progresso ou só do que falta. |
 | **Mapa** | Onde você abre baús e onde elimina, com os locais da temporada. |
 | **Overlay** | Seus números por cima do jogo, e uma página pronta para o OBS. |
 
