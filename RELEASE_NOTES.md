@@ -2,6 +2,11 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.9**
+- **Sem jornadas de 0 vitórias.** Em dupla ou esquadrão, quando um colega já é Infinito, o jogo coloca a equipe toda como Infinita, mesmo sem você ter vencido. O app contava isso como uma jornada sua, com 0 vitórias. Agora uma jornada só aparece quando tem pelo menos uma vitória sua.
+- Essas partidas continuam contando em "como Infinito" na aba Infinito.
+- A etiqueta das jornadas que já começaram com você Infinito agora diz "começou já como Infinito".
+
 **Novidades da 2.0.8**
 - **Dá para desmarcar um elemental marcado sozinho.** Quando o replay mostra uma Vitória Royale com o elemental na mão, o app marca aquela variante como coletada. Se o jogo não te deu (por um bug do jogo), agora é só clicar nela no Livro de coleção para desmarcar.
 - A variante desmarcada só volta a ser marcada sozinha se você vencer outra partida com ela.

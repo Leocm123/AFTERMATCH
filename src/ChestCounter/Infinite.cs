@@ -15,7 +15,10 @@ public static class Infinite
     {
         public List<MatchRecord> Matches { get; } = new();
         public int Wins { get; set; }
-        /// <summary>It started before the replays the counter has: the first match seen already was as an Infinite.</summary>
+        /// <summary>
+        /// Already an Infinite in its first match: the win that started it is not in the replays, or it came with the
+        /// party (a teammate's run). Only kept once the player wins in it.
+        /// </summary>
         public bool Partial { get; set; }
         /// <summary>Still going: the last match was won (the next one will be as an Infinite).</summary>
         public bool Active { get; set; }
@@ -74,6 +77,10 @@ public static class Infinite
         {
             if (lostIn != null) current.EndedIn = lostIn; else current.Active = true;
         }
+        // Already an Infinite at the start and never a win of the player's in it: not a run of theirs. In duos and squads
+        // the game drops the whole party in as Infinites when a member is one (a teammate's run); a win of their own
+        // missing from the replays reads the same and is unknown anyway. The matches still count "as an Infinite".
+        runs.RemoveAll(r => r.Partial && r.Wins == 0);
         return runs;
     }
 

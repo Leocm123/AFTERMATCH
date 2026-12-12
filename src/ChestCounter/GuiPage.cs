@@ -398,7 +398,7 @@ public static class GuiPage
         ["infRunLost"] = L.T("finie dans une partie sans replay", "ended in a match without replay", "terminó en una partida sin repetición", "terminou numa partida sem replay"),
         ["infRunWins"] = L.T("{0} victoires", "{0} wins", "{0} victorias", "{0} vitórias"),
         ["infRunWin1"] = L.T("1 victoire", "1 win", "1 victoria", "1 vitória"),
-        ["infRunPartial"] = L.T("commencée avant les replays", "started before the replays", "empezó antes de las repeticiones", "começou antes dos replays"),
+        ["infRunPartial"] = L.T("commencée déjà en Infini", "started already as an Infinite", "empezó ya como Infinito", "começou já como Infinito"),
         ["infRunAnchor"] = L.T("Ancre utilisée", "Anchor used", "Ancla usada", "Âncora usada"),
         ["infRunFacts"] = L.T("{0} parties · {1} élim. · {2} coffres", "{0} matches · {1} elims · {2} chests", "{0} partidas · {1} elim. · {2} cofres", "{0} partidas · {1} abates · {2} baús"),
         ["infRunInf"] = L.T("{0} Infinis éliminés", "{0} Infinites eliminated", "{0} Infinitos eliminados", "{0} Infinitos eliminados"),
