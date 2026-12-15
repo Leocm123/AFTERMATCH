@@ -97,9 +97,17 @@ public static class Infinite
         return Math.Max(list.Select(m => m.GameBestStreak ?? 0).DefaultIfEmpty(0).Max(), Runs(list).Select(r => r.Wins).DefaultIfEmpty(0).Max());
     }
 
-    /// <summary>The player's eliminations of Infinites in these matches.</summary>
+    /// <summary>
+    /// The Infinites eliminated in these matches as the game's track counts them: by the player's squad (the player
+    /// included), knocks finished by others too. Matches analyzed before 2.0.11 have only the player's own.
+    /// </summary>
     public static int Eliminated(IEnumerable<MatchRecord> matches) =>
-        matches.Sum(m => m.Events?.Count(e => e.Kind == "elim" && e.Infinite == true) ?? 0);
+        matches.Sum(m => m.InfinitesBySquad ?? Own(m));
+
+    /// <summary>The player's own eliminations of Infinites in these matches.</summary>
+    public static int EliminatedOwn(IEnumerable<MatchRecord> matches) => matches.Sum(Own);
+
+    private static int Own(MatchRecord m) => m.Events?.Count(e => e.Kind == "elim" && e.Infinite == true) ?? 0;
 
     public static int EliminatedThisSeason(IEnumerable<MatchRecord> matches) =>
         Eliminated(matches.Where(m => (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= Kills.SeasonStart));
@@ -214,6 +222,7 @@ public static class Infinite
             {
                 n = track,
                 counted,
+                own = EliminatedOwn(all),
                 game,
                 gameSet = data.IsCurrentSeason && data.InfiniteKillsShown is { } s ? L.DateTimeShort(L.Shown(s.SetUtc)) : null,
                 editable = data.IsCurrentSeason,

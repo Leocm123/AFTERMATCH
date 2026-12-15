@@ -227,6 +227,13 @@ public sealed class MatchRecord
 
     /// <summary>Other players who were Infinites in the match (who invaded it); null before version 1.26.</summary>
     public int? InfinitesInMatch { get; set; }
+
+    /// <summary>
+    /// Infinites the player's squad (the player included) eliminated, or knocked before somebody else finished them:
+    /// what the game's "Eliminate Infinites" track counts. Null for matches analyzed before version 2.0.11 (the
+    /// player's own eliminations of Infinites stand for them then).
+    /// </summary>
+    public int? InfinitesBySquad { get; set; }
 }
 
 public sealed class Config

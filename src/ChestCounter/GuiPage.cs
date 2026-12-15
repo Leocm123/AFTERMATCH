@@ -383,7 +383,12 @@ public static class GuiPage
         ["infTrackNext"] = L.T("Prochaine : {0} à {1} (encore {2})", "Next: {0} at {1} ({2} to go)", "Siguiente: {0} en {1} (faltan {2})", "Próxima: {0} em {1} (faltam {2})"),
         ["infTrackDone"] = L.T("Parcours terminé !", "Track complete!", "¡Recorrido completo!", "Trilha completa!"),
         ["infTrackGame"] = L.T("chiffre du jeu · {0} comptés dans les replays", "the game's figure · {0} counted in the replays", "cifra del juego · {0} contados en las repeticiones", "número do jogo · {0} contados nos replays"),
-        ["infTrackCounted"] = L.T("comptés dans tes replays", "counted in your replays", "contados en tus repeticiones", "contados nos seus replays"),
+        ["infTrackCounted"] = L.T("comptés dans tes replays, avec l'escouade", "counted in your replays, with your squad", "contados en tus repeticiones, con tu escuadrón", "contados nos seus replays, com o squad"),
+        ["infTrackOwn"] = L.T("{0} par toi", "{0} by you", "{0} por ti", "{0} por você"),
+        ["infTrackRule"] = L.T("Comme dans le jeu, comptent les Infinis éliminés par toi ou ton escouade, et ceux que l'escouade a mis à terre avant qu'un autre ne les achève.",
+            "As in the game, the Infinites you or your squad eliminated count, and those your squad knocked before someone else finished them.",
+            "Como en el juego, cuentan los Infinitos eliminados por ti o tu escuadrón, y los que tu escuadrón derribó antes de que otro los rematara.",
+            "Como no jogo, contam os Infinitos eliminados por você ou pelo seu squad, e os que o squad derrubou antes de outro finalizar."),
         ["infTrackEdit"] = L.T("Ajuster selon le parcours du jeu", "Set from the game's track", "Ajustar según el recorrido del juego", "Acertar pela trilha do jogo"),
         ["infTrackHelp"] = L.T("Tape combien d'Infinis tu as éliminés, comme l'affiche le parcours de récompenses du jeu. Le compteur y ajoute ceux qu'il compte ensuite.",
             "Type how many Infinites you have eliminated, as the game's reward track shows. The counter adds the ones it counts afterwards.",
@@ -1563,8 +1568,8 @@ public static class GuiPage
           const pct=Math.min(100,Math.round(100*t.n/Math.max(1,t.max)));
           const next=t.next?fmt(T.infTrackNext,t.next.type+(t.next.name?' “'+t.next.name+'”':''),n(t.next.at),n(t.next.left)):T.infTrackDone;
           h+=sect('target',T.infTrack,T.infTrackSub)+`<div class="card kitot inftrack">
-            <div class="infn"><b class="num">${n(t.n)}</b><span>/ ${n(t.max)} · ${esc(t.game!=null?fmt(T.infTrackGame,n(t.counted)):T.infTrackCounted)}</span></div>
-            <div class="bar"><i style="width:${pct}%"></i></div><div class="infnext">${esc(next)}</div>${t.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteKills()">__PENCIL__${esc(T.infTrackEdit)}</button></div>`:''}
+            <div class="infn"><b class="num">${n(t.n)}</b><span>/ ${n(t.max)} · ${esc(t.game!=null?fmt(T.infTrackGame,n(t.counted)):T.infTrackCounted)}${t.own!==t.counted?' · '+esc(fmt(T.infTrackOwn,n(t.own))):''}</span></div>
+            <div class="bar"><i style="width:${pct}%"></i></div><div class="infnext">${esc(next)}</div><p class="note" style="margin:6px 0 0">${esc(T.infTrackRule)}</p>${t.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteKills()">__PENCIL__${esc(T.infTrackEdit)}</button></div>`:''}
             <ol>${t.rewards.map(r=>`<li class="${r.done?'ok':''}"><b class="num">${n(r.at)}</b><span>${esc(r.type)}${r.name?' · '+esc(r.name):''}</span></li>`).join('')}</ol></div>`;
           // The runs, newest first: their wins, how they ended, and their matches (a win stands out).
           h+=sect('repeat',T.infRuns,T.infRunsSub);
@@ -1996,11 +2001,11 @@ public static class GuiPage
           // The sprites out now, by rarity (as in the book); "missing": only the looks not got yet, and the sprites with some.
           const cards=C.rarities.flatMap(r=>C.cards.filter(x=>x.available&&x.rarity===r.id))
             .map(x=>({x,looks:missing?x.looks.filter(l=>!l.collected):x.looks})).filter(o=>o.looks.length);
-          // Two columns of cards, each in the shorter one; 4 looks a row in a card.
-          const W=1080,M=80,gap=20,cw=(W-2*M-gap)/2,pad=16,per=4,tg=10,tw=(cw-2*pad-(per-1)*tg)/per,thH=tw+30,head=60;
+          // Three columns of cards, each in the shortest one; 3 looks a row in a card.
+          const W=1080,M=60,gap=18,cols=3,cw=(W-2*M-(cols-1)*gap)/cols,pad=14,per=3,tg=10,tw=(cw-2*pad-(per-1)*tg)/per,thH=tw+28,head=56;
           const cardH=o=>head+Math.ceil(o.looks.length/per)*(thH+tg)-tg+pad;
-          const top=missing?360:560,colY=[top,top];
-          const place=cards.map(o=>{const k=colY[0]<=colY[1]?0:1,y=colY[k];colY[k]+=cardH(o)+gap;return {o,x:M+k*(cw+gap),y,h:cardH(o)}});
+          const top=missing?360:560,colY=Array(cols).fill(top);
+          const place=cards.map(o=>{const k=colY.indexOf(Math.min(...colY)),y=colY[k];colY[k]+=cardH(o)+gap;return {o,x:M+k*(cw+gap),y,h:cardH(o)}});
           const bodyEnd=cards.length?Math.max(...colY)-gap:top+140;
           c.width=W;c.height=bodyEnd+(missing?110:160);
           const g=c.getContext('2d'),H=c.height;
@@ -2042,8 +2047,11 @@ public static class GuiPage
             const s=o.x,col=rc(s.rarity),all=s.collected>=s.looks.length;
             rr(x,y,cw,h,22,'rgba(255,255,255,.06)');
             const grad=g.createLinearGradient(0,y,0,y+80);grad.addColorStop(0,col+'40');grad.addColorStop(1,'transparent');rr(x,y,cw,80,22,grad);
-            g.textAlign='left';g.fillStyle='#ffffff';g.fillText(fit(s.name,26,18,700,ui,cw-2*pad-90),x+pad,y+40);
-            g.textAlign='right';g.fillStyle=all?col:'rgba(255,255,255,.85)';g.font=`700 26px ${num}`;g.fillText(`${s.collected}/${s.looks.length}`,x+cw-pad,y+40);
+            // The name as big as it fits; a long one without its "Elemental de…" (as the game's short names).
+            const nmax=cw-2*pad-62;g.font=`700 17px ${ui}`;
+            const nm=g.measureText(s.name).width<=nmax?s.name:s.name.replace(/^(Elemental|Esprit|Espíritu)\s+((de la|del|des|dos|das|du|de|do|da)\s+)?/i,'').replace(/\s+Sprite$/i,'');
+            g.textAlign='left';g.fillStyle='#ffffff';g.fillText(fit(nm,24,17,700,ui,nmax),x+pad,y+38);
+            g.textAlign='right';g.fillStyle=all?col:'rgba(255,255,255,.85)';g.font=`700 22px ${num}`;g.fillText(`${s.collected}/${s.looks.length}`,x+cw-pad,y+38);
             o.looks.forEach((l,i)=>{
               const tx=x+pad+(i%per)*(tw+tg),ty=y+head+Math.floor(i/per)*(thH+tg);
               if(l.collected){const lg=g.createLinearGradient(0,ty,0,ty+tw);lg.addColorStop(0,col+'77');lg.addColorStop(1,col+'22');rr(tx,ty,tw,tw,14,lg)}
@@ -2056,7 +2064,7 @@ public static class GuiPage
               else{g.setLineDash([6,5]);g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=2;g.stroke();g.setLineDash([])}
               if(l.collected){const bx=tx+tw-13,by=ty+13;g.beginPath();g.arc(bx,by,11,0,Math.PI*2);g.fillStyle=l.mastered?'#1a1a1a':col;g.fill();if(l.mastered)crown(bx,by+1,7);else check(bx,by)}
               g.textAlign='center';g.fillStyle=l.collected||missing?'#ffffff':'rgba(255,255,255,.45)';
-              g.fillText(fit(l.name,15,12,600,ui,tw+4),tx+tw/2,ty+tw+21);
+              g.fillText(fit(l.name,15,12,600,ui,tw+6),tx+tw/2,ty+tw+20);
             });
           }
           g.textAlign='left';

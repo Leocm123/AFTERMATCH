@@ -2,6 +2,13 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.11**
+- **Infinitos eliminados contados como no jogo.** A trilha "Elimine Infinitos" do jogo conta também os Infinitos que o seu squad elimina, e os que o squad derruba antes de outro jogador finalizar. O app contava só os que você mesmo eliminava, por isso ficava bem atrás do jogo.
+- A trilha da aba Infinito agora segue a regra do jogo e mostra também quantos foram eliminados por você.
+- As partidas já registradas continuam com o número que tinham: nada é apagado nem reanalisado. Para alinhar com o jogo, use **Acertar pela trilha do jogo** e digite o número que o jogo mostra. Daí em diante o app soma certo.
+- **Imagem do Livro de coleção mais compacta.** Os elementais agora aparecem em 3 colunas, então a imagem fica mais curta e mais fácil de ver no celular.
+- Nomes longos são encurtados para caber no cartão, por exemplo "Embananado Bisbilhoteiro".
+
 **Novidades da 2.0.10**
 - **Compartilhe o seu Livro de coleção.** Na aba Elementais, o botão **Compartilhar** gera uma imagem com o seu progresso para comparar com os amigos.
 - A imagem mostra a porcentagem, o total por raridade e cada elemental com todas as variantes: as que você tem aparecem coloridas com um ✓, as dominadas com borda dourada e coroa, e as que faltam em cinza com borda tracejada.

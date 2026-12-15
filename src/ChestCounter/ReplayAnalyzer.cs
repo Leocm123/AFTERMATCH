@@ -1353,6 +1353,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
 
         // The player's eliminations, knocks and death (event chunks, by Epic id), for the match timeline.
         var events = new List<MatchEvent>();
+        int? infinitesBySquad = null;
         if (!string.IsNullOrEmpty(target?.EpicId))
         {
             bool Me(string? id) => string.Equals(id, target.EpicId, StringComparison.OrdinalIgnoreCase);
@@ -1408,7 +1409,9 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                 if (ProbeDebug)
                 {
                     string Name(string? id) => players.FirstOrDefault(p => string.Equals(p.EpicId, id, StringComparison.OrdinalIgnoreCase)) is { } p ? $"{p.PlayerName}[{p.Id}{(p.IsBot ? ",bot" : "")}]" : $"?{id}";
-                    Console.Error.WriteLine($"ELIM {t,7:F1}s {Name(e.Eliminator)} -> {Name(e.Eliminated)}{(e.Knocked ? " (knock)" : "")} inf={WasInfinite(e.Eliminated, t)}");
+                    string At(string? id) => Where(id, t) is { } p ? $"({p.X / 100:F0},{p.Y / 100:F0})" : "(?)";
+                    var mates = players.Where(p => p.TeamIndex == target.TeamIndex && p.Id != null).Select(p => $"{p.PlayerName}{At(p.EpicId)}");
+                    Console.Error.WriteLine($"ELIM {t,7:F1}s {Name(e.Eliminator)} -> {Name(e.Eliminated)}{(e.Knocked ? " (knock)" : "")} inf={WasInfinite(e.Eliminated, t)} at={At(e.Eliminator)}->{At(e.Eliminated)} team={string.Join(" ", mates)} gun={e.GunType} dist={e.Distance}");
                 }
                 if (Me(e.Eliminator) && !e.IsSelfElimination)
                 {
@@ -1420,6 +1423,34 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                 }
             }
             events.Sort((a, b) => a.T.CompareTo(b.T));
+
+            // Fortnite Infinite: the Infinites the squad (the player included) took down, as the game's "Eliminate
+            // Infinites" track counts them: eliminated by one of the squad, or knocked by one of the squad and then
+            // finished by anybody (another team, the storm). Checked on the 15/12/2026 replays against the game's
+            // track (+4: two of the player's own, one Infinite the duo mate eliminated, one he knocked that another
+            // team finished); the player's own eliminations alone fell short all season. A player rebooted after an
+            // elimination is counted again when taken down again.
+            if (_infiniteSeason)
+            {
+                var squadEpicIds = players.Where(p => p.TeamIndex == target.TeamIndex && !string.IsNullOrEmpty(p.EpicId))
+                    .Select(p => p.EpicId!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                bool Squad(string? id) => !string.IsNullOrEmpty(id) && squadEpicIds.Contains(id);
+                var knockedBySquad = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var count = 0;
+                foreach (var e in (replay.Eliminations ?? []).OrderBy(e => e.Info?.StartTime ?? 0))
+                {
+                    if (string.IsNullOrEmpty(e.Eliminated) || Squad(e.Eliminated)) continue;
+                    if (WasInfinite(e.Eliminated, MathF.Round((e.Info?.StartTime ?? 0) / 1000f, 1)) != true) continue;
+                    if (e.Knocked)
+                    {
+                        if (Squad(e.Eliminator)) knockedBySquad.Add(e.Eliminated);
+                        continue;
+                    }
+                    if (Squad(e.Eliminator) || knockedBySquad.Contains(e.Eliminated)) count++;
+                    knockedBySquad.Remove(e.Eliminated);
+                }
+                infinitesBySquad = count;
+            }
         }
 
         // Fortnite Infinite: an Infinite from the start (the replay of an invaded match begins with the flag set; a won
@@ -1442,6 +1473,12 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             string WhoPawn(uint pawn) => _pawnToPlayerState.TryGetValue(pawn, out var ps) ? Who(ps) : $"pawn{pawn}";
             foreach (var c in _champions) Console.Error.WriteLine($"INF {c.Time,7:F1}s champion={c.Champion} {Who(c.PlayerState)}{(targetPlayerStates.Contains(c.PlayerState) ? " (target)" : "")}");
             foreach (var s in _observedStats) Console.Error.WriteLine($"INF {s.Time,7:F1}s stats {WhoPawn(s.Pawn)}{(targetPawns.Contains(s.Pawn) ? " (target)" : "")}: {string.Join(", ", s.Values.Select(kv => $"{kv.Key}={kv.Value}"))}");
+            Console.Error.WriteLine($"TEAM {string.Join(",", squadIds)}");
+            string ById(int? id) => id is int i && players.FirstOrDefault(p => p.Id == i) is { } p ? $"{p.PlayerName}[{i}{(p.IsBot ? ",bot" : "")}]" : $"?{id}";
+            foreach (var k in replay.KillFeed ?? [])
+            {
+                Console.Error.WriteLine($"KF {k.ReplicatedWorldTimeSeconds,8:F1} {ById(k.FinisherOrDowner)} -> {ById(k.PlayerId)}{(k.IsDowned ? " (downed)" : "")}{(k.IsRevived ? " (revived)" : "")} cause={k.DeathCause} circ={k.DeathCircumstance} tags={string.Join("|", k.DeathTags ?? [])}");
+            }
             Console.Error.WriteLine($"INF infiniteSeason={_infiniteSeason} infinite={infinite} best={MaxStat("BrightCalmSeasonalMaxWinStreak")} crowns={MaxStat("TotalVictoryCrowns")} others={infinitesInMatch}");
             if (Environment.GetEnvironmentVariable("CHESTCOUNTER_PROBE_PATHS") is { Length: > 0 } pathFilter)
             {
@@ -1493,6 +1530,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             GameBestStreak = MaxStat("BrightCalmSeasonalMaxWinStreak"),
             Crowns = MaxStat("TotalVictoryCrowns"),
             InfinitesInMatch = infinitesInMatch,
+            InfinitesBySquad = infinitesBySquad,
         };
     }
 
