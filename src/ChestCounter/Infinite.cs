@@ -124,6 +124,13 @@ public static class Infinite
     /// <summary>The track's figure: the game's when typed, else what the counter counted.</summary>
     public static int TrackShown(TrackerData d) => GameEliminated(d) ?? Eliminated(d.Matches);
 
+    /// <summary>
+    /// An Infinite Showdown (v44.10, December 2026): a match of Infinites only, up to 30 dropping in together. Its replay
+    /// is a Battle Royale one like any other; it shows as the player an Infinite with many other Infinites in the match
+    /// (29 in the first one seen, at most 8 in the ordinary matches of the season's replays).
+    /// </summary>
+    public static bool IsShowdown(MatchRecord m) => m.Infinite == true && m.InfinitesInMatch >= 12;
+
     /// <summary>The matches of these that the replays tell about (analyzed with version 1.26 on, in a season with Infinites).</summary>
     public static bool HasData(IEnumerable<MatchRecord> matches) => matches.Any(m => m.Infinite != null);
 
@@ -206,6 +213,7 @@ public static class Infinite
                     win = m.Placement == 1,
                     kills = Kills.Of(m) ?? 0,
                     infinite = m.Infinite == true,
+                    showdown = IsShowdown(m),
                 }).ToList(),
             }).ToList(),
             asInfinite = new
@@ -217,8 +225,12 @@ public static class Infinite
                 avgPlace = asInfinite.Any(m => m.Placement != null) ? Math.Round(asInfinite.Where(m => m.Placement != null).Average(m => m.Placement!.Value), 1) : (double?)null,
                 chests = asInfinite.Sum(m => m.ChestsOpened),
             },
-            invaded = all.Count(m => m.InfinitesInMatch > 0),
-            invaders = all.Sum(m => m.InfinitesInMatch ?? 0),
+            // Infinites dropping into an ordinary match; the Infinite Showdowns (Infinites only) on their own.
+            invaded = all.Count(m => m.InfinitesInMatch > 0 && !IsShowdown(m)),
+            invaders = all.Where(m => !IsShowdown(m)).Sum(m => m.InfinitesInMatch ?? 0),
+            showdowns = all.Count(IsShowdown),
+            showdownWins = all.Count(m => IsShowdown(m) && m.Placement == 1),
+            showdownInfinites = all.Where(IsShowdown).Sum(m => m.InfinitesInMatch ?? 0),
             track = new
             {
                 n = track,

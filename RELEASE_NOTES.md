@@ -2,6 +2,11 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.14**
+- **Confrontos Infinitos num cartão próprio** na aba Infinito: quantos você jogou, as vitórias e quantos Infinitos enfrentou. Eles saem de "Partidas invadidas", que volta a contar só os Infinitos que chegam numa partida comum.
+- Nas jornadas, a partida de Confronto aparece marcada como "Confronto Infinito".
+- Vale também para as partidas já registradas, sem reanálise.
+
 **Novidades da 2.0.13**
 - **Trilha "Elimine Infinitos" com assistências, como no jogo.** Conta o Infinito que você elimina e também o que você acerta antes de outro finalizar, seja alguém do seu squad ou de outra equipe. O app agora lê do replay o dano que você deu em cada jogador.
 - O abate de um colega num Infinito em que você não deu dano deixa de contar, como no jogo.

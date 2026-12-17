@@ -376,6 +376,10 @@ public static class GuiPage
         ["infKillsAsSub"] = L.T("{0} par partie · place moy. {1}", "{0} per match · avg place {1}", "{0} por partida · puesto medio {1}", "{0} por partida · colocação média {1}"),
         ["infInvaded"] = L.T("Parties envahies", "Matches invaded", "Partidas invadidas", "Partidas invadidas"),
         ["infInvadedSub"] = L.T("{0} Infinis sont arrivés", "{0} Infinites dropped in", "llegaron {0} Infinitos", "{0} Infinitos chegaram"),
+        // Infinite Showdown: the game's pt-BR name "Confronto Infinito".
+        ["infShowdowns"] = L.T("Affrontements Infinis", "Infinite Showdowns", "Enfrentamientos Infinitos", "Confrontos Infinitos"),
+        ["infShowdownsSub"] = L.T("{0} victoires · {1} Infinis en face", "{0} wins · {1} Infinites against you", "{0} victorias · {1} Infinitos en contra", "{0} vitórias · {1} Infinitos contra você"),
+        ["infShowdownTag"] = L.T("Affrontement Infini", "Infinite Showdown", "Enfrentamiento Infinito", "Confronto Infinito"),
         ["infCrowns"] = L.T("Couronnes de la victoire", "Victory Crowns", "Coronas de la victoria", "Coroas da Vitória"),
         ["infCrownsSub"] = L.T("comme le jeu les affiche", "as the game shows them", "como las muestra el juego", "como o jogo mostra"),
         ["infTrack"] = L.T("Parcours : éliminer des Infinis", "Track: eliminate Infinites", "Recorrido: eliminar Infinitos", "Trilha: elimine Infinitos"),
@@ -799,6 +803,8 @@ public static class GuiPage
         /* Fortnite Infinite: the run, the track, the runs; the sprite collection. */
         .infnow{display:flex;align-items:center;gap:18px}.infnow .infbig{font-size:64px;line-height:1;font-weight:700}.infnow .infbig.off{opacity:.35}
         .kikpis.infk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+        .kikpis.infk.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.kikpis.infk.k7{grid-template-columns:repeat(4,minmax(0,1fr))}
+        @media (max-width:760px){.kikpis.infk.k6,.kikpis.infk.k7{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .infn{display:flex;align-items:baseline;gap:8px;padding-right:34px}.infn b{font-size:36px;font-weight:700;line-height:1.1}.infn span,.infnext{font-size:12.5px;color:var(--smuted)}
         .inftrack .bar{height:10px;margin:10px 0 8px}.infedit{margin-top:10px}.infedit .b svg{width:15px;height:15px;vertical-align:-3px;margin-right:6px}
         .infrun .tag,.colc .tag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}
@@ -1561,9 +1567,11 @@ public static class GuiPage
           h+=`<p class="spintro">${esc(T.infIntro)}</p>`;
           // The run going on: its level in big, or how to start one.
           h+=`<div class="card infnow"><div class="infbig num${ID.active?'':' off'}">${n(ID.level)}</div><div><b class="ttl" style="font-size:18px">${esc(T.infLevel)}</b><div class="note" style="margin-top:4px">${esc(ID.active?fmt(T.infLevelOn,ID.activeSince)+(ID.levelPartial?' · '+fmt(T.infLevelPartial,n(ID.level)):''):T.infLevelOff)}</div></div></div>`;
-          h+=`<section class="kpis kikpis infk" style="margin-top:14px">${kpi('trophy',T.infBest,n(ID.best),ID.gameBest!=null?fmt(T.infBestGame,n(ID.gameBest)):T.infBestOwn)}${kpi('crown',T.infWins,n(ID.wins),fmt(T.kiInMatches,n(ID.matches)))}`
+          // Up to 5 cards in one row; 6 or 7 (Infinite Showdowns, crowns) in two even rows, the titles left whole.
+          const kc=5+(ID.showdowns?1:0)+(ID.crowns!=null?1:0);
+          h+=`<section class="kpis kikpis infk${kc>5?' k'+kc:''}" style="margin-top:14px">${kpi('trophy',T.infBest,n(ID.best),ID.gameBest!=null?fmt(T.infBestGame,n(ID.gameBest)):T.infBestOwn)}${kpi('crown',T.infWins,n(ID.wins),fmt(T.kiInMatches,n(ID.matches)))}`
             +`${kpi('infinity',T.infAs,n(A.matches),fmt(T.infAsSub,n(A.wins),n(A.kills)))}${kpi('crosshair',T.infKillsAs,n(A.kills),fmt(T.infKillsAsSub,d(A.avgKills),d(A.avgPlace)))}`
-            +`${kpi('flame',T.infInvaded,n(ID.invaded),fmt(T.infInvadedSub,n(ID.invaders)))}${ID.crowns!=null?kpi('crown',T.infCrowns,n(ID.crowns),T.infCrownsSub):''}</section>`;
+            +`${kpi('flame',T.infInvaded,n(ID.invaded),fmt(T.infInvadedSub,n(ID.invaders)))}${ID.showdowns?kpi('burst',T.infShowdowns,n(ID.showdowns),fmt(T.infShowdownsSub,n(ID.showdownWins),n(ID.showdownInfinites))):''}${ID.crowns!=null?kpi('crown',T.infCrowns,n(ID.crowns),T.infCrownsSub):''}</section>`;
           // The reward track: Infinites eliminated (the game's figure when typed), the next reward, all of them.
           const pct=Math.min(100,Math.round(100*t.n/Math.max(1,t.max)));
           const next=t.next?fmt(T.infTrackNext,t.next.type+(t.next.name?' “'+t.next.name+'”':''),n(t.next.at),n(t.next.left)):T.infTrackDone;
@@ -1580,7 +1588,7 @@ public static class GuiPage
             const tags=`<span class="tag">${esc(end)}</span>${r.partial?`<span class="tag">${esc(T.infRunPartial)}</span>`:''}${r.anchors?`<span class="tag">${esc(T.infRunAnchor)}${r.anchors>1?' ×'+r.anchors:''}</span>`:''}`;
             return `<div class="card infrun"><div class="infw num">${n(r.wins)}</div><div><b>${esc(r.wins===1?T.infRunWin1:fmt(T.infRunWins,n(r.wins)))}</b> <span class="note">${esc(r.from===r.to?r.from:r.from+' – '+r.to)}</span> ${tags}
               <div class="s">${esc(fmt(T.infRunFacts,n(r.matches),n(r.kills),n(r.chests)))}${r.infinites?' · '+esc(fmt(T.infRunInf,n(r.infinites))):''}</div>
-              <div class="infm">${r.games.map(g=>`<span class="${g.win?'w':''}" title="${esc(g.when)}${g.infinite?' · '+esc(T.infAsTag):''}">${esc(g.place)} · ${n(g.kills)} ${kl}</span>`).join('')}</div></div></div>`}).join('')}</div>`;
+              <div class="infm">${r.games.map(g=>`<span class="${g.win?'w':''}" title="${esc(g.when)}${g.showdown?' · '+esc(T.infShowdownTag):g.infinite?' · '+esc(T.infAsTag):''}">${g.showdown?esc(T.infShowdownTag)+' · ':''}${esc(g.place)} · ${n(g.kills)} ${kl}</span>`).join('')}</div></div></div>`}).join('')}</div>`;
           return h;
         }
         // The reward track's figure, typed from the game (removed by saving it empty).
