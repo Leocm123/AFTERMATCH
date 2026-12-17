@@ -229,9 +229,10 @@ public sealed class MatchRecord
     public int? InfinitesInMatch { get; set; }
 
     /// <summary>
-    /// Infinites the player's squad (the player included) eliminated, or knocked before somebody else finished them:
-    /// what the game's "Eliminate Infinites" track counts. Null for matches analyzed before version 2.0.11 (the
-    /// player's own eliminations of Infinites stand for them then).
+    /// Infinites the game's "Eliminate Infinites" track counts for the player: from 2.0.13 on, eliminated by the player
+    /// or damaged by them before anybody finished them; in 2.0.11 and 2.0.12, eliminated by the player's squad or
+    /// knocked by it before somebody else finished them. Null for matches analyzed before version 2.0.11 (the player's
+    /// own eliminations of Infinites stand for them then).
     /// </summary>
     public int? InfinitesBySquad { get; set; }
 }
@@ -592,7 +593,17 @@ public sealed class Store
     public Config? LoadConfig() => Load<Config>(ConfigPath);
     public void SaveConfig(Config config) => Save(ConfigPath, config);
     /// <summary>A new history starts at the current analysis version (nothing to re-analyze).</summary>
-    public TrackerData LoadData() => Load<TrackerData>(DataPath) ?? new TrackerData { AnalyzerVersion = ReplayAnalyzer.CurrentVersion };
+    public TrackerData LoadData()
+    {
+        var data = Load<TrackerData>(DataPath);
+        if (data == null)
+        {
+            return new TrackerData { AnalyzerVersion = ReplayAnalyzer.CurrentVersion };
+        }
+        // Starts read from the replay header as UTC before 2.0.13 (Infinite Showdown matches): set right, kept as is otherwise.
+        ReplayAnalyzer.FixHeaderStarts(data.Matches);
+        return data;
+    }
     public void SaveData(TrackerData data) => Save(DataPath, data);
 
     private static T? Load<T>(string path) where T : class

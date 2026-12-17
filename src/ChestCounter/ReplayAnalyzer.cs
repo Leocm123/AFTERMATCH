@@ -300,10 +300,52 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private sealed record GrantEvent(float Time, uint PlayerStateActor, int ElementId, string Handler);
     private readonly List<GrantEvent> _grants = new();
 
+    /// <summary>
+    /// The replay header's timestamp: when the recording began, in the recording PC's local time (the file name's
+    /// "UnsavedReplay-2026.12.15-09.18.59" with a 12:18 UTC server start in Brazil). Used when the replay has no server
+    /// start (an Infinite Showdown, December 2026): read as UTC, the match went hours back, before the run it ended.
+    /// </summary>
+    public static DateTime HeaderTimeToUtc(DateTime timestamp) => DateTime.SpecifyKind(timestamp, DateTimeKind.Local).ToUniversalTime();
+
+    private static readonly Regex UnsavedReplayName = new(@"^UnsavedReplay-(\d{4})\.(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})", RegexOptions.Compiled);
+
+    /// <summary>
+    /// Matches recorded before 2.0.13 whose start came from the replay header read as UTC (no server start): the start
+    /// equal, to the second, to the local time in the replay's file name. Set right (local to UTC) when the history is
+    /// loaded, without re-analyzing; a start from the server differs from the file name by the time zone, and in UTC
+    /// nothing changes.
+    /// </summary>
+    public static int FixHeaderStarts(IEnumerable<MatchRecord> matches)
+    {
+        var fixedCount = 0;
+        foreach (var m in matches)
+        {
+            if (m.MatchStartUtc is not { } start || m.ReplayFile == null || UnsavedReplayName.Match(m.ReplayFile) is not { Success: true } n)
+            {
+                continue;
+            }
+            int G(int i) => int.Parse(n.Groups[i].Value);
+            DateTime named;
+            try { named = new DateTime(G(1), G(2), G(3), G(4), G(5), G(6)); } catch (ArgumentOutOfRangeException) { continue; }
+            var seconds = new DateTime(start.Year, start.Month, start.Day, start.Hour, start.Minute, start.Second);
+            var utc = DateTime.SpecifyKind(HeaderTimeToUtc(start), DateTimeKind.Unspecified);
+            if (seconds == named && utc != start)
+            {
+                m.MatchStartUtc = utc;
+                fixedCount++;
+            }
+        }
+        return fixedCount;
+    }
+
     /// <summary>Bump when the analysis changes so that existing replays are re-analyzed.</summary>
     public const int CurrentVersion = 32; // 32 (1.28.0): chests of the Infinity Vaults counted as their own kind (were "other chest"); 31 (1.26.1): a victim was an Infinite if flagged one at any point before; 30 (1.26.0): Fortnite Infinite (an Infinite from the start, the game's best win streak, Victory Crowns, Infinites in the match, victims who were Infinites); 29 (1.24.0): Battle Royale on any map, not only the last season's (the new season's matches, refused, are read again); 28 (1.20.0): the player's eliminations from their server score when the end stats are missing; 27 (1.18.0): teammates' knocks; 26 (1.17.0): where, how far, bot or not, sprite and vehicle of each elimination; 25 (1.16.1): the pirate cannon named (was an unknown vehicle); 24 (1.16.0): the vehicle the player sat in when each chest was counted, and the drives; 23 (1.15.0): eliminations, knocks and death of the player (match timeline); 22 (1.14.0): the sprite carried when each chest was opened; 21 (1.11.1): storm from the opener's own storm flag; 20 (1.11.0): a treasure comes from a chest only (never an ammo box opened at that moment); 19: chests opened in the storm; 18 (1.8.0): where each chest stands (map); 17 (1.5.1): closed chests broken without an instigator counted again
 
     private static readonly bool ProbeDebug = Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "4";
+
+    /// <summary>Damage dealt to a player (the damage numbers): when, the pawn that dealt it, the pawn hit, how much.</summary>
+    private sealed record DamageCue(float Time, uint FromPawn, uint HitPawn, float Amount, bool Fatal);
+    private readonly List<DamageCue> _damage = new();
 
     public ReplayAnalyzer() : base(Environment.GetEnvironmentVariable("CHESTCOUNTER_DEBUG") == "2" ? new StderrLogger() : null,
         Enum.TryParse<ParseMode>(Environment.GetEnvironmentVariable("CHESTCOUNTER_MODE"), out var mode) ? mode : ParseMode.Normal)
@@ -907,6 +949,14 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                 }
                 break;
 
+            // Damage numbers: multicast on the pawn that dealt them, the pawn hit in HitActor (lib patch 22).
+            case FortniteReplayReader.Models.NetFieldExports.RPC.BatchedDamageCues cue:
+                if (Channels[channelIndex]?.ActorId is uint dmgFrom && cue.HitActor is uint dmgHit and not 0 && cue.Magnitude is > 0 and var mag)
+                {
+                    _damage.Add(new DamageCue(Now, dmgFrom, dmgHit, mag, cue.bIsFatal == true));
+                }
+                break;
+
             case PlayerPawn pawn:
                 var pawnId = Channels[channelIndex]?.ActorId;
                 if (pawnId != null)
@@ -1424,30 +1474,53 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             }
             events.Sort((a, b) => a.T.CompareTo(b.T));
 
-            // Fortnite Infinite: the Infinites the squad (the player included) took down, as the game's "Eliminate
-            // Infinites" track counts them: eliminated by one of the squad, or knocked by one of the squad and then
-            // finished by anybody (another team, the storm). Checked on the 15/12/2026 replays against the game's
-            // track (+4: two of the player's own, one Infinite the duo mate eliminated, one he knocked that another
-            // team finished); the player's own eliminations alone fell short all season. A player rebooted after an
-            // elimination is counted again when taken down again.
+            // Fortnite Infinite: the Infinites taken down as the game's "Eliminate Infinites" track counts them for the
+            // player: eliminated by the player, or damaged by the player (an assist) and then finished by anybody, a
+            // squad mate, another team or the storm (the damage numbers of the replay, 2.0.13). The guides say a squad
+            // mate's elimination counts only with an assist, and the player saw an Infinite they hurt count when
+            // another team finished it. Checked on the 15/12/2026 replays against the game's track (+4: two of the
+            // player's own, two the duo mate finished after the player's shots); the player's own eliminations alone
+            // fell short all season. A player rebooted after an elimination is counted again when taken down again.
+            // (2.0.11 to 2.0.12 counted the squad's eliminations without the player's damage too: kept as recorded.)
             if (_infiniteSeason)
             {
                 var squadEpicIds = players.Where(p => p.TeamIndex == target.TeamIndex && !string.IsNullOrEmpty(p.EpicId))
                     .Select(p => p.EpicId!).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 bool Squad(string? id) => !string.IsNullOrEmpty(id) && squadEpicIds.Contains(id);
+                // Who dealt damage to whom (Epic ids), in time order.
+                var epicByPlayerId = players.Where(p => p.Id != null && !string.IsNullOrEmpty(p.EpicId)).GroupBy(p => p.Id!.Value).ToDictionary(g => g.Key, g => g.First().EpicId!);
+                string? EpicOfPawn(uint pawn) => _pawnToPlayerState.TryGetValue(pawn, out var dps) && _playerStateToPlayerId.TryGetValue(dps, out var did) ? epicByPlayerId.GetValueOrDefault(did) : null;
+                var hits = _damage.OrderBy(d => d.Time).Select(d => (d.Time, From: EpicOfPawn(d.FromPawn), Hit: EpicOfPawn(d.HitPawn)))
+                    .Where(d => d.From != null && d.Hit != null).ToList();
+                var next = 0;
                 var knockedBySquad = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var hurtByMe = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase); // victim -> last hit
                 var count = 0;
                 foreach (var e in (replay.Eliminations ?? []).OrderBy(e => e.Info?.StartTime ?? 0))
                 {
+                    var t = MathF.Round((e.Info?.StartTime ?? 0) / 1000f, 1);
+                    // The player's damage dealt up to this elimination (the finishing shot comes with it).
+                    for (; next < hits.Count && hits[next].Time <= t + 0.5f; next++)
+                    {
+                        if (Me(hits[next].From) && !Squad(hits[next].Hit)) hurtByMe[hits[next].Hit!] = hits[next].Time;
+                    }
                     if (string.IsNullOrEmpty(e.Eliminated) || Squad(e.Eliminated)) continue;
-                    if (WasInfinite(e.Eliminated, MathF.Round((e.Info?.StartTime ?? 0) / 1000f, 1)) != true) continue;
+                    if (WasInfinite(e.Eliminated, t) != true) continue;
                     if (e.Knocked)
                     {
                         if (Squad(e.Eliminator)) knockedBySquad.Add(e.Eliminated);
                         continue;
                     }
-                    if (Squad(e.Eliminator) || knockedBySquad.Contains(e.Eliminated)) count++;
+                    var bySquad = Squad(e.Eliminator) || knockedBySquad.Contains(e.Eliminated); // for the debug output
+                    var hurt = hurtByMe.TryGetValue(e.Eliminated, out var lastHit);
+                    if (Me(e.Eliminator) || hurt) count++;
+                    if (ProbeDebug)
+                    {
+                        Console.Error.WriteLine($"INFK {t,7:F1}s {e.Eliminated} by {e.Eliminator} squad={bySquad} myDamage={(hurt ? $"{t - lastHit:F1}s before" : "no")}");
+                    }
+                    // Taken down: a reboot starts over.
                     knockedBySquad.Remove(e.Eliminated);
+                    hurtByMe.Remove(e.Eliminated);
                 }
                 infinitesBySquad = count;
             }
@@ -1474,6 +1547,10 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             foreach (var c in _champions) Console.Error.WriteLine($"INF {c.Time,7:F1}s champion={c.Champion} {Who(c.PlayerState)}{(targetPlayerStates.Contains(c.PlayerState) ? " (target)" : "")}");
             foreach (var s in _observedStats) Console.Error.WriteLine($"INF {s.Time,7:F1}s stats {WhoPawn(s.Pawn)}{(targetPawns.Contains(s.Pawn) ? " (target)" : "")}: {string.Join(", ", s.Values.Select(kv => $"{kv.Key}={kv.Value}"))}");
             Console.Error.WriteLine($"TEAM {string.Join(",", squadIds)}");
+            if (Environment.GetEnvironmentVariable("CHESTCOUNTER_DMG") == "1")
+            {
+                foreach (var d in _damage) Console.Error.WriteLine($"DMG {d.Time,7:F1}s {WhoPawn(d.FromPawn)} -> {WhoPawn(d.HitPawn)} mag={d.Amount:F0}{(d.Fatal ? " fatal" : "")}");
+            }
             string ById(int? id) => id is int i && players.FirstOrDefault(p => p.Id == i) is { } p ? $"{p.PlayerName}[{i}{(p.IsBot ? ",bot" : "")}]" : $"?{id}";
             foreach (var k in replay.KillFeed ?? [])
             {
@@ -1492,7 +1569,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             SessionId = replay.GameData?.GameSessionId ?? $"{info?.Timestamp:O}-{Path.GetFileName(file)}",
             ReplayFile = Path.GetFileName(file),
             AnalyzedAtUtc = DateTime.UtcNow,
-            MatchStartUtc = replay.GameData?.UtcTimeStartedMatch ?? info?.Timestamp,
+            MatchStartUtc = replay.GameData?.UtcTimeStartedMatch ?? (info != null ? HeaderTimeToUtc(info.Timestamp) : null),
             DurationSeconds = info != null ? (int)(info.LengthInMs / 1000) : null,
             Playlist = replay.GameData?.CurrentPlaylist,
             GameVersion = header?.Branch,

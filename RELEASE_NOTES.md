@@ -2,6 +2,12 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.13**
+- **Trilha "Elimine Infinitos" com assistências, como no jogo.** Conta o Infinito que você elimina e também o que você acerta antes de outro finalizar, seja alguém do seu squad ou de outra equipe. O app agora lê do replay o dano que você deu em cada jogador.
+- O abate de um colega num Infinito em que você não deu dano deixa de contar, como no jogo.
+- Vale a partir das próximas partidas. As já registradas continuam com o número que tinham (nada é apagado nem reanalisado). Para alinhar com o jogo, use **Acertar pela trilha do jogo**.
+- **Confronto Infinito no lugar certo da jornada.** O replay desse modo novo não traz o horário do servidor, e o app lia o horário do arquivo como se fosse UTC: a partida ia parar horas antes, e a jornada aparecia como "terminou numa partida sem replay". Agora o horário é lido certo, e as partidas já registradas são corrigidas sozinhas ao abrir o app, sem reanálise.
+
 **Novidades da 2.0.12**
 - **Elementais novos do Festival de Inverno no Livro de coleção**: Pimento (raro), Pompom (épico), Nevuxo (lendário) e Bugado (mítico), cada um com a variante Normal e a Infinito, com imagem e a habilidade no (i).
 - Pimento, Pompom e Nevuxo já são reconhecidos nos replays: as partidas e os baús com eles aparecem na aba Elementais, e uma vitória com eles marca a variante sozinha.

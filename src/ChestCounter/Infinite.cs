@@ -98,8 +98,9 @@ public static class Infinite
     }
 
     /// <summary>
-    /// The Infinites eliminated in these matches as the game's track counts them: by the player's squad (the player
-    /// included), knocks finished by others too. Matches analyzed before 2.0.11 have only the player's own.
+    /// The Infinites eliminated in these matches as the game's track counts them: the player's own and the ones they
+    /// damaged before somebody else finished them (<see cref="MatchRecord.InfinitesBySquad"/>). Matches analyzed before
+    /// 2.0.11 have only the player's own.
     /// </summary>
     public static int Eliminated(IEnumerable<MatchRecord> matches) =>
         matches.Sum(m => m.InfinitesBySquad ?? Own(m));
