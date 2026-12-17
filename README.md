@@ -131,7 +131,7 @@ Ao abrir, o AFTERMATCH procura uma versão nova aqui no GitHub. Se houver, a aba
 O AFTERMATCH começou como uma versão personalizada do [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter), de LED-N, e segue a mesma licença [MIT](LICENSE).
 
 - Leitura dos replays: [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor), de Shiqan (MIT), com pequenas alterações ([`lib/PATCHES.md`](lib/PATCHES.md)).
-- Mapa e locais da temporada: [fortnite-api.com](https://fortnite-api.com). Nomes e variantes dos elementais: Fortnite Wiki e [fortniteking.com](https://fortniteking.com).
+- Mapa e locais da temporada: [fortnite-api.com](https://fortnite-api.com). Nomes e variantes dos elementais: Fortnite Wiki e [fortniteking.com](https://fortniteking.com). Imagens dos elementais do Festival de Inverno: [Game Rant](https://gamerant.com) e a arte do Festival de Inverno da Epic Games.
 - Fontes [Anton](https://fonts.google.com/specimen/Anton) e [Pirata One](https://fonts.google.com/specimen/Pirata+One) (SIL Open Font License).
 - Janela: [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 

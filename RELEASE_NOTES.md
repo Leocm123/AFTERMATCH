@@ -2,6 +2,13 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.12**
+- **Elementais novos do Festival de Inverno no Livro de coleção**: Pimento (raro), Pompom (épico), Nevuxo (lendário) e Bugado (mítico), cada um com a variante Normal e a Infinito, com imagem e a habilidade no (i).
+- Pimento, Pompom e Nevuxo já são reconhecidos nos replays: as partidas e os baús com eles aparecem na aba Elementais, e uma vitória com eles marca a variante sozinha.
+- O Bugado ainda não foi visto em nenhum replay. Ele aparece no livro e pode ser marcado à mão, e passa a ser reconhecido quando aparecer.
+- Os elementais míticos secretos só entram quando forem revelados.
+- **Nomes corrigidos como no jogo**: Elemental de Aura (era "Sprite de Aura"), a variante Pato Zero do Elemental do Ponto Zero (era "Quack") e a variante Cúbico (era "Cubo").
+
 **Novidades da 2.0.11**
 - **Infinitos eliminados contados como no jogo.** A trilha "Elimine Infinitos" do jogo conta também os Infinitos que o seu squad elimina, e os que o squad derruba antes de outro jogador finalizar. O app contava só os que você mesmo eliminava, por isso ficava bem atrás do jogo.
 - A trilha da aba Infinito agora segue a regra do jogo e mostra também quantos foram eliminados por você.

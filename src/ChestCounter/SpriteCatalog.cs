@@ -25,6 +25,7 @@ public static class SpriteCatalog
 
     private static readonly DateTime Launch = new(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc);
     private static readonly DateTime Dec12 = new(2026, 12, 12, 14, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime Dec17 = new(2026, 12, 17, 12, 0, 0, DateTimeKind.Utc);
 
     // The looks: the new sprites' plain and Infinite ones; the returning ones' Gold, Gummy, Galaxy and Holofoil.
     private static readonly string[] NewLooks = { "A", "I" };
@@ -57,7 +58,7 @@ public static class SpriteCatalog
     };
 
     /// <summary>
-    /// Fortnite Infinite season 1: the 10 new sprites and the ones back from earlier seasons, with when they come back
+    /// Fortnite Infinite season 1: the new sprites (10 at launch, 4 more at Winterfest) and the ones back from earlier seasons, with when they come back
     /// (the season's release calendar), in the order of the game's Spritedeck (by rarity). The rarities and the origins
     /// are the ones of fortniteking.com's collection book; the abilities are summed up from the season's guides.
     /// </summary>
@@ -148,6 +149,30 @@ public static class SpriteCatalog
             "A small Shield Bubble spawns when you heal yourself, longer at each level.",
             "Una mini burbuja de escudo al curarte, más larga en cada nivel.",
             "Gera uma Minibolha de Proteção quando você usa cura em si mesmo, por mais tempo a cada nível."),
+        // Winterfest (v44.10): 4 new sprites, plain and Infinite (their Frozen looks come on December 24). Codenames from
+        // a replay with Snowbud, Chiri and Pepp; Glitch's is not known yet: its English name stands for it until then
+        // (OldKind then keeps the marks). Rarities: the colors of Epic's Winterfest picture (Pepp rare, Chiri epic,
+        // Snowbud legendary, Glitch mythic), as Game Rant and fortnite.gg also give them.
+        new("Habanero", Dec17, "rare", "infinite", NewLooks,
+            "Sprinter donne l'effet du Piment pendant quelques secondes ; recharge plus courte à chaque niveau.",
+            "Sprinting gives you the Spicy Pepper effect for a few seconds; shorter cooldown at each level.",
+            "Esprintar te da el efecto del Pimiento unos segundos; menos recarga en cada nivel.",
+            "Correr dá o efeito da Pimenta por alguns segundos; recarga menor a cada nível."),
+        new("Cheer", Dec17, "epic", "infinite", NewLooks,
+            "Réanimations plus rapides, des alliés comme de vous, plus à chaque niveau.",
+            "Faster revives, of your teammates and of you, faster at each level.",
+            "Reanimaciones más rápidas, de tus aliados y tuyas, más en cada nivel.",
+            "Reanima aliados mais rápido e é reanimado mais rápido, mais a cada nível."),
+        new("Glitch", Dec17, "mythic", "infinite", NewLooks,
+            "Améliore un objet au hasard de l'inventaire à chaque niveau.",
+            "Upgrades a random item in your inventory at each level-up.",
+            "Mejora un objeto al azar del inventario en cada nivel.",
+            "Melhora um item aleatório do inventário a cada nível."),
+        new("Snowman", Dec17, "legendary", "infinite", NewLooks,
+            "De la glace aux pieds : glissades plus rapides, encore plus à chaque niveau.",
+            "Ice on your feet: faster slides, faster at each level.",
+            "Hielo en los pies: te deslizas más rápido, más en cada nivel.",
+            "Gelo nos pés: desliza mais rápido, e mais a cada nível."),
     };
 
     /// <summary>The key 1.26.0 gave a sprite whose codename was not known yet (its name), for the marks made then.</summary>

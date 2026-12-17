@@ -50,14 +50,21 @@ public static class Sprites
         ["Triage"] = ("Stitchup", "Médico"),
         ["Motorhead"] = ("Fixem", "Mecânico"),
         ["Bookwyrm"] = ("Specks", "Sabichinho"),
+        // Winterfest (December 17): the names in the pt-BR Elementário. Codenames from a replay with them (ESD_Snowman,
+        // ESD_Cheer, ESD_Habanero); Glitch keeps its English name until its codename shows up (SpriteCatalog.OldKind).
+        ["Habanero"] = ("Pepp", "Pimento"),
+        ["Cheer"] = ("Chiri", "Pompom"),
+        ["Glitch"] = ("Glitch", "Bugado"),
+        ["Snowman"] = ("Snowbud", "Nevuxo"),
         // Sprites of earlier seasons back this season: their names in the game's collection (same list). Epic's pt-BR
-        // notes call some of them otherwise ("Elemental Sete", "Elemental Caçadora de Tesouros" for the Aura Sprite).
+        // notes call some of them otherwise ("Elemental Sete", "Elemental Caçadora de Tesouros" for the Aura Sprite). The
+        // Aura Sprite is "Elemental de Aura" in the game (fortniteking still writes "Sprite de Aura").
         ["Ghost"] = ("Ghost Sprite", "Elemental Fantasma"),
         ["Water"] = ("Water Sprite", "Elemental de Água"),
         ["Peely"] = ("Peeky Peely Sprite", "Elemental Embananado Bisbilhoteiro"),
         ["Air"] = ("Air Sprite", "Elemental do Ar"),
         ["Seven"] = ("Seven Sprite", "Elemental dos Sete"),
-        ["Drifter"] = ("Aura Sprite", "Sprite de Aura"),
+        ["Drifter"] = ("Aura Sprite", "Elemental de Aura"),
         ["ZeroPoint"] = ("Zero Point Sprite", "Elemental do Ponto Zero"),
     };
 
@@ -112,13 +119,15 @@ public static class Sprites
     /// <summary>"Cursed", "Jeweled"...; empty for the plain one.</summary>
     /// <remarks>
     /// Portuguese: the looks of the pt-BR game's collection (fortniteking.com/elementais): Infinito, Dourado,
-    /// Gelatinoso, Galáctico, Metalizado, Gema, Cubo, the Water Sprite's "Pato de Água" (the others' Quack look keeps
+    /// Gelatinoso, Galáctico, Metalizado, Gema, Cúbico, the Water Sprite's "Pato de Água", the Zero Point one's "Pato
+    /// Zero" (the names in the game; fortniteking writes Cubo and Quack), the others' Quack look keeping
     /// its name there) and Nox's "Sem Tempo" (the Out of Time event, "Sem Tempo" in Brazil). De volta: Epic's pt-BR
     /// text of the season ("Novas Variantes: Infinito... De volta").
     /// </remarks>
     public static string VariantName(string variant, string? kind = null) => (Canon(variant), kind) switch
     {
         ("Quack", "Water") => L.T("Quack", "Quack", "Quack", "Pato de Água"),
+        ("Quack", "ZeroPoint") => L.T("Quack", "Quack", "Quack", "Pato Zero"),
         var (v, _) => LookWord(v),
     };
 
@@ -136,7 +145,7 @@ public static class Sprites
         "Holofoil" => L.T("Holofoil", "Holofoil", "Holofoil", "Metalizado"),
         "Gem" => L.T("Gem", "Gem", "Gem", "Gema"),
         "Quack" => "Quack",
-        "Cube" => L.T("Cube", "Cube", "Cube", "Cubo"),
+        "Cube" => L.T("Cube", "Cube", "Cube", "Cúbico"),
         "Special" => L.T("Out of Time", "Out of Time", "Out of Time", "Sem Tempo"),
         var v => Regex.Replace(v, "(?<=[a-z])(?=[A-Z])", " "),
     };

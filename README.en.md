@@ -112,7 +112,7 @@ At startup, AFTERMATCH checks GitHub for a new version. If there is one, the **H
 AFTERMATCH started as a customized version of [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter) by LED-N, and keeps its [MIT](LICENSE) license.
 
 - Replay reading: [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor) by Shiqan (MIT), slightly modified ([`lib/PATCHES.md`](lib/PATCHES.md)).
-- Season map and places: [fortnite-api.com](https://fortnite-api.com). Sprite names and variants: Fortnite Wiki and [fortniteking.com](https://fortniteking.com).
+- Season map and places: [fortnite-api.com](https://fortnite-api.com). Sprite names and variants: Fortnite Wiki and [fortniteking.com](https://fortniteking.com). Winterfest sprite pictures: [Game Rant](https://gamerant.com) and Epic Games' Winterfest art.
 - [Anton](https://fonts.google.com/specimen/Anton) and [Pirata One](https://fonts.google.com/specimen/Pirata+One) fonts (SIL Open Font License).
 - Window: [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
