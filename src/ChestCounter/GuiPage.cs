@@ -400,6 +400,21 @@ public static class GuiPage
             "Digite quantos Infinitos você já eliminou, como mostra a trilha de recompensas do jogo. O contador soma os que contar depois."),
         ["infTrackWhen"] = L.T("Chiffre tapé le {0}.", "Figure typed on {0}.", "Cifra escrita el {0}.", "Número digitado em {0}."),
         ["infTrackRemove"] = L.T("Retirer le chiffre", "Remove the figure", "Quitar la cifra", "Remover o número"),
+        // "Win as an Invader" (v44.10): the game's pt-BR name "Vença como Invasão".
+        ["infWinTrack"] = L.T("Parcours : gagne en envahisseur", "Track: win as an Invader", "Recorrido: gana como Invasor", "Trilha: Vença como Invasão"),
+        ["infWinTrackSub"] = L.T("une récompense par victoire, depuis la mise à jour du {0}", "a reward per win, since the update of {0}", "una recompensa por victoria, desde la actualización del {0}", "uma recompensa por vitória, desde a atualização de {0}"),
+        ["infWinCounted"] = L.T("victoires dans tes replays", "wins in your replays", "victorias en tus repeticiones", "vitórias nos seus replays"),
+        ["infWinGame"] = L.T("chiffre du jeu · victoires dans les replays : {0}", "the game's figure · wins in the replays: {0}", "cifra del juego · victorias en las repeticiones: {0}", "número do jogo · vitórias nos replays: {0}"),
+        ["infWinRule"] = L.T("Compte chaque Victoire Royale d'Infinite Royale après la mise à jour : celle qui te rend Infini, puis celles en Infini (Affrontements Infinis compris). Celles d'avant ne comptent pas.",
+            "Counts each Infinite Royale Victory Royale after the update: the one that makes you an Infinite, then the ones as an Infinite (Infinite Showdowns included). Earlier ones do not count.",
+            "Cuenta cada Victoria Magistral de Infinite Royale después de la actualización: la que te vuelve Infinito y luego las que ganas como Infinito (Enfrentamientos Infinitos incluidos). Las de antes no cuentan.",
+            "Conta cada vitória no Infinite Royale depois da atualização: a que te faz virar Infinito e as que vierem como Infinito (Confrontos Infinitos incluídos). As de antes não contam."),
+        ["infWinRewards"] = L.T("Récompenses annoncées : {0}.", "Announced rewards: {0}.", "Recompensas anunciadas: {0}.", "Recompensas anunciadas: {0}."),
+        ["infWinEdit"] = L.T("Ajuster selon le parcours du jeu", "Set from the game's track", "Ajustar según el recorrido del juego", "Acertar pela trilha do jogo"),
+        ["infWinHelp"] = L.T("Tape combien d'étapes de « Gagne en envahisseur » tu as faites, comme l'affiche le jeu (Saison > Infinite Royale). Le compteur y ajoute les victoires qu'il compte ensuite.",
+            "Type how many steps of \"Win as an Invader\" you have done, as the game shows (Season > Infinite Royale). The counter adds the wins it counts afterwards.",
+            "Escribe cuántos pasos de «Gana como Invasor» has hecho, como muestra el juego (Temporada > Infinite Royale). El contador suma las victorias que cuente después.",
+            "Digite quantas etapas da \"Vença como Invasão\" você já fez, como mostra o jogo (Temporada > Infinite Royale). O contador soma as vitórias que contar depois."),
         ["infRuns"] = L.T("Séries", "Runs", "Rachas", "Jornadas"),
         ["infRunsSub"] = L.T("les plus récentes d'abord", "newest first", "las más recientes primero", "as mais recentes primeiro"),
         ["infRunActive"] = L.T("en cours", "going on", "en curso", "em andamento"),
@@ -806,7 +821,7 @@ public static class GuiPage
         .kikpis.infk.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.kikpis.infk.k7{grid-template-columns:repeat(4,minmax(0,1fr))}
         @media (max-width:760px){.kikpis.infk.k6,.kikpis.infk.k7{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .infn{display:flex;align-items:baseline;gap:8px;padding-right:34px}.infn b{font-size:36px;font-weight:700;line-height:1.1}.infn span,.infnext{font-size:12.5px;color:var(--smuted)}
-        .inftrack .bar{height:10px;margin:10px 0 8px}.infedit{margin-top:10px}.infedit .b svg{width:15px;height:15px;vertical-align:-3px;margin-right:6px}
+        .inftrack .bar{height:10px;margin:10px 0 8px}.infseg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0 4px}.infseg i{height:10px;border-radius:3px;background:var(--strack)}.infseg i.ok{background:var(--team)}.infedit{margin-top:10px}.infedit .b svg{width:15px;height:15px;vertical-align:-3px;margin-right:6px}
         .infrun .tag,.colc .tag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}
         .infrun .s{font-size:12.5px;color:var(--smuted);margin-top:4px}.infrun .note{margin-left:4px}
         .inftrack ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:13px}
@@ -1579,6 +1594,16 @@ public static class GuiPage
             <div class="infn"><b class="num">${n(t.n)}</b><span>/ ${n(t.max)} · ${esc(t.game!=null?fmt(T.infTrackGame,n(t.counted)):T.infTrackCounted)}${t.own!==t.counted?' · '+esc(fmt(T.infTrackOwn,n(t.own))):''}</span></div>
             <div class="bar"><i style="width:${pct}%"></i></div><div class="infnext">${esc(next)}</div><p class="note" style="margin:6px 0 0">${esc(T.infTrackRule)}</p>${t.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteKills()">__PENCIL__${esc(T.infTrackEdit)}</button></div>`:''}
             <ol>${t.rewards.map(r=>`<li class="${r.done?'ok':''}"><b class="num">${n(r.at)}</b><span>${esc(r.type)}${r.name?' · '+esc(r.name):''}</span></li>`).join('')}</ol></div>`;
+          // "Win as an Invader" (v44.10): a step per win since the update; the game's figure when typed.
+          const w=ID.winTrack;
+          if(w){
+            const steps=Array.from({length:w.max},(_,i)=>i+1);
+            h+=sect('crown',T.infWinTrack,fmt(T.infWinTrackSub,w.since))+`<div class="card kitot inftrack infwin">
+              <div class="infn"><b class="num">${n(w.n)}</b><span>/ ${n(w.max)} · ${esc(w.game!=null?fmt(T.infWinGame,n(w.counted)):T.infWinCounted)}</span></div>
+              <div class="infseg">${steps.map(s=>`<i class="${s<=w.n?'ok':''}"></i>`).join('')}</div>
+              <p class="note" style="margin:8px 0 0">${esc(T.infWinRule)}</p>
+              <p class="note" style="margin:4px 0 0">${esc(fmt(T.infWinRewards,w.rewards.map(r=>r.type+' “'+r.name+'”').join(', ')))}</p>${w.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteWins()">__PENCIL__${esc(T.infWinEdit)}</button></div>`:''}</div>`;
+          }
           // The runs, newest first: their wins, how they ended, and their matches (a win stands out).
           h+=sect('repeat',T.infRuns,T.infRunsSub);
           if(!ID.runs.length)return h+`<div class="card"><p class="note" style="margin:0">${esc(T.infNoRuns)}</p></div>`;
@@ -1600,6 +1625,15 @@ public static class GuiPage
           if(!dl.open)dl.showModal();const i=$('#dik');if(i){i.focus();i.select()}
         }
         async function saveInfiniteKills(v){idKey=null;await api('infiniteKills',String(v??''));$('#dlg').close();render(true)}
+        // The "Win as an Invader" steps, typed from the game (removed by saving it empty).
+        function openInfiniteWins(){
+          const T=S.txt,dl=$('#dlg'),w=ID&&ID.winTrack,game=w?w.game:null;$('#dlgT').textContent=T.infWinEdit;$('#dlgX').setAttribute('aria-label',T.close);
+          $('#dlgB').innerHTML=`<p class="note" style="margin-top:0">${esc(T.infWinHelp)}</p>
+            <div class="actions" style="align-items:center"><input type="number" id="diw" min="0" max="${w?w.max:10}" step="1" value="${game!=null?game:''}" placeholder="0" style="width:140px"><button class="b main" onclick="saveInfiniteWins($('#diw').value)">${esc(T.save)}</button>${game!=null?`<button class="b" onclick="saveInfiniteWins('')">${esc(T.infTrackRemove)}</button>`:''}</div>
+            ${w&&w.gameSet?`<p class="note">${esc(fmt(T.infTrackWhen,w.gameSet))}</p>`:''}`;
+          if(!dl.open)dl.showModal();const i=$('#diw');if(i){i.focus();i.select()}
+        }
+        async function saveInfiniteWins(v){idKey=null;await api('infiniteWins',String(v??''));$('#dlg').close();render(true)}
         // The squad's eliminations ranking: period and sort kept in this browser. Rows: [name, you, matches together,
         // eliminations, per match, best match, knocks].
         let kRS=(()=>{try{return localStorage.getItem('cc-krank-sort')||'avg'}catch(e){return 'avg'}})(),kRP=(()=>{try{return localStorage.getItem('cc-krank-per')||'all'}catch(e){return 'all'}})(),kRN=5;

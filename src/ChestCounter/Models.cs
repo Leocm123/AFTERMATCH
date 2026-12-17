@@ -472,6 +472,15 @@ public sealed class TrackerData
     /// <summary>The track figure of the profile shown, when typed this season (set by <see cref="Profiles.View"/>).</summary>
     [JsonIgnore] public SeasonKills? InfiniteKillsShown { get; set; }
 
+    /// <summary>
+    /// Fortnite Infinite: the steps of the "Win as an Invader" track (v44.10) as the game shows them, typed by the
+    /// player, per profile key (same bookkeeping as <see cref="SeasonKills"/>: what the counter had counted then).
+    /// </summary>
+    public Dictionary<string, SeasonKills> InfiniteWins { get; set; } = new();
+
+    /// <summary>The "Win as an Invader" figure of the profile shown, when typed this season (set by <see cref="Profiles.View"/>).</summary>
+    [JsonIgnore] public SeasonKills? InfiniteWinsShown { get; set; }
+
     /// <summary>The sprite collection marked by hand (extracted, mastered, wished), per profile key, then per sprite kind.</summary>
     public Dictionary<string, Dictionary<string, SpriteMark>> SpriteDeck { get; set; } = new();
 

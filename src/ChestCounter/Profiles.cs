@@ -79,6 +79,10 @@ public static class Profiles
             InfiniteKillsShown = seasonId == GameModes.Current.Id
                 ? Kills.ThisSeason((current != null ? d.InfiniteKills.GetValueOrDefault(current.Key) : null) ?? d.InfiniteKills.GetValueOrDefault(""))
                 : null,
+            InfiniteWins = d.InfiniteWins,
+            InfiniteWinsShown = seasonId == GameModes.Current.Id
+                ? Kills.ThisSeason((current != null ? d.InfiniteWins.GetValueOrDefault(current.Key) : null) ?? d.InfiniteWins.GetValueOrDefault(""))
+                : null,
             SpriteDeck = d.SpriteDeck,
             SpriteMarks = (current != null ? d.SpriteDeck.GetValueOrDefault(current.Key) : null) ?? d.SpriteDeck.GetValueOrDefault("") ?? new(),
             ProfileMatches = mine,
@@ -105,6 +109,28 @@ public static class Profiles
         {
             Game = n,
             CountedThen = Infinite.EliminatedThisSeason(View(d, c, "current").Matches),
+            SetUtc = DateTime.UtcNow,
+            SeasonStartUtc = Kills.SeasonStart,
+        };
+    }
+
+    /// <summary>
+    /// Sets the steps of the "Win as an Invader" track as the game shows them (null or negative removes it), with what
+    /// the counter has counted, like <see cref="SetInfiniteKills"/>.
+    /// </summary>
+    public static void SetInfiniteWins(TrackerData d, Config c, int? game)
+    {
+        var key = Current(d, c)?.Key ?? "";
+        d.InfiniteWins.Remove("");
+        if (game is not int n || n < 0)
+        {
+            d.InfiniteWins.Remove(key);
+            return;
+        }
+        d.InfiniteWins[key] = new SeasonKills
+        {
+            Game = n,
+            CountedThen = Infinite.TrackWins(View(d, c, "current").Matches),
             SetUtc = DateTime.UtcNow,
             SeasonStartUtc = Kills.SeasonStart,
         };

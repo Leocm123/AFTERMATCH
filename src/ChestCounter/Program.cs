@@ -1493,6 +1493,12 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
                 : value.ValueKind == System.Text.Json.JsonValueKind.String && int.TryParse(value.GetString(), out var ik) && ik >= 0 ? ik : null);
             store.SaveData(data);
             break;
+        case "infiniteWins":
+            // The steps of the "Win as an Invader" track as the game shows them (empty removes the figure).
+            Profiles.SetInfiniteWins(data, config, value.ValueKind == System.Text.Json.JsonValueKind.Number && value.GetInt32() >= 0 ? value.GetInt32()
+                : value.ValueKind == System.Text.Json.JsonValueKind.String && int.TryParse(value.GetString(), out var iw) && iw >= 0 ? iw : null);
+            store.SaveData(data);
+            break;
         case "infiniteData": result = Infinite.Stats(Profiles.View(data, config)); settingsChanged = false; break;
         case "spriteMark":
             // The collection book marked by hand: { kind, mark: collected | mastered | wish, on, look } (look "*" = the

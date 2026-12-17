@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.15**
+- **Trilha "Vença como Invasão"** na aba Infinito: as 10 etapas da trilha nova do Infinite Royale, com uma etapa por vitória.
+- Conta a vitória que te faz virar Infinito e as que vierem como Infinito, Confrontos Infinitos incluídos.
+- Só valem as vitórias depois da atualização de 17/12. As de antes não contam, como no jogo.
+- As vitórias de hoje que já estão registradas entram sozinhas, sem reanálise.
+- Se o número do app for diferente do jogo (por exemplo, uma partida sem replay), use **Acertar pela trilha do jogo** e digite as etapas que o jogo mostra em Temporada > Infinite Royale. Daí em diante o app soma as vitórias novas.
+- A tela mostra as recompensas anunciadas: Traje, Acessório para as Costas e Picareta "Infinite Starbloom" e o Gesto "Infinite Glitter".
+
 **Novidades da 2.0.14**
 - **Confrontos Infinitos num cartão próprio** na aba Infinito: quantos você jogou, as vitórias e quantos Infinitos enfrentou. Eles saem de "Partidas invadidas", que volta a contar só os Infinitos que chegam numa partida comum.
 - Nas jornadas, a partida de Confronto aparece marcada como "Confronto Infinito".

@@ -27,7 +27,7 @@ O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estat
 | **Início** | Abates da temporada, a jornada do Infinito, a última partida, conquistas, baús e abates do dia, vitórias, metas e missões. |
 | **Baús** | Total e baús por dia; estatísticas por modo, por colocação, ritmo na partida, onde você pousa, o que seus baús dão, por tipo, por elemental e por veículo; todas as partidas. |
 | **Abates** | K/D, abates por partida e por minuto, recordes, abate mais longo, metas, análise por elemental e por esquadrão, e todas as partidas. |
-| **Infinito** | A jornada (vitórias seguidas), o recorde da temporada, as partidas como Infinito, os Confrontos Infinitos e a trilha de Infinitos eliminados, contada como no jogo (os que você deu dano também valem, mesmo se outro finalizar). |
+| **Infinito** | A jornada (vitórias seguidas), o recorde da temporada, as partidas como Infinito, os Confrontos Infinitos, a trilha de Infinitos eliminados, contada como no jogo (os que você deu dano também valem, mesmo se outro finalizar), e a trilha "Vença como Invasão" (uma etapa por vitória desde a atualização de 17/12). |
 | **Elementais** | O livro de coleção com todas as variantes: marque o que você já coletou, coroe as dominadas e compartilhe uma imagem do seu progresso ou só do que falta. |
 | **Mapa** | Onde você abre baús e onde elimina, com os locais da temporada. |
 | **Overlay** | Seus números por cima do jogo, e uma página pronta para o OBS. |
@@ -44,7 +44,7 @@ E ainda: metas de baús e de abates por dia e por semana (você escolhe os núme
 <td><img src="docs/mapa.jpg" alt="Aba Mapa"><br><sub><b>Mapa</b>: seus baús e abates no mapa</sub></td>
 </tr>
 <tr>
-<td><img src="docs/infinito.png" alt="Aba Infinito"><br><sub><b>Infinito</b>: jornada e trilha</sub></td>
+<td><img src="docs/infinito.png" alt="Aba Infinito"><br><sub><b>Infinito</b>: jornada e trilhas</sub></td>
 <td><img src="docs/overlay.png" alt="Overlay no jogo"><br><sub><b>Overlay</b>: por cima do jogo e no OBS</sub></td>
 </tr>
 <tr>
