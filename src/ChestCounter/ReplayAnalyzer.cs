@@ -273,6 +273,8 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     private readonly HashSet<uint> _prizeChannelsSeen = new();
     private readonly HashSet<uint> _equipChannelsSeen = new();
     private readonly Dictionary<uint, uint> _pawnToPlayerState = new();
+    /// <summary>The bots' pawns and their player states: read only for the damage dealt to them.</summary>
+    private readonly Dictionary<uint, uint> _botPawnToPlayerState = new();
     private readonly Dictionary<uint, int> _playerStateToPlayerId = new();
 
     // ---- Fortnite Infinite ("BrightCalm", Epic's code name) --------------------------------------------------------
@@ -957,6 +959,15 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                 }
                 break;
 
+            // A bot's pawn (lib patch 23): only who it is, for the damage dealt to it (in an Infinite Showdown the bots
+            // are Infinites too). Kept apart from the players' pawns, which everything else reads.
+            case FortniteReplayReader.Models.NetFieldExports.AI.PhoebePlayerPawn botPawn:
+                if (Channels[channelIndex]?.ActorId is uint botPawnId && botPawn.PlayerState is uint botPs && botPs != 0)
+                {
+                    _botPawnToPlayerState[botPawnId] = botPs;
+                }
+                break;
+
             case PlayerPawn pawn:
                 var pawnId = Channels[channelIndex]?.ActorId;
                 if (pawnId != null)
@@ -1482,14 +1493,19 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             // player's own, two the duo mate finished after the player's shots); the player's own eliminations alone
             // fell short all season. A player rebooted after an elimination is counted again when taken down again.
             // (2.0.11 to 2.0.12 counted the squad's eliminations without the player's damage too: kept as recorded.)
+            // The bots count too when they are Infinites (all of them in an Infinite Showdown): their damage is read from
+            // 2.0.16 on (lib patch 23). Checked on the 17/12/2026 Showdown win: 11, the game's 6 eliminations + 5 assists.
             if (_infiniteSeason)
             {
                 var squadEpicIds = players.Where(p => p.TeamIndex == target.TeamIndex && !string.IsNullOrEmpty(p.EpicId))
                     .Select(p => p.EpicId!).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 bool Squad(string? id) => !string.IsNullOrEmpty(id) && squadEpicIds.Contains(id);
                 // Who dealt damage to whom (Epic ids), in time order.
-                var epicByPlayerId = players.Where(p => p.Id != null && !string.IsNullOrEmpty(p.EpicId)).GroupBy(p => p.Id!.Value).ToDictionary(g => g.Key, g => g.First().EpicId!);
-                string? EpicOfPawn(uint pawn) => _pawnToPlayerState.TryGetValue(pawn, out var dps) && _playerStateToPlayerId.TryGetValue(dps, out var did) ? epicByPlayerId.GetValueOrDefault(did) : null;
+                // (A bot has no Epic id: its bot id, the one its eliminations name it by.)
+                var epicByPlayerId = players.Where(p => p.Id != null && !string.IsNullOrEmpty(p.EpicId ?? p.BotId)).GroupBy(p => p.Id!.Value)
+                    .ToDictionary(g => g.Key, g => (g.First().EpicId ?? g.First().BotId)!);
+                string? EpicOfPawn(uint pawn) => (_pawnToPlayerState.TryGetValue(pawn, out var dps) || _botPawnToPlayerState.TryGetValue(pawn, out dps))
+                    && _playerStateToPlayerId.TryGetValue(dps, out var did) ? epicByPlayerId.GetValueOrDefault(did) : null;
                 var hits = _damage.OrderBy(d => d.Time).Select(d => (d.Time, From: EpicOfPawn(d.FromPawn), Hit: EpicOfPawn(d.HitPawn)))
                     .Where(d => d.From != null && d.Hit != null).ToList();
                 var next = 0;
@@ -1543,7 +1559,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
         if (ProbeDebug)
         {
             string Who(uint ps) => _playerStateToPlayerId.TryGetValue(ps, out var id) ? players.FirstOrDefault(p => p.Id == id)?.PlayerName ?? $"id{id}" : $"ps{ps}";
-            string WhoPawn(uint pawn) => _pawnToPlayerState.TryGetValue(pawn, out var ps) ? Who(ps) : $"pawn{pawn}";
+            string WhoPawn(uint pawn) => _pawnToPlayerState.TryGetValue(pawn, out var ps) ? Who(ps) : _botPawnToPlayerState.TryGetValue(pawn, out var bps) ? Who(bps) + "[bot]" : $"pawn{pawn}";
             foreach (var c in _champions) Console.Error.WriteLine($"INF {c.Time,7:F1}s champion={c.Champion} {Who(c.PlayerState)}{(targetPlayerStates.Contains(c.PlayerState) ? " (target)" : "")}");
             foreach (var s in _observedStats) Console.Error.WriteLine($"INF {s.Time,7:F1}s stats {WhoPawn(s.Pawn)}{(targetPawns.Contains(s.Pawn) ? " (target)" : "")}: {string.Join(", ", s.Values.Select(kv => $"{kv.Key}={kv.Value}"))}");
             Console.Error.WriteLine($"TEAM {string.Join(",", squadIds)}");
