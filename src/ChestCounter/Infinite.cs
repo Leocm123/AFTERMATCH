@@ -3,8 +3,9 @@ namespace ChestCounter;
 /// <summary>
 /// Fortnite Infinite (season 1, December 2026): winning a match makes the player an Infinite and starts a run (an
 /// "Infinite Run"): the next match is one already going, dropped into with the winning loadout. Each win in a row
-/// raises the run's level; being eliminated ends it, unless an Infinite Anchor was used (the next match still starts
-/// as an Infinite). Eliminating Infinites moves a reward track on (one reward every 10, up to 100).
+/// raises the run's level; being eliminated ends it, unless the player's own Infinite Anchor was used (the next match
+/// still starts as an Infinite; a teammate's anchor does that too, but only keeps the teammate's run).
+/// Eliminating Infinites moves a reward track on (one reward every 10, up to 100).
 /// Read from the replays: whether the player was an Infinite from the start (<see cref="MatchRecord.Infinite"/>), the
 /// game's season best win streak, the Infinites who invaded the match, the victims who were Infinites.
 /// </summary>
@@ -40,13 +41,13 @@ public static class Infinite
             var won = m.Placement == 1;
             if (current != null && lostIn != null)
             {
-                if (m.Infinite == true)
+                if (m.Infinite == true && OwnAnchor(lostIn))
                 {
                     current.Anchors++;
                 }
                 else
                 {
-                    current.EndedIn = lostIn;
+                    current.EndedIn = lostIn; // as an Infinite all the same: a teammate's anchor (their run, a new one here)
                     current = null;
                 }
                 lostIn = null;
@@ -84,6 +85,14 @@ public static class Infinite
         runs.RemoveAll(r => r.Partial && r.Wins == 0);
         return runs;
     }
+
+    /// <summary>
+    /// The run lost in this match went on thanks to the player's own Infinite Anchor. A teammate's anchor also drops the
+    /// player into the next match as an Infinite, but the player's run is over (as in the game). Matches analyzed before
+    /// 2.0.20 do not tell whose anchor it was: in solo it can only be the player's; in a team, a teammate's is taken.
+    /// </summary>
+    private static bool OwnAnchor(MatchRecord lost) =>
+        lost.RunSaver ?? (lost.Playlist?.Contains("Solo", StringComparison.OrdinalIgnoreCase) == true);
 
     /// <summary>The run going on now (the last match was won), or null.</summary>
     public static Run? ActiveRun(IEnumerable<MatchRecord> matches) => Runs(matches).LastOrDefault(r => r.Active);

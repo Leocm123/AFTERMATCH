@@ -222,6 +222,14 @@ public sealed class MatchRecord
     /// </summary>
     public int? GameBestStreak { get; set; }
 
+    /// <summary>
+    /// Fortnite Infinite: the player's own Infinite Anchor covered their run in this match
+    /// (BP_PSC_BrightCalm_C.bRunSaverCoversStreak on their player state): lost, the run goes on. A teammate's anchor
+    /// drops the whole party in as Infinites next match, but only keeps the teammate's run. Null for matches analyzed
+    /// before 2.0.20.
+    /// </summary>
+    public bool? RunSaver { get; set; }
+
     /// <summary>The player's Victory Crowns, as the game shows them.</summary>
     public int? Crowns { get; set; }
 

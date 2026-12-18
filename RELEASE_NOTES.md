@@ -2,6 +2,12 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.20**
+- **Âncora do parceiro não mantém mais a sua jornada.** Quando alguém do esquadrão usa a Âncora do Infinito, todo o grupo entra como Infinito na partida seguinte, mas no jogo só a jornada de quem usou continua. O app contava isso como se a âncora fosse sua.
+- A partir de agora o app lê no replay se a âncora ativa na partida era a sua. Quando não era, a jornada termina naquela derrota. As vitórias seguintes, já como Infinito, abrem uma jornada nova.
+- Nas partidas já registradas o replay não diz de quem era a âncora. Em solo ela só pode ser sua; em dupla, trio e esquadrão o app passa a considerar que foi do parceiro.
+- Nada é apagado nem reanalisado: só a divisão das jornadas na aba Infinito muda.
+
 **Novidades da 2.0.19**
 - **Partidas de Reload agora contam.** Entram nos baús, abates, vitórias, metas, conquistas, recordes e no overlay, como as do Battle Royale.
 - Nas estatísticas por modo e na lista de partidas aparecem como "Reload", separadas do Battle Royale.

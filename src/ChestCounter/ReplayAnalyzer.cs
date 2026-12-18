@@ -284,6 +284,11 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
     /// </summary>
     private sealed record ChampionEvent(float Time, uint PlayerState, bool Champion);
     private readonly List<ChampionEvent> _champions = new();
+    /// <summary>
+    /// A player's Infinite Anchor armed for the match (BP_PSC_BrightCalm_C.bRunSaverCoversStreak): eliminated, they keep
+    /// their run. Seen on other players' states from the moment they become relevant, the anchor being armed before.
+    /// </summary>
+    private readonly List<ChampionEvent> _runSavers = new();
     /// <summary>The match has the Infinite components at all (a season with Infinites).</summary>
     private bool _infiniteSeason;
 
@@ -383,6 +388,10 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
                 if (field == "bIsChampion" && bits >= 1 && Channels[channel]?.ActorId is uint ps)
                 {
                     _champions.Add(new ChampionEvent(Now, ps, (data[0] & 1) == 1));
+                }
+                if (field == "bRunSaverCoversStreak" && bits >= 1 && Channels[channel]?.ActorId is uint rps)
+                {
+                    _runSavers.Add(new ChampionEvent(Now, rps, (data[0] & 1) == 1));
                 }
             }
             if (field == "ClientObservedStats" && bits > 129 && Channels[channel]?.ActorId is uint pawn && ReadObservedStats(data, bits) is { Count: > 0 } stats)
@@ -1560,6 +1569,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
         {
             string Who(uint ps) => _playerStateToPlayerId.TryGetValue(ps, out var id) ? players.FirstOrDefault(p => p.Id == id)?.PlayerName ?? $"id{id}" : $"ps{ps}";
             string WhoPawn(uint pawn) => _pawnToPlayerState.TryGetValue(pawn, out var ps) ? Who(ps) : _botPawnToPlayerState.TryGetValue(pawn, out var bps) ? Who(bps) + "[bot]" : $"pawn{pawn}";
+            foreach (var c in _runSavers) Console.Error.WriteLine($"INF {c.Time,7:F1}s runsaver={c.Champion} {Who(c.PlayerState)}{(targetPlayerStates.Contains(c.PlayerState) ? " (target)" : "")}");
             foreach (var c in _champions) Console.Error.WriteLine($"INF {c.Time,7:F1}s champion={c.Champion} {Who(c.PlayerState)}{(targetPlayerStates.Contains(c.PlayerState) ? " (target)" : "")}");
             foreach (var s in _observedStats) Console.Error.WriteLine($"INF {s.Time,7:F1}s stats {WhoPawn(s.Pawn)}{(targetPawns.Contains(s.Pawn) ? " (target)" : "")}: {string.Join(", ", s.Values.Select(kv => $"{kv.Key}={kv.Value}"))}");
             Console.Error.WriteLine($"TEAM {string.Join(",", squadIds)}");
@@ -1621,6 +1631,7 @@ public sealed class ReplayAnalyzer : FortniteReplayReader.ReplayReader
             UnrecordedVehicleLoot = unrecordedLoot,
             Infinite = infinite,
             GameBestStreak = MaxStat("BrightCalmSeasonalMaxWinStreak"),
+            RunSaver = _infiniteSeason ? _runSavers.Any(c => c.Champion && targetPlayerStates.Contains(c.PlayerState)) : null,
             Crowns = MaxStat("TotalVictoryCrowns"),
             InfinitesInMatch = infinitesInMatch,
             InfinitesBySquad = infinitesBySquad,
