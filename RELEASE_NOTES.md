@@ -2,6 +2,11 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.17**
+- **Trilha "Vença como Invasão" contada como no jogo.** Só valem as vitórias conquistadas já como Infinito (Confrontos Infinitos incluídos). A vitória que te faz virar Infinito não conta mais: o app contava 5 onde o jogo mostrava 2.
+- A correção vale também para as partidas já registradas, sem reanálise.
+- Se você já tinha digitado o número da trilha, ele continua valendo, e o app passa a somar só as vitórias como Infinito das partidas jogadas depois.
+
 **Novidades da 2.0.16**
 - **Bots Infinitos agora contam na trilha "Elimine Infinitos".** No Confronto Infinito todos são Infinitos, inclusive os bots, e o jogo conta suas assistências neles. O app não reconhecia o dano dado em bots, por isso ficava abaixo do jogo nesses casos.
 - Conferido no replay de um Confronto vencido: o app agora conta 11, exatamente as 6 eliminações e as 5 assistências que o jogo mostrou (antes contava 8).

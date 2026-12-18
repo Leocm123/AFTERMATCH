@@ -126,9 +126,10 @@ public static class Infinite
 
     /// <summary>
     /// The "Win as an Invader" track (pt-BR "Vença como Invasão", v44.10, December 17 2026): 10 steps, one per Victory
-    /// Royale in Infinite Royale (the win that makes the player an Infinite, then the ones as an Infinite, Infinite
-    /// Showdowns included). What was won before the update does not count. Its start: the update's downtime (09:00 UTC,
-    /// no match was played from then until the servers came back with it).
+    /// Royale won as an Infinite (an Infinite from the start of the match, Infinite Showdowns included); the win that
+    /// makes the player an Infinite does not count (2.0.15 counted it: the game showed 2 where it counted 5). What was won
+    /// before the update does not count. Its start: the update's downtime (09:00 UTC, no match was played from then until
+    /// the servers came back with it).
     /// </summary>
     public static readonly DateTime WinTrackStart = new(2026, 12, 17, 9, 0, 0, DateTimeKind.Utc);
 
@@ -136,17 +137,18 @@ public static class Infinite
 
     /// <summary>A Victory Royale that moves the "Win as an Invader" track on.</summary>
     public static bool IsTrackWin(MatchRecord m) =>
-        m.Placement == 1 && m.Infinite != null && (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= WinTrackStart
+        m.Placement == 1 && m.Infinite == true && (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= WinTrackStart
         && (m.Playlist == null || m.Playlist.Contains("BrotherBouquet", StringComparison.OrdinalIgnoreCase));
 
     public static int TrackWins(IEnumerable<MatchRecord> matches) => matches.Count(m => GameModes.Counts(m) && IsTrackWin(m));
 
     /// <summary>
-    /// The track's wins as the game shows them: the figure typed, plus what the counter counted since. Null when no
-    /// figure was typed this season.
+    /// The track's wins as the game shows them: the figure typed, plus the wins of the matches played since (the game's
+    /// figure already holds every match played before, even one whose replay is read later; and a change of the rule
+    /// applies to both sides). Null when no figure was typed this season.
     /// </summary>
     public static int? GameTrackWins(TrackerData d) => d.InfiniteWinsShown is { } s
-        ? Math.Max(0, s.Game + TrackWins(d.Matches) - s.CountedThen)
+        ? Math.Max(0, s.Game + TrackWins(d.Matches.Where(m => (m.MatchStartUtc ?? m.AnalyzedAtUtc) > s.SetUtc)))
         : null;
 
     /// <summary>
