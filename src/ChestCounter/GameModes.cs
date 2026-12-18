@@ -4,8 +4,8 @@ namespace ChestCounter;
 
 /// <summary>
 /// Which matches count: regular Battle Royale (build or zero build) on the map of the current season, where the chest
-/// treasure hunt runs. Not counted: ranked, OG, Reload, Blitz and other limited-time modes, Creative / UEFN islands,
-/// Lego, Festival, private (custom) matches.
+/// treasure hunt runs, and Reload (2.0.19). Not counted: ranked, OG, Blitz and other limited-time modes, Creative / UEFN
+/// islands, Lego, Festival, private (custom) matches.
 /// Two facts from the replay: the map, written in the replay header (readable at once, even while the match is being
 /// recorded), and the playlist (mode) sent by the server.
 /// </summary>
@@ -64,7 +64,7 @@ public static class GameModes
     /// Battle Royale playlists: Playlist_DefaultSolo / Duo / Trio / Squad (build), Playlist_Trios, Playlist_NoBuildBR_*
     /// (zero build), Playlist_BrotherBouquet_* (Fortnite Infinite's first-person Battle Royale, same map, also its
     /// "Infinite Run" matches). Anything else is left out, even on the season map: ranked ("Habanero", Epic's code
-    /// name), OG ("Figment"), Reload, Blitz, LTMs...
+    /// name), OG ("Figment"), Blitz, LTMs... (Reload counts on its own: <see cref="ReloadPlaylist"/>)
     /// </summary>
     private static readonly Regex BattleRoyalePlaylist = new(
         @"^Playlist_(Default(Solo|Duo|Duos|Trio|Trios|Squad|Squads)|Trios|NoBuildBR_(Solo|Duo|Duos|Trio|Trios|Squad|Squads)|BrotherBouquet_(NoBuild_)?(Solo|Duo|Duos|Trio|Trios|Squad|Squads))$",
@@ -76,10 +76,25 @@ public static class GameModes
     public static bool IsBattleRoyalePlaylist(string? playlist) => playlist != null && BattleRoyalePlaylist.IsMatch(playlist);
 
     /// <summary>
-    /// True when the match counts. Matches saved by versions before 1.5 have no map: their playlist decides (they were
-    /// all played this season, the tool did not exist before).
+    /// Reload playlists (counted from 2.0.19, with the Battle Royale, its own mode in the stats): each Reload island has
+    /// its codename, "Punchberry" for the first ones, "OmegaEntrust" for Doomsday Island (December 18, 2026:
+    /// Playlist_OmegaEntrustNoBuildSolo, its replays on the map "/Game/Athena/Maps/Athena_Empty", where the season's map
+    /// and its places do not apply).
     /// </summary>
-    public static bool Counts(MatchRecord m) => !m.IsCustomMatch && IsBattleRoyalePlaylist(m.Playlist) && (m.Map == null || IsSeasonMap(m.Map));
+    private static readonly Regex ReloadPlaylist = new(@"^Playlist_(Punchberry|OmegaEntrust)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+    public static bool IsReloadPlaylist(string? playlist) => playlist != null && ReloadPlaylist.IsMatch(playlist);
+
+    /// <summary>A Reload match: counted, but left out of what is the Battle Royale's only (the Infinite runs and tracks).</summary>
+    public static bool IsReload(MatchRecord m) => IsReloadPlaylist(m.Playlist);
+
+    /// <summary>
+    /// True when the match counts: Battle Royale on the season's map, or Reload (on its own island). Matches saved by
+    /// versions before 1.5 have no map: their playlist decides (they were all played this season, the tool did not
+    /// exist before).
+    /// </summary>
+    public static bool Counts(MatchRecord m) => !m.IsCustomMatch
+        && (IsBattleRoyalePlaylist(m.Playlist) && (m.Map == null || IsSeasonMap(m.Map)) || IsReloadPlaylist(m.Playlist));
 
     /// <summary>Why a match does not count, for the console ("Fortnite OG (Playlist_Figment...)"), or null when it counts.</summary>
     public static string? WhyNot(MatchRecord m)

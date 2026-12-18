@@ -39,6 +39,14 @@ public sealed class Tracker
         {
             _data.ProcessedFiles.Remove(key);
         }
+        // Reload counts from 2.0.19: its replays left out before ("autre mode: Playlist_OmegaEntrust...") are read again
+        // if they are still on the PC.
+        const string otherMode = "autre mode: ";
+        foreach (var key in _data.ProcessedFiles.Where(kv => kv.Value.StartsWith(otherMode, StringComparison.Ordinal)
+            && GameModes.IsReloadPlaylist(kv.Value[otherMode.Length..])).Select(kv => kv.Key).ToList())
+        {
+            _data.ProcessedFiles.Remove(key);
+        }
     }
 
     public TrackerData Data => _data;
@@ -255,7 +263,7 @@ public sealed class Tracker
 
         if (GameModes.WhyNot(record) is { } notCounted)
         {
-            // Only Battle Royale on the season's map counts (no OG, Reload, LTM, Creative...). Also drop a record left
+            // Only Battle Royale on the season's map and Reload count (no OG, LTM, Creative...). Also drop a record left
             // by an older version of the tool for this replay.
             _data.Matches.RemoveAll(m => m.SessionId == record.SessionId);
             _data.ProcessedFiles[key] = "autre mode: " + (record.Playlist ?? "?");

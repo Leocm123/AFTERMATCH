@@ -15,6 +15,7 @@ public static class Pretty
 
         var p = playlist.ToLowerInvariant();
         var parts = new List<string>();
+        if (GameModes.IsReloadPlaylist(playlist)) parts.Add("Reload");
         if (p.Contains("habanero") || p.Contains("ranked")) parts.Add(L.T("Classée", "Ranked", "Clasificatoria", "Ranqueada"));
         // Fortnite Infinite's first-person Battle Royale ("BrotherBouquet").
         if (p.Contains("brotherbouquet")) parts.Add(L.T("Première personne", "First person", "Primera persona", "Primeira pessoa"));

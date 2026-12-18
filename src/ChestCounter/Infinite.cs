@@ -34,7 +34,8 @@ public static class Infinite
         var runs = new List<Run>();
         Run? current = null;
         MatchRecord? lostIn = null; // the run's last match was lost: over, unless the next one still starts as an Infinite
-        foreach (var m in matches.OrderBy(Goals.When))
+        // Reload is another mode: a win there makes nobody an Infinite, and it does not end a run either.
+        foreach (var m in matches.Where(m => !GameModes.IsReload(m)).OrderBy(Goals.When))
         {
             var won = m.Placement == 1;
             if (current != null && lostIn != null)
@@ -209,7 +210,7 @@ public static class Infinite
     /// <summary>Everything the Infinite tab shows, for a view (a season).</summary>
     public static object Stats(TrackerData data)
     {
-        var all = Profiles.Counted(data).OrderBy(Goals.When).ToList();
+        var all = Profiles.Counted(data).Where(m => !GameModes.IsReload(m)).OrderBy(Goals.When).ToList(); // the Battle Royale's only
         var runs = Runs(all);
         var active = runs.LastOrDefault(r => r.Active);
         var asInfinite = all.Where(m => m.Infinite == true).ToList();

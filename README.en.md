@@ -20,7 +20,7 @@ Windows 10 and 11 · free · no install · [release notes](https://github.com/Le
 
 ## What it shows
 
-AFTERMATCH reads the replays Fortnite saves on your PC and builds your stats by itself, match after match. Just play: a few seconds after each match, the numbers are in. The window is available in English, Portuguese, French and Spanish (the screenshots are in Portuguese).
+AFTERMATCH reads the replays Fortnite saves on your PC and builds your stats by itself, match after match. Just play: a few seconds after each match, the numbers are in. Season Battle Royale and Reload matches both count (Reload shows separately in the per-mode stats and stays out of the Map and the Infinite tab). The window is available in English, Portuguese, French and Spanish (the screenshots are in Portuguese).
 
 | | |
 |---|---|

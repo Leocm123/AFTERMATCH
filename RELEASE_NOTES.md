@@ -2,6 +2,13 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.19**
+- **Partidas de Reload agora contam.** Entram nos baús, abates, vitórias, metas, conquistas, recordes e no overlay, como as do Battle Royale.
+- Nas estatísticas por modo e na lista de partidas aparecem como "Reload", separadas do Battle Royale.
+- Ficam fora do Mapa, porque o Reload tem outro mapa, e fora da aba Infinito, porque o Infinite Royale não existe no Reload.
+- Replays de Reload que ainda estão no seu PC são lidos sozinhos na primeira abertura. Os que o Fortnite já apagou não têm como ser recuperados.
+- Nada do que já estava registrado muda: as partidas antigas continuam iguais, sem reanálise.
+
 **Novidades da 2.0.18**
 - **Imagens novas dos elementais do Festival de Inverno**: Pimento, Pompom, Nevuxo e Bugado, nas variantes Normal e Infinito, mais nítidas e com recorte limpo. A do Bugado vinha cortada de uma montagem.
 - **6 elementais dos Caçadores de Tesouro em "Em breve" no Livro de coleção**: Descascadinho, Barrilson, Baunardo, Polvitozinho, Doces Sonhos e Ponto Zé. Eles voltam nesta temporada, mas ainda não estão no jogo.
