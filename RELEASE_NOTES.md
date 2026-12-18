@@ -2,6 +2,13 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.18**
+- **Imagens novas dos elementais do Festival de Inverno**: Pimento, Pompom, Nevuxo e Bugado, nas variantes Normal e Infinito, mais nítidas e com recorte limpo. A do Bugado vinha cortada de uma montagem.
+- **6 elementais dos Caçadores de Tesouro em "Em breve" no Livro de coleção**: Descascadinho, Barrilson, Baunardo, Polvitozinho, Doces Sonhos e Ponto Zé. Eles voltam nesta temporada, mas ainda não estão no jogo.
+- Aparecem travados, com imagem e habilidade no (i). Ainda não entram no total do livro e no calendário estão como "Em breve", sem data.
+- Descascadinho, Barrilson, Baunardo e Polvitozinho têm as variantes Normal, Dourado, Valioso e Amaldiçoado. Doces Sonhos e Ponto Zé, só a Normal.
+- Quando voltarem, passam a contar no livro. As variantes que você já coletou na temporada passada continuam valendo, como no jogo.
+
 **Novidades da 2.0.17**
 - **Trilha "Vença como Invasão" contada como no jogo.** Só valem as vitórias conquistadas já como Infinito (Confrontos Infinitos incluídos). A vitória que te faz virar Infinito não conta mais: o app contava 5 onde o jogo mostrava 2.
 - A correção vale também para as partidas já registradas, sem reanálise.

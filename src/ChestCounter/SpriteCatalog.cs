@@ -12,7 +12,7 @@ public static class SpriteCatalog
     /// One sprite: its codename in the replays ("ESD_KnightSprite_..." -> "Knight", the sprite's "Item ID" on the
     /// Fortnite wiki), from when it can be found, its rarity (rare, epic, legendary, mythic), where it comes from (new
     /// this season: "infinite"; back from the vault: "original" for the first sprites, "runners" for the Runners
-    /// season's), its looks (the variant keys of <see cref="Sprites.Canon"/>, as the wiki lists them) and its ability.
+    /// season's, "hunters" for the Treasure Hunters season's), its looks (the variant keys of <see cref="Sprites.Canon"/>, as the wiki lists them) and its ability.
     /// </summary>
     public sealed record Entry(string Kind, DateTime FromUtc, string Rarity, string Origin, string[] Looks, string Fr, string En, string Es, string Pt)
     {
@@ -26,10 +26,14 @@ public static class SpriteCatalog
     private static readonly DateTime Launch = new(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc);
     private static readonly DateTime Dec12 = new(2026, 12, 12, 14, 0, 0, DateTimeKind.Utc);
     private static readonly DateTime Dec17 = new(2026, 12, 17, 12, 0, 0, DateTimeKind.Utc);
+    /// <summary>Coming back this season, date not announced yet: shown "coming soon" without a date, out of the totals.</summary>
+    private static readonly DateTime Unannounced = DateTime.MaxValue;
 
     // The looks: the new sprites' plain and Infinite ones; the returning ones' Gold, Gummy, Galaxy and Holofoil.
     private static readonly string[] NewLooks = { "A", "I" };
     private static readonly string[] ClassicLooks = { "A", "Gold", "Candy", "Galaxy", "Holofoil" };
+    // The Treasure Hunters sprites' looks: plain, Gold ("LiquidGold" in the replays), Fortune ("Jeweled") and Cursed.
+    private static readonly string[] HunterLooks = { "A", "LiquidGold", "Jeweled", "Cursed" };
 
     /// <summary>The rarities, in the game's order, with their colors.</summary>
     public static readonly (string Id, string Color)[] Rarities =
@@ -54,6 +58,7 @@ public static class SpriteCatalog
     {
         "original" => L.T("Esprits originaux", "Original Sprites", "Espíritus originales", "Elementais originais"),
         "runners" => L.T("Runners", "Runners", "Fugitivos", "No Corre"),
+        "hunters" => L.T("Chasseurs de trésors", "Treasure Hunters", "Cazadores de tesoros", "Caçadores de Tesouro"),
         _ => null,
     };
 
@@ -152,7 +157,8 @@ public static class SpriteCatalog
         // Winterfest (v44.10): 4 new sprites, plain and Infinite (their Frozen looks come on December 24). Codenames from
         // a replay with Snowbud, Chiri and Pepp; Glitch's is not known yet: its English name stands for it until then
         // (OldKind then keeps the marks). Rarities: the colors of Epic's Winterfest picture (Pepp rare, Chiri epic,
-        // Snowbud legendary, Glitch mythic), as Game Rant and fortnite.gg also give them.
+        // Snowbud legendary, Glitch mythic), as Game Rant, fortnite.gg and Sprite Checklist also give them. Pictures:
+        // Sprite Checklist's (2.0.18; the first ones came from Game Rant and Epic's Winterfest art).
         new("Habanero", Dec17, "rare", "infinite", NewLooks,
             "Sprinter donne l'effet du Piment pendant quelques secondes ; recharge plus courte à chaque niveau.",
             "Sprinting gives you the Spicy Pepper effect for a few seconds; shorter cooldown at each level.",
@@ -173,6 +179,40 @@ public static class SpriteCatalog
             "Ice on your feet: faster slides, faster at each level.",
             "Hielo en los pies: te deslizas más rápido, más en cada nivel.",
             "Gelo nos pés: desliza mais rápido, e mais a cada nível."),
+        // Coming back from the Treasure Hunters season: 6 sprites, with their looks of then (Gold, Fortune, Cursed; Sweet
+        // Dreams and Zee plain only). Sprite Checklist counts them in the season already (27 sprites, 87 looks: the book's
+        // 21 and 69 plus these), but they were not in the game yet on December 18: "coming soon" until they are (then
+        // their date here). Rarities and abilities: Sprite Checklist and the guides of that season.
+        new("PeelyBone", Unannounced, "rare", "hunters", HunterLooks,
+            "Marque les éliminations sur la carte ; portée plus grande à chaque niveau.",
+            "Marks eliminations on the map; wider range at each level.",
+            "Marca las eliminaciones en el mapa; más alcance en cada nivel.",
+            "Marca as eliminações no mapa; alcance maior a cada nível."),
+        new("BarrelOfFish", Unannounced, "rare", "hunters", HunterLooks,
+            "Sprinter dans l'eau use moins d'endurance ; la Gifle au niveau max.",
+            "Sprinting in water drains less stamina; Slap at max level.",
+            "Esprintar en el agua gasta menos aguante; Bofetada en el nivel máximo.",
+            "Correr na água gasta menos fôlego; ganha o efeito Slap no nível máximo."),
+        new("TreasureChest", Unannounced, "epic", "hunters", HunterLooks,
+            "Plus de chances de meilleur butin dans les coffres à chaque niveau ; pas de dégâts de chute.",
+            "More chance of better loot from chests at each level; no fall damage.",
+            "Más probabilidad de mejor botín en los cofres en cada nivel; sin daño por caída.",
+            "Mais chance de itens melhores nos baús a cada nível; sem dano de queda."),
+        new("Squibbly", Unannounced, "epic", "hunters", HunterLooks,
+            "Sauter dans un point de pêche attrape un poisson et donne du butin en plus, meilleur à chaque niveau.",
+            "Jumping into a fishing hole catches a fish and gives extra loot, better at each level.",
+            "Saltar a un punto de pesca atrapa un pez y da botín extra, mejor en cada nivel.",
+            "Pular num ponto de pesca pega um peixe e dá itens extras, melhores a cada nível."),
+        new("StarLight", Unannounced, "mythic", "hunters", new[] { "A" },
+            "Un objet au hasard à chaque niveau ; une gerbe de butin mythique au niveau max.",
+            "A random item at each level; a burst of Mythic loot at max level.",
+            "Un objeto al azar en cada nivel; una lluvia de botín mítico en el nivel máximo.",
+            "Um item aleatório a cada nível; uma chuva de itens míticos no nível máximo."),
+        new("YortMelee", Unannounced, "mythic", "hunters", new[] { "A" },
+            "Des charges de ruée du Point Zéro qui se rechargent ; plus de charges et recharge plus courte à chaque niveau.",
+            "Recharging Zero Point dash charges; more charges and faster recharge at each level.",
+            "Cargas de impulso del Punto Cero que se recargan; más cargas y menos recarga en cada nivel.",
+            "Cargas de avanço do Ponto Zero que recarregam; mais cargas e recarga menor a cada nível."),
     };
 
     /// <summary>The key 1.26.0 gave a sprite whose codename was not known yet (its name), for the marks made then.</summary>
@@ -260,8 +300,8 @@ public static class SpriteCatalog
                 originSeason = OriginSeason(e.Origin),
                 isNew = e.New,
                 available,
-                from = L.Shown(e.FromUtc).ToString("dd/MM", L.Culture),
-                fromLong = L.Shown(e.FromUtc).ToString("d", L.Culture),
+                from = e.FromUtc == Unannounced ? null : L.Shown(e.FromUtc).ToString("dd/MM", L.Culture),
+                fromLong = e.FromUtc == Unannounced ? null : L.Shown(e.FromUtc).ToString("d", L.Culture),
                 matches = inMatches.Count,
                 minutes = Math.Round(seconds / 60, 1),
                 looks,
@@ -293,7 +333,7 @@ public static class SpriteCatalog
             // The release calendar of the sprites back from the vault: at launch, then each later date.
             calendar = Season.Where(e => !e.New).GroupBy(e => e.FromUtc).OrderBy(g => g.Key).Select(g => new
             {
-                date = L.Shown(g.Key).ToString("dd/MM", L.Culture),
+                date = g.Key == Unannounced ? null : L.Shown(g.Key).ToString("dd/MM", L.Culture),
                 launch = g.Key == Launch,
                 soon = g.Key > now,
                 names = g.Select(e => Sprites.KindName(e.Kind)).ToList(),

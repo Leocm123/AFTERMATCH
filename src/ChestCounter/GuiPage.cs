@@ -1346,7 +1346,7 @@ public static class GuiPage
           // crown masters it, the small number is how many matches it was carried in.
           const tiles=c.looks.map(l=>{
             const img=l.img?`<img src="${l.img}" alt="">`:'';
-            if(!c.available)return `<div class="colvt soon"><div class="colvb" title="${esc(l.name+' · '+fmt(T.colAvailableOn,c.fromLong))}">${img}<span class="lk">${IC.lock}</span><span class="n"><span>${esc(l.name)}</span></span></div></div>`;
+            if(!c.available)return `<div class="colvt soon"><div class="colvb" title="${esc(l.name+' · '+(c.fromLong?fmt(T.colAvailableOn,c.fromLong):T.colSoonTag))}">${img}<span class="lk">${IC.lock}</span><span class="n"><span>${esc(l.name)}</span></span></div></div>`;
             const state=l.mastered?T.colMasteredLook:l.collected?T.colGot:T.colMissingLook,crown=l.mastered?T.colCrownOff:T.colCrownOn;
             const tip=`${l.name} · ${state}\n${l.auto?fmt(T.colAuto,l.autoDate):l.collected?T.colTapUnmark:T.colTapMark}`;
             return `<div class="colvt${l.collected?' got':''}${l.mastered?' mst':''}"><button type="button" class="colvb" aria-pressed="${l.collected}" aria-label="${esc(l.name+' · '+state)}" title="${esc(tip)}" onclick="spriteMark('${k}','collected',${!l.collected},'${esc(l.key)}')">${img}<span class="n">${l.collected?IC.check:''}<span>${esc(l.name)}</span></span></button>`
@@ -1383,8 +1383,9 @@ public static class GuiPage
             if(cs.length)h+=`<div class="colgrp" style="--rc:${rcol(r.id,r.color)}">${esc(r.name)} <span>${n(r.collected)}/${n(r.forms)}</span></div><div class="spgrid colgrid">${cs.map(c=>colCard(T,c,r.color)).join('')}</div>`;
           }
           const soon=show.filter(c=>!c.available);
-          if(soon.length)h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)} <span>${esc(soon[0].fromLong)}</span></div><div class="spgrid colgrid">${soon.map(c=>colCard(T,c,color(c.rarity))).join('')}</div>`;
-          if(C.calendar&&C.calendar.length)h+=`<div class="card colcal"><div class="colkick">${esc(T.colCalendar)}</div><div class="colcalr">${C.calendar.map(g=>`<div><b>${esc(g.date)} · ${esc(g.launch?T.colLaunch:g.soon?T.colSoonTag:T.colArrived)}</b><span>${esc(g.names.join(', '))} · ${esc(fmt(T.colForms,n(g.forms)))}</span></div>`).join('')}</div><p class="note" style="margin:10px 0 0">${esc(T.colCalNote)}</p></div>`;
+          // By date, the ones without a date announced last.
+          for(const d of [...new Set(soon.map(c=>c.fromLong))].sort((a,b)=>(a==null)-(b==null))){const g=soon.filter(c=>c.fromLong===d);h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)}${d?` <span>${esc(d)}</span>`:''}</div><div class="spgrid colgrid">${g.map(c=>colCard(T,c,color(c.rarity))).join('')}</div>`}
+          if(C.calendar&&C.calendar.length)h+=`<div class="card colcal"><div class="colkick">${esc(T.colCalendar)}</div><div class="colcalr">${C.calendar.map(g=>`<div><b>${g.date?esc(g.date)+' · ':''}${esc(g.launch?T.colLaunch:g.soon?T.colSoonTag:T.colArrived)}</b><span>${esc(g.names.join(', '))} · ${esc(fmt(T.colForms,n(g.forms)))}</span></div>`).join('')}</div><p class="note" style="margin:10px 0 0">${esc(T.colCalNote)}</p></div>`;
           return h;
         }
         function sprites(T){
