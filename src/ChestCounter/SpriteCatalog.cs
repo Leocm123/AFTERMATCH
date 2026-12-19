@@ -119,7 +119,9 @@ public static class SpriteCatalog
             "Crouch for a few seconds to cloak, longer at each level.",
             "Agáchate unos segundos para camuflarte, más tiempo en cada nivel.",
             "Agache por alguns segundos para ficar camuflado, por mais tempo a cada nível."),
-        new("Nox", Launch, "legendary", "infinite", new[] { "A", "I", "Special" },
+        // Frozen Nox: a reward of the Sprite Mastery track (12 sprites mastered), out since Winterfest (v44.10), before
+        // the other sprites' Frozen looks (December 24). Picture: Sprite Trading's (2.0.21).
+        new("Nox", Launch, "legendary", "infinite", new[] { "A", "I", "Special", "Frozen" },
             "Réduit les temps de recharge, un peu plus à chaque niveau.",
             "Shortens cooldowns and recharge times, more at each level.",
             "Reduce los tiempos de recarga, más en cada nivel.",

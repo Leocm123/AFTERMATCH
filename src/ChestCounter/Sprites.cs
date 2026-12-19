@@ -147,6 +147,8 @@ public static class Sprites
         "Quack" => "Quack",
         "Cube" => L.T("Cube", "Cube", "Cube", "Cúbico"),
         "Special" => L.T("Out of Time", "Out of Time", "Out of Time", "Sem Tempo"),
+        // Winterfest (v44.10): Frozen Nox first, the other new sprites' Frozen looks on December 24.
+        "Frozen" => L.T("Gelé", "Frozen", "Congelado", "Congelado"),
         var v => Regex.Replace(v, "(?<=[a-z])(?=[A-Z])", " "),
     };
 

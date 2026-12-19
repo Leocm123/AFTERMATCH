@@ -402,13 +402,13 @@ public static class GuiPage
         ["infTrackRemove"] = L.T("Retirer le chiffre", "Remove the figure", "Quitar la cifra", "Remover o número"),
         // "Win as an Invader" (v44.10): the game's pt-BR name "Vença como Invasão".
         ["infWinTrack"] = L.T("Parcours : gagne en envahisseur", "Track: win as an Invader", "Recorrido: gana como Invasor", "Trilha: Vença como Invasão"),
-        ["infWinTrackSub"] = L.T("une récompense par victoire en Infini, depuis la mise à jour du {0}", "a reward per win as an Infinite, since the update of {0}", "una recompensa por victoria como Infinito, desde la actualización del {0}", "uma recompensa por vitória como Infinito, desde a atualização de {0}"),
+        ["infWinTrackSub"] = L.T("une récompense par victoire en envahisseur, depuis la mise à jour du {0}", "a reward per win as an invader, since the update of {0}", "una recompensa por victoria como invasor, desde la actualización del {0}", "uma recompensa por vitória como invasor, desde a atualização de {0}"),
         ["infWinCounted"] = L.T("victoires dans tes replays", "wins in your replays", "victorias en tus repeticiones", "vitórias nos seus replays"),
         ["infWinGame"] = L.T("chiffre du jeu · victoires dans les replays : {0}", "the game's figure · wins in the replays: {0}", "cifra del juego · victorias en las repeticiones: {0}", "número do jogo · vitórias nos replays: {0}"),
-        ["infWinRule"] = L.T("Compte chaque Victoire Royale gagnée en Infini après la mise à jour (Affrontements Infinis compris). La victoire qui te rend Infini ne compte pas, ni celles d'avant.",
-            "Counts each Victory Royale won as an Infinite after the update (Infinite Showdowns included). The win that makes you an Infinite does not count, nor earlier ones.",
-            "Cuenta cada Victoria Magistral ganada como Infinito después de la actualización (Enfrentamientos Infinitos incluidos). La victoria que te vuelve Infinito no cuenta, ni las de antes.",
-            "Conta cada vitória conquistada já como Infinito depois da atualização (Confrontos Infinitos incluídos). A vitória que te faz virar Infinito não conta, nem as de antes."),
+        ["infWinRule"] = L.T("Compte chaque Victoire Royale gagnée en envahisseur (déjà Infini, dans une partie ordinaire) après la mise à jour. Ne comptent pas : la victoire qui te rend Infini, les Affrontements Infinis, ni celles d'avant.",
+            "Counts each Victory Royale won as an invader (already an Infinite, in an ordinary match) after the update. Not counted: the win that makes you an Infinite, Infinite Showdowns, and earlier ones.",
+            "Cuenta cada Victoria Magistral ganada como invasor (ya Infinito, en una partida normal) después de la actualización. No cuentan: la victoria que te vuelve Infinito, los Enfrentamientos Infinitos ni las de antes.",
+            "Conta cada vitória conquistada como invasor (já Infinito, numa partida comum) depois da atualização. Não contam: a vitória que te faz virar Infinito, os Confrontos Infinitos e as de antes."),
         ["infWinRewards"] = L.T("Récompenses annoncées : {0}.", "Announced rewards: {0}.", "Recompensas anunciadas: {0}.", "Recompensas anunciadas: {0}."),
         ["infWinEdit"] = L.T("Ajuster selon le parcours du jeu", "Set from the game's track", "Ajustar según el recorrido del juego", "Acertar pela trilha do jogo"),
         ["infWinHelp"] = L.T("Tape combien d'étapes de « Gagne en envahisseur » tu as faites, comme l'affiche le jeu (Saison > Infinite Royale). Le compteur y ajoute les victoires qu'il compte ensuite.",
@@ -866,7 +866,7 @@ public static class GuiPage
         .colvs.n8 .colvb img{width:80%;height:80%;top:42%}.colvb:hover img{opacity:.75}
         .colvb .n{position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;align-items:center;justify-content:center;padding:14px 4px 5px;background:linear-gradient(180deg,transparent,rgba(5,8,12,.78) 55%);text-transform:uppercase;letter-spacing:.03em;line-height:1.15;text-align:center}
         .colvb .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.colvb .n .ic{width:11px;height:11px;flex:none}.colvs.n8 .colvb .n{font-size:9.5px;letter-spacing:.01em;padding:12px 3px 4px}
-        .colvs.n2 .colvb .n{font-size:12.5px;padding:18px 6px 7px}
+        .colvs.n2 .colvb .n{font-size:12.5px;padding:18px 6px 7px}.colvs.n4 .colvb .n{font-size:9.5px;letter-spacing:0;gap:2px;padding:14px 2px 5px}.colvs.n4 .colvb .n .ic{width:9px;height:9px}
         .colvt.got .colvb{border:1.5px solid var(--rc);background:radial-gradient(circle at 50% 35%,var(--rf),var(--rt) 78%)}.colvt.got .colvb img{opacity:1}
         .colvt.got .colvb:hover img{transform:translate(-50%,-50%) scale(1.05)}
         .colvt.mst .colvb{border:2px solid #ffd070;box-shadow:0 0 0 1px rgba(255,208,112,.35),0 0 18px rgba(255,190,60,.35)}

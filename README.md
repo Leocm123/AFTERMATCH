@@ -27,7 +27,7 @@ O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estat
 | **Início** | Abates da temporada, a jornada do Infinito, a última partida, conquistas, baús e abates do dia, vitórias, metas e missões. |
 | **Baús** | Total e baús por dia; estatísticas por modo, por colocação, ritmo na partida, onde você pousa, o que seus baús dão, por tipo, por elemental e por veículo; todas as partidas. |
 | **Abates** | K/D, abates por partida e por minuto, recordes, abate mais longo, metas, análise por elemental e por esquadrão, e todas as partidas. |
-| **Infinito** | A jornada (vitórias seguidas; a Âncora do Infinito só a mantém quando é a sua, não a do parceiro), o recorde da temporada, as partidas como Infinito, os Confrontos Infinitos, a trilha de Infinitos eliminados, contada como no jogo (os que você deu dano também valem, mesmo se outro finalizar), e a trilha "Vença como Invasão" (uma etapa por vitória como Infinito desde a atualização de 17/12). |
+| **Infinito** | A jornada (vitórias seguidas; a Âncora do Infinito só a mantém quando é a sua, não a do parceiro), o recorde da temporada, as partidas como Infinito, os Confrontos Infinitos, a trilha de Infinitos eliminados, contada como no jogo (os que você deu dano também valem, mesmo se outro finalizar), e a trilha "Vença como Invasão" (uma etapa por vitória como invasor numa partida comum, sem contar os Confrontos Infinitos, desde a atualização de 17/12). |
 | **Elementais** | O livro de coleção com todas as variantes: marque o que você já coletou, coroe as dominadas e compartilhe uma imagem do seu progresso ou só do que falta. |
 | **Mapa** | Onde você abre baús e onde elimina, com os locais da temporada. |
 | **Overlay** | Seus números por cima do jogo, e uma página pronta para o OBS. |
@@ -131,7 +131,7 @@ Ao abrir, o AFTERMATCH procura uma versão nova aqui no GitHub. Se houver, a aba
 O AFTERMATCH começou como uma versão personalizada do [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter), de LED-N, e segue a mesma licença [MIT](LICENSE).
 
 - Leitura dos replays: [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor), de Shiqan (MIT), com pequenas alterações ([`lib/PATCHES.md`](lib/PATCHES.md)).
-- Mapa e locais da temporada: [fortnite-api.com](https://fortnite-api.com). Nomes e variantes dos elementais: Fortnite Wiki e [fortniteking.com](https://fortniteking.com). Imagens dos elementais do Festival de Inverno: [Sprite Checklist](https://spritechecklist.org).
+- Mapa e locais da temporada: [fortnite-api.com](https://fortnite-api.com). Nomes e variantes dos elementais: Fortnite Wiki e [fortniteking.com](https://fortniteking.com). Imagens dos elementais do Festival de Inverno: [Sprite Checklist](https://spritechecklist.org); do Nox Congelado: [Sprite Trading](https://spritetrading.com).
 - Fontes [Anton](https://fonts.google.com/specimen/Anton) e [Pirata One](https://fonts.google.com/specimen/Pirata+One) (SIL Open Font License).
 - Janela: [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 

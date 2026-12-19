@@ -136,9 +136,10 @@ public static class Infinite
 
     /// <summary>
     /// The "Win as an Invader" track (pt-BR "Vença como Invasão", v44.10, December 17 2026): 10 steps, one per Victory
-    /// Royale won as an Infinite (an Infinite from the start of the match, Infinite Showdowns included); the win that
-    /// makes the player an Infinite does not count (2.0.15 counted it: the game showed 2 where it counted 5). What was won
-    /// before the update does not count. Its start: the update's downtime (09:00 UTC, no match was played from then until
+    /// Royale won as an invader: an Infinite from the start of an ordinary match. The win that makes the player an
+    /// Infinite does not count (2.0.15 counted it: the game showed 2 where it counted 5), nor an Infinite Showdown's
+    /// (2.0.21: on December 17 the track stayed at 2 across a won Showdown, and again on the 18th). What was won before
+    /// the update does not count. Its start: the update's downtime (09:00 UTC, no match was played from then until
     /// the servers came back with it).
     /// </summary>
     public static readonly DateTime WinTrackStart = new(2026, 12, 17, 9, 0, 0, DateTimeKind.Utc);
@@ -147,7 +148,7 @@ public static class Infinite
 
     /// <summary>A Victory Royale that moves the "Win as an Invader" track on.</summary>
     public static bool IsTrackWin(MatchRecord m) =>
-        m.Placement == 1 && m.Infinite == true && (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= WinTrackStart
+        m.Placement == 1 && m.Infinite == true && !IsShowdown(m) && (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= WinTrackStart
         && (m.Playlist == null || m.Playlist.Contains("BrotherBouquet", StringComparison.OrdinalIgnoreCase));
 
     public static int TrackWins(IEnumerable<MatchRecord> matches) => matches.Count(m => GameModes.Counts(m) && IsTrackWin(m));

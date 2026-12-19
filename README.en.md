@@ -27,7 +27,7 @@ AFTERMATCH reads the replays Fortnite saves on your PC and builds your stats by 
 | **Home** | Season eliminations, the Infinite run, your last match, achievements, today's chests and eliminations, wins, goals and missions. |
 | **Chests** | Total and chests per day; stats by mode, by placement, pace in the match, where you land, what your chests give, by type, by sprite and by vehicle; every match. |
 | **Eliminations** | K/D, eliminations per match and per minute, records, longest elimination, goals, analysis by sprite and by squad, and every match. |
-| **Infinite** | The run (wins in a row; an Infinite Anchor only keeps it when it is yours, not a teammate's), the season record, your matches as the Infinite, the Infinite Showdowns, the track of Infinites eliminated, counted as the game does (those you damaged count too, even when someone else finishes them), and the "Win as an Invader" track (one step per win as an Infinite since the December 17 update). |
+| **Infinite** | The run (wins in a row; an Infinite Anchor only keeps it when it is yours, not a teammate's), the season record, your matches as the Infinite, the Infinite Showdowns, the track of Infinites eliminated, counted as the game does (those you damaged count too, even when someone else finishes them), and the "Win as an Invader" track (one step per win as an invader in an ordinary match, Infinite Showdowns not counted, since the December 17 update). |
 | **Sprites** | The collection book with every variant: tick what you collected, crown the mastered ones and share a picture of your progress or of just what is missing. |
 | **Map** | Where you open chests and where you eliminate, with the season's places. |
 | **Overlay** | Your numbers over the game, and a page ready for OBS. |
@@ -112,7 +112,7 @@ At startup, AFTERMATCH checks GitHub for a new version. If there is one, the **H
 AFTERMATCH started as a customized version of [Fortnite Chest Counter](https://github.com/LED-N/Fortnite-ChestCounter) by LED-N, and keeps its [MIT](LICENSE) license.
 
 - Replay reading: [FortniteReplayDecompressor](https://github.com/Shiqan/FortniteReplayDecompressor) by Shiqan (MIT), slightly modified ([`lib/PATCHES.md`](lib/PATCHES.md)).
-- Season map and places: [fortnite-api.com](https://fortnite-api.com). Sprite names and variants: Fortnite Wiki and [fortniteking.com](https://fortniteking.com). Winterfest sprite pictures: [Sprite Checklist](https://spritechecklist.org).
+- Season map and places: [fortnite-api.com](https://fortnite-api.com). Sprite names and variants: Fortnite Wiki and [fortniteking.com](https://fortniteking.com). Winterfest sprite pictures: [Sprite Checklist](https://spritechecklist.org); Frozen Nox: [Sprite Trading](https://spritetrading.com).
 - [Anton](https://fonts.google.com/specimen/Anton) and [Pirata One](https://fonts.google.com/specimen/Pirata+One) fonts (SIL Open Font License).
 - Window: [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 

@@ -2,6 +2,12 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.21**
+- **Vitórias em Confronto Infinito não contam mais na trilha "Vença como Invasão".** No jogo, a trilha só anda com vitórias como invasor, ou seja, já como Infinito e numa partida comum. A trilha não andou após Confrontos vencidos em 17/12 e em 18/12.
+- A correção vale também para as partidas já registradas, sem reanálise. Se você digitou o número da trilha, ele continua valendo.
+- **Nox Congelado no Livro de coleção**: a variante Congelado do Nox, recompensa da trilha de maestria dos elementais, com imagem. As variantes Congelado dos outros elementais novos chegam em 24/12.
+- Confirmado com os replays das derrotas de 17/12: a âncora daquela jornada era do parceiro, como a 2.0.20 passou a considerar.
+
 **Novidades da 2.0.20**
 - **Âncora do parceiro não mantém mais a sua jornada.** Quando alguém do esquadrão usa a Âncora do Infinito, todo o grupo entra como Infinito na partida seguinte, mas no jogo só a jornada de quem usou continua. O app contava isso como se a âncora fosse sua.
 - A partir de agora o app lê no replay se a âncora ativa na partida era a sua. Quando não era, a jornada termina naquela derrota. As vitórias seguintes, já como Infinito, abrem uma jornada nova.
