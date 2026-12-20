@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.22**
+- **Trilha "Vença como Invasão" contada por nível da jornada.** Cada etapa é um nível: a etapa N sai quando você vence N partidas seguidas, e a vitória que te faz virar Infinito é a 1ª. Chegar ao nível 10 libera todas as etapas. O app contava as vitórias uma a uma.
+- Ser eliminado zera a jornada, a não ser com a sua própria Âncora do Infinito. Só valem as vitórias depois da atualização de 17/12.
+- Os Confrontos Infinitos voltam a contar como parte da jornada. Nos casos de 17/12 e 18/12 a trilha não andou porque você já estava na etapa 2, e vencer no nível 1 só levava ao nível 2.
+- As 10 recompensas da trilha agora aparecem com a etapa de cada uma, como na trilha "Elimine Infinitos".
+- Se você digitou o número da trilha, ele continua valendo. O app só sobe o número quando uma jornada sua for mais longe.
+- Vale também para as partidas já registradas, sem reanálise.
+
 **Novidades da 2.0.21**
 - **Vitórias em Confronto Infinito não contam mais na trilha "Vença como Invasão".** No jogo, a trilha só anda com vitórias como invasor, ou seja, já como Infinito e numa partida comum. A trilha não andou após Confrontos vencidos em 17/12 e em 18/12.
 - A correção vale também para as partidas já registradas, sem reanálise. Se você digitou o número da trilha, ele continua valendo.

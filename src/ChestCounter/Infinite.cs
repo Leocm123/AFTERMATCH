@@ -135,43 +135,65 @@ public static class Infinite
     public static int TrackShown(TrackerData d) => GameEliminated(d) ?? Eliminated(d.Matches);
 
     /// <summary>
-    /// The "Win as an Invader" track (pt-BR "Vença como Invasão", v44.10, December 17 2026): 10 steps, one per Victory
-    /// Royale won as an invader: an Infinite from the start of an ordinary match. The win that makes the player an
-    /// Infinite does not count (2.0.15 counted it: the game showed 2 where it counted 5), nor an Infinite Showdown's
-    /// (2.0.21: on December 17 the track stayed at 2 across a won Showdown, and again on the 18th). What was won before
-    /// the update does not count. Its start: the update's downtime (09:00 UTC, no match was played from then until
-    /// the servers came back with it).
+    /// The "Win as an Infinite" track (pt-BR "Vença como Invasão", v44.10, December 17 2026): 10 steps, one per Infinite
+    /// Level, the wins in a row of a run (the win that makes the player an Infinite is the first). A run reaching level N
+    /// unlocks the steps up to N; eliminated without the player's own Infinite Anchor, the run starts again from 0. Only
+    /// wins after the update count. Until 2.0.21 the counter counted wins one by one (wins as an Infinite, then not the
+    /// Showdowns'): the game's figure stayed at 2 across wins at level 1 because the track already stood at 2. Its start:
+    /// the update's downtime (09:00 UTC, no match was played from then until the servers came back with it).
     /// </summary>
     public static readonly DateTime WinTrackStart = new(2026, 12, 17, 9, 0, 0, DateTimeKind.Utc);
 
     public const int WinTrackSteps = 10;
 
-    /// <summary>A Victory Royale that moves the "Win as an Invader" track on.</summary>
-    public static bool IsTrackWin(MatchRecord m) =>
-        m.Placement == 1 && m.Infinite == true && !IsShowdown(m) && (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= WinTrackStart
-        && (m.Playlist == null || m.Playlist.Contains("BrotherBouquet", StringComparison.OrdinalIgnoreCase));
-
-    public static int TrackWins(IEnumerable<MatchRecord> matches) => matches.Count(m => GameModes.Counts(m) && IsTrackWin(m));
+    /// <summary>
+    /// The highest Infinite Level reached by a win in these matches since the update (a run's wins before the update not
+    /// counted), only from wins after <paramref name="after"/> when given. A run already going in the first match of
+    /// the replays starts from the wins seen (the game's figure, typed, covers the rest).
+    /// </summary>
+    public static int TrackLevel(IEnumerable<MatchRecord> matches, DateTime? after = null)
+    {
+        var best = 0;
+        foreach (var run in Runs(matches.Where(GameModes.Counts)))
+        {
+            var level = 0;
+            foreach (var m in run.Matches.Where(m => m.Placement == 1))
+            {
+                var when = m.MatchStartUtc ?? m.AnalyzedAtUtc;
+                if (when < WinTrackStart) continue;
+                level++;
+                if (after == null || when > after) best = Math.Max(best, level);
+            }
+        }
+        return best;
+    }
 
     /// <summary>
-    /// The track's wins as the game shows them: the figure typed, plus the wins of the matches played since (the game's
-    /// figure already holds every match played before, even one whose replay is read later; and a change of the rule
-    /// applies to both sides). Null when no figure was typed this season.
+    /// The track as the game shows it: the step typed, or higher once a run of the matches played since reaches further
+    /// (the game's figure holds every match played before). Null when no figure was typed this season.
     /// </summary>
-    public static int? GameTrackWins(TrackerData d) => d.InfiniteWinsShown is { } s
-        ? Math.Max(0, s.Game + TrackWins(d.Matches.Where(m => (m.MatchStartUtc ?? m.AnalyzedAtUtc) > s.SetUtc)))
+    public static int? GameTrackLevel(TrackerData d) => d.InfiniteWinsShown is { } s
+        ? Math.Max(Math.Max(0, s.Game), TrackLevel(d.Matches, s.SetUtc))
         : null;
 
     /// <summary>
-    /// The rewards of the "Win as an Invader" track known so far (the 44.10 notes, their step not given): the Infinite
-    /// Starbloom outfit, back bling and pickaxe, and the Infinite Glitter emote.
+    /// The rewards of the "Win as an Infinite" track, step by step (the Fortnite Wiki's list, as the season's guides
+    /// give it): three Infinite Anchors, the Infinite Warden spray, the Glitter emote, the Night Rose Lime wrap and the
+    /// Frostbloom and Starbloom styles of the Night Rose set (the "Eliminate Infinites" track's outfit, back bling and
+    /// pickaxe).
     /// </summary>
-    private static readonly (string Type, string Name)[] WinRewards =
+    private static readonly (int At, string Type, string? En, string? Pt)[] WinRewards =
     {
-        ("outfit", "Infinite Starbloom"),
-        ("backbling", "Infinite Starbloom"),
-        ("pickaxe", "Infinite Starbloom"),
-        ("emote", "Infinite Glitter"),
+        (1, "anchor", null, null),
+        (2, "spray", "Infinite Warden", null),
+        (3, "style", "Infinite Starbloom (Broken Demon's Chains)", "Infinite Starbloom (Correntes Demoníacas Quebradas)"),
+        (4, "anchor", null, null),
+        (5, "style", "Infinite Frostbloom (Rebloomed Night Rose)", "Infinite Frostbloom (Rosa da Noite Renascida)"),
+        (6, "wrap", "Night Rose Lime", null),
+        (7, "anchor", null, null),
+        (8, "emote", "Infinite Glitter", null),
+        (9, "style", "Infinite Starbloom (Radiant Thorns)", "Infinite Starbloom (Espinhos Radiantes)"),
+        (10, "style", "Infinite Starbloom (Rebloomed Night Rose)", "Infinite Starbloom (Rosa da Noite Renascida)"),
     };
 
     /// <summary>
@@ -214,6 +236,8 @@ public static class Infinite
         "style" => L.T("Style", "Style", "Estilo", "Estilo"),
         "pickaxe" => L.T("Pioche", "Pickaxe", "Pico", "Picareta"),
         "emote" => L.T("Emote", "Emote", "Gesto", "Gesto"),
+        "spray" => L.T("Graffiti", "Spray", "Grafiti", "Spray"),
+        "wrap" => L.T("Revêtement", "Wrap", "Envoltorio", "Envelopamento"),
         _ => type,
     };
 
@@ -230,8 +254,8 @@ public static class Infinite
         var game = data.IsCurrentSeason ? GameEliminated(data) : null;
         var track = game ?? counted;
         var next = Rewards.FirstOrDefault(r => r.At > track);
-        var winsCounted = TrackWins(all);
-        var winsGame = data.IsCurrentSeason ? GameTrackWins(data) : null;
+        var winsCounted = TrackLevel(all);
+        var winsGame = data.IsCurrentSeason ? GameTrackLevel(data) : null;
         var winsTrack = winsGame ?? winsCounted;
         string Place(MatchRecord m) => Pretty.Placement(m);
         return new
@@ -307,7 +331,7 @@ public static class Infinite
                 editable = data.IsCurrentSeason,
                 max = WinTrackSteps,
                 since = L.Shown(WinTrackStart).ToString(L.En ? "d MMM" : "dd/MM", L.Culture),
-                rewards = WinRewards.Select(r => new { type = RewardType(r.Type), name = r.Name }).ToList(),
+                rewards = WinRewards.Select(r => new { at = r.At, type = RewardType(r.Type), name = RewardName(r), done = winsTrack >= r.At }).ToList(),
             },
             // In the December replays every player's crowns read 0, even right after a win: shown only once a match
             // tells more than 0.

@@ -402,19 +402,18 @@ public static class GuiPage
         ["infTrackRemove"] = L.T("Retirer le chiffre", "Remove the figure", "Quitar la cifra", "Remover o número"),
         // "Win as an Invader" (v44.10): the game's pt-BR name "Vença como Invasão".
         ["infWinTrack"] = L.T("Parcours : gagne en envahisseur", "Track: win as an Invader", "Recorrido: gana como Invasor", "Trilha: Vença como Invasão"),
-        ["infWinTrackSub"] = L.T("une récompense par victoire en envahisseur, depuis la mise à jour du {0}", "a reward per win as an invader, since the update of {0}", "una recompensa por victoria como invasor, desde la actualización del {0}", "uma recompensa por vitória como invasor, desde a atualização de {0}"),
-        ["infWinCounted"] = L.T("victoires dans tes replays", "wins in your replays", "victorias en tus repeticiones", "vitórias nos seus replays"),
-        ["infWinGame"] = L.T("chiffre du jeu · victoires dans les replays : {0}", "the game's figure · wins in the replays: {0}", "cifra del juego · victorias en las repeticiones: {0}", "número do jogo · vitórias nos replays: {0}"),
-        ["infWinRule"] = L.T("Compte chaque Victoire Royale gagnée en envahisseur (déjà Infini, dans une partie ordinaire) après la mise à jour. Ne comptent pas : la victoire qui te rend Infini, les Affrontements Infinis, ni celles d'avant.",
-            "Counts each Victory Royale won as an invader (already an Infinite, in an ordinary match) after the update. Not counted: the win that makes you an Infinite, Infinite Showdowns, and earlier ones.",
-            "Cuenta cada Victoria Magistral ganada como invasor (ya Infinito, en una partida normal) después de la actualización. No cuentan: la victoria que te vuelve Infinito, los Enfrentamientos Infinitos ni las de antes.",
-            "Conta cada vitória conquistada como invasor (já Infinito, numa partida comum) depois da atualização. Não contam: a vitória que te faz virar Infinito, os Confrontos Infinitos e as de antes."),
-        ["infWinRewards"] = L.T("Récompenses annoncées : {0}.", "Announced rewards: {0}.", "Recompensas anunciadas: {0}.", "Recompensas anunciadas: {0}."),
+        ["infWinTrackSub"] = L.T("une récompense par niveau d'Infini (victoires d'affilée), depuis la mise à jour du {0}", "a reward per Infinite Level (wins in a row), since the update of {0}", "una recompensa por nivel de Infinito (victorias seguidas), desde la actualización del {0}", "uma recompensa por nível da jornada (vitórias seguidas), desde a atualização de {0}"),
+        ["infWinCounted"] = L.T("plus haut niveau dans tes replays", "highest level in your replays", "nivel más alto en tus repeticiones", "maior nível nos seus replays"),
+        ["infWinGame"] = L.T("chiffre du jeu · plus haut niveau dans les replays : {0}", "the game's figure · highest level in the replays: {0}", "cifra del juego · nivel más alto en las repeticiones: {0}", "número do jogo · maior nível nos replays: {0}"),
+        ["infWinRule"] = L.T("Chaque étape est un niveau d'Infini : l'étape N se débloque en gagnant N parties d'affilée (la victoire qui te rend Infini est la 1re), et atteindre un niveau débloque les étapes jusqu'à lui. Être éliminé remet la série à zéro, sauf avec ta propre Ancre de l'Infini. Seules les victoires après la mise à jour comptent.",
+            "Each step is an Infinite Level: step N unlocks when you win N matches in a row (the win that makes you an Infinite is the 1st), and reaching a level unlocks the steps up to it. Being eliminated resets the run, unless you used your own Infinite Anchor. Only wins after the update count.",
+            "Cada paso es un nivel de Infinito: el paso N se desbloquea al ganar N partidas seguidas (la victoria que te vuelve Infinito es la 1.ª), y llegar a un nivel desbloquea los pasos hasta él. Ser eliminado reinicia la racha, salvo con tu propia Ancla del Infinito. Solo cuentan las victorias después de la actualización.",
+            "Cada etapa é um nível da jornada: a etapa N sai quando você vence N partidas seguidas (a vitória que te faz virar Infinito é a 1ª), e chegar a um nível libera as etapas até ele. Ser eliminado zera a jornada, a não ser com a sua própria Âncora do Infinito. Só valem as vitórias depois da atualização."),
         ["infWinEdit"] = L.T("Ajuster selon le parcours du jeu", "Set from the game's track", "Ajustar según el recorrido del juego", "Acertar pela trilha do jogo"),
-        ["infWinHelp"] = L.T("Tape combien d'étapes de « Gagne en envahisseur » tu as faites, comme l'affiche le jeu (Saison > Infinite Royale). Le compteur y ajoute les victoires qu'il compte ensuite.",
-            "Type how many steps of \"Win as an Invader\" you have done, as the game shows (Season > Infinite Royale). The counter adds the wins it counts afterwards.",
-            "Escribe cuántos pasos de «Gana como Invasor» has hecho, como muestra el juego (Temporada > Infinite Royale). El contador suma las victorias que cuente después.",
-            "Digite quantas etapas da \"Vença como Invasão\" você já fez, como mostra o jogo (Temporada > Infinite Royale). O contador soma as vitórias que contar depois."),
+        ["infWinHelp"] = L.T("Tape combien d'étapes de « Gagne en envahisseur » tu as débloquées, comme l'affiche le jeu (Saison > Infinite Royale). Le compteur le monte quand une série de tes replays va plus loin.",
+            "Type how many steps of \"Win as an Invader\" you have unlocked, as the game shows (Season > Infinite Royale). The counter raises it when a run in your replays goes further.",
+            "Escribe cuántos pasos de «Gana como Invasor» has desbloqueado, como muestra el juego (Temporada > Infinite Royale). El contador lo sube cuando una racha de tus repeticiones llegue más lejos.",
+            "Digite quantas etapas da \"Vença como Invasão\" você já liberou, como mostra o jogo (Temporada > Infinite Royale). O contador sobe o número quando uma jornada nos seus replays for mais longe."),
         ["infRuns"] = L.T("Séries", "Runs", "Rachas", "Jornadas"),
         ["infRunsSub"] = L.T("les plus récentes d'abord", "newest first", "las más recientes primero", "as mais recentes primeiro"),
         ["infRunActive"] = L.T("en cours", "going on", "en curso", "em andamento"),
@@ -1595,15 +1594,15 @@ public static class GuiPage
             <div class="infn"><b class="num">${n(t.n)}</b><span>/ ${n(t.max)} · ${esc(t.game!=null?fmt(T.infTrackGame,n(t.counted)):T.infTrackCounted)}${t.own!==t.counted?' · '+esc(fmt(T.infTrackOwn,n(t.own))):''}</span></div>
             <div class="bar"><i style="width:${pct}%"></i></div><div class="infnext">${esc(next)}</div><p class="note" style="margin:6px 0 0">${esc(T.infTrackRule)}</p>${t.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteKills()">__PENCIL__${esc(T.infTrackEdit)}</button></div>`:''}
             <ol>${t.rewards.map(r=>`<li class="${r.done?'ok':''}"><b class="num">${n(r.at)}</b><span>${esc(r.type)}${r.name?' · '+esc(r.name):''}</span></li>`).join('')}</ol></div>`;
-          // "Win as an Invader" (v44.10): a step per win since the update; the game's figure when typed.
+          // "Win as an Invader" (v44.10): a step per Infinite Level reached since the update; the game's figure when typed.
           const w=ID.winTrack;
           if(w){
             const steps=Array.from({length:w.max},(_,i)=>i+1);
             h+=sect('crown',T.infWinTrack,fmt(T.infWinTrackSub,w.since))+`<div class="card kitot inftrack infwin">
               <div class="infn"><b class="num">${n(w.n)}</b><span>/ ${n(w.max)} · ${esc(w.game!=null?fmt(T.infWinGame,n(w.counted)):T.infWinCounted)}</span></div>
               <div class="infseg">${steps.map(s=>`<i class="${s<=w.n?'ok':''}"></i>`).join('')}</div>
-              <p class="note" style="margin:8px 0 0">${esc(T.infWinRule)}</p>
-              <p class="note" style="margin:4px 0 0">${esc(fmt(T.infWinRewards,w.rewards.map(r=>r.type+' “'+r.name+'”').join(', ')))}</p>${w.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteWins()">__PENCIL__${esc(T.infWinEdit)}</button></div>`:''}</div>`;
+              <p class="note" style="margin:8px 0 0">${esc(T.infWinRule)}</p>${w.editable?`<div class="infedit"><button type="button" class="b" onclick="openInfiniteWins()">__PENCIL__${esc(T.infWinEdit)}</button></div>`:''}
+              <ol>${w.rewards.map(r=>`<li class="${r.done?'ok':''}"><b class="num">${n(r.at)}</b><span>${esc(r.type)}${r.name?' · '+esc(r.name):''}</span></li>`).join('')}</ol></div>`;
           }
           // The runs, newest first: their wins, how they ended, and their matches (a win stands out).
           h+=sect('repeat',T.infRuns,T.infRunsSub);

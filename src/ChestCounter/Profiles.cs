@@ -130,7 +130,7 @@ public static class Profiles
         d.InfiniteWins[key] = new SeasonKills
         {
             Game = n,
-            CountedThen = Infinite.TrackWins(View(d, c, "current").Matches),
+            CountedThen = Infinite.TrackLevel(View(d, c, "current").Matches),
             SetUtc = DateTime.UtcNow,
             SeasonStartUtc = Kills.SeasonStart,
         };
