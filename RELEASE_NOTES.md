@@ -2,6 +2,14 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.24**
+- **"Em breve" mostra os segredos do calendário, como no jogo.** Cada elemental secreto ganha um cartão "?" com a etiqueta Novo e as formas travadas: 3 em 08/01, 2 em 21/01 e 1 em 18/02.
+- As variantes novas para todos os elementais aparecem num cartão só: Congelado em 24/12, com os 13 elementais, e as variantes secretas de 14/01 e 11/02.
+- Os cartões dos elementais disponíveis mostram só as variantes que já dá para pegar.
+- Quando um secreto sair e você jogar com ele, o app reconhece o elemental no replay e o mostra em "Revelados nos seus replays", com as formas que você já usou. Elas contam na coleção, e o nome e a imagem chegam na versão seguinte.
+- Uma variante secreta usada numa partida também aparece sozinha no cartão do elemental.
+- Suas marcações e partidas continuam como estavam, sem reanálise.
+
 **Novidades da 2.0.23**
 - **Calendário de Elementais igual ao do jogo.** Cada dia mostra o que entra, o que sai, as variantes novas e o que ainda é segredo, até o fim da temporada em 04/03.
 - A variante Congelado dos 13 elementais do Infinito aparece travada até 24/12 e não conta no progresso antes disso.

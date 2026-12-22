@@ -80,13 +80,17 @@ public static class SpriteCatalog
         "rare" => L.T("Rare", "Rare", "Raro", "Raro"),
         "epic" => L.T("Épique", "Epic", "Épico", "Épico"),
         "legendary" => L.T("Légendaire", "Legendary", "Legendario", "Lendário"),
+        "secret" => L.T("Secret", "Secret", "Secreto", "Secreto"),
         _ => L.T("Mythique", "Mythic", "Mítico", "Mítico"),
     };
 
     /// <summary>The tags of where a sprite comes from, as the game's Spritedeck and fortniteking.com show them.</summary>
-    public static string OriginName(string origin) => origin == "infinite"
-        ? L.T("Fortnite Infini", "Fortnite Infinite", "Fortnite: Infinito", "Fortnite Infinito")
-        : L.T("Retour du coffre", "Unvaulted", "Regresan", "Direto do cofre");
+    public static string OriginName(string origin) => origin switch
+    {
+        "infinite" => L.T("Fortnite Infini", "Fortnite Infinite", "Fortnite: Infinito", "Fortnite Infinito"),
+        "secret" => L.T("Vu dans tes replays", "Seen in your replays", "Visto en tus repeticiones", "Visto nos seus replays"),
+        _ => L.T("Retour du coffre", "Unvaulted", "Regresan", "Direto do cofre"),
+    };
 
     public static string? OriginSeason(string origin) => origin switch
     {
@@ -300,14 +304,50 @@ public static class SpriteCatalog
         _ => null,
     };
 
-    /// <summary>The looks of a sprite that can be collected now (none before it comes back, nor a look out later).</summary>
-    public static string[] LooksOutNow(string kind) =>
-        Season.FirstOrDefault(e => e.Kind.Equals(kind, StringComparison.OrdinalIgnoreCase)) is { } e && e.FromUtc <= DateTime.UtcNow
-            ? e.Looks.Where(l => e.LookFromUtc(l) <= DateTime.UtcNow).ToArray()
-            : Array.Empty<string>();
+    /// <summary>
+    /// The looks of a sprite that can be collected now (none before it comes back, nor a look out later); for a secret
+    /// sprite seen in the replays (<see cref="Revealed"/>), the looks seen.
+    /// </summary>
+    public static string[] LooksOutNow(string kind, IEnumerable<MatchRecord>? matches = null) =>
+        Season.FirstOrDefault(e => e.Kind.Equals(kind, StringComparison.OrdinalIgnoreCase)) is { } e
+            ? e.FromUtc <= DateTime.UtcNow ? e.Looks.Where(l => e.LookFromUtc(l) <= DateTime.UtcNow).ToArray() : Array.Empty<string>()
+            : matches != null && Revealed(matches).FirstOrDefault(r => r.Kind.Equals(kind, StringComparison.OrdinalIgnoreCase)) is { } r ? r.Looks : Array.Empty<string>();
+
+    /// <summary>
+    /// The calendar's secret sprites seen in the replays: a sprite the catalog does not know, carried in a match after
+    /// the first secret one came out, as an entry of its own (its codename, its looks seen, the day of the secret slot it
+    /// fills, in the order they were first seen), until the next version names it. No more than the slots out so far.
+    /// </summary>
+    public static List<Entry> Revealed(IEnumerable<MatchRecord> matches, DateTime? at = null)
+    {
+        var now = at ?? DateTime.UtcNow;
+        var slots = Secret.Where(s => s.NewSprites > 0 && s.At <= now).SelectMany(s => Enumerable.Repeat(s.At, s.NewSprites)).ToList();
+        if (slots.Count == 0) return new();
+        var seen = new Dictionary<string, (DateTime First, List<string> Looks)>(StringComparer.OrdinalIgnoreCase);
+        foreach (var m in matches)
+        {
+            var when = m.MatchStartUtc ?? m.AnalyzedAtUtc;
+            if (m.Sprites is not { Count: > 0 } || when < slots[0]) continue;
+            foreach (var s in m.Sprites)
+            {
+                var (kind, look) = Sprites.Parse(s.Id);
+                if (Season.Any(e => e.Kind.Equals(kind, StringComparison.OrdinalIgnoreCase)) || Sprites.Named(kind)) continue;
+                if (!seen.TryGetValue(kind, out var v)) seen[kind] = v = (when, new());
+                else if (when < v.First) seen[kind] = v = (when, v.Looks);
+                if (!v.Looks.Contains(look)) v.Looks.Add(look);
+            }
+        }
+        return seen.OrderBy(x => x.Value.First).Take(slots.Count).Select((x, i) => new Entry(x.Key, slots[i], "secret", "secret",
+                x.Value.Looks.OrderBy(l => l == "A" ? 0 : 1).ThenBy(l => l, StringComparer.Ordinal).ToArray(),
+                "Esprit secret du calendrier, vu dans tes replays : son nom et son pouvoir arrivent dans la prochaine version.",
+                "The calendar's secret sprite, seen in your replays: its name and ability come in the next version.",
+                "Espíritu secreto del calendario, visto en tus repeticiones: su nombre y habilidad llegan en la próxima versión.",
+                "Elemental secreto do calendário, visto nos seus replays: o nome e a habilidade chegam na próxima versão."))
+            .ToList();
+    }
 
     /// <summary>The collection book for a view, or null when the view does not hold this season (an earlier season).</summary>
-    public static object? Collection(TrackerData data)
+    public static object? Collection(TrackerData data, DateTime? at = null)
     {
         if (data.SeasonId != "all" && data.SeasonId != SeasonId)
         {
@@ -315,8 +355,9 @@ public static class SpriteCatalog
         }
         // Every season of the profile: a sprite back from the vault keeps the looks extracted when it was out before.
         var matches = data.ProfileMatches.Where(m => m.Sprites is { Count: > 0 }).ToList();
-        var now = DateTime.UtcNow;
-        var cards = Season.Select(e =>
+        var now = at ?? DateTime.UtcNow;
+        var revealed = Revealed(matches, now);
+        var cards = Season.Concat(revealed).Select(e =>
         {
             var carried = new Dictionary<string, HashSet<string>>(); // look -> matches
             var won = new Dictionary<string, DateTime>(); // look -> first Victory Royale with it at the end
@@ -361,6 +402,9 @@ public static class SpriteCatalog
                     key = k,
                     soon,
                     from = soon ? L.Shown(lookFrom).ToString("dd/MM", L.Culture) : null,
+                    // Where the look shows in "Coming soon", by date.
+                    fromLong = soon ? L.Shown(lookFrom).ToString("d", L.Culture) : null,
+                    fromKey = soon ? lookFrom.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture) : null,
                     name = Sprites.LookName(k, e.Kind),
                     img = Sprites.Image(e.Kind, k),
                     collected,
@@ -419,8 +463,56 @@ public static class SpriteCatalog
                 collected = outNow.Where(c => c.rarity == r.Id).Sum(c => c.collected),
                 forms = outNow.Where(c => c.rarity == r.Id).Sum(c => c.outLooks),
             }).ToList(),
+            upcoming = Upcoming(matches, revealed.Count, now),
             calendar = Calendar(now),
         };
+    }
+
+    /// <summary>
+    /// What "Coming soon" shows besides the sprites: a look out later for several sprites (Frozen on December 24, one
+    /// card with them all, as the game shows it), the secret sprites (one "?" card each, with its looks) and the secret
+    /// looks for every sprite. Once out, a secret stays until the replays show it: a sprite seen fills its slot
+    /// (<see cref="Revealed"/>), a look seen goes on the card of its sprite by itself.
+    /// </summary>
+    private static List<object> Upcoming(List<MatchRecord> matches, int revealed, DateTime now)
+    {
+        string Long(DateTime d) => L.Shown(d).ToString("d", L.Culture);
+        string Key(DateTime d) => d.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+        var list = new List<object>();
+        foreach (var g in Season.Where(e => e.FromUtc <= now).SelectMany(e => e.Looks.Where(l => e.LookFromUtc(l) > now).Select(l => (e, l, At: e.LookFromUtc(l))))
+            .GroupBy(x => (x.At, x.l)))
+        {
+            list.Add(new
+            {
+                type = "look", fromLong = Long(g.Key.At), fromKey = Key(g.Key.At), @out = false, forms = 0,
+                name = Sprites.LookName(g.Key.l),
+                tiles = g.Select(x => new { name = Sprites.KindName(x.e.Kind), img = Sprites.Image(x.e.Kind, x.l), rarity = x.e.Rarity }).ToList(),
+            });
+        }
+        var slot = 0;
+        foreach (var s in Secret)
+        {
+            for (var i = 0; i < s.NewSprites; i++, slot++)
+            {
+                if (s.At <= now && slot < revealed) continue;
+                list.Add(new { type = "sprite", fromLong = Long(s.At), fromKey = Key(s.At), @out = s.At <= now, forms = s.Looks });
+            }
+            // A secret look out: seen once a sprite of the catalog shows a look it does not list, in a match since.
+            if (s.NewLook && !(s.At <= now && matches.Any(m => (m.MatchStartUtc ?? m.AnalyzedAtUtc) >= s.At && m.Sprites!.Any(sp => NewLookSeen(sp.Id)))))
+            {
+                list.Add(new { type = "secretLook", fromLong = Long(s.At), fromKey = Key(s.At), @out = s.At <= now, forms = 0 });
+            }
+        }
+        return list;
+    }
+
+    // Only the season's own sprites, whose looks the replays already showed (the returning ones' look names in the
+    // replays are not all known), and not their Frozen look (its name in the replays not seen yet either).
+    private static bool NewLookSeen(string id)
+    {
+        var (kind, look) = Sprites.Parse(id);
+        return Season.FirstOrDefault(e => e.Kind.Equals(kind, StringComparison.OrdinalIgnoreCase)) is { New: true } e
+            && !e.Looks.Contains(look) && look != "Special" && !look.Contains("frozen", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

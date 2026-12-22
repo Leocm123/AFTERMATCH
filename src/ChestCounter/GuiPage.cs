@@ -495,6 +495,18 @@ public static class GuiPage
         ["colInReplays"] = L.T("Dans tes replays", "In your replays", "En tus repeticiones", "Nos seus replays"),
         ["colCalendar"] = L.T("Calendrier des esprits", "Sprite calendar", "Calendario de espíritus", "Calendário de Elementais"),
         ["colLaunch"] = L.T("Lancement", "Launch", "Lanzamiento", "Lançamento"),
+        ["colSecretSprite"] = L.T("Esprit secret", "Secret sprite", "Espíritu secreto", "Elemental secreto"),
+        ["colNew"] = L.T("Nouveau", "New", "Nuevo", "Novo"),
+        ["colFormsN"] = L.T("{0} formes", "{0} looks", "{0} formas", "{0} formas"),
+        ["colPlusLook"] = L.T("+ Forme", "+ Look", "+ Forma", "+ Variante"),
+        ["colSecretLook"] = L.T("secrète", "secret", "secreta", "secreta"),
+        ["colAllSprites"] = L.T("Tous les esprits", "Every sprite", "Todos los espíritus", "Todos os elementais"),
+        ["colSpritesN"] = L.T("{0} esprits", "{0} sprites", "{0} espíritus", "{0} elementais"),
+        ["colSecretLookNote"] = L.T("Une nouvelle forme pour chaque esprit, son nom n'est pas encore révélé.", "A new look for every sprite, its name not revealed yet.", "Una forma nueva para cada espíritu, su nombre aún no revelado.", "Uma variante nova para cada elemental, o nome ainda não foi revelado."),
+        ["colOutSprite"] = L.T("Déjà en jeu : joue avec lui et l'app le révèle.", "Out now: play with it and the app reveals it.", "Ya en el juego: juega con él y la app lo revela.", "Já no jogo: jogue com ele e o app revela."),
+        ["colOutLook"] = L.T("Déjà en jeu : elle apparaît sur les cartes dès que tu joues avec.", "Out now: it shows on the cards once you play with it.", "Ya en el juego: aparece en las tarjetas al jugar con ella.", "Já no jogo: aparece nos cartões quando você jogar com ela."),
+        ["colOutGroup"] = L.T("Secrets déjà en jeu", "Secrets out now", "Secretos ya en el juego", "Secretos já no jogo"),
+        ["colRevealed"] = L.T("Révélés dans tes replays", "Revealed in your replays", "Revelados en tus repeticiones", "Revelados nos seus replays"),
         ["colLeaves"] = L.T("Part le {0}", "Leaves {0}", "Sale el {0}", "Sai em {0}"),
         ["colLeft"] = L.T("Parti le {0}", "Left {0}", "Salió el {0}", "Saiu em {0}"),
         ["colCalNote"] = L.T("Les formes revenues du coffre gardent la collecte et la maîtrise des saisons précédentes : coche ici ce que tu avais déjà.",
@@ -851,7 +863,11 @@ public static class GuiPage
         .colpop{display:none;position:absolute;z-index:5;top:74px;left:12px;right:12px;padding:12px 14px;border-radius:12px;background:var(--optbg);color:var(--optink);border:1px solid var(--sline);box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:13px;line-height:1.45}
         .colpop b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--rc);margin-bottom:2px}.colpop p{margin:0}.colpop p+b{margin-top:8px}
         .colinfo:hover~.colpop,.colinfo:focus~.colpop,.colpop:hover{display:block}
-        .coltags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.coltags span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}.coltags span.r{background:var(--rc);color:#fff}.coltags span.lv,:root[data-accent="infinito"] .coltags span.lv{background:rgba(224,90,78,.22);color:#ffb3aa}
+        .coltags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.coltags span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}.coltags span.r{background:var(--rc);color:#fff}.coltags span.nw,:root[data-accent="infinito"] .coltags span.nw{background:#f5d90a;color:#15161a}.colq{display:grid;place-items:center;font-family:var(--font-display);font-size:30px;color:rgba(255,255,255,.55)}
+        .colvb .q{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:30px;color:rgba(255,255,255,.28)}.colsn{margin:8px 0 0;font-size:12.5px;color:var(--smuted)}
+        .colwides{display:grid;gap:14px;margin-bottom:14px}.colvar{background-image:linear-gradient(115deg,rgba(255,154,213,.09),rgba(154,208,255,.09) 50%,rgba(185,255,207,.07));box-shadow:inset 0 0 0 1px rgba(170,205,255,.35)}
+        .colvw{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:12px 0 2px}.colvw .colvt{aspect-ratio:1}.colvw .colvb img{width:80%;height:80%;top:42%}.colvw .colvb .n{font-size:9.5px;letter-spacing:.01em;padding:12px 3px 4px}
+        .coltags span.lv,:root[data-accent="infinito"] .coltags span.lv{background:rgba(224,90,78,.22);color:#ffb3aa}
         .colcount{font-size:13px;color:var(--smuted);white-space:nowrap}.colcount b{font-size:20px;color:var(--sink)}
         .colwish{border:0;background:transparent;color:var(--smuted);cursor:pointer;padding:5px;border-radius:8px;display:grid;place-items:center}.colwish .ic{width:18px;height:18px}.colwish.on{color:#e0a800}.colwish.on .ic{fill:currentColor}.colwish:hover{background:var(--strack)}
         /* The looks, like items in the game's locker: rarity gradient, picture in the middle, name on a dark band. The
@@ -1360,6 +1376,18 @@ public static class GuiPage
             +`<div class="colvs ${c.looks.length<=2?'n2':c.looks.length<=4?'n4':'n8'}">${tiles}</div><div class="colseg">${seg}</div>`
             +`${c.available?`<div class="colmk"><button type="button" class="${allGot?'on':''}" onclick="spriteMark('${k}','collected',${!allGot},'*')">${allGot?IC.check:''}${esc(allGot?T.colUnmarkSprite:T.colMarkSprite)}</button><button type="button" class="${allMst?'on':''}" onclick="spriteMark('${k}','mastered',${!allMst},'*')">${IC.crown}${esc(allMst?T.colUnmasterSprite:T.colMasterSprite)}</button></div>`:''}</div>`;
         }
+        // A card of the calendar's: a secret sprite ("?" and its looks, like the game's), a look out later for several
+        // sprites (one card with them all) or a secret look for every sprite.
+        function upCard(T,u,color){
+          const n=v=>Number(v).toLocaleString(S.locale),lock=`<span class="lk">${IC.lock}</span>`;
+          const head=(mark,title,tags)=>`<div class="colct"><span class="spi pic colq">${mark}</span><div class="colcn"><b class="colname">${esc(title)}</b><div class="coltags">${tags}</div></div></div>`;
+          if(u.type==='sprite'){
+            const tiles=Array.from({length:u.forms},()=>`<div class="colvt soon"><div class="colvb" title="${esc(T.colSecretSprite)}"><span class="q">?</span>${lock}</div></div>`).join('');
+            return `<div class="kpi spc colc soon colsec" style="--rc:var(--smuted)">${head('?',T.colSecretSprite,`<span class="nw">${esc(T.colNew)}</span><span>${esc(fmt(T.colFormsN,n(u.forms)))}</span>`)}<div class="colvs ${u.forms<=2?'n2':u.forms<=4?'n4':'n8'}">${tiles}</div>${u.out?`<p class="colsn">${esc(T.colOutSprite)}</p>`:''}</div>`;
+          }
+          if(u.type==='look')return `<div class="kpi spc colc soon colvar">${head('+',T.colPlusLook+' · '+u.name,`<span>${esc(fmt(T.colSpritesN,n(u.tiles.length)))}</span>`)}<div class="colvw">${u.tiles.map(t=>`<div class="colvt soon" data-r="${esc(t.rarity)}" style="--rc:${rcol(t.rarity,color(t.rarity))}"><div class="colvb" title="${esc(t.name+' · '+u.name+' · '+fmt(T.colAvailableOn,u.fromLong))}">${t.img?`<img src="${t.img}" alt="">`:''}${lock}<span class="n"><span>${esc(t.name)}</span></span></div></div>`).join('')}</div></div>`;
+          return `<div class="kpi spc colc soon colvar">${head('?',T.colPlusLook+' · '+T.colSecretLook,`<span class="nw">${esc(T.colNew)}</span><span>${esc(T.colAllSprites)}</span>`)}<p class="colsn">${esc(u.out?T.colOutLook:T.colSecretLookNote)}</p></div>`;
+        }
         function collection(T,C){
           const n=v=>Number(v).toLocaleString(S.locale),st=colF.st||'all',rar=colF.rar||'',org=colF.org||'';
           const allGot=C.forms>0&&C.collected>=C.forms,allMst=C.forms>0&&C.mastered>=C.forms,color=id=>(C.rarities.find(r=>r.id===id)||{}).color||'var(--accent)';
@@ -1369,12 +1397,15 @@ public static class GuiPage
             +`<div class="colnums"><div><b class="num">${n(C.collected)}</b><span>/ ${n(C.forms)} · ${esc(T.colCollected)}</span></div><div><b class="num">${n(C.mastered)}</b><span>${esc(T.colMastered)}</span></div>${C.wishes?`<div><b class="num">${n(C.wishes)}</b><span>${esc(T.colWishes)}</span></div>`:''}</div>`
             +`<div class="colrar">${C.rarities.map(r=>`<button type="button" data-r="${r.id}" style="--rc:${rcol(r.id,r.color)}" class="${rar===r.id?'on':''}" aria-pressed="${rar===r.id}" onclick="setColF('rar','${r.id}')">${esc(r.name)} <b class="num">${n(r.collected)}/${n(r.forms)}</b></button>`).join('')}</div>`
             +`<div class="colact"><button type="button" class="b main" onclick="openColShare()">${IC.sparkle}${esc(T.colShare)}</button><button type="button" class="b" onclick="colAsk('collected',${!allGot})">${IC.check}${esc(allGot?T.colUnmarkAll:T.colMarkAll)}</button><button type="button" class="b" onclick="colAsk('mastered',${!allMst})">${IC.crown}${esc(allMst?T.colUnmasterAll:T.colMasterAll)}</button></div></div>`;
-          const oname=o=>(C.cards.find(c=>(c.origin==='infinite')===(o==='infinite'))||{}).originName||'';
+          // A look out later than its sprite (Frozen on December 24) leaves the card: one card in "Coming soon" shows it
+          // for every sprite, as the game does.
+          const cards=C.cards.map(c=>c.available&&c.looks.some(l=>l.soon)?{...c,looks:c.looks.filter(l=>!l.soon)}:c);
+          const oname=o=>(cards.find(c=>(c.origin==='infinite')===(o==='infinite'))||{}).originName||'';
           const chip=(key,v,label,cur)=>`<button type="button" class="${cur===v?'on':''}" aria-pressed="${cur===v}" onclick="setColF('${key}','${v}')">${esc(label)}</button>`;
           h+=`<div class="colfil">${[['all',T.colFAll],['missing',T.colFMissing],['collected',T.colCollected],['mastered',T.colMastered],['wish',T.colFWish]].map(([v,l])=>chip('st',v,l,st)).join('')}<span class="sep"></span>`
             +`${[['',T.colFAllOrigins],['infinite',oname('infinite')],['vault',oname('vault')],['soon',T.colSoonTag]].map(([v,l])=>chip('org',v,l,org)).join('')}</div>`;
-          const show=C.cards.filter(c=>(!rar||c.rarity===rar)
-            &&(org===''||(org==='soon'?!c.available:c.available&&(org==='infinite')===(c.origin==='infinite')))
+          const show=cards.filter(c=>(!rar||c.rarity===rar)
+            &&(org===''||(org==='soon'?!c.available:c.available&&(org==='infinite'?c.origin==='infinite':c.origin!=='infinite'&&c.origin!=='secret')))
             &&(st==='all'||(st==='missing'?c.available&&c.collected<c.outLooks:st==='collected'?c.collected>0:st==='mastered'?c.mastered>0:c.wish)));
           if(!show.length)h+=`<div class="card" style="margin-top:12px"><p class="note" style="margin:0">${esc(T.colEmpty)}</p></div>`;
           // The cards out now by rarity, then the ones coming back later.
@@ -1382,10 +1413,19 @@ public static class GuiPage
             const cs=show.filter(c=>c.available&&c.rarity===r.id);
             if(cs.length)h+=`<div class="colgrp" style="--rc:${rcol(r.id,r.color)}">${esc(r.name)} <span>${n(r.collected)}/${n(r.forms)}</span></div><div class="spgrid colgrid">${cs.map(c=>colCard(T,c,r.color)).join('')}</div>`;
           }
-          const soon=show.filter(c=>!c.available);
+          // The calendar's secret sprites seen in the replays, by their codename until the next version names them.
+          const rev=show.filter(c=>c.available&&c.rarity==='secret');
+          if(rev.length)h+=`<div class="colgrp" style="--rc:var(--accent)">${esc(T.colRevealed)} <span>${n(rev.reduce((a,c)=>a+c.collected,0))}/${n(rev.reduce((a,c)=>a+c.outLooks,0))}</span></div><div class="spgrid colgrid">${rev.map(c=>colCard(T,c,'var(--accent)')).join('')}</div>`;
+          // What the calendar holds besides the sprites (a look for all of them, the secrets): with no filter but "Coming soon".
+          const ups=!rar&&st==='all'&&(org===''||org==='soon')?(C.upcoming||[]):[];
+          const block=items=>{const wide=items.filter(i=>i.wide),grid=items.filter(i=>!i.wide);return (wide.length?`<div class="colwides">${wide.map(i=>i.html).join('')}</div>`:'')+(grid.length?`<div class="spgrid colgrid">${grid.map(i=>i.html).join('')}</div>`:'')};
+          const outUps=ups.filter(u=>u.out);
+          if(outUps.length)h+=`<div class="colgrp" style="--rc:var(--accent)">${esc(T.colOutGroup)}</div>`+block(outUps.map(u=>({wide:u.type!=='sprite',html:upCard(T,u,color)})));
+          const soon=show.filter(c=>!c.available).map(c=>({key:c.fromKey,long:c.fromLong,wide:false,html:colCard(T,c,color(c.rarity))}))
+            .concat(ups.filter(u=>!u.out).map(u=>({key:u.fromKey,long:u.fromLong,wide:u.type!=='sprite',html:upCard(T,u,color)})));
           // By date, the ones without a date announced last.
-          soon.sort((a,b)=>(a.fromKey==null)-(b.fromKey==null)||String(a.fromKey).localeCompare(String(b.fromKey)));
-          for(const d of [...new Set(soon.map(c=>c.fromLong))]){const g=soon.filter(c=>c.fromLong===d);h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)}${d?` <span>${esc(d)}</span>`:''}</div><div class="spgrid colgrid">${g.map(c=>colCard(T,c,color(c.rarity))).join('')}</div>`}
+          soon.sort((a,b)=>(a.key==null)-(b.key==null)||String(a.key).localeCompare(String(b.key)));
+          for(const d of [...new Set(soon.map(i=>i.long))])h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)}${d?` <span>${esc(d)}</span>`:''}</div>`+block(soon.filter(i=>i.long===d));
           if(C.calendar&&C.calendar.length)h+=`<div class="card colcal"><div class="colkick">${esc(T.colCalendar)}</div><div class="colcalr">${C.calendar.map(g=>`<div class="${g.soon?'soon':''}"><b>${esc(g.date)}${g.launch?' · '+esc(T.colLaunch):g.soon?' · '+esc(T.colSoonTag):''}</b>${g.parts.map(p=>`<span><i>${esc(p.label)}</i> ${esc(p.text)}</span>`).join('')}</div>`).join('')}</div><p class="note" style="margin:10px 0 0">${esc(T.colCalNote)}</p></div>`;
           return h;
         }

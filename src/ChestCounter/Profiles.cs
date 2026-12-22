@@ -154,7 +154,7 @@ public static class Profiles
             if (SpriteCatalog.OldKind(kind) is { } old && marks.Remove(old, out var before)) m = before;
             marks[kind] = m ??= new SpriteMark();
         }
-        var looks = look == "*" ? SpriteCatalog.LooksOutNow(kind) : look is { Length: > 0 } ? new[] { Sprites.Canon(look) } : Array.Empty<string>();
+        var looks = look == "*" ? SpriteCatalog.LooksOutNow(kind, d.Matches) : look is { Length: > 0 } ? new[] { Sprites.Canon(look) } : Array.Empty<string>();
         foreach (var l in looks)
         {
             switch (mark, on)
@@ -176,7 +176,7 @@ public static class Profiles
     /// <summary>"Mark all" / "Master all": every look out now of every sprite of the season.</summary>
     public static void SetSpriteMarkAll(TrackerData d, Config c, string mark, bool on)
     {
-        foreach (var e in SpriteCatalog.Season.Where(e => e.FromUtc <= DateTime.UtcNow))
+        foreach (var e in SpriteCatalog.Season.Where(e => e.FromUtc <= DateTime.UtcNow).Concat(SpriteCatalog.Revealed(d.Matches)))
         {
             SetSpriteMark(d, c, e.Kind, mark, on, "*");
         }

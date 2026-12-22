@@ -131,6 +131,9 @@ public static class Sprites
         _ => null,
     };
 
+    /// <summary>A sprite with a name of its own here (this season or an earlier one): not a secret one.</summary>
+    public static bool Named(string kind) => Known.ContainsKey(kind);
+
     /// <summary>"Oscar II" (the sprite, whatever its variant).</summary>
     public static string KindName(string kind)
     {

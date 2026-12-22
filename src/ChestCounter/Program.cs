@@ -1513,7 +1513,9 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
                     Profiles.SetSpriteMarkAll(data, config, markName.GetString()!, markOn);
                     store.SaveData(data);
                 }
-                else if (SpriteCatalog.Season.Any(e => e.Kind == markKind.GetString()))
+                // A sprite of the season, or a secret one seen in the replays (named by its codename until the next version).
+                else if (SpriteCatalog.Season.Any(e => e.Kind == markKind.GetString())
+                    || SpriteCatalog.Revealed(data.Matches).Any(e => e.Kind == markKind.GetString()))
                 {
                     Profiles.SetSpriteMark(data, config, markKind.GetString()!, markName.GetString()!, markOn, markLook);
                     store.SaveData(data);
