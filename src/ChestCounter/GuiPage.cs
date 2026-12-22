@@ -495,8 +495,8 @@ public static class GuiPage
         ["colInReplays"] = L.T("Dans tes replays", "In your replays", "En tus repeticiones", "Nos seus replays"),
         ["colCalendar"] = L.T("Calendrier des esprits", "Sprite calendar", "Calendario de espíritus", "Calendário de Elementais"),
         ["colLaunch"] = L.T("Lancement", "Launch", "Lanzamiento", "Lançamento"),
-        ["colArrived"] = L.T("Arrivés", "Arrived", "Llegaron", "Chegaram"),
-        ["colForms"] = L.T("{0} formes", "{0} forms", "{0} formas", "{0} formas"),
+        ["colLeaves"] = L.T("Part le {0}", "Leaves {0}", "Sale el {0}", "Sai em {0}"),
+        ["colLeft"] = L.T("Parti le {0}", "Left {0}", "Salió el {0}", "Saiu em {0}"),
         ["colCalNote"] = L.T("Les formes revenues du coffre gardent la collecte et la maîtrise des saisons précédentes : coche ici ce que tu avais déjà.",
             "Forms back from the vault keep what you collected and mastered in earlier seasons: tick here what you already had.",
             "Las formas que regresan conservan lo coleccionado y dominado en temporadas anteriores: marca aquí lo que ya tenías.",
@@ -851,7 +851,7 @@ public static class GuiPage
         .colpop{display:none;position:absolute;z-index:5;top:74px;left:12px;right:12px;padding:12px 14px;border-radius:12px;background:var(--optbg);color:var(--optink);border:1px solid var(--sline);box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:13px;line-height:1.45}
         .colpop b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--rc);margin-bottom:2px}.colpop p{margin:0}.colpop p+b{margin-top:8px}
         .colinfo:hover~.colpop,.colinfo:focus~.colpop,.colpop:hover{display:block}
-        .coltags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.coltags span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}.coltags span.r{background:var(--rc);color:#fff}
+        .coltags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.coltags span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--strack);color:var(--sink)}.coltags span.r{background:var(--rc);color:#fff}.coltags span.lv,:root[data-accent="infinito"] .coltags span.lv{background:rgba(224,90,78,.22);color:#ffb3aa}
         .colcount{font-size:13px;color:var(--smuted);white-space:nowrap}.colcount b{font-size:20px;color:var(--sink)}
         .colwish{border:0;background:transparent;color:var(--smuted);cursor:pointer;padding:5px;border-radius:8px;display:grid;place-items:center}.colwish .ic{width:18px;height:18px}.colwish.on{color:#e0a800}.colwish.on .ic{fill:currentColor}.colwish:hover{background:var(--strack)}
         /* The looks, like items in the game's locker: rarity gradient, picture in the middle, name on a dark band. The
@@ -877,7 +877,7 @@ public static class GuiPage
         .colvt.soon .colvb .lk{position:absolute;top:5px;right:5px;color:rgba(255,255,255,.7)}.colvt.soon .colvb .lk .ic{width:13px;height:13px}
         /* One segment per look: collected (rarity), mastered (gold), missing (track). */
         .colseg{display:flex;gap:3px;margin-top:auto}.colhseg{margin:0;gap:3px}.colhseg i{height:10px;border-radius:2px}.colhseg i.got{background:linear-gradient(180deg,var(--rf),var(--rc))}.colseg i{flex:1;height:6px;border-radius:3px;background:var(--strack)}.colseg i.got{background:var(--rc)}.colseg i.mst{background:linear-gradient(90deg,#ffd070,#f5a623)}
-        .colcal{margin-top:20px}.colcalr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}.colcalr div{padding:10px 12px;border-radius:10px;background:var(--strack)}.colcalr b{display:block;font-size:13px;margin-bottom:2px}.colcalr span{font-size:12.5px;color:var(--smuted)}
+        .colcal{margin-top:20px}.colcalr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}.colcalr div{padding:10px 12px;border-radius:10px;background:var(--strack)}.colcalr b{display:block;font-size:13px;margin-bottom:2px}.colcalr span{display:block;font-size:12.5px;color:var(--smuted);margin-top:2px}.colcalr span i{font-style:normal;font-weight:700;color:var(--sink)}.colcalr div.soon{outline:1px dashed color-mix(in srgb,var(--smuted) 35%,transparent)}
         .colmk{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
         .colmk button{font:600 12.5px "Segoe UI",system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid var(--sline);background:transparent;color:var(--smuted);cursor:pointer}
         .colmk button.on{background:var(--accent);border-color:var(--accent);color:#fff}.homeinf{cursor:pointer}.homeinf:hover{outline:1px solid var(--accent)}.colmk button .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
@@ -1339,24 +1339,25 @@ public static class GuiPage
         // A rarity's color: the theme's own (--r-rare...) when it has one, else the catalog's.
         const rcol=(id,c)=>`var(--r-${id},${c})`;
         function colCard(T,c,color){
-          const n=v=>Number(v).toLocaleString(S.locale),k=esc(c.kind),L=c.looks.length,allGot=c.collected>=L,allMst=c.mastered>=L;
-          const tags=`<span class="r">${esc(c.rarityName)}</span><span>${esc(c.available?c.originName:T.colSoonTag)}</span>${c.originSeason?`<span>${esc(c.originSeason)}</span>`:''}`;
+          const n=v=>Number(v).toLocaleString(S.locale),k=esc(c.kind),L=c.outLooks,allGot=c.collected>=L,allMst=c.mastered>=L;
+          const tags=`<span class="r">${esc(c.rarityName)}</span><span>${esc(c.available?c.originName:T.colSoonTag)}</span>${c.originSeason?`<span>${esc(c.originSeason)}</span>`:''}${c.until?`<span class="lv">${esc(fmt(c.gone?T.colLeft:T.colLeaves,c.until))}</span>`:''}`;
           // A look, as a locker tile: click it to tick it collected or untick it (also one a Victory Royale ticked), the
           // crown masters it, the small number is how many matches it was carried in.
           const tiles=c.looks.map(l=>{
             const img=l.img?`<img src="${l.img}" alt="">`:'';
-            if(!c.available)return `<div class="colvt soon"><div class="colvb" title="${esc(l.name+' · '+(c.fromLong?fmt(T.colAvailableOn,c.fromLong):T.colSoonTag))}">${img}<span class="lk">${IC.lock}</span><span class="n"><span>${esc(l.name)}</span></span></div></div>`;
+            // Locked: the sprite not back yet, or a look out later (Frozen on December 24).
+            if(!c.available||l.soon)return `<div class="colvt soon"><div class="colvb" title="${esc(l.name+' · '+(l.soon?fmt(T.colAvailableOn,l.from):c.fromLong?fmt(T.colAvailableOn,c.fromLong):T.colSoonTag))}">${img}<span class="lk">${IC.lock}</span><span class="n"><span>${esc(l.name)}</span></span></div></div>`;
             const state=l.mastered?T.colMasteredLook:l.collected?T.colGot:T.colMissingLook,crown=l.mastered?T.colCrownOff:T.colCrownOn;
             const tip=`${l.name} · ${state}\n${l.auto?fmt(T.colAuto,l.autoDate):l.collected?T.colTapUnmark:T.colTapMark}`;
             return `<div class="colvt${l.collected?' got':''}${l.mastered?' mst':''}"><button type="button" class="colvb" aria-pressed="${l.collected}" aria-label="${esc(l.name+' · '+state)}" title="${esc(tip)}" onclick="spriteMark('${k}','collected',${!l.collected},'${esc(l.key)}')">${img}<span class="n">${l.collected?IC.check:''}<span>${esc(l.name)}</span></span></button>`
               +`<button type="button" class="colcr" aria-pressed="${l.mastered}" title="${esc(crown)}" aria-label="${esc(crown)}" onclick="spriteMark('${k}','mastered',${!l.mastered},'${esc(l.key)}')">${IC.crown}</button>`
               +`${l.carried?`<span class="colcar" title="${esc(l.carried===1?T.colCarriedLook1:fmt(T.colCarriedLook,n(l.carried)))}">${n(l.carried)}</span>`:''}</div>`}).join('');
-          const seg=c.looks.map(l=>`<i class="${l.mastered?'mst':l.collected?'got':''}"></i>`).join('');
+          const seg=c.looks.filter(l=>!l.soon).map(l=>`<i class="${l.mastered?'mst':l.collected?'got':''}"></i>`).join('');
           const stat=c.matches?fmt(c.matches===1?T.colCarried1:T.colCarried,n(c.matches),c.minutes.toLocaleString(S.locale,{maximumFractionDigits:1})):'';
           const info=`<button type="button" class="colinfo" title="${esc(T.colInfo)}" aria-label="${esc(T.colInfo)}">${IC.info}</button><div class="colpop" role="tooltip"><b>${esc(T.colAbility)}</b><p>${esc(c.ability)}</p>${stat?`<b>${esc(T.colInReplays)}</b><p>${esc(stat)}</p>`:''}</div>`;
           return `<div class="kpi spc colc${c.available?'':' soon'}" data-r="${esc(c.rarity)}" style="--rc:${rcol(c.rarity,color)}"><div class="colct"><span class="spi pic">${c.img?`<img src="${c.img}" alt="">`:IC.spirit}</span><div class="colcn"><b class="colname" title="${esc(c.name)}">${esc(c.name)}</b><div class="coltags">${tags}</div></div>`
             +`<div class="colside">${c.available?`<div class="colcount"><b class="num">${n(c.collected)}</b>/${n(L)}</div>`:''}<div class="colbtns"><button type="button" class="colwish${c.wish?' on':''}" aria-pressed="${c.wish}" title="${esc(T.colWishTip)}" aria-label="${esc(T.colWishTip)}" onclick="spriteMark('${k}','wish',${!c.wish})">${IC.star}</button>${info}</div></div></div>`
-            +`<div class="colvs ${L<=2?'n2':L<=4?'n4':'n8'}">${tiles}</div><div class="colseg">${seg}</div>`
+            +`<div class="colvs ${c.looks.length<=2?'n2':c.looks.length<=4?'n4':'n8'}">${tiles}</div><div class="colseg">${seg}</div>`
             +`${c.available?`<div class="colmk"><button type="button" class="${allGot?'on':''}" onclick="spriteMark('${k}','collected',${!allGot},'*')">${allGot?IC.check:''}${esc(allGot?T.colUnmarkSprite:T.colMarkSprite)}</button><button type="button" class="${allMst?'on':''}" onclick="spriteMark('${k}','mastered',${!allMst},'*')">${IC.crown}${esc(allMst?T.colUnmasterSprite:T.colMasterSprite)}</button></div>`:''}</div>`;
         }
         function collection(T,C){
@@ -1364,7 +1365,7 @@ public static class GuiPage
           const allGot=C.forms>0&&C.collected>=C.forms,allMst=C.forms>0&&C.mastered>=C.forms,color=id=>(C.rarities.find(r=>r.id===id)||{}).color||'var(--accent)';
           // The header: progress, collected and mastered forms out now, per rarity (a rarity filters the cards), all at once.
           let h=`<div class="card colhead"><div class="colh1"><div><div class="colkick">${esc(T.colBook)}${S.seasonName?' · '+esc(S.seasonName):''}</div><p>${esc(T.colIntro)}</p></div><div class="colpct"><b class="num">${n(C.percent)}%</b><span>${esc(T.colProgress)}</span></div></div>`
-            +`<div class="colseg colhseg" title="${esc(n(C.collected)+" / "+n(C.forms))}">${C.cards.filter(c=>c.available).map(c=>c.looks.map(l=>`<i data-r="${esc(c.rarity)}" style="--rc:${rcol(c.rarity,color(c.rarity))}" class="${l.mastered?"mst":l.collected?"got":""}"></i>`).join("")).join("")}</div>`
+            +`<div class="colseg colhseg" title="${esc(n(C.collected)+" / "+n(C.forms))}">${C.cards.filter(c=>c.available).map(c=>c.looks.filter(l=>!l.soon).map(l=>`<i data-r="${esc(c.rarity)}" style="--rc:${rcol(c.rarity,color(c.rarity))}" class="${l.mastered?"mst":l.collected?"got":""}"></i>`).join("")).join("")}</div>`
             +`<div class="colnums"><div><b class="num">${n(C.collected)}</b><span>/ ${n(C.forms)} · ${esc(T.colCollected)}</span></div><div><b class="num">${n(C.mastered)}</b><span>${esc(T.colMastered)}</span></div>${C.wishes?`<div><b class="num">${n(C.wishes)}</b><span>${esc(T.colWishes)}</span></div>`:''}</div>`
             +`<div class="colrar">${C.rarities.map(r=>`<button type="button" data-r="${r.id}" style="--rc:${rcol(r.id,r.color)}" class="${rar===r.id?'on':''}" aria-pressed="${rar===r.id}" onclick="setColF('rar','${r.id}')">${esc(r.name)} <b class="num">${n(r.collected)}/${n(r.forms)}</b></button>`).join('')}</div>`
             +`<div class="colact"><button type="button" class="b main" onclick="openColShare()">${IC.sparkle}${esc(T.colShare)}</button><button type="button" class="b" onclick="colAsk('collected',${!allGot})">${IC.check}${esc(allGot?T.colUnmarkAll:T.colMarkAll)}</button><button type="button" class="b" onclick="colAsk('mastered',${!allMst})">${IC.crown}${esc(allMst?T.colUnmasterAll:T.colMasterAll)}</button></div></div>`;
@@ -1374,7 +1375,7 @@ public static class GuiPage
             +`${[['',T.colFAllOrigins],['infinite',oname('infinite')],['vault',oname('vault')],['soon',T.colSoonTag]].map(([v,l])=>chip('org',v,l,org)).join('')}</div>`;
           const show=C.cards.filter(c=>(!rar||c.rarity===rar)
             &&(org===''||(org==='soon'?!c.available:c.available&&(org==='infinite')===(c.origin==='infinite')))
-            &&(st==='all'||(st==='missing'?c.available&&c.collected<c.looks.length:st==='collected'?c.collected>0:st==='mastered'?c.mastered>0:c.wish)));
+            &&(st==='all'||(st==='missing'?c.available&&c.collected<c.outLooks:st==='collected'?c.collected>0:st==='mastered'?c.mastered>0:c.wish)));
           if(!show.length)h+=`<div class="card" style="margin-top:12px"><p class="note" style="margin:0">${esc(T.colEmpty)}</p></div>`;
           // The cards out now by rarity, then the ones coming back later.
           for(const r of C.rarities){
@@ -1383,8 +1384,9 @@ public static class GuiPage
           }
           const soon=show.filter(c=>!c.available);
           // By date, the ones without a date announced last.
-          for(const d of [...new Set(soon.map(c=>c.fromLong))].sort((a,b)=>(a==null)-(b==null))){const g=soon.filter(c=>c.fromLong===d);h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)}${d?` <span>${esc(d)}</span>`:''}</div><div class="spgrid colgrid">${g.map(c=>colCard(T,c,color(c.rarity))).join('')}</div>`}
-          if(C.calendar&&C.calendar.length)h+=`<div class="card colcal"><div class="colkick">${esc(T.colCalendar)}</div><div class="colcalr">${C.calendar.map(g=>`<div><b>${g.date?esc(g.date)+' · ':''}${esc(g.launch?T.colLaunch:g.soon?T.colSoonTag:T.colArrived)}</b><span>${esc(g.names.join(', '))} · ${esc(fmt(T.colForms,n(g.forms)))}</span></div>`).join('')}</div><p class="note" style="margin:10px 0 0">${esc(T.colCalNote)}</p></div>`;
+          soon.sort((a,b)=>(a.fromKey==null)-(b.fromKey==null)||String(a.fromKey).localeCompare(String(b.fromKey)));
+          for(const d of [...new Set(soon.map(c=>c.fromLong))]){const g=soon.filter(c=>c.fromLong===d);h+=`<div class="colgrp" style="--rc:var(--smuted)">${esc(T.colSoonTag)}${d?` <span>${esc(d)}</span>`:''}</div><div class="spgrid colgrid">${g.map(c=>colCard(T,c,color(c.rarity))).join('')}</div>`}
+          if(C.calendar&&C.calendar.length)h+=`<div class="card colcal"><div class="colkick">${esc(T.colCalendar)}</div><div class="colcalr">${C.calendar.map(g=>`<div class="${g.soon?'soon':''}"><b>${esc(g.date)}${g.launch?' · '+esc(T.colLaunch):g.soon?' · '+esc(T.colSoonTag):''}</b>${g.parts.map(p=>`<span><i>${esc(p.label)}</i> ${esc(p.text)}</span>`).join('')}</div>`).join('')}</div><p class="note" style="margin:10px 0 0">${esc(T.colCalNote)}</p></div>`;
           return h;
         }
         function sprites(T){
@@ -2042,7 +2044,7 @@ public static class GuiPage
           const rc=id=>css('--r-'+id)||((C.rarities.find(r=>r.id===id)||{}).color)||accent;
           // The sprites out now, by rarity (as in the book); "missing": only the looks not got yet, and the sprites with some.
           const cards=C.rarities.flatMap(r=>C.cards.filter(x=>x.available&&x.rarity===r.id))
-            .map(x=>({x,looks:missing?x.looks.filter(l=>!l.collected):x.looks})).filter(o=>o.looks.length);
+            .map(x=>({x,looks:missing?x.looks.filter(l=>!l.collected&&!l.soon):x.looks.filter(l=>!l.soon)})).filter(o=>o.looks.length);
           // Three columns of cards, each in the shortest one; 3 looks a row in a card.
           const W=1080,M=60,gap=18,cols=3,cw=(W-2*M-(cols-1)*gap)/cols,pad=14,per=3,tg=10,tw=(cw-2*pad-(per-1)*tg)/per,thH=tw+28,head=56;
           const cardH=o=>head+Math.ceil(o.looks.length/per)*(thH+tg)-tg+pad;
@@ -2086,14 +2088,14 @@ public static class GuiPage
           // One card per sprite: its name and looks got, then each look: got (in the rarity's color, ✓), mastered
           // (gold, crown) or missing (grey, dashed).
           for(const {o,x,y,h} of place){
-            const s=o.x,col=rc(s.rarity),all=s.collected>=s.looks.length;
+            const s=o.x,col=rc(s.rarity),all=s.collected>=s.outLooks;
             rr(x,y,cw,h,22,'rgba(255,255,255,.06)');
             const grad=g.createLinearGradient(0,y,0,y+80);grad.addColorStop(0,col+'40');grad.addColorStop(1,'transparent');rr(x,y,cw,80,22,grad);
             // The name as big as it fits; a long one without its "Elemental de…" (as the game's short names).
             const nmax=cw-2*pad-62;g.font=`700 17px ${ui}`;
             const nm=g.measureText(s.name).width<=nmax?s.name:s.name.replace(/^(Elemental|Esprit|Espíritu)\s+((de la|del|des|dos|das|du|de|do|da)\s+)?/i,'').replace(/\s+Sprite$/i,'');
             g.textAlign='left';g.fillStyle='#ffffff';g.fillText(fit(nm,24,17,700,ui,nmax),x+pad,y+38);
-            g.textAlign='right';g.fillStyle=all?col:'rgba(255,255,255,.85)';g.font=`700 22px ${num}`;g.fillText(`${s.collected}/${s.looks.length}`,x+cw-pad,y+38);
+            g.textAlign='right';g.fillStyle=all?col:'rgba(255,255,255,.85)';g.font=`700 22px ${num}`;g.fillText(`${s.collected}/${s.outLooks}`,x+cw-pad,y+38);
             o.looks.forEach((l,i)=>{
               const tx=x+pad+(i%per)*(tw+tg),ty=y+head+Math.floor(i/per)*(thH+tg);
               if(l.collected){const lg=g.createLinearGradient(0,ty,0,ty+tw);lg.addColorStop(0,col+'77');lg.addColorStop(1,col+'22');rr(tx,ty,tw,tw,14,lg)}

@@ -51,11 +51,20 @@ public static class Sprites
         ["Motorhead"] = ("Fixem", "Mecânico"),
         ["Bookwyrm"] = ("Specks", "Sabichinho"),
         // Winterfest (December 17): the names in the pt-BR Elementário. Codenames from a replay with them (ESD_Snowman,
-        // ESD_Cheer, ESD_Habanero); Glitch keeps its English name until its codename shows up (SpriteCatalog.OldKind).
+        // ESD_Cheer, ESD_Habanero); Glitch's codename is its English name (Sprite Trading's codenames).
         ["Habanero"] = ("Pepp", "Pimento"),
         ["Cheer"] = ("Chiri", "Pompom"),
         ["Glitch"] = ("Glitch", "Bugado"),
         ["Snowman"] = ("Snowbud", "Nevuxo"),
+        // Back from the Override season (C7T4) on January 9: Sprite Trading's codenames ("winnera" = Pond...), the
+        // pt-BR names of fortniteking.com's collection.
+        ["Klombo"] = ("Klombo Sprite", "Elemental Klombo"),
+        ["Jackrabbit"] = ("Jackrabbit Sprite", "Elemental Jackrabbit"),
+        ["WinnerB"] = ("X-Ray Sprite", "Elemental Raio X"),
+        ["WinnerA"] = ("Pond Sprite", "Elemental Lagoa"),
+        ["WinnerE"] = ("Honey Sprite", "Elemental Mel"),
+        ["8Bit"] = ("8-Bit Sprite", "Elemental 8-Bit"),
+        ["WinnerC"] = ("Onigiri Sprite", "Elemental Onigiri"),
         // Sprites of earlier seasons back this season: their names in the game's collection (same list). Epic's pt-BR
         // notes call some of them otherwise ("Elemental Sete", "Elemental Caçadora de Tesouros" for the Aura Sprite). The
         // Aura Sprite is "Elemental de Aura" in the game (fortniteking still writes "Sprite de Aura").
@@ -105,7 +114,21 @@ public static class Sprites
         "" or "A" or "Base" => "A",
         "Infinite" => "I",
         "Gummy" => "Candy",
-        _ => variant,
+        _ => OverrideLook(variant) ?? variant,
+    };
+
+    /// <summary>
+    /// The Override season's looks (C7T4, back January 9) whatever the case or the name the replays give them (their
+    /// codenames are not seen yet): Sprite Trading's cheatmaster, loothacker, reaper and tricktreat, fortniteking's
+    /// Hacker and BountyHunter.
+    /// </summary>
+    private static string? OverrideLook(string variant) => variant.ToLowerInvariant() switch
+    {
+        "cheatmaster" => "Cheatmaster",
+        "loothacker" or "hacker" => "LootHacker",
+        "reaper" or "bountyhunter" => "Reaper",
+        "tricktreat" or "trickortreat" => "TrickTreat",
+        _ => null,
     };
 
     /// <summary>"Oscar II" (the sprite, whatever its variant).</summary>
@@ -149,6 +172,11 @@ public static class Sprites
         "Special" => L.T("Out of Time", "Out of Time", "Out of Time", "Sem Tempo"),
         // Winterfest (v44.10): Frozen Nox first, the other new sprites' Frozen looks on December 24.
         "Frozen" => L.T("Gelé", "Frozen", "Congelado", "Congelado"),
+        // The Override season's looks: the pt-BR game's names (fortniteking.com).
+        "Cheatmaster" => L.T("Maître de la triche", "Cheat Master", "Maestro de las trampas", "Mestre da Trapaça"),
+        "LootHacker" => L.T("Pirate du butin", "Loot Hacker", "Hacker de botín", "Hacker de Saques"),
+        "Reaper" => L.T("Chasseur de primes", "Bounty Hunter", "Cazarrecompensas", "Caçador de Recompensas"),
+        "TrickTreat" => L.T("Un bonbon ou un sort", "Trick or Treat", "Truco o trato", "Gostosuras ou Travessuras"),
         var v => Regex.Replace(v, "(?<=[a-z])(?=[A-Z])", " "),
     };
 

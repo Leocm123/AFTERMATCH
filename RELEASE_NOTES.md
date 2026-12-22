@@ -2,6 +2,15 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.23**
+- **Calendário de Elementais igual ao do jogo.** Cada dia mostra o que entra, o que sai, as variantes novas e o que ainda é segredo, até o fim da temporada em 04/03.
+- A variante Congelado dos 13 elementais do Infinito aparece travada até 24/12 e não conta no progresso antes disso.
+- Os 7 elementais de "Assuma o Controle" (Klombo, Jackrabbit, Raio X, Lagoa, Mel, 8-Bit e Onigiri) aparecem em "Em breve" para 09/01, com as variantes Dourado, Mestre da Trapaça, Hacker de Saques, Caçador de Recompensas e Gostosuras ou Travessuras. O Klombo também tem a Quack.
+- Os elementais que saem do jogo ganham a etiqueta "Sai em": os 7 de "No Corre" saem em 08/01, e os de "Assuma o Controle" em 04/02.
+- Os Caçadores de Tesouro ganham data: Descascadinho, Barrilson, Baunardo, Polvitozinho e Doces Sonhos em 04/02, e Ponto Zé em 18/02.
+- Os grupos de "Em breve" agora ficam em ordem de data.
+- Suas marcações e partidas continuam como estavam, sem reanálise.
+
 **Novidades da 2.0.22**
 - **Trilha "Vença como Invasão" contada por nível da jornada.** Cada etapa é um nível: a etapa N sai quando você vence N partidas seguidas, e a vitória que te faz virar Infinito é a 1ª. Chegar ao nível 10 libera todas as etapas. O app contava as vitórias uma a uma.
 - Ser eliminado zera a jornada, a não ser com a sua própria Âncora do Infinito. Só valem as vitórias depois da atualização de 17/12.
