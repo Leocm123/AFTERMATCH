@@ -2,6 +2,13 @@
 
 > **Ative os replays no Fortnite primeiro**: *Configurações → Jogo → Replays → Gravar Replays: Ativado*. A ferramenta só lê esses arquivos de replay: nenhuma modificação no jogo, nenhum acesso à memória do jogo.
 
+**Novidades da 2.0.25**
+- **O Reload Ranqueado passa a contar**, nos três mapas da rotação e no Duo, Solo e Esquadrão, com e sem construção. Ele aparece como "Reload · Ranqueada" nas estatísticas por modo.
+- **Os baús do Reload nos mapas que usam baús fixos, como o da rotação atual, passam a ser contados.** Antes, essas partidas saíam com 0 baús.
+- O app também reconhece as outras ilhas do Reload que o jogo já teve, para quando voltarem à rotação.
+- As partidas do Reload Ranqueado que o app tinha ignorado são lidas de novo sozinhas, se os replays ainda estiverem no PC.
+- As partidas já registradas continuam como estavam, sem reanálise.
+
 **Novidades da 2.0.24**
 - **"Em breve" mostra os segredos do calendário, como no jogo.** Cada elemental secreto ganha um cartão "?" com a etiqueta Novo e as formas travadas: 3 em 08/01, 2 em 21/01 e 1 em 18/02.
 - As variantes novas para todos os elementais aparecem num cartão só: Congelado em 24/12, com os 13 elementais, e as variantes secretas de 14/01 e 11/02.

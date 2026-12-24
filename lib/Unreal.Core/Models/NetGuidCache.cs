@@ -214,10 +214,11 @@ public class NetGuidCache
             // "Tiered_Chest_Athena47_UAID_387C..._1632776713" or "Tiered_Chest_Athena5_6e02a0a859c897db_11" (class
             // Tiered_Chest_Athena_C). Strip the UAID / instance hash part and the number suffix and accept only an exact
             // "<name>_C" class, so a wrong layout is never used.
+            // Also an instance named after its class with "_C" ("Tiered_Chest_Athena_C_UAID_E04F..._1380352099").
             var baseName = StaticInstanceSuffix.Replace(path.RemoveAllPathPrefixes(), "").CleanPathSuffix();
             if (baseName.Length > 0)
             {
-                var className = baseName + "_C";
+                var className = baseName.EndsWith("_C", StringComparison.Ordinal) ? baseName : baseName + "_C";
                 foreach (var groupPathKvp in NetFieldExportGroupMap)
                 {
                     if (_cleanedPaths.TryGetValue(groupPathKvp.Value.PathNameIndex, out var groupPathFixed) && groupPathFixed == className)
@@ -226,6 +227,32 @@ public class NetGuidCache
                         _archTypeToExportGroup[netguid.Value] = groupPathKvp.Value;
                         return groupPathKvp.Value;
                     }
+                }
+            }
+
+            // ChestCounter patch: the chests placed on the Reload islands (December 2026, PunchBerry, Sunflower) are named
+            // after another chest ("Tiered_Chest_Athena_C_UAID_...", "Tiered_Chest_6_Parent3_...") while the replay only
+            // holds the layout of their real class (Tiered_Chest_Sunflower_C). A "Tiered_Chest..." actor with no layout
+            // of its own takes the replay's only chest layout; with several of them, none (never a guess between two).
+            if (path.RemoveAllPathPrefixes().StartsWith("Tiered_Chest", StringComparison.OrdinalIgnoreCase))
+            {
+                NetFieldExportGroup? only = null;
+                var count = 0;
+                foreach (var groupPathKvp in NetFieldExportGroupMap)
+                {
+                    if (_cleanedPaths.TryGetValue(groupPathKvp.Value.PathNameIndex, out var groupPathFixed)
+                        && groupPathFixed.StartsWith("Tiered_Chest", StringComparison.OrdinalIgnoreCase) && groupPathFixed.EndsWith("_C", StringComparison.Ordinal)
+                        && !groupPathFixed.Contains("Creative", StringComparison.OrdinalIgnoreCase))
+                    {
+                        only = groupPathKvp.Value;
+                        count++;
+                    }
+                }
+                if (count == 1)
+                {
+                    NetFieldExportGroupMapPathFixed[netguid.Value] = only!;
+                    _archTypeToExportGroup[netguid.Value] = only!;
+                    return only;
                 }
             }
 

@@ -4,7 +4,7 @@ namespace ChestCounter;
 
 /// <summary>
 /// Which matches count: regular Battle Royale (build or zero build) on the map of the current season, where the chest
-/// treasure hunt runs, and Reload (2.0.19). Not counted: ranked, OG, Blitz and other limited-time modes, Creative / UEFN
+/// treasure hunt runs, and Reload, ranked Reload too (2.0.19, 2.0.25). Not counted: ranked Battle Royale, OG, Blitz and other limited-time modes, Creative / UEFN
 /// islands, Lego, Festival, private (custom) matches.
 /// Two facts from the replay: the map, written in the replay header (readable at once, even while the match is being
 /// recorded), and the playlist (mode) sent by the server.
@@ -76,12 +76,17 @@ public static class GameModes
     public static bool IsBattleRoyalePlaylist(string? playlist) => playlist != null && BattleRoyalePlaylist.IsMatch(playlist);
 
     /// <summary>
-    /// Reload playlists (counted from 2.0.19, with the Battle Royale, its own mode in the stats): each Reload island has
-    /// its codename, "Punchberry" for the first ones, "OmegaEntrust" for Doomsday Island (December 18, 2026:
-    /// Playlist_OmegaEntrustNoBuildSolo, its replays on the map "/Game/Athena/Maps/Athena_Empty", where the season's map
-    /// and its places do not apply).
+    /// Reload playlists (counted from 2.0.19, with the Battle Royale, its own mode in the stats), ranked Reload too (from
+    /// 2.0.25). Each Reload island has its codename: "Punchberry" for the first ones, "OmegaEntrust" for Doomsday Island
+    /// (December 18, 2026: Playlist_OmegaEntrustNoBuildSolo, its replays on the map "/Game/Athena/Maps/Athena_Empty",
+    /// where the season's map and its places do not apply)... The casual ones are "Playlist_{Island}[NoBuild]{Team}"
+    /// (also "Playlist_NoBuild_SunflowerVKPlay..."), the ranked ones "Playlist_Habanero_[NoBuild_]{Island}_{Team}"
+    /// ("Habanero" is ranked; Playlist_Habanero_OmegaEntrust_Duos). The islands: every playlist that fortnite-api.com
+    /// names "Reload" or "Ranked Reload" (December 2026). Not the tournaments (Showdown...), nor ranked OG ("Figment").
     /// </summary>
-    private static readonly Regex ReloadPlaylist = new(@"^Playlist_(Punchberry|OmegaEntrust)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex ReloadPlaylist = new(
+        @"^Playlist_(Habanero_)?(NoBuild_)?(Punchberry|OmegaEntrust|BlastBerry|BlendHeaded|CakePen|DashBerry|JumpBear|MatchMist|PiperBoot|RopeSmile|SourSpawn|SquareClub|Sunflower|TimberStake|RusticPepper|TigerRanch)",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     public static bool IsReloadPlaylist(string? playlist) => playlist != null && ReloadPlaylist.IsMatch(playlist);
 

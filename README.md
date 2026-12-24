@@ -20,7 +20,7 @@ Windows 10 e 11 · grátis · sem instalação · [novidades de cada versão](ht
 
 ## O que ele mostra
 
-O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estatísticas sozinho, partida após partida. Você joga normalmente; alguns segundos depois de cada partida, os números entram. Contam as partidas do Battle Royale da temporada e do Reload (o Reload aparece separado nas estatísticas por modo e fica fora do Mapa e da aba Infinito).
+O AFTERMATCH lê os replays que o Fortnite salva no seu PC e monta as suas estatísticas sozinho, partida após partida. Você joga normalmente; alguns segundos depois de cada partida, os números entram. Contam as partidas do Battle Royale da temporada e do Reload, casual e ranqueado (o Reload aparece separado nas estatísticas por modo e fica fora do Mapa e da aba Infinito).
 
 | | |
 |---|---|
